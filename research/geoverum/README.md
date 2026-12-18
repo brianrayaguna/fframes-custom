@@ -1,6 +1,6 @@
 # Geoverum · studi empat referensi pada 30 fps
 
-[Panduan produksi](../../gaya-video/geoverum/references/panduan.md) · [Catatan pengukuran](../../gaya-video/geoverum/references/pengukuran.md)
+[Panduan produksi](../../.agents/skills/geoverum/references/panduan.md) · [Catatan pengukuran](../../.agents/skills/geoverum/references/pengukuran.md)
 
 Tabel CSV dan laporan tersedia di Git. Pemutar `bedah-geoverum.html` dan subtitel SRT hanya tersedia di komputer asal. Jika pemutar tersedia, buka berkas HTML tersebut untuk mengikuti contoh di bawah.
 

@@ -2,7 +2,7 @@
 
 [Panduan produksi](panduan.md) memakai hasil analisis Kasir, Talenan, Permen, dan Nasgor pada 19 Desember 2026.
 
-[Laporan Geoverum](../../../research/geoverum/README.md) menjelaskan metode dan kolom data. Jika tersedia di komputer ini, buka `research/geoverum/bedah-geoverum.html` untuk memutar cuplikan.
+[Laporan Geoverum](../../../../research/geoverum/README.md) menjelaskan metode dan kolom data. Jika tersedia di komputer ini, buka `research/geoverum/bedah-geoverum.html` untuk memutar cuplikan.
 
 Keempat video memakai 1080 × 1920 piksel pada 30 frame per detik. F0 adalah frame pertama. Rentang tertulis mencakup kedua ujung. Kolom `akhir_eksklusif` di CSV menunjuk frame pertama setelah rentang.
 

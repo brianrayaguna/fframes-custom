@@ -34,8 +34,8 @@ landing/.well-known/
 /PROJECTS.md
 /hasil-*/
 /analisis-*/
-/gaya-video/archives/
-/gaya-video/**/*.zip
+/.agents/skills/archives/
+/.agents/skills/**/*.zip
 
 # Share research reports and measurements. Keep source media and players local.
 /research/**/*
