@@ -125,7 +125,7 @@ struct NewArgs {
     format: Option<Format>,
     #[arg(long)]
     fps: Option<usize>,
-    /// Where to create the project (default: ./<name>).
+    /// Where to create the project (default: projects/<name> at the fframes root, ./<name> elsewhere).
     #[arg(long)]
     dir: Option<PathBuf>,
     /// Use a local fframes checkout instead of crates.io.
@@ -327,7 +327,15 @@ fn ask(args: NewArgs) -> Result<Project, String> {
              use --template single-scene for other formats"
         ));
     }
-    let dir = args.dir.unwrap_or_else(|| PathBuf::from(&name));
+    let dir = args.dir.unwrap_or_else(|| {
+        if Path::new("fframes/Cargo.toml").is_file()
+            && Path::new("cargo-fframes/Cargo.toml").is_file()
+        {
+            Path::new("projects").join(&name)
+        } else {
+            PathBuf::from(&name)
+        }
+    });
     Ok(Project {
         name,
         template,
@@ -393,7 +401,13 @@ fn new(args: NewArgs) -> Result<(), String> {
         return Err(format!("{} already exists and is not empty", dir.display()));
     }
 
-    let workspace = find_fframes_workspace(dir);
+    let absolute = std::path::absolute(dir).map_err(|e| e.to_string())?;
+    let (workspace, fframes_path) = match find_fframes_workspace(dir) {
+        Some(root) if absolute.starts_with(root.join("projects")) => {
+            (None, fframes_path.or_else(|| (!from_git).then_some(root)))
+        }
+        workspace => (workspace, fframes_path),
+    };
     let fframes_features = r#"features = ["compile-time-svgtree", "cli"]"#;
     let skia_feature = match project.backend {
         Backend::Cpu => None,
@@ -622,6 +636,34 @@ mod tests {
             assert!(main.contains("use fframes_dylib as _;"));
         }
         std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn local_productions_leave_the_parent_workspace_unchanged() {
+        let root = std::env::temp_dir().join(format!("fframes-local-{}", std::process::id()));
+        std::fs::create_dir_all(root.join("fframes")).unwrap();
+        std::fs::write(root.join("fframes/Cargo.toml"), "").unwrap();
+        let original = "[workspace]\nmembers = []\n";
+        std::fs::write(root.join("Cargo.toml"), original).unwrap();
+        let dir = root.join("projects/demo");
+        let cli = Cli::parse_from([
+            "cargo-fframes",
+            "new",
+            "demo",
+            "--yes",
+            "--dir",
+            dir.to_str().unwrap(),
+        ]);
+        let Command::New(args) = cli.command;
+        new(args).unwrap();
+        assert_eq!(
+            std::fs::read_to_string(root.join("Cargo.toml")).unwrap(),
+            original
+        );
+        let manifest = std::fs::read_to_string(dir.join("Cargo.toml")).unwrap();
+        assert!(manifest.contains("[workspace]"));
+        assert!(manifest.contains(&root.join("fframes").display().to_string()));
+        std::fs::remove_dir_all(root).unwrap();
     }
 
     #[test]

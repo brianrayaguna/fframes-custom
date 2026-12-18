@@ -41,14 +41,14 @@ run example:
 
 # Open the native preview window (extra arguments go to the preview CLI)
 preview example *ARGS:
-  cd examples/{{quote(example)}} && cargo run --release -- preview {{ARGS}}
+  cd {{ if path_exists("projects/" + example + "/Cargo.toml") == "true" { "projects" } else { "examples" } }}/{{quote(example)}} && cargo run --release -- preview {{ARGS}}
 
 render example *ARGS:
-  cd examples/{{example}} && cargo run --release {{ARGS}} && just play {{example}}
+  cd {{ if path_exists("projects/" + example + "/Cargo.toml") == "true" { "projects" } else { "examples" } }}/{{quote(example)}} && cargo run --release {{ARGS}} && just play {{quote(example)}}
 
 play example:
   #!/bin/bash
-  cd examples/{{example}}
+  cd {{ if path_exists("projects/" + example + "/Cargo.toml") == "true" { "projects" } else { "examples" } }}/{{quote(example)}} || exit 1
   if command -v vlc >/dev/null 2>&1; then
     vlc out.mp4
   elif command -v iina >/dev/null 2>&1; then
@@ -81,9 +81,9 @@ hyperfine example *ARGS:
   )
   hyperfine $EXECUTABLE --warmup 2
 
-# Create a video crate in examples/ (flags: --format portrait --fps 60 --backend skia-metal ...)
+# Create a local video crate in projects/ (flags: --format portrait --fps 60 --backend skia-metal ...)
 new name *ARGS:
-  cargo run -q -p cargo-fframes -- fframes new {{name}} --dir examples/{{name}} --yes {{ARGS}}
+  cargo run -q -p cargo-fframes -- fframes new {{quote(name)}} --yes {{ARGS}}
 
 check-wasm example:
   cd examples/{{example}}/editor/editor-bridge && cargo check --lib --target wasm32-unknown-unknown

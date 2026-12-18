@@ -2,6 +2,16 @@
 
 This file provides guidelines for AI coding agents working on the fframes codebase.
 
+## Indonesian narrated shorts
+
+For Indonesian educational shorts with narration, read [geoverum](gaya-video/geoverum/SKILL.md)
+and the [production guide](gaya-video/geoverum/references/panduan.md) before planning scenes.
+Use the same guide for requests that
+refer to the editing style of Tempe, Tahu or Torani. Follow the technical guidance in
+`fframes-video`. Give the user's chosen style priority. When the user asks to keep a
+change for future videos, update the guide and its measurements in place. Git
+keeps the history. Do not create numbered profiles or archive copies.
+
 ## Project Overview
 
 fframes is a Rust-based video generation framework that renders videos from SVG-based scene descriptions.
@@ -245,6 +255,18 @@ cargo test -- --nocapture
 /e2e                       # End-to-end visual regression test
 /examples                  # Example video projects (each is a lib + bin + editor bridge)
 ```
+
+## Local video projects
+
+Keep production videos out of Git. Run `just new <name>` from the repository root
+or use `cargo run -p cargo-fframes -- fframes new <name> --yes`. Keep all sources,
+media, notes, and exports in the ignored `projects/<name>/` standalone workspace.
+Keep versioned exports in `output/<name>-vNN.mp4` and link them from the local
+`PROJECTS.md` catalog. Store reusable Markdown reports and CSV measurements
+in `research/<name>/`. Keep source media, players and subtitle files local.
+Run Cargo inside the project folder. Do not register production crates in the root
+workspace, initialize nested Git repositories, or force-add production files.
+The instructions below about workspace members apply only to framework examples.
 
 ## Creating a New Video
 

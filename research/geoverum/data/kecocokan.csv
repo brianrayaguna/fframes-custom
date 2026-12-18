@@ -1,0 +1,33 @@
+﻿motif,kanal,video_A,F_A,video_B,F_B,panjang_F,kemiripan_kosinus
+Hembusan berat,S,kasir,264,talenan,107,21,0.9949
+Hembusan berat,S,kasir,264,nasgor,531,21,0.9936
+Hembusan berat,S,kasir,264,nasgor,886,21,0.9943
+Sapuan pendek,S,kasir,183,talenan,489,9,0.9897
+Sapuan pendek,S,kasir,183,talenan,558,9,0.9879
+Sapuan pendek,S,kasir,183,talenan,916,9,0.9831
+Sapuan pendek,S,kasir,183,permen,309,9,0.9895
+Sapuan pendek,S,kasir,183,nasgor,406,9,0.9849
+Glitch,H,kasir,341,talenan,801,10,0.4886
+Glitch,H,kasir,341,permen,399,10,0.6841
+Glitch,H,kasir,341,nasgor,660,10,0.5267
+Seret bilah,M,talenan,46,talenan,141,3,0.9466
+Seret bilah,M,talenan,46,talenan,166,3,0.9374
+Seret bilah,M,talenan,46,talenan,190,3,0.9067
+Gosok sikat,M,talenan,306,talenan,360,3,0.8389
+Gosok sikat,M,talenan,306,talenan,397,3,0.8774
+Ketuk label,M,kasir,75,permen,170,3,0.2101
+Ketuk label,M,kasir,75,permen,203,3,0.8008
+Ketuk label,M,kasir,75,nasgor,754,3,0.6833
+Klik kartu,M,talenan,880,talenan,1016,3,0.9514
+Klik kartu,M,talenan,880,permen,660,3,0.876
+Klik kartu,M,talenan,880,permen,737,3,0.872
+Klik kartu,M,talenan,880,nasgor,585,3,0.704
+Cairan,M,kasir,202,kasir,372,3,0.8325
+Fasad,M,kasir,622,kasir,642,3,0.5766
+Geser foto,M,permen,699,permen,730,3,0.9254
+Pop,M,talenan,221,nasgor,794,3,0.1377
+Pop,M,talenan,221,nasgor,804,3,0.7202
+Pop,M,talenan,221,nasgor,815,3,0.4265
+Pop pendek,M,nasgor,794,nasgor,804,2,0.7306
+Pop pendek,M,nasgor,794,nasgor,815,2,0.4468
+Motif,S,talenan,300,nasgor,300,30,0.9286
