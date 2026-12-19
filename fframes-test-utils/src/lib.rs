@@ -33,10 +33,8 @@ fn read_snapshot(path: &std::path::Path) -> io::Result<String> {
 /// only the text in DM Sans.
 pub fn dm_sans() -> usvgr::fontdb::Database {
     let mut fontdb = usvgr::fontdb::Database::default();
-    fontdb.load_font_data(include_bytes!("../../examples/beta/media/DMSans-Regular.ttf").to_vec());
-    fontdb.load_font_data(
-        include_bytes!("../../examples/hello-world/media/DMSans-Medium.ttf").to_vec(),
-    );
+    fontdb.load_font_data(include_bytes!("../fonts/DMSans-Regular.ttf").to_vec());
+    fontdb.load_font_data(include_bytes!("../fonts/DMSans-Medium.ttf").to_vec());
     fontdb
 }
 
