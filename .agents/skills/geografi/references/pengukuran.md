@@ -85,3 +85,33 @@ done
 ```
 
 Skrip detail memakai jendela tetap sesuai adegan. Video 1, 2 dan 5 menghitung piksel terang pada kotak masing-masing. Video 3 melacak piksel biru paling atas di jalur tengah. Video 4 melacak piksel putih paling kiri di bawah caption. Periksa gambar ketika memakai sumber berbeda. Ukur ulang kotak sebelum menarik kesimpulan.
+
+## Ulangi audit resolusi asli
+
+[Audit 15 aspek](../../../../research/geografi/audit.md) memuat metode, keterbatasan dan contoh. Dua tabel tambahan mengukur seluruh frame asli 1080 × 1920 pada 30 fps. [Piksel](../../../../research/geografi/piksel.csv) mencatat perubahan gambar dan gerak tampak. [Pita](../../../../research/geografi/pita.csv) mendeteksi kandidat teks di area caption. Keduanya mengikuti indeks waktu Video Understanding. Tinjauan visual terperinci di resolusi asli menggunakan frame pilihan.
+
+Jalankan dari akar repositori memakai urutan lampiran asli. Pengukuran ini menggunakan Python 3.12, NumPy 2.5.5, opencv-python-headless 5.1.0.95, FFmpeg 7.1.6 dan faster-whisper 1.2.1. Langkah ucapan menggunakan model multibahasa small yang sudah tersedia di cache lokal, transkripsi bahasa Inggris, CPU int8 dan beam 3. Perubahan pustaka, decoder atau model dapat menggeser hasil. Skrip memeriksa puncak perubahan dan kecocokan kata pembuka sebelum memakai anotasi.
+
+```sh
+set -e
+set -- 1.mp4 2.mp4 3.mp4 4.mp4 5.mp4
+a=.agents/skills/geografi/scripts/audit
+r=research/geografi
+out=$(mktemp -d)
+export PYTHONDONTWRITEBYTECODE=1
+python "$a/piksel.py" "$out" "$@"
+python "$a/pita.py" "$out" "$@"
+python "$a/kandidat.py" "$out"
+python "$a/scene.py" "$r" "$out"
+python "$a/change.py" "$out"
+python "$a/jenis.py" "$out" "$@"
+python "$a/warna.py" "$out" "$@"
+python "$a/bunyi.py" "$r" "$out" "$@"
+for name in piksel pita kandidat tempo perubahan huruf warna ucapan sinkron
+do
+    diff -q "$r/$name.csv" "$out/$name.csv"
+done
+python "$a/bukti.py" "$r" "$@"
+```
+
+Simpan transkrip sementara `words*.csv` di luar Git. [Fokus](../../../../research/geografi/fokus.csv) dan [rincian](../../../../research/geografi/rincian.csv) merupakan anotasi visual dan irisan yang dipilih manual. Skrip tidak menebak ulang isi gambar. [Galeri](../scripts/audit/bukti.py) membaca tabel dalam repositori dan menyimpan PNG sumber beserta `research/geografi/bukti/index.html` secara lokal. Buka berkas HTML itu untuk menelusuri 221 gambar. Pilih ukuran untuk menampilkan kotak. Gunakan PNG asli untuk mengecek piksel di balik garis. Panah berpindah antargambar pilihan sehingga jarak waktunya bervariasi.

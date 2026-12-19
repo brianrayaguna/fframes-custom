@@ -1,0 +1,90 @@
+video,bagian,frame,kelas,subjek,peran,x0,y0,x1,y1,lebar_pct,tinggi_pct,arahan
+1,1,75,peta,laut,lintasan,0,120,1080,1920,100.0,93.8,Sisakan laut luas agar titik sulit ditemukan.
+1,2,180,label,Nauru,nama,336,636,756,768,38.9,6.9,Tampilkan nama setelah kamera mencapai pulau.
+1,3,305,dialog,jawaban,giliran,252,516,534,588,26.1,3.8,Tempatkan jawaban di atas pemberi kunci.
+1,4,440,dialog,pujian,giliran,342,516,834,588,45.6,3.8,Pertahankan meja sebagai poros pergantian pemohon.
+1,5,575,tokoh,presiden,reaksi,264,474,756,1422,45.6,49.4,Dekati wajah ketika penolakan terdengar.
+1,6,670,properti,jeda,interupsi,510,876,612,1044,9.4,8.8,Bekukan pose dan pertahankan ucapan saat narator kembali.
+1,7,765,panel,peringkat,bukti,108,780,912,1866,74.4,56.6,Tandai satu baris dan pertahankan tetangganya.
+1,8,870,angka,gaji-kiri,banding,186,684,486,756,27.8,3.8,Pisahkan nominal dan ikon per sisi pembanding.
+1,9,1015,ikon,fasilitas,daftar,204,720,828,1206,57.8,25.3,Tahan empat ikon selama daftar dibacakan.
+1,10,1175,wilayah,pulau,jarak,150,384,996,1446,78.3,55.3,Tampilkan lingkar jalan hampir selebar layar.
+1,11,1305,tokoh,polisi,reaksi,72,348,480,1056,37.8,36.9,Arahkan tubuh miring ke pintu mobil.
+1,12,1440,ikon,pesawat-grup,jumlah,186,324,990,1338,74.4,52.8,Sebar pesawat mengikuti diagonal landasan.
+1,13,1580,ikon,kepala,arah,636,612,798,780,15.0,8.8,Gunakan wajah kecil untuk mengikuti perjalanan.
+1,14,1725,properti,burung,penyebab,366,510,720,798,32.8,15.0,Jajarkan kaki burung dengan tepi pulau.
+1,15,1900,bendera,Jerman,pelaku,318,714,504,840,17.2,6.6,Sisakan ruang bagi dua pemilik berikutnya.
+1,16,2040,simbol,uang,perubahan,492,780,570,852,7.2,3.8,Kecilkan lambang di atas titik pulau.
+1,17,2190,tahun,dekade,waktu,216,120,852,276,58.9,8.1,Letakkan dekade besar di langit kosong.
+1,18,2365,simbol,uang,perubahan,546,606,606,732,5.6,6.6,Pisahkan cahaya uang dari titik lokasi.
+1,19,2510,properti,paspor,penutup,144,666,840,1164,64.4,25.9,Biarkan dokumen menutupi pulau untuk jawaban akhir.
+2,1,90,ikon,mahkota,premis,390,702,660,936,25.0,12.2,Pasangkan dua lencana sebelum mengurai empat bagian.
+2,2,265,label,England,nama,714,1038,888,1092,16.1,2.8,Pertahankan nama di poligon saat wilayah ditambahkan.
+2,3,395,angka,dua,jumlah,468,684,552,780,7.8,5.0,Sisakan warna pucat di bawah angka hitung.
+2,4,510,tahun,XIII,waktu,342,690,528,786,17.2,5.0,Bedakan penanda abad dari wajah pelaku.
+2,5,685,bendera,Inggris,kuasa,330,930,564,1080,21.7,7.8,Letakkan mahkota di atas bendera pemenang.
+2,6,855,bendera,Skotlandia,lawan,462,720,636,870,16.1,7.8,Hubungkan dua bendera lewat tali.
+2,7,1025,bendera,Skotlandia,kuasa,420,858,636,1008,20.0,7.8,Biarkan bendera tunggal berada pada wilayah biru.
+2,8,1225,label,Union,proses,330,858,708,954,35.0,5.0,Gunakan elipsis untuk menunda bentuk final.
+2,9,1375,dialog,Wales,reaksi,240,642,636,744,36.7,5.3,Sisakan mata di bawah teks dua baris.
+2,10,1455,label,Great-Britain,nama,444,570,876,702,40.0,6.9,Arahkan garis melengkung ke wilayah gabungan.
+2,11,1575,ikon,parlemen,bukti,438,822,666,966,21.1,7.5,Ikat bangunan ke Dublin sebelum transaksi.
+2,12,1725,properti,cap,transaksi,162,666,456,792,27.2,6.6,Tempel cap pada parlemen yang telah dikenal.
+2,13,1865,tokoh,wajah-Irlandia,reaksi,330,912,594,1104,24.4,10.0,Gunakan pulau sebagai tubuh dan arahkan tangan keluar.
+2,14,2040,wilayah,Irlandia,pecah,258,792,528,1122,25.0,17.2,Sisakan warna utara ketika pulau terpecah.
+2,15,2235,label,United-Kingdom,nama,240,648,708,720,43.3,3.8,Tambah nama secara bertahap di ruang laut.
+2,16,2420,ikon,kerumunan,jumlah,258,648,762,1176,46.7,27.5,Tahan empat kelompok sebelum menyatukan hitungan.
+3,1,65,label,Canada,nama,114,660,408,744,27.2,4.4,Tempatkan nama di sisi berlawanan garis batas.
+3,2,145,label,Great-Lakes,pertanyaan,330,480,804,666,43.9,9.7,Pisahkan kata kunci kuning dari kalimat putih.
+3,3,270,label,Superior,nama,288,642,438,684,13.9,2.2,Pakai garis penunjuk karena nama melebihi ruang danau.
+3,4,420,angka,persentase,besaran,198,510,510,642,28.9,6.9,Sejajarkan angka besar dengan dua baris penjelas.
+3,5,555,simbol,tanya,ketidakpastian,558,612,750,900,17.8,15.0,Ubah angka yang sulit dibaca menjadi pertanyaan.
+3,6,780,peta,dunia,percobaan,0,0,1080,1920,100.0,100.0,Biarkan satu wilayah melintas sebelum menyebut berikutnya.
+3,7,990,panel,lensa-orang,skala,258,360,828,930,52.8,29.7,Tempatkan kaki orang pada garis air.
+3,8,1125,label,largest,peringkat,312,600,726,768,38.3,8.8,Miringkan keterangan bersama siluet pada kisi.
+3,9,1290,angka,luas,banding,432,930,636,984,18.9,2.8,Tahan satuan bersama angka di antara pembanding.
+3,10,1405,label,inland-seas,definisi,318,876,762,966,41.1,4.7,Tempatkan nama melintang di depan sorotan danau.
+3,11,1495,panel,lensa-horizon,pengalaman,54,318,1026,1284,90.0,50.3,Stabilkan horizon sebelum kembali ke badai.
+3,12,1635,wilayah,danau,badai,96,540,852,1026,70.0,25.3,Gunakan awan untuk mengurangi keterbacaan secara sengaja.
+3,13,1845,angka,kapal-tenggelam,dampak,228,696,570,822,31.7,6.6,Pertahankan angka di bawah permukaan.
+3,14,2045,jalur,aliran,hubungan,360,750,1080,1116,66.7,19.1,Sambungkan titik lewat aliran yang menyala.
+3,15,2235,ikon,kerumunan,dampak,30,486,1074,1326,96.7,43.8,Tata kelompok melingkari ragam spesies.
+3,16,2355,label,Great-Lakes,penutup,186,510,876,642,63.9,6.9,Kembalikan kata pembuka dengan kelompok di bawah.
+4,1,55,label,Holland,banding,144,906,438,990,27.2,4.4,Samakan garis dasar kedua nama.
+4,2,150,label,persamaan,koreksi,198,744,840,810,59.4,3.4,Hubungkan dua istilah dengan tanda yang berubah.
+4,3,240,label,Dutch,pertanyaan,390,294,750,600,33.3,15.9,Miringkan kata ketika pertanyaan berpindah ke penduduk.
+4,4,330,label,Netherlands,nama,312,756,798,834,45.0,4.1,Beri warna kuning pada jawaban di bawah petunjuk.
+4,5,410,panel,peta-kertas,etimologi,0,120,1080,1794,100.0,87.2,Tunjukkan akar kata pada kertas miring.
+4,6,490,label,elevasi,bukti,504,492,918,558,38.3,3.4,Gunakan label kecil di atas wilayah yang terendam.
+4,7,645,ikon,bendungan,simulasi,198,702,780,1194,53.9,25.6,Susun ikon mengikuti pantai dan garis pertahanan.
+4,8,755,label,Holland,pertanyaan,330,708,792,810,42.8,5.3,Singkirkan simulasi sebelum menanyakan istilah berikutnya.
+4,9,875,wilayah,dua-provinsi,bagian,378,684,678,1134,27.8,23.4,Lingkari hanya dua provinsi sambil menjaga bentuk negara.
+4,10,1065,ikon,lengan,metafora,348,732,780,948,40.0,11.2,Tambahkan lengan ke wilayah yang disorot.
+4,11,1270,properti,muatan,perdagangan,222,810,570,1086,32.2,14.4,Hubungkan kapal dengan muatan di pelabuhan.
+4,12,1435,gelembung,pengamat,dialog,420,588,666,786,22.8,10.3,Sisakan kapal terlihat di kanan balon.
+4,13,1540,gelembung,koreksi,dialog,96,462,480,756,35.6,15.3,Pertahankan dua ucapan lama ketika balasan merah tiba.
+4,14,1650,label,Dutch,definisi,414,492,642,570,21.1,4.1,Pisahkan nama dari singkatan kelompok.
+4,15,1805,label,Deutsch,banding,522,930,852,1014,30.6,4.4,Tempatkan istilah kedua di wilayah yang lebih luas.
+4,16,1940,bendera,Belanda,penutup,456,684,534,738,7.2,2.8,Pasangkan bendera kecil dengan pengeras suara dan ejaan.
+5,1,115,panel,globe,jarak,144,570,930,1356,72.8,40.9,Tunjukkan garis pada bola bumi sebelum menuju pulau.
+5,2,275,ikon,senjata,konflik,216,678,792,1200,53.3,27.2,Tumpuk gerak di lokasi yang diperebutkan.
+5,3,430,gelembung,emas,motif,462,294,834,594,34.4,15.6,Hubungkan gambar pikiran dengan pelaut lewat bulatan kecil.
+5,4,555,tokoh,tiga-pelaut,reaksi,204,792,840,1218,58.9,22.2,Sisakan cuaca terlihat di atas tiga kepala.
+5,5,725,bendera,Inggris,posisi,276,690,450,810,16.1,6.2,Tempelkan tahun dan pelabuhan di atas pelaku.
+5,6,860,bendera,Spanyol,kedatangan,630,576,834,726,18.9,7.8,Bedakan pihak baru lewat posisi lebih tinggi.
+5,7,1010,tahun,1493,waktu,372,420,720,576,32.2,8.1,Gunakan garis meridian sebagai pusat pembagian.
+5,8,1150,dialog,bantahan,giliran,144,792,702,930,51.7,7.2,Tempatkan penyangkalan di atas bangku penutur.
+5,9,1310,properti,kapal,pergi,366,192,762,612,36.7,21.9,Tinggalkan bendera lawan di pulau saat kapal naik.
+5,10,1435,properti,papan,petunjuk,180,660,840,894,61.1,12.2,Kaburkan belakang agar tulisan pada papan jelas.
+5,11,1530,properti,kapal,perjalanan,780,894,1020,1104,22.2,10.9,Mundur hingga benua tujuan terbaca.
+5,12,1630,wilayah,Argentina,kendali,246,0,630,1068,35.6,55.6,Kontraskan warna penguasa dengan laut gelap.
+5,13,1780,wilayah,selatan,pemisahan,240,48,660,1104,38.9,55.0,Tahan garis pantai sebagai acuan perubahan.
+5,14,1995,jalur,panah,klaim,528,834,708,1104,16.7,14.1,Mulai panah di daratan dan akhiri di dekat pulau.
+5,15,2120,bendera,Argentina,antisipasi,372,864,552,996,16.7,6.9,Sisakan ruang untuk kapal yang mendekat.
+5,16,2180,bendera,Inggris,reaksi,588,726,966,1002,35.0,14.4,Perbesar dua pelaku sambil mempertahankan papan.
+5,17,2310,properti,kapal,rute,618,648,822,846,18.9,10.3,Tahan kapal dekat ujung benua.
+5,18,2455,ikon,pasukan,konflik,270,492,462,846,17.8,18.4,Tunjukkan urutan bendera menuju pulau.
+5,19,2605,jalur,lintasan-dunia,jarak,414,552,642,1236,21.1,35.6,Kembalikan lintasan pembuka saat menguji jarak.
+5,20,2760,bendera,Inggris,hasil,480,918,564,984,7.8,3.4,Kembalikan pandangan regional setelah perjalanan.
+5,21,2900,angka,referendum,hasil,408,354,726,462,29.4,5.6,Tampilkan hasil di atas dua pilihan dan gerakan tangan.
+5,22,3020,label,status,penutup,522,654,972,990,41.7,17.5,Arahkan garis dari status ke pulau sebelum reaksi terakhir.

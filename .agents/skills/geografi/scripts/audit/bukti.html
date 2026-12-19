@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geografi · Bukti visual</title>
+<style>
+*{box-sizing:border-box}body{background:#0d191e;color:#eaf3f1;font:16px/1.5 system-ui;margin:0}
+main{max-width:1030px;margin:auto;display:grid;gap:30px;grid-template-columns:1fr 1fr;padding:22px}
+figure{margin:0;position:relative;width:min(100%,51vh);align-self:start;justify-self:center}
+img,svg{display:block;width:100%}svg{position:absolute;inset:0;pointer-events:none}
+small{color:#9fc1bf}h1{font-size:26px;margin:.4em 0}button,select{font:inherit;background:#1b3138;border:1px solid #476066;color:inherit;padding:7px 10px;border-radius:6px;margin:4px 0;cursor:pointer}
+button:hover,button:focus{background:#27515b}select{width:100%}a{color:#83e2d1}#list button{display:block;width:100%;text-align:left;font-size:14px}button[aria-pressed=true]{border-color:#ffda78;color:#ffda78}
+@media(max-width:720px){main{grid-template-columns:1fr;gap:10px;padding:12px}figure{width:min(100%,32vh)}}
+</style>
+<main>
+<figure><img id="img" alt="Frame terpilih" width="1080" style="height:auto;aspect-ratio:9/16"><svg viewBox="0 0 1080 1920"><rect id="box" fill="none" stroke="#ffcf41" stroke-width="4"/></svg></figure>
+<section>
+<small>GEOGRAFI　/　5 REFERENSI　·　30 FPS</small>
+<h1 id="title"></h1>
+<select id="menu" aria-label="Pilih gambar"></select>
+<button id="prev">← Sebelumnya</button> <button id="next">Berikutnya →</button>
+<p id="notes"></p><div id="list"></div>
+<p><a id="raw" target="_blank" rel="noopener">Buka PNG 1080 × 1920</a></p>
+<small>Gunakan tombol panah untuk berpindah antargambar pilihan. Pilih ukuran untuk menandai areanya. Klik lagi untuk menyembunyikannya. Koordinat dan ukuran dalam piksel sumber.</small>
+</section></main>
+<script>
+const data=/*FRAMES*/;
+const el=id=>document.getElementById(id);
+const names=['','Nauru','Britania','Great Lakes','Belanda','Falkland'];
+const menu=el('menu'), box=el('box');
+data.forEach((d,i)=>menu.add(new Option(d.video+' / F'+d.frame+' · '+d.title.join(' / '),i)));
+function show(i){
+  i=(i+data.length)%data.length;
+  menu.selectedIndex=i;
+  const d=data[i];
+  el('title').textContent=names[d.video]+' · F'+d.frame+' · '+(d.frame/30).toFixed(3).replace('.',',')+' dtk';
+  el('img').src=el('raw').href=d.video+'-'+d.frame+'.png';
+  el('notes').textContent=d.notes.join(' ');
+  const list=el('list');
+  list.replaceChildren();
+  box.style.display='none';
+  d.boxes.forEach(([name,x,y,w,h])=>{
+    const b=document.createElement('button');
+    b.textContent=name+'　'+w+' × '+h+' px　('+x+', '+y+')';
+    b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{
+      const visible=b.getAttribute('aria-pressed')==='false';
+      for(const t of list.children)t.setAttribute('aria-pressed','false');
+      b.setAttribute('aria-pressed',String(visible));
+      for (const [k,v] of Object.entries({x,y,width:w,height:h}))box.setAttribute(k,v);
+      box.style.display=visible?'block':'none';
+    };
+    list.append(b);
+  });
+}
+menu.onchange=()=>show(menu.selectedIndex);
+el('prev').onclick=()=>show(menu.selectedIndex-1);
+el('next').onclick=()=>show(menu.selectedIndex+1);
+document.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    show(menu.selectedIndex+(e.key==='ArrowLeft'?-1:1));
+  }
+};
+show(0);
+</script>
+</html>

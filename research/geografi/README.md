@@ -4,6 +4,8 @@ Kelima video memakai peta untuk menjawab pertanyaan. Bentuk jawaban menentukan g
 
 Buka [profil Geografi](../../.agents/skills/geografi/SKILL.md) untuk membuat video baru. [Panduan produksi](../../.agents/skills/geografi/references/panduan.md) menerapkan temuan ini. [Catatan pengukuran](../../.agents/skills/geografi/references/pengukuran.md) memuat posisi, selisih waktu, level suara dan perintah untuk mengulang pemeriksaan.
 
+Buka [audit 15 aspek pada resolusi asli](audit.md) untuk ukuran elemen dan teks, gerak kamera, akting, tempo, suara serta bukti per frame. [Cara membuat galeri lokal](../../.agents/skills/geografi/references/pengukuran.md#ulangi-audit-resolusi-asli) tersedia bersama skrip pengukuran.
+
 ## Cakupan
 
 | Video | Fokus | Frame | Durasi gambar dalam detik | Bagian cerita |

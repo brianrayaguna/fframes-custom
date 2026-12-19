@@ -1,0 +1,24 @@
+video,frame,subjek,bagian,x0,y0,x1,y1,lebar,tinggi,metode,catatan
+1,305,huruf O,garis hitam kiri pada y 545,256,545,258,546,2,1,iris,Kontur pemisah teks dan kayu
+1,305,huruf O,batang putih kiri pada y 545,259,545,267,546,8,1,iris,Bagian terang tanpa pinggir campuran
+1,305,ucapan,garis menuju pembicara,383,589,416,648,33,59,visual,Tipis dan miring menuju kepala
+1,1015,ikon rumah,lingkar luar,428,721,641,931,213,210,visual,Periksa terhadap semua ikon layanan
+1,1015,ikon rumah,gambar di dalam,476,775,592,876,116,101,visual,Sisakan cincin terang sebagai ruang baca
+1,1015,ikon sekolah,lingkar luar,605,830,820,1042,215,212,visual,Jaga tepi dua lingkar saling bersentuhan
+2,265,nama Wales,tinggi tinta,592,1112,712,1142,120,30,masker,Gunakan jika ruang menyempit
+3,1495,horizon,bidang tampak melintasi lensa,59,803,1022,806,963,3,visual,Tahan di atas caption
+4,48,pembagi,inti terang pada y 730,533,730,547,731,14,1,iris,"Uji y 120, 730, 990, 1580 dengan RGB minimum 191"
+4,1540,balon pertama,badan tanpa ekor,469,539,711,700,242,161,visual,Putih dengan huruf gelap
+4,1540,balon kedua,badan tanpa ekor,414,804,706,999,292,195,visual,Beri jarak dari kapal
+4,1540,balon ketiga,badan tanpa ekor,101,460,475,707,374,247,visual,Koreksi merah menempati bidang terbesar
+4,1540,balon ketiga,dua baris termasuk kata koreksi,136,533,457,644,321,111,visual,Margin kiri sekitar 35 dan kanan 18 pada kotak pembatas
+5,725,penunjuk,garis tegak,259,643,262,704,3,61,visual,Titik besar menyambung jangkar dan teks
+5,725,penunjuk,titik luar,252,701,268,717,16,16,visual,Hindari menutup pantai
+5,725,bendera Inggris,badan miring,273,684,454,811,181,127,visual,Pelaku saat peta masih lebar
+5,2180,bendera Inggris,badan miring,590,718,961,997,371,279,visual,Pelaku ketika membalas
+5,2180,bendera Argentina,badan,77,756,437,982,360,226,visual,Pasangan hampir sama lebar
+5,2180,mata kanan Argentina,kontur luar,270,764,358,845,88,81,visual,Pupil mengarah ke papan
+5,2180,pupil kanan Argentina,lingkar hitam,301,787,345,831,44,44,visual,Pertahankan dua titik terang
+5,2180,tangan Argentina,lebar pada y 888,431,888,438,889,7,1,iris,Ambang rerata RGB di bawah 20
+5,2180,papan,bidang teks tanpa tiang,417,672,635,750,218,78,visual,Jaga tetap terlihat di antara kedua wajah
+5,2180,penunjuk dialog,garis miring,694,620,752,710,58,90,visual,Teks ke Inggris melewati ruang kosong
