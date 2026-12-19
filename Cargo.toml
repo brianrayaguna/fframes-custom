@@ -1,7 +1,6 @@
 [workspace]
 resolver = "2"
 members = [
-    "e2e",
     "svgr-macro",
     "webvtt-parser",
     "fframes",
@@ -13,50 +12,7 @@ members = [
     "fframes-native-player",
     "fframes-three-d",
     "media-dir-macro",
-    "render-bench",
-    "render-bench/vs-remotion",
     "cargo-fframes",
-    # Examples
-    "examples/captions",
-    "examples/podcast",
-    "examples/podcast/editor/editor-bridge",
-    "examples/audio-announce",
-    "examples/audio-announce/editor/editor-bridge",
-    "examples/hello-world",
-    "examples/hello-world/editor/editor-bridge",
-    "examples/marketing",
-    "examples/marketing/editor/editor-bridge",
-    "examples/tiktok",
-    "examples/tiktok/media",
-    "examples/tiktok/editor/editor-bridge",
-    "examples/marketing/editor/editor-bridge",
-    "examples/low-poly-art",
-    "examples/low-poly-art/editor/editor-bridge",
-    "examples/beta",
-    "examples/beta/editor/editor-bridge",
-    "examples/conference-splash-screen",
-    "examples/conference-splash-screen/editor/editor-bridge",
-    "examples/teej-podcast",
-    "examples/teej-podcast/editor/editor-bridge",
-    "examples/pixel-memory",
-    "examples/pixel-memory/editor/editor-bridge",
-    "examples/shaders",
-    "examples/shaders/editor/editor-bridge",
-    "examples/neon-triangle",
-    "examples/neon-triangle/editor/editor-bridge",
-    "examples/arm",
-
-    # maybe clean this up?
-    # "fframes-lyon-renderer",
-    "examples/signal-lab",
-    "examples/fframes-intro",
-    "examples/made-of-motion",
-    "examples/shader-mode",
-    "examples/lottie",
-    "examples/svg-in-3d",
-    "examples/anamorphic-video",
-    "examples/ripple",
-    "examples/ripple/editor/editor-bridge",
 ]
 
 [workspace.lints.rust]

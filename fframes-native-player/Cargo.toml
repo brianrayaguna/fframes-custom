@@ -31,7 +31,6 @@ core-graphics-types = { version = "0.2", optional = true, default-features = fal
 
 [dev-dependencies]
 fframes = { workspace = true, features = ["compile-time-svgtree"] }
-hello-world-example = { path = "../examples/hello-world" }
 
 [features]
 default = ["vulkan", "audio"]
