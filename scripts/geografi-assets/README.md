@@ -1,0 +1,43 @@
+# Pulihkan koleksi Geografi
+
+[Profil Geografi](../../.agents/skills/geografi/SKILL.md) dan [pengukuran lima referensi](../../research/geografi/README.md) dapat dibaca langsung setelah clone. Jalankan pemulihan bila memerlukan peta, font, bendera, ikon, karakter, ilustrasi, tekstur, musik, atau efek suara.
+
+## Instalasi
+
+Siapkan Bash, curl, uv, Rust (rustc), Cairo, FFmpeg dan ImageMagick 7. Skrip memakai Python 3.12 dan [versi pustaka yang dikunci](requirements.txt). Sediakan sekitar 8 GB ruang kosong untuk koleksi dan lingkungan kerja. Unduhan sumber berjumlah 5,85 GB, termasuk arsip GEBCO 2026 sekitar 4,25 GB. Arsip ini tetap terkompresi.
+
+Jalankan dari akar repositori.
+
+```sh
+scripts/geografi-assets/restore.sh
+```
+
+Skrip membangun koleksi di `projects/geografi-assets/`. Buka `katalog.html` di folder tersebut untuk mencari aset. Salin PNG dari `ready/`, TTF statis dari `fonts/`, dan suara dari `audio/` sesuai kebutuhan episode. Tinjau `licenses/README.md` sebelum publikasi. Folder lokal ini juga berisi `licenses/inventory.csv` dengan ukuran dan SHA-256 setiap berkas hasil audit.
+
+Untuk memakai salinan cache lengkap tanpa mengambil ulang aset, berikan folder keluaran baru lalu lokasi koleksi lama. Pertahankan folder tersembunyi `.cache/` di dalam koleksi sumber. uv tetap memerlukan akses ke Python dan pustaka, baik dari cache uv maupun dari jaringan.
+
+```sh
+scripts/geografi-assets/restore.sh projects/geografi-uji projects/geografi-assets
+```
+
+Tujuan harus kosong saat pertama kali dipakai. Bila proses terhenti, ulangi perintah yang sama. Penanda `.geografi-incomplete` mengizinkan proses melanjutkan pemulihan di folder itu. Koleksi yang sudah selesai tetap utuh bila perintah dijalankan kembali.
+
+## Pemeriksaan
+
+[Manifest](sources.json) mengunci alamat, ukuran dan SHA-256 untuk 47 unduhan termasuk teks lisensi. [Metadata regional](metadata/) mengidentifikasi citra dan batas yang dipilih. Untuk menguji sumber yang ada tanpa membangun ulang koleksi, jalankan dari akar repositori.
+
+```sh
+cd projects/geografi-assets
+.venv/bin/python ../../scripts/geografi-assets/fetch.py --check
+```
+
+Jika unduhan berubah, skrip berhenti sebelum mengekstrak berkas. Gunakan salinan sumber yang cocok atau periksa perubahan dan lisensi penerbit sebelum memperbarui manifest. Jika berkas yang sudah ada rusak, pindahkan berkas itu dari folder pemulihan yang belum selesai lalu jalankan pemulihan lagi.
+
+[Audit](audit.py) memeriksa isi arsip, format font, pemuatan gambar dan data geospasial, XML pada SVG, serta format dan dekode audio. [Generator ilustrasi](art.py) dan [sintesis bunyi](sound.rs) menghasilkan aset lokal. Hash berkas hasil olahan dapat berbeda antarversi pustaka sistem. Video referensi, proyek produksi dan ekspor demo tetap lokal.
+
+## Cakupan
+
+- Blue Marble Agustus 2004 dan Natural Earth mencakup dunia. Label 10m dari Natural Earth berarti skala satu banding sepuluh juta.
+- Citra Sentinel-2, relief Skadi dan foto udara merupakan contoh untuk sebagian Bali. Periksa lisensi per citra untuk lokasi baru.
+- Batas provinsi Indonesia dari geoBoundaries berasal dari 2017. Periksa sumber terbaru sebelum menggambarkan kondisi sekarang.
+- Kredit dan perubahan yang perlu dijelaskan untuk tiap sumber tercantum di [panduan atribusi](credits.md). Berkas lisensi lokal tersedia setelah pemulihan.

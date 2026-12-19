@@ -1,0 +1,32 @@
+# Sumber dan kredit Geografi
+
+Sesuaikan kredit dengan judul musik, sumber peta, tahun dan perubahan yang benar-benar dipakai. Pertahankan berkas lisensi ketika meneruskan paket aset.
+
+Nama berkas di bawah mengacu pada folder `licenses/` di koleksi lokal.
+
+## Musik, bunyi, huruf, dan gambar
+
+- [Incompetech](https://incompetech.com/music/royalty-free/licenses/) menyediakan Investigations, Carefree, Sneaky Snitch, dan Monkeys Spinning Monkeys karya Kevin MacLeod dengan [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cantumkan judul setiap lagu, pembuat, situs, tautan lisensi dan perubahan pada deskripsi publik atau kredit.
+- Semua WAV di audio/sfx dan audio/ambience dibuat oleh sintesis lokal tanpa sampel pihak ketiga. Suara kendaraan dan cuaca bersifat ilustratif.
+- Font statis berasal dari berkas variabel Google Fonts. Teks SIL OFL 1.1 tersedia untuk Inter (`Inter-OFL.txt`), Montserrat (`Montserrat-OFL.txt`), dan Source Serif 4 (`SourceSerif4-OFL.txt`). Sertakan pemberitahuan hak cipta dan OFL jika berkas font ikut dibagikan. Nama-nama ini pilihan produksi berdasarkan bentuk huruf yang terlihat di referensi.
+- Bendera berasal dari [flag-icons](https://github.com/lipis/flag-icons), termasuk bendera pada karakter. Ikon berasal dari [Tabler Icons](https://github.com/tabler/tabler-icons) 3.60.0. Pertahankan pemberitahuan MIT flag-icons (`flag-icons-MIT.txt`) dan MIT Tabler (`tabler-MIT.txt`) saat membagikan materi terkait. Periksa juga ketentuan merek atau lambang yang ditampilkan.
+- [Paper004](https://ambientcg.com/view?id=Paper004) dari ambientCG berlisensi [CC0](https://docs.ambientcg.com/license/). Untuk latar 2D, ambil berkas Color. Displacement, Normal dan Roughness dipakai bila membuat pencahayaan material.
+- Komponen karakter, ilustrasi dan lapisan visual di `art.py` digambar secara programatis. Karakter negara menggabungkan bagian orisinal dengan bendera berlisensi MIT.
+
+## Peta dan citra
+
+| Sumber | Jika dipakai dalam episode |
+| --- | --- |
+| [Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/) | Tulis “Blue Marble Next Generation, Agustus 2004, Reto Stöckli, NASA Earth Observatory / NASA GSFC”. Sebutkan pemotongan atau pewarnaan. Ikuti [pedoman NASA](https://science.nasa.gov/earth/faq/). Hindari kesan bahwa NASA mendukung produksi. |
+| [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) | Vektor dan raster berada di domain publik. Kredit yang disarankan “Made with Natural Earth”. |
+| [GEBCO 2026](https://www.gebco.net/data-products/gridded-bathymetry-data) | Cantumkan sitasi di bawah. Beri tahu pembaca bila data berubah. Perhatikan syarat dan batas penggunaan (`GEBCO-2026.pdf`). Hindari penggunaan untuk navigasi. |
+| [Sentinel-2 L2A](https://dataspace.copernicus.eu/terms-and-conditions) | Untuk JPEG olahan, gunakan “Contains modified Copernicus Sentinel data 2024”. Untuk data asli, gunakan “Contains Copernicus Sentinel data 2024”. Citra 15 Juni 2024 diambil dari Earth Search dan Sentinel COGs. |
+| [OpenAerialMap](https://openaerialmap.org/about/) | “Causeway Nusa Penida Port, Mangtoya, 7 Januari 2026, contributors of Open Imagery Network, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [sumber](https://api.openaerialmap.org/meta/69785682fe42e7342413c2e0).” Untuk PNG, sebutkan pengecilan ukuran dan penerapan mask transparansi. Periksa lisensi setiap citra baru. |
+| [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) | Tile Skadi S09E115. Untuk relief Bali, tulis “Terrain Tiles, Mapzen. SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey.” Lihat daftar atribusi sumber (`terrain.md`) dan sesuaikan bila memakai wilayah lain. |
+| [geoBoundaries gbOpen](https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM1/) | Indonesia ADM1, 2017, 34 unit. Tulis “geoBoundaries, OpenStreetMap contributors, Wambacher, [ODbL 1.0](https://www.openstreetmap.org/copyright)”. Sertakan metadata sumber (`../maps/boundaries/IDN-ADM1.json`). Jika menerbitkan basis data turunan, perhatikan kewajiban berbagi dengan lisensi serupa. Data ini ditujukan untuk konteks historis. |
+
+GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid – a continuous terrain model for oceans and land at 15 arc-second intervals. [doi.org/10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa](https://doi.org/10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa)
+
+## Pelacakan
+
+Sumber dan checksum unduhan (`sources.json`) · Ukuran dan SHA-256 (`inventory.csv`). Inventaris memuat berkas asli, hasil olahan, dan salinan dalam folder media. Jumlah barisnya mencakup beberapa versi objek yang sama.

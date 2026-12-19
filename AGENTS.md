@@ -4,7 +4,11 @@ This file provides guidelines for AI coding agents working on the fframes codeba
 
 ## Indonesian narrated shorts
 
-For Indonesian educational shorts with narration, read [geoverum](.agents/skills/geoverum/SKILL.md)
+When the user chooses the Geografi profile, follow [geografi](.agents/skills/geografi/SKILL.md)
+and its [production guide](.agents/skills/geografi/references/panduan.md).
+The subject alone does not select this profile.
+
+By default, for Indonesian educational shorts with narration, read [geoverum](.agents/skills/geoverum/SKILL.md)
 and the [production guide](.agents/skills/geoverum/references/panduan.md) before planning scenes.
 Use the same guide for requests that
 refer to the editing style of Tempe, Tahu or Torani. Follow the technical guidance in

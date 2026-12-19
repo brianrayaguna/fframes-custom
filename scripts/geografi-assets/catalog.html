@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="id">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Geografi · Koleksi lokal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font: 16px system-ui;
+      color: #142f3c;
+      margin: 0;
+      background: #f6f5ee;
+    }
+    main {
+      max-width: 1240px;
+      margin: auto;
+      padding: 4vw 4vw 8vw;
+    }
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header {
+      border-bottom: 1px solid #a2b7b8;
+      padding-bottom: 20px;
+    }
+    h1 {
+      font: 700 clamp(36px, 5vw, 66px) Georgia;
+      margin: 0;
+      letter-spacing: -2px;
+    }
+    a {
+      color: #135974;
+      text-underline-offset: 4px;
+    }
+    input,
+    button {
+      font: inherit;
+      background: white;
+      color: inherit;
+      border: 1px solid #b5c6c4;
+      border-radius: 7px;
+      padding: 10px 14px;
+    }
+    input {
+      width: min(360px, 100%);
+    }
+    button {
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    button[aria-pressed="true"] {
+      background: #11394e;
+      color: #fff;
+    }
+    nav {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: 24px 0 12px;
+    }
+    section {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr));
+      gap: 18px;
+      margin: 24px 0;
+    }
+    article {
+      background: white;
+      min-width: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #dbe2df;
+    }
+    article > a {
+      display: block;
+      padding: 14px 16px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    figure {
+      display: grid;
+      place-items: center;
+      background: #deeaeb;
+      margin: 0;
+      min-height: 180px;
+      padding: 10px;
+      overflow: hidden;
+    }
+    img {
+      width: 100%;
+      height: 210px;
+      object-fit: contain;
+    }
+    audio {
+      width: 100%;
+      min-width: 0;
+    }
+    small {
+      color: #476471;
+      font-size: 14px;
+    }
+    strong {
+      font-size: 28px;
+    }
+    footer {
+      margin-top: 17px;
+    }
+    p {
+      line-height: 1.5;
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <small>FFRAMES &nbsp; / &nbsp; KOLEKSI LOKAL</small>
+        <h1>Geografi</h1>
+      </div>
+      <input
+        id="query"
+        type="search"
+        placeholder="Cari nama berkas, misalnya ship"
+        aria-label="Cari aset"
+      />
+    </header>
+    <nav></nav>
+    <footer>
+      <small id="total"></small
+      ><a href="licenses/README.md">Lisensi dan kredit</a>
+    </footer>
+    <section></section>
+    <footer>
+      <button id="prev">← Sebelumnya</button><small id="page"></small
+      ><button id="next">Berikutnya →</button>
+    </footer>
+    <p>
+      Nama berkas membuka aset asli. Pilih PNG untuk bahan siap render. Gunakan
+      kode negara seperti id atau nr untuk bendera. Batas Indonesia ADM1 tahun
+      2017 hanya untuk konteks historis.
+    </p>
+  </main>
+  <script>
+    const data = ASSET_INDEX;
+    const $ = q => document.querySelector(q),
+      el = t => document.createElement(t);
+    let group = "Pilihan",
+      start = 0,
+      limit = 24;
+    for (const key of Object.keys(data)) {
+      let b = el("button");
+      b.textContent = key;
+      b.onclick = () => {
+        group = key;
+        start = 0;
+        $("#query").value = "";
+        draw();
+      };
+      $("nav").append(b);
+    }
+    function draw() {
+      document
+        .querySelectorAll("nav button")
+        .forEach(b => b.setAttribute("aria-pressed", b.textContent === group));
+      const q = $("#query").value.trim().toLowerCase();
+      const list = (
+        q ? [...new Set(Object.values(data).flat())] : data[group]
+      ).filter(f => f.toLowerCase().includes(q));
+      const end = Math.min(start + limit, list.length);
+      $("#total").textContent =
+        (q ? "Semua kategori" : group) +
+        " · " +
+        list.length.toLocaleString("id-ID") +
+        " berkas";
+      $("#prev").disabled = start === 0;
+      $("#next").disabled = end >= list.length;
+      $("#page").textContent = list.length
+        ? start + 1 + "–" + end
+        : "Tidak ada hasil";
+      const grid = $("section");
+      grid.replaceChildren();
+      for (const f of list.slice(start, end)) {
+        const card = el("article"),
+          v = el("figure"),
+          link = el("a"),
+          ext = f.split(".").pop();
+        link.href = f;
+        link.textContent = f;
+        if (["wav", "mp3"].includes(ext)) {
+          const a = el("audio");
+          a.controls = true;
+          a.preload = "none";
+          a.src = f;
+          v.append(a);
+        } else if (ext === "ttf") {
+          const s = el("strong"),
+            name = "font" + list.indexOf(f);
+          s.textContent = "Bali 09.00";
+          v.append(s);
+          const font = new FontFace(name, 'url("' + f + '")');
+          font
+            .load()
+            .then(x => {
+              document.fonts.add(x);
+              s.style.fontFamily = name;
+            })
+            .catch(() => (s.textContent = "TTF"));
+        } else if (
+          ["svg", "png", "jpg"].includes(ext) &&
+          !f.includes("21600x")
+        ) {
+          const i = el("img");
+          i.loading = "lazy";
+          i.alt = f;
+          i.src = f;
+          v.append(i);
+        } else {
+          const s = el("strong");
+          s.textContent = ext.toUpperCase();
+          v.append(s);
+        }
+        card.append(v, link);
+        grid.append(card);
+      }
+    }
+    $("#query").oninput = () => {
+      start = 0;
+      draw();
+    };
+    $("#prev").onclick = () => {
+      start -= limit;
+      draw();
+      window.scrollTo(0, 0);
+    };
+    $("#next").onclick = () => {
+      start += limit;
+      draw();
+      window.scrollTo(0, 0);
+    };
+    draw();
+  </script>
+</html>

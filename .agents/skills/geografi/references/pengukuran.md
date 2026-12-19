@@ -1,0 +1,87 @@
+# Catatan pengukuran Geografi
+
+Nomor video mengikuti urutan lampiran. Frame pertama bernomor 0. Satu interval frame berlangsung 1/30 detik. Koordinat berawal di kiri atas pada 1080 × 1920. Buka [laporan lengkap](../../../../research/geografi/README.md) untuk konteks cerita dan metode.
+
+## Pemeriksaan lengkap pada 30 fps
+
+Video Understanding mengembalikan 12.488 gambar pada 72 × 128 piksel. Seluruh waktu dan gambar cocok dengan hasil dekode sumber pada ukuran yang sama. [Data tiap frame](../../../../research/geografi/video-understanding.csv) merujuk ke [324 rentang aksi](../../../../research/geografi/gerak.csv) dan [89 bagian cerita](../../../../research/geografi/adegan.csv). Pembagian aksi merupakan interpretasi urutan gambar. Periksa benda kecil pada sumber 1080 × 1920.
+
+| Sumber | Urutan yang diperiksa | Kapan digunakan |
+|---|---|---|
+| Nauru | F324 jawaban sudah terbaca. F330 kunci biru terlihat di antara tangan. F358 kunci masih terlihat. | Saat ucapan menjanjikan benda, sisakan waktu untuk melihat perpindahan benda. |
+| Britania | F2447 empat angka. F2451 siluet putih. F2459 angka satu tegak. F2470 label satuan terlihat. | Saat mengganti satuan hitung, pertahankan garis pantai dan munculkan satuan sesudah angka. |
+| Great Lakes | F954 lingkaran kecil. F962 tubuh orang terlihat utuh. F975 ukuran di kaki terbaca. | Perkenalkan pembanding sebelum tinggi air. |
+| Belanda | Sorotan merah tampak pada F141 sampai F144, F149 sampai F151, lalu menetap sejak F155. | Pisahkan gerak coretan dari sorotan agar koreksi tetap jelas tanpa kedipan. |
+| Falkland | F686 roti mengenai bendera Inggris. F704 bendera Prancis mulai tampak di kanan. | Tunda kemunculan pelaku selama gerak benda masih menjelaskan arah asalnya. |
+
+Lelucon lempar telur muncul pada dua video. Irlandia melempar ke Inggris sekitar F1912 dan percikan muncul pada F1917 di video 2. Di video 5, Argentina mengangkat tangan lalu melempar telur ke pulau. Percikan muncul di F3047 dan telur utuh hilang di F3050. Pada kedua adegan, arah pandangan tokoh mendahului gerak benda. Tahan sasaran pada layar hingga akibatnya terbaca.
+
+## Gerak dan suara yang bisa diperiksa
+
+| Video | Waktu dan frame | Pengamatan | Keputusan produksi |
+|---|---|---|---|
+| 1. Nauru | 21,000 detik, F630 | Simbol jeda muncul sesudah penekanan jumlah pesawat. Piksel putih di area uji naik dari 34 menjadi 11.127. Level RMS naik dari -56,92 di F630 ke -30,17 dBFS di F631. | Biarkan pose akhir terbaca. Sisipkan bunyi setelah gambar berhenti. |
+| 2. Britania | 11,767 sampai 11,900 detik, F353 sampai F357 | Siluet berubah pucat sebelum hitungan satu. Area putih mencapai 164.182 piksel pada F355 lalu tinggal 10.661 pada F357. | Pakai sorotan singkat untuk mengubah cara menghitung pada peta tetap. |
+| 3. Great Lakes | 47,700 sampai 48,100 detik, F1431 sampai F1443 | Tepi atas lensa naik cepat, melambat lalu turun sedikit. Horizon menjadi fokus. | Masukkan sudut pandang baru lewat bingkai yang menghalangi peta. |
+| 4. Belanda | 1,033 sampai 1,600 detik, F31 sampai F48 | Garis putih bergerak dari sisi kanan ke tengah. Tepi kiri berhenti di x 533. | Bandingkan dua cakupan sebelum menjelaskan mana yang lebih luas. |
+| 5. Falkland | 71,200 sampai 71,300 detik, F2136 sampai F2139 | Caption bawah lenyap di F2136. Teks reaksi muncul di F2137. RMS melampaui -45 dBFS pada F2139 sesudah enam frame tenang. | Arahkan mata ke pembicara sebelum suaranya naik. |
+
+[Detail 80 frame](../../../../research/geografi/detail.csv) menyimpan hasil pelacakan. [Semua frame](../../../../research/geografi/frames.csv) menyimpan level audio campuran. Kenaikan level tidak mengidentifikasi sumber bunyi. Posisi bunyi terhadap gambar mengikuti berkas akhir, termasuk kemungkinan selisih enkode.
+
+### Dua lintasan terukur
+
+| Video | Frame | Posisi dalam piksel |
+|---|---|---|
+| Great Lakes, tepi atas lensa | 1431, 1432, 1433, 1434, 1435, 1436, 1437, 1438, 1439, 1440, 1443 | y 1147, 858, 651, 518, 424, 362, 322, 301, 294, 294, 306 |
+| Belanda, tepi kiri pembagi | 31, 33, 35, 37, 38, 39, 41, 43, 45, 48, 52 | x 1078, 1054, 995, 859, 767, 694, 608, 564, 543, 533, 533 |
+
+Gunakan perpindahan relatif terhadap tinggi atau lebar kanvas. Pada video 4, langkah terlebar terjadi antara F37 dan F38, sebesar 92 piksel. Pada video 3, pergeseran pertama sebesar 289 piksel. Kurva ini mengukur tepi objek yang terlihat. Berkas akhir tidak mengungkap fungsi easing, jalur kamera asli atau pengaturan aplikasi penyunting.
+
+## Caption
+
+Periksa [15 frasa pembuka](../../../../research/geografi/caption.csv). Tiga frasa pertama tiap video berlangsung 16 sampai 44 frame per frasa dengan median 21 frame atau 0,70 detik. Hitungan memakai awal huruf samar sampai awal frasa berikutnya. Ketidakpastian sekitar satu frame saat huruf menyatu dengan latar. Kemunculan bertahap pada pembuka Nauru terlihat di F1 sampai F5.
+
+| Video dan frame | Rentang x | Rentang y |
+|---|---|---|
+| Nauru F14 | 255 sampai 826 | 1347 sampai 1385 |
+| Britania F909 | 392 sampai 686 | 1347 sampai 1385 |
+| Great Lakes F222 | 400 sampai 678 | 1347 sampai 1385 |
+| Belanda F867 | 348 sampai 725 | 1347 sampai 1396 |
+| Falkland F162 | 314 sampai 765 | 1347 sampai 1395 |
+
+Kotak ini membatasi piksel abu-abu bernilai minimal 232 pada area x 40 sampai 1039 dan y 1320 sampai 1409. Contoh dipilih saat latar tidak menghasilkan titik terang lain. Tinggi tinta bergantung pada huruf yang turun di bawah garis dasar. Nilai ini tidak mengidentifikasi nama atau ukuran font. Saat dialog di kantor Nauru, teks berpindah ke atas kepala. Saat dialog bendera di Falkland, teks berada di atas pulau.
+
+## Campuran audio
+
+| Video | LUFS terintegrasi | Puncak sejati, dBTP | Contoh jeda dengan RMS di bawah -45 dBFS |
+|---|---:|---:|---|
+| 1 | -14,1 | +0,2 | 11,700 sampai 12,367 detik, sebelum permintaan berikutnya |
+| 2 | -14,5 | 0,0 | 45,133 sampai 45,500 detik, di sela komentar Wales |
+| 3 | -14,7 | -0,8 | 34,300 sampai 34,767 detik, sesudah ilustrasi kedalaman |
+| 4 | -14,5 | -0,8 | 49,600 sampai 49,967 detik, sebelum pertanyaan tentang Dutch |
+| 5 | -14,6 | +0,2 | 37,267 sampai 37,900 detik, sebelum bantahan di kelas |
+
+FFmpeg 7.1.6 mengukur trek AAC utuh dengan filter `ebur128=peak=true`. Angka puncak positif menjelaskan mengapa panduan memberi ruang lebih pada ekspor baru. RMS di bawah ambang berarti campuran pelan. Musik yang terdengar surut belum tentu berhenti total. Tanpa trek terpisah, pengaturan gain tiap sumber tetap tidak diketahui.
+
+## Ulangi pengukuran lokal dari video sumber
+
+Tiga CSV di bawah mengukur sumber lokal. Untuk mengulang pemeriksaan Video Understanding, ikuti [metode di laporan](../../../../research/geografi/README.md).
+
+Gunakan [ukur.py](../scripts/ukur.py) dan [detail.py](../scripts/detail.py) hanya untuk kelima sumber asli dalam urutan yang sama. Jalankan dari akar repositori dengan Python 3.12, PyAV 19.1.0 dan NumPy 2.5.5. Contoh ini mengasumsikan salinan lokal bernama 1.mp4 sampai 5.mp4 di direktori kerja. Ganti parameter dengan jalur sumber bila perlu.
+
+```sh
+dir=$(mktemp -d)
+set -- 1.mp4 2.mp4 3.mp4 4.mp4 5.mp4
+python .agents/skills/geografi/scripts/ukur.py "$dir" "$@"
+python .agents/skills/geografi/scripts/detail.py "$@" > "$dir/detail.csv"
+for file in frames.csv sumber.csv detail.csv
+do
+    diff -q "research/geografi/$file" "$dir/$file"
+done
+for file in "$@"
+do
+    ffmpeg -nostats -i "$file" -vn -af ebur128=peak=true:framelog=verbose -f null -
+done
+```
+
+Skrip detail memakai jendela tetap sesuai adegan. Video 1, 2 dan 5 menghitung piksel terang pada kotak masing-masing. Video 3 melacak piksel biru paling atas di jalur tengah. Video 4 melacak piksel putih paling kiri di bawah caption. Periksa gambar ketika memakai sumber berbeda. Ukur ulang kotak sebelum menarik kesimpulan.
