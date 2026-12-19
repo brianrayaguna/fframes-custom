@@ -17,7 +17,7 @@ def band(strip):
     return cv.bitwise_and(cv.inRange(g, 158, 255), cv.inRange(top, 52, 255))
 
 
-def scan(args):
+def scan(args, offset=0):
     v, path = args
     cv.setNumThreads(1)
     video = cv.VideoCapture(path, cv.CAP_FFMPEG)
@@ -28,7 +28,7 @@ def scan(args):
         ok, img = video.read()
         if not ok:
             break
-        strip = img[1316:1420, 20:1060]
+        strip = img[1316 + offset:1420 + offset, 20:1060]
         mask = band(strip)
         count, labels, boxes, _ = cv.connectedComponentsWithStats(mask)
         sel = [
@@ -46,7 +46,8 @@ def scan(args):
             x, y, w, h, _ = boxes[sel].T
             if abs(x.min() + (x + w).max() - 1040) < 100:
                 x0, x1 = int(x.min()) + 20, int((x + w).max()) + 20
-                y0, y1 = int(y.min()) + 1316, int((y + h).max()) + 1316
+                y0 = int(y.min()) + 1316 + offset
+                y1 = int((y + h).max()) + 1316 + offset
         keep = np.zeros(count, np.uint8)
         keep[sel] = 255
         bit = keep[labels]

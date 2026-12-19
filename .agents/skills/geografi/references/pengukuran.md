@@ -1,8 +1,66 @@
 # Catatan pengukuran Geografi
 
-Nomor video mengikuti urutan lampiran. Frame pertama bernomor 0. Satu interval frame berlangsung 1/30 detik. Koordinat berawal di kiri atas pada 1080 × 1920. Buka [laporan lengkap](../../../../research/geografi/README.md) untuk konteks cerita dan metode.
+Nomor video mengikuti urutan lampiran. Frame pertama bernomor 0. Pada 30 fps, setiap frame berlangsung 1/30 detik. Titik (0, 0) berada di sudut kiri atas gambar berukuran 1080 × 1920 piksel. [Laporan lengkap](../../../../research/geografi/README.md) menjelaskan cerita dan metode pengukuran.
 
-## Pemeriksaan lengkap pada 30 fps
+## Audit lokasi dan akibat
+
+Catat frame awal setiap adegan dan frame pertama adegan berikutnya. Misalnya, interval `[0, 37)` mencakup F0 sampai F36. Saat dua adegan bertumpang tindih, gunakan saat fokus berpindah sebagai batas. Hitung setiap frame sekali dan cocokkan jumlahnya dengan jumlah frame dalam video.
+
+Masukkan adegan ke kategori peta jika bentuk wilayah atau jaringan rute terlihat dan lokasi memengaruhi tindakan. Peta lama yang masih bisa dikenali juga termasuk. Catat sisipan bukti, diagram, dan foto latar secara terpisah. Bagi jumlah frame peta dengan jumlah seluruh frame. Sasaran 85% sampai 95% merupakan pilihan kreatif. Angka ini boleh lebih tinggi jika cerita tetap jelas. Rata-rata referensi belum diukur dengan cara ini.
+
+Matikan suara dan sembunyikan caption. Periksa pembuka, setiap perpindahan, dan penutup. Tandai frame yang menunjukkan asal, perjalanan, kedatangan, dan akibatnya. Jika penonton sulit mengenali penerima barang, perbaiki adegan meskipun peta sudah mendominasi layar. Amati satu objek dari sedikitnya dua jarak. Periksa posisi objek dan arah bayangannya. Tandai rute atau simbol yang hanya berfungsi sebagai ilustrasi. Lihat [indeks adegan referensi](../../../../research/geografi/penyutradaraan/adegan.csv).
+
+[Catatan adegan Iquitos](../../../../research/geografi/penyutradaraan/ruang-iquitos.csv) membandingkan dua versi pada 30 fps. Perhitungan berikut memakai batas adegan yang ditandai secara manual.
+
+| Versi | Frame peta | Penduduk | Pengiriman barang |
+|---|---|---|---|
+| v02 | 821 dari 1.326 (61,9%) | Pada F57, ikon warga muncul di atas foto tanpa penanda lokasi kota. | Pada F1216, kapal keluar dari bingkai dengan muatan yang masih utuh. |
+| v03 | 1.224 dari 1.326 (92,3%) | Pada F54, ikon warga dan jumlah penduduk tampak di peta kota. | Pada F1185, kapal masih membawa tiga barang. Kapal mendekati warga pada F1206. Pada F1224, karung terakhir sedang berpindah ke darat. Pada F1236, ketiga barang sudah di darat dan kapal tampak kosong. |
+
+Pada v02, peta muncul dalam interval `[0, 37)`, `[162, 632)`, `[706, 854)`, `[1003, 1076)`, dan `[1233, 1326)`. Sebanyak 24 dari 72 pasangan frame yang menunjukkan gerakan lolos uji perspektif. Hasil itu tidak menjelaskan apakah barang sampai ke warga. Periksa urutan pengiriman tanpa caption. Pada v03, dua sisipan di luar peta memperlihatkan cara merakit rumah besi dan wujud bangunan itu.
+
+## Audit episode baru
+
+Jalankan perintah berikut dari akar repositori untuk video 1080 × 1920 dengan audio pada 30 fps. Ganti jalur contoh dengan jalur video yang akan diperiksa. Siapkan Python, NumPy, dan OpenCV. Pastikan FFmpeg dan ffprobe tersedia di `PATH`. Skrip pertama mencatat perubahan gambar dan suara tiap frame serta kandidat caption. Skrip kedua menguji perubahan perspektif setiap enam frame.
+
+```sh
+set -e
+a=.agents/skills/geografi/scripts/audit
+out=$(mktemp -d)
+video=projects/jungholz/output/jungholz-v01.mp4
+python3 "$a/banding.py" "$out" "$video"
+python3 "$a/perspektif.py" 1 "$video" > "$out/perspektif.csv"
+```
+
+Untuk mengulang [audit pembanding](../../../../research/geografi/penyutradaraan/README.md), masukkan video Tristan, Kaspia, Zona Waktu, Virginia, lalu Jungholz v01. Sesuaikan nama berkas tanpa mengubah urutannya. Opsi `--start 6` melanjutkan penomoran lima video awal. Opsi `--offset` menggeser area pencarian caption untuk Virginia. Jika FFmpeg gagal memuat x265 di mesin ini, gunakan FFmpeg 7 dari `/opt/homebrew/opt/ffmpeg@7/bin`. Pastikan `python3 -c 'import cv2, numpy'` berhasil.
+
+```sh
+set -e
+a=.agents/skills/geografi/scripts/audit
+out=$(mktemp -d)
+set -- tristan.mp4 kaspia.mp4 zona-waktu.mp4 virginia.mp4 projects/jungholz/output/jungholz-v01.mp4
+python3 "$a/banding.py" "$out" "$@" --start 6 --offset 0 0 0 -8 0
+python3 "$a/perspektif.py" 6 "$@" > "$out/perspektif.csv"
+for f in bidang frasa perspektif
+do
+    diff -q "research/geografi/penyutradaraan/$f.csv" "$out/$f.csv"
+done
+```
+
+Periksa cuplikan PNG jika jumlah kandidat jauh berbeda dari jumlah caption yang terlihat. Pada V9, median posisi tepi atas caption berada di y = 1.339 piksel. Area pencarian semula hanya mencakup dua rentang. Setelah area itu bergeser delapan piksel ke atas, skrip menemukan 75 kandidat. Koordinat dalam [tabel frasa](../../../../research/geografi/penyutradaraan/frasa.csv) tetap mengacu pada layar penuh. Awan terang, bayangan, kompresi, dan gerakan dapat membuat satu caption terhitung sebagai beberapa rentang.
+
+### Kamera dan huruf
+
+Pada V9, ukur angka tahun di area x = 240 sampai 889 dan y = 0 sampai 649. Pilih piksel dengan nilai minimal 170 pada setiap kanal warna. Pisahkan keempat digit dari salju di tepi layar. Ukur lebar dari tepi kiri digit pertama hingga tepi kanan digit terakhir. Pada F600, bagian atas angka sudah terpotong.
+
+| Frame | 570 | 576 | 582 | 588 | 594 | 600 |
+|---|---:|---:|---:|---:|---:|---:|
+| Lebar tinta, px | 217 | 249 | 300 | 374 | 470 | 583 |
+| Tepi atas, px | 563 | 510 | 418 | 286 | 118 | 0 |
+
+Gunakan [tabel perspektif](../../../../research/geografi/penyutradaraan/perspektif.csv) untuk membandingkan V9 F588 sampai F594 dengan gerak kamera pada V6 F468 sampai F474, V7 F984 sampai F990, V8 F564 sampai F570, dan V10 F90 sampai F96. Lacak posisi angka dan permukaan tanah secara terpisah. Pengukuran ini hanya menunjukkan perubahan yang terlihat di layar. Video tidak memuat data kedalaman huruf, panjang fokus lensa, atau posisi kamera asli.
+
+## Pemeriksaan lima video awal pada 30 fps
 
 Video Understanding mengembalikan 12.488 gambar pada 72 × 128 piksel. Seluruh waktu dan gambar cocok dengan hasil dekode sumber pada ukuran yang sama. [Data tiap frame](../../../../research/geografi/video-understanding.csv) merujuk ke [324 rentang aksi](../../../../research/geografi/gerak.csv) dan [89 bagian cerita](../../../../research/geografi/adegan.csv). Pembagian aksi merupakan interpretasi urutan gambar. Periksa benda kecil pada sumber 1080 × 1920.
 

@@ -1,10 +1,14 @@
-# Bedah lima video Geografi
+# Riset penyuntingan Geografi
+
+[Audit Jungholz](penyutradaraan/README.md) membandingkan penyutradaraan dan perspektif kamera pada empat referensi tambahan (V6 sampai V9) dengan hasil produksi Jungholz v01 (V10). Laporan di bawah membahas lima referensi awal (V1 sampai V5).
+
+## Lima referensi awal
 
 Kelima video memakai peta untuk menjawab pertanyaan. Bentuk jawaban menentukan gerak. Saat penonton harus membedakan dua wilayah, kamera menahan garis pantai. Saat jarak menjadi persoalan, kamera mundur sampai asal dan tujuan terlihat. Saat ukuran sulit dipahami, gambar beralih ke benda atau tubuh manusia.
 
-Buka [profil Geografi](../../.agents/skills/geografi/SKILL.md) untuk membuat video baru. [Panduan produksi](../../.agents/skills/geografi/references/panduan.md) menerapkan temuan ini. [Catatan pengukuran](../../.agents/skills/geografi/references/pengukuran.md) memuat posisi, selisih waktu, level suara dan perintah untuk mengulang pemeriksaan.
+Buka [profil Geografi](../../.agents/skills/geografi/SKILL.md) untuk membuat video baru. [Panduan produksi](../../.agents/skills/geografi/references/panduan.md) menerapkan temuan ini. [Catatan pengukuran](../../.agents/skills/geografi/references/pengukuran.md) memuat posisi, selisih waktu, tingkat kenyaringan suara, dan perintah untuk mengulang pemeriksaan.
 
-Buka [audit 15 aspek pada resolusi asli](audit.md) untuk ukuran elemen dan teks, gerak kamera, akting, tempo, suara serta bukti per frame. [Cara membuat galeri lokal](../../.agents/skills/geografi/references/pengukuran.md#ulangi-audit-resolusi-asli) tersedia bersama skrip pengukuran.
+Buka [audit 15 aspek pada resolusi asli](audit.md) untuk ukuran elemen dan teks, gerak kamera, akting, tempo, suara, serta bukti pada tiap frame. [Cara membuat galeri lokal](../../.agents/skills/geografi/references/pengukuran.md#ulangi-audit-resolusi-asli) tersedia bersama skrip pengukuran.
 
 ## Cakupan
 

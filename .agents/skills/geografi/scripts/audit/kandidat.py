@@ -22,7 +22,7 @@ def groups(rows):
 
 def summarize(rows):
     result = []
-    for v in "12345":
+    for v in dict.fromkeys(r["video"] for r in rows):
         for run in groups([r for r in rows if r["video"] == v]):
             a, b = int(run[0]["frame"]), int(run[-1]["frame"]) + 1
             rep = run[len(run) // 2]
