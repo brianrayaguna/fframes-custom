@@ -9,7 +9,7 @@ use fframes::{
     StaticMediaProvider, Svgr, Transform, Video, include_media_dir,
 };
 
-include_media_dir!(struct Fonts, "examples/hello-world/media");
+include_media_dir!(struct Fonts, "fframes-test-utils/fonts");
 
 const WIDTH: usize = 320;
 const HEIGHT: usize = 180;
