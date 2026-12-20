@@ -1,0 +1,4 @@
+interface:
+  display_name: "Editing Decisions"
+  short_description: "Choose where to cut, carry sound, or hold a shot"
+  default_prompt: "Use $editing-decisions to review a rough cut with sound and show which edits to change, keep, or remove."
