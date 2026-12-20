@@ -348,7 +348,7 @@ pub enum AudioCommand {
         #[arg(long)]
         waveform: Option<PathBuf>,
     },
-    /// Which tracks play at the given times, where in the file and how loud.
+    /// Inspect active tracks and gain. Clock times select the nearest audio sample.
     At {
         #[arg(required = true, value_delimiter = ',', num_args = 1..)]
         at: Vec<String>,
@@ -1507,6 +1507,7 @@ fn inspect<'a, 'm: 'a, V: Video>(
 struct AudioAt {
     spec: String,
     frame: usize,
+    sample: usize,
     seconds: f64,
     tracks: Vec<crate::ActiveTrack>,
 }
@@ -1665,13 +1666,15 @@ fn audio<'a, 'm: 'a, V: Video>(
         AudioCommand::At { at } => {
             let (mixer, _) = mixer_for(previewer, timeline.full_range());
             let mut results = Vec::new();
-            for (spec, frame) in resolve_frames(previewer, &at)? {
-                let sample =
-                    (frame as f64 / timeline.fps as f64 * sample_rate as f64).round() as usize;
+            for spec in at.iter().flat_map(|s| s.split_whitespace()) {
+                let (frame, sample) = timeline
+                    .resolve_audio_point(spec, sample_rate)
+                    .map_err(err)?;
                 results.push(AudioAt {
-                    spec,
+                    spec: spec.to_owned(),
                     frame,
-                    seconds: frame as f64 / timeline.fps as f64,
+                    sample,
+                    seconds: sample as f64 / sample_rate as f64,
                     tracks: mixer.active_tracks_at(sample),
                 });
             }
@@ -1679,9 +1682,10 @@ fn audio<'a, 'm: 'a, V: Video>(
                 results
                     .iter()
                     .map(|r| {
-                        let mut text = format!("{} ({:.3}s):", r.spec, r.seconds);
+                        let mut text =
+                            format!("{} ({:.6}s, sample {}):", r.spec, r.seconds, r.sample);
                         if r.tracks.is_empty() {
-                            text.push_str(" silence");
+                            text.push_str(" no active tracks");
                         }
                         for t in &r.tracks {
                             let _ = write!(

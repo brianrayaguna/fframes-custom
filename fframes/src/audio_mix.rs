@@ -827,6 +827,46 @@ mod tests {
         assert_eq!(left.iter().filter(|s| **s != 0.).count(), 1000);
     }
 
+    #[cfg(all(feature = "cli", not(target_arch = "wasm32")))]
+    #[test]
+    fn audio_queries_follow_a_retimed_hit_between_frames() {
+        let mut samples = vec![0.; RATE / 2];
+        samples[9_261] = 1.; // Source accent at 210 ms.
+        let media = Media(HashMap::from([("hit".into(), audio(samples, RATE as u32))]));
+        let map = resolve(
+            AudioMap::from([AudioTrack::new("hit", Second(3.315)..Second(3.515))
+                .offset(0.040)
+                .rate(2.)]),
+            &media,
+        );
+        let end = 4 * RATE;
+        let mut mixer = AudioMixer::new(Some(&map), Some(&media), RATE, 0..end, end, no_master());
+        let timeline = crate::TimelineIndex::new(30, 120, None);
+        let point = |spec| timeline.resolve_audio_point(spec, RATE).unwrap();
+        let (before_frame, before) = point("3314ms");
+        let (start_frame, start) = point("3315ms");
+        assert_eq!(before_frame, start_frame);
+        assert!(mixer.active_tracks_at(before).is_empty());
+        assert_eq!(mixer.active_tracks_at(start).len(), 1);
+        assert!(mixer.active_tracks_at(point("3515ms").1).is_empty());
+
+        let (frame, contact) = point("3.4s");
+        assert_eq!(frame, 102);
+        let hit = &mixer.active_tracks_at(contact)[0];
+        // At 44.1 kHz the start falls halfway between samples. At double
+        // speed that rounding shifts the source position by one sample.
+        let source_sample = (hit.file_seconds * RATE as f64).round() as usize;
+        assert_eq!(source_sample.abs_diff(9_261), 1);
+        let (left, _) = mixer.render_all();
+        let peak = left
+            .iter()
+            .enumerate()
+            .max_by(|(_, a), (_, b)| a.abs().total_cmp(&b.abs()))
+            .unwrap()
+            .0;
+        assert!(peak.abs_diff(contact) <= 1);
+    }
+
     #[test]
     fn overlapping_tracks_sum_linearly_and_the_limiter_catches_peaks() {
         let media = Media(HashMap::from([

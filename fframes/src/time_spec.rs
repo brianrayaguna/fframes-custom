@@ -210,6 +210,51 @@ impl TimelineIndex {
         Ok(frame)
     }
 
+    /// Keep clock times between frames when inspecting the mix. A scene starts
+    /// at the same sample as its tracks in `AudioMap::resolve_with_scenes`.
+    #[cfg(all(feature = "cli", not(target_arch = "wasm32")))]
+    pub(crate) fn resolve_audio_point(
+        &self,
+        spec: &str,
+        sample_rate: usize,
+    ) -> Result<(usize, usize), TimeSpecError> {
+        use crate::{AudioTimelineSamples, AudioTimelineUnit, TimeBase};
+
+        let tb = TimeBase {
+            fps: self.fps,
+            sample_rate,
+        };
+        let (scene, offset) = spec
+            .trim()
+            .split_once('@')
+            .map_or((None, spec.trim()), |(name, offset)| {
+                (Some(name.trim()), offset.trim())
+            });
+        let Some(seconds) = parse_seconds(offset) else {
+            let frame = self.resolve_frame(spec)?;
+            let sample = AudioTimelineSamples::from_seconds(frame as f64 / self.fps as f64, &tb);
+            return Ok((frame, sample.as_usize()));
+        };
+        if !seconds.is_finite() || seconds < 0. {
+            return Err(TimeSpecError::Invalid(spec.to_owned()));
+        }
+        let start = match scene {
+            Some(name) => self.find_scene(name)?.frames.start,
+            None => 0,
+        };
+        let sample = AudioTimelineSamples::from_frames(start, &tb)
+            .as_usize()
+            .saturating_add(AudioTimelineSamples::from_seconds(seconds, &tb).as_usize());
+        let frame = start.saturating_add(tb.seconds_to_frames(seconds));
+        if sample >= AudioTimelineSamples::from_frames(self.duration_in_frames, &tb).as_usize() {
+            return Err(TimeSpecError::OutOfRange {
+                frame,
+                duration: self.duration_in_frames,
+            });
+        }
+        Ok((frame.min(self.duration_in_frames - 1), sample))
+    }
+
     /// Resolves a range (`10s..20s`, `Intro`, `Intro..Outro`, `5s..`) to frames, end exclusive,
     /// clamped to the video.
     pub fn resolve_range(&self, spec: &str) -> Result<Range<usize>, TimeSpecError> {
@@ -295,8 +340,6 @@ impl TimelineIndex {
 
     /// Frames, seconds, clock time or a percentage of `length` frames.
     fn try_parse_offset(&self, spec: &str, length: usize, side: Side) -> Option<usize> {
-        let to_frames = |seconds: f64| crate::time_base::seconds_to_frames(seconds, self.fps);
-
         if let Some(percent) = spec.strip_suffix('%') {
             let percent: f64 = percent.trim().parse().ok()?;
             let frame = (length as f64 * percent / 100.).floor() as usize;
@@ -308,24 +351,27 @@ impl TimelineIndex {
             });
         }
 
-        if let Some(seconds) = spec.strip_suffix("ms") {
-            return Some(to_frames(seconds.trim().parse::<f64>().ok()? / 1000.));
-        }
-
-        if let Some(seconds) = spec.strip_suffix('s') {
-            return Some(to_frames(seconds.trim().parse().ok()?));
-        }
-
-        if spec.contains(':') {
-            let mut seconds = 0.;
-            for part in spec.split(':') {
-                seconds = seconds * 60. + part.trim().parse::<f64>().ok()?;
-            }
-            return Some(to_frames(seconds));
+        if let Some(seconds) = parse_seconds(spec) {
+            return Some(crate::time_base::seconds_to_frames(seconds, self.fps));
         }
 
         spec.strip_suffix('f').unwrap_or(spec).parse().ok()
     }
+}
+
+fn parse_seconds(spec: &str) -> Option<f64> {
+    if let Some(ms) = spec.strip_suffix("ms") {
+        return Some(ms.trim().parse::<f64>().ok()? / 1000.);
+    }
+    if let Some(seconds) = spec.strip_suffix('s') {
+        return seconds.trim().parse().ok();
+    }
+    if spec.contains(':') {
+        return spec.split(':').try_fold(0., |seconds, part| {
+            Some(seconds * 60. + part.trim().parse::<f64>().ok()?)
+        });
+    }
+    None
 }
 
 #[derive(Clone, Copy)]
@@ -377,6 +423,29 @@ mod tests {
                     frames: 200..300,
                 },
             ],
+        }
+    }
+
+    #[test]
+    #[cfg(all(feature = "cli", not(target_arch = "wasm32")))]
+    fn audio_points_keep_subframe_offsets() {
+        let t = index();
+        for spec in ["225ms", "0.225s", "0:00.225"] {
+            assert_eq!(t.resolve_audio_point(spec, 48_000), Ok((6, 10_800)));
+        }
+        assert_eq!(t.resolve_audio_point("224ms", 48_000), Ok((6, 10_752)));
+        assert_eq!(t.resolve_audio_point("#1@10ms", 44_100), Ok((90, 132_741)));
+        assert_eq!(
+            t.resolve_audio_point("Intro@end", 48_000),
+            Ok((99, 158_400))
+        );
+        assert_eq!(t.resolve_audio_point("50%", 48_000), Ok((150, 240_000)));
+        assert_eq!(
+            t.resolve_audio_point("9.99998s", 48_000),
+            Ok((299, 479_999))
+        );
+        for spec in ["10s", "Speaker@1ms", "-1ms", "NaNs", "bad:time"] {
+            assert!(t.resolve_audio_point(spec, 48_000).is_err(), "{spec}");
         }
     }
 

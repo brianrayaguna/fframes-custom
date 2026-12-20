@@ -102,6 +102,14 @@ Uji ini hanya mencakup caption berkotak. Lihat [metode pengukuran huruf](../../.
 
 [Ukuran 19 label](../../../../research/geoverum/data/label.csv) memperlihatkan dua penempatan. Di Operasi F183, nama di atas foto berukuran 682 × 110 pada x = 190, y = 356. Di Puasa F1230, istilah di bawah objek berukuran 571 × 117 pada x = 255, y = 973. Tiga blok berita COVID selalu mulai di y = 260, tetapi lebarnya berubah mengikuti baris kedua. Warna hasil dekode bergantung pada konversi warna. Pertahankan merah proyek sebagai acuan.
 
+### Waktu label dan bunyi
+
+Dalam [uji stempel](../../../../research/editing-decisions/README.md#pemeriksaan-di-fframes), gerak turun mulai pada F96. Stempel menyentuh kertas pada F102. Bekas merah muncul saat kontak. Label "1 cap" baru muncul pada F110. Pertahankan waktu kontak saat menguji perubahan waktu masuk label.
+
+Trek efek mulai pada detik 3,315. Aksen dalam rekaman berada pada detik 0,210. Pemutaran mulai dari detik 0,040 dengan laju dua kali kecepatan asli. Selang menuju aksen menjadi 85 milidetik. Puncaknya jatuh pada detik 3,400 di F102. Jika trek baru mulai saat kontak, puncaknya jatuh pada detik 3,485 di F104.
+
+Pada 30 fps, `audio at 3314ms,3315ms,3.4s --json` memeriksa dua waktu dalam F99 dan satu waktu pada F102. Periksa posisi di dalam berkas melalui `file_seconds`. Dengarkan juga bunyi bersama gambar. Pada rekaman asli, aksen yang menjelaskan kontak bisa lebih pelan daripada puncak lain.
+
 ## Bunyi pada sebelas sumber
 
 Tabel [pengulangan bunyi](../../../../research/geoverum/data/ulang.csv) membandingkan 30 pasangan. Setiap waktu di bawah adalah awal cuplikan pembanding. Puncak energi dan frame acuan ada di [129 catatan dengar](../../../../research/geoverum/data/bunyi.csv). Ada 34 contoh kelas A dan 95 kelas B. Satu rentang dengar dapat memuat ucapan dan beberapa bunyi sekaligus.

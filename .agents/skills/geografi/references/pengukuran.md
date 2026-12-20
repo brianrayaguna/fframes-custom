@@ -1,6 +1,6 @@
 # Catatan pengukuran Geografi
 
-Nomor video mengikuti urutan lampiran. Frame pertama bernomor 0. Pada 30 fps, setiap frame berlangsung 1/30 detik. Titik (0, 0) berada di sudut kiri atas gambar berukuran 1080 × 1920 piksel. [Laporan lengkap](../../../../research/geografi/README.md) menjelaskan cerita dan metode pengukuran.
+Nomor V1 sampai V5 mengikuti urutan [lima referensi awal](../../../../research/geografi/README.md#cakupan). Frame pertama bernomor 0. Pada 30 fps, setiap frame berlangsung 1/30 detik. Titik (0, 0) berada di sudut kiri atas gambar berukuran 1080 × 1920 piksel. [Laporan lengkap](../../../../research/geografi/README.md) menjelaskan cerita dan metode pengukuran.
 
 ## Audit lokasi dan akibat
 
@@ -19,6 +19,14 @@ Matikan suara dan sembunyikan caption. Periksa pembuka, setiap perpindahan, dan 
 
 Pada v02, peta muncul dalam interval `[0, 37)`, `[162, 632)`, `[706, 854)`, `[1003, 1076)`, dan `[1233, 1326)`. Sebanyak 24 dari 72 pasangan frame yang menunjukkan gerakan lolos uji perspektif. Hasil itu tidak menjelaskan apakah barang sampai ke warga. Periksa urutan pengiriman tanpa caption. Pada v03, dua sisipan di luar peta memperlihatkan cara merakit rumah besi dan wujud bangunan itu.
 
+### Waktu trek dan gerak peta
+
+Uji sintetis memakai peta skematis 360 × 640 piksel pada 30 fps. Kendaraan merah melintasi jembatan. Warna daratan berubah pada F36. Pada F35, F36 dan F37, pusat kendaraan berada di sekitar x = 175,5, 179,5 dan 183,5 piksel. Perpindahannya tetap empat piksel per frame. Gunakan titik yang sama pada kendaraan untuk memeriksa kesinambungan gerak saat lapisan peta berganti.
+
+Satu nada menandai perjalanan. Trek mulai pada 0,225 detik, mencapai puncak pada 1,200 detik di F36 dan berakhir pada 2,175 detik. Perintah `audio at 224ms,225ms,1.2s,2.175s --json` membedakan dua waktu dalam F6. Pada 48.000 sampel per detik, trek belum aktif di sampel 10.752 dan mulai di sampel 10.800. Periksa puncak pada rekaman hasil render. Daftar trek hanya menunjukkan waktu aktif dan pengaturan volume.
+
+Lihat [metode uji dan hasil pengukuran](../../../../research/editing-decisions/README.md#pemeriksaan-di-fframes). Kecepatan kendaraan dan bentuk nada hanya berlaku untuk uji ini.
+
 ## Audit episode baru
 
 Jalankan perintah berikut dari akar repositori untuk video 1080 × 1920 dengan audio pada 30 fps. Ganti jalur contoh dengan jalur video yang akan diperiksa. Siapkan Python, NumPy, dan OpenCV. Pastikan FFmpeg dan ffprobe tersedia di `PATH`. Skrip pertama mencatat perubahan gambar dan suara tiap frame serta kandidat caption. Skrip kedua menguji perubahan perspektif setiap enam frame.
@@ -27,25 +35,12 @@ Jalankan perintah berikut dari akar repositori untuk video 1080 × 1920 dengan a
 set -e
 a=.agents/skills/geografi/scripts/audit
 out=$(mktemp -d)
-video=projects/jungholz/output/jungholz-v01.mp4
+video=/jalur/ke/video-uji.mp4
 python3 "$a/banding.py" "$out" "$video"
 python3 "$a/perspektif.py" 1 "$video" > "$out/perspektif.csv"
 ```
 
-Untuk mengulang [audit pembanding](../../../../research/geografi/penyutradaraan/README.md), masukkan video Tristan, Kaspia, Zona Waktu, Virginia, lalu Jungholz v01. Sesuaikan nama berkas tanpa mengubah urutannya. Opsi `--start 6` melanjutkan penomoran lima video awal. Opsi `--offset` menggeser area pencarian caption untuk Virginia. Jika FFmpeg gagal memuat x265 di mesin ini, gunakan FFmpeg 7 dari `/opt/homebrew/opt/ffmpeg@7/bin`. Pastikan `python3 -c 'import cv2, numpy'` berhasil.
-
-```sh
-set -e
-a=.agents/skills/geografi/scripts/audit
-out=$(mktemp -d)
-set -- tristan.mp4 kaspia.mp4 zona-waktu.mp4 virginia.mp4 projects/jungholz/output/jungholz-v01.mp4
-python3 "$a/banding.py" "$out" "$@" --start 6 --offset 0 0 0 -8 0
-python3 "$a/perspektif.py" 6 "$@" > "$out/perspektif.csv"
-for f in bidang frasa perspektif
-do
-    diff -q "research/geografi/penyutradaraan/$f.csv" "$out/$f.csv"
-done
-```
+[Audit pembanding](../../../../research/geografi/penyutradaraan/README.md) mencatat hasil lima video tambahan mulai V6. Opsi `--start 6` menentukan nomor awal. Opsi `--offset` menggeser area pencarian caption menurut urutan berkas. Periksa posisi caption pada video uji sebelum menentukan besar pergeseran.
 
 Periksa cuplikan PNG jika jumlah kandidat jauh berbeda dari jumlah caption yang terlihat. Pada V9, median posisi tepi atas caption berada di y = 1.339 piksel. Area pencarian semula hanya mencakup dua rentang. Setelah area itu bergeser delapan piksel ke atas, skrip menemukan 75 kandidat. Koordinat dalam [tabel frasa](../../../../research/geografi/penyutradaraan/frasa.csv) tetap mengacu pada layar penuh. Awan terang, bayangan, kompresi, dan gerakan dapat membuat satu caption terhitung sebagai beberapa rentang.
 
@@ -148,7 +143,7 @@ Skrip detail memakai jendela tetap sesuai adegan. Video 1, 2 dan 5 menghitung pi
 
 [Audit 15 aspek](../../../../research/geografi/audit.md) memuat metode, keterbatasan dan contoh. Dua tabel tambahan mengukur seluruh frame asli 1080 × 1920 pada 30 fps. [Piksel](../../../../research/geografi/piksel.csv) mencatat perubahan gambar dan gerak tampak. [Pita](../../../../research/geografi/pita.csv) mendeteksi kandidat teks di area caption. Keduanya mengikuti indeks waktu Video Understanding. Tinjauan visual terperinci di resolusi asli menggunakan frame pilihan.
 
-Jalankan dari akar repositori memakai urutan lampiran asli. Pengukuran ini menggunakan Python 3.12, NumPy 2.5.5, opencv-python-headless 5.1.0.95, FFmpeg 7.1.6 dan faster-whisper 1.2.1. Langkah ucapan menggunakan model multibahasa small yang sudah tersedia di cache lokal, transkripsi bahasa Inggris, CPU int8 dan beam 3. Perubahan pustaka, decoder atau model dapat menggeser hasil. Skrip memeriksa puncak perubahan dan kecocokan kata pembuka sebelum memakai anotasi.
+Jalankan dari akar repositori sesuai urutan V1 sampai V5. Pengukuran ini menggunakan Python 3.12, NumPy 2.5.5, opencv-python-headless 5.1.0.95, FFmpeg 7.1.6 dan faster-whisper 1.2.1. Langkah ucapan menggunakan model multibahasa small yang sudah tersedia di cache lokal, transkripsi bahasa Inggris, CPU int8 dan beam 3. Perubahan pustaka, decoder atau model dapat menggeser hasil. Skrip memeriksa puncak perubahan dan kecocokan kata pembuka sebelum memakai anotasi.
 
 ```sh
 set -e

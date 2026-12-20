@@ -36,6 +36,16 @@ Di catatan proyek, buat satu baris setiap kali fokus penonton berubah. Tuliskan 
 
 Pilih resolusi citra berdasarkan jarak terdekat kamera. Untuk jalan atau desa, gunakan proyeksi yang sama untuk batas wilayah, jalan, relief, dan citra. Periksa persimpangan dan garis batas di titik awal, sepanjang rute, dan di tujuan. Jika data hanya tersedia di tingkat negara, cari data lokal yang boleh digunakan. Jika rute masih berupa perkiraan, tampilkan sebagai skema terpisah dan beri keterangan.
 
+### Ikuti satu perjalanan
+
+Cari titik saat penonton perlu melihat sesuatu yang belum tampak. Jika kapal, muatan, dan penerima sudah terlihat bersama, biarkan kamera mengikuti kapal sampai barang berpindah tangan. Potongan ke dermaga berguna bila jarak membuat penyerahan sulit dilihat.
+
+Saat mengganti sudut, periksa beberapa frame di kedua sisi potongan. Amati letak satu barang terhadap lambung kapal dan satu penanda di tepi sungai. Periksa arah gerak di layar serta letak barang di peta. Jika karung sudah terangkat, mulai sudut kedua ketika karung bergerak ke darat. Jika pergantian sudut membalik arah perjalanan, tunjukkan kedua tepi sungai lebih dahulu. Jangan membalik peta untuk menyamakan arah layar.
+
+Pertahankan suara mesin selama kapal yang sama mendekat dan berlalu. Jika pendengar berada di dermaga, letakkan puncak bunyi saat kapal paling dekat. Jika kamera mengikuti kapal dari atas, tentukan posisi pendengar sebelum mengubah volume. Sisakan bunyi bongkar muat saat bunyi mesin mereda. Coba dengarkan tanpa gambar dan hitung berapa kapal yang terdengar.
+
+Hentikan pemutaran setelah penyerahan. Periksa siapa yang kini memegang barang. Jika jawabannya hanya ada dalam narasi, tampilkan akibat perjalanan lebih lama.
+
 ## Pilih bentuk cerita
 
 | Jika penonton perlu memahami | Susunan adegan | Contoh |
@@ -153,7 +163,7 @@ Lihat [potongan tinta](../../../../research/geografi/huruf.csv) sebelum meniru j
 
 Baca pertanyaan dengan jeda sebelum alternatif terakhir. Tekankan kata yang mengubah arti, seperti jumlah, nama baru, atau penolakan. Saat daftar panjang, pertahankan tempo dan beri jeda sebelum kesimpulan. Untuk rekaman yang sudah jadi, ikuti napas penutur.
 
-Putar musik dengan volume rendah selama penjelasan. Turunkan atau hentikan ketika tokoh menyela. Lanjutkan musik saat narator membahas bukti berikutnya. Tempatkan desir pada perpindahan cepat, bunyi benturan saat objek bersentuhan, dan bunyi lingkungan selama akibatnya terlihat. Dengarkan ulang tanpa gambar untuk memastikan konsonan tetap terdengar.
+Putar musik dengan volume rendah selama penjelasan. Turunkan atau hentikan ketika tokoh menyela. Lanjutkan musik saat narator membahas bukti berikutnya. Jika tokoh menoleh karena mendengar kapal, mulai bunyi mesin sebelum kamera berpindah. Tunda bunyi jika kemunculan kapal harus mengejutkan. Coba perpindahan cepat tanpa desir lebih dahulu. Dengarkan ulang tanpa gambar untuk memastikan konsonan tetap terdengar.
 
 Pilih lelucon yang memperjelas hubungan. Naikkan permintaan bertahap bila persoalannya pemborosan. Beri ekspresi pada wilayah bila ia bereaksi terhadap keputusan tetangganya. Jika sebuah benda akan disebut lagi, perlihatkan cukup lama pada kemunculan pertama. Tandai dialog rekaan sebagai dramatisasi bila berisiko terbaca sebagai kutipan sejarah. Lewati lelucon jika mengaburkan korban atau ketidakpastian.
 
@@ -161,12 +171,12 @@ Pilih lelucon yang memperjelas hubungan. Naikkan permintaan bertahap bila persoa
 
 - Tunjukkan sasaran lewat arah mata lebih dulu. Dalam V5 F2180, lebar pupil sekitar separuh lebar mata. Pertahankan ukuran kedua titik terang ketika arah pandang berubah. Gerakkan tangan setelah benda yang akan diambil jelas.
 - Untuk jawaban datar, kunci latar selama reaksi pertama. Di V5 F2137 sampai F2153, posisi pusat hampir tetap. Pertanyaan berikutnya disertai gerak mendekat. Papan yang disiapkan sekitar F1403 terlihat lagi pada F2175.
-- Pisahkan bunyi ancang-ancang, gerak, dan kontak. Pada V5, telur turun F3045 sampai F3046 dan percikan mulai F3047. Tahan akibatnya sesudah benda utuh hilang di F3050. Cocokkan bunyi dengan kontak sambil memeriksa campuran pada kecepatan normal.
+- Tandai waktu ancang-ancang, gerak, dan kontak. Satu rekaman dapat memuat ketiganya. Pada V5, telur turun F3045 sampai F3046 dan percikan mulai F3047. Tahan akibatnya sesudah benda utuh hilang di F3050. Cocokkan bunyi dengan kontak sambil memeriksa campuran pada kecepatan normal.
 - Gunakan [tempo per bagian](../../../../research/geografi/tempo.csv) untuk membedakan waktu untuk reaksi, pemaparan, dan transisi. Periksa bunyi pada rekaman asli saat ingin meniru jeda. Level campuran saja tidak menunjukkan instrumen atau gain tiap trek.
 
 ## Uji sebelum menyerahkan
 
-Render bagian tersulit beserta beberapa frame sebelum dan sesudahnya. Misalnya, uji saat kamera mendekati peta, melewati label, lalu mencapai jalan. Bandingkan dengan adegan referensi yang dipilih. Gunakan `strip` untuk melihat lintasan, `frame` untuk memeriksa posisi berurutan, dan `audio at` untuk memeriksa bunyi saat benda bersentuhan.
+Render bagian tersulit beserta beberapa frame sebelum dan sesudahnya. Misalnya, uji saat kamera mendekati peta, melewati label, lalu mencapai jalan. Bandingkan dengan adegan referensi yang dipilih. Gunakan `strip` untuk melihat lintasan, `frame` untuk memeriksa posisi berurutan, dan `audio at` untuk memeriksa [waktu aktif trek](pengukuran.md#waktu-trek-dan-gerak-peta). Dengarkan hasil enkode untuk memastikan benturan terdengar tepat saat benda bersentuhan.
 
 Bandingkan [hasil pengukuran](pengukuran.md#audit-episode-baru) dengan adegan referensi yang memiliki tujuan serupa. Tandai frame kosong, label yang menutupi bukti, dan angka yang muncul terlalu dini. Periksa langsung setiap temuan sebelum mengubah adegan. Perintah `inspect` tidak menilai apakah penonton bisa mengikuti perjalanan.
 

@@ -8,74 +8,52 @@ description: >-
 
 # Making videos with fframes
 
-[fframes](https://github.com/dmtrKovalenko/fframes) is a Rust library that renders video from
-code. A video is a Rust struct with a `render_frame(frame) -> Svgr` method: for every frame it
-returns an SVG tree, built with the `svgr!` macro (SVG markup with `{rust expressions}`).
-Scenes split the timeline, `timeline!` and springs animate values, an audio map places sound,
-and ffmpeg encodes the result.
+[fframes](https://github.com/dmtrKovalenko/fframes) renders a Rust video project one frame at a time.
+Implement `Video` and return an SVG tree from `render_frame`. Use `svgr!` for markup,
+`timeline!` for motion and `AudioMap` for sound. FFmpeg encodes the output.
 
-Each project gets a command line (from `fframes::cli`). Use it for everything: render a video,
-open the real-time preview window, and look at frames, contact sheets and loudness numbers as
-files you can read. Read `references/design.md` before designing, `references/api.md` while
-writing code, `references/audio.md` for sound and `references/3d.md` for 3D shots
-(`fframes::three_d`).
+Read [design](references/design.md) before planning shots. Use the [API guide](references/api.md)
+for implementation, [audio](references/audio.md) for the mix, [captions](references/captions.md)
+for timed text and [3D](references/3d.md) for camera projection and scene geometry.
+Follow the selected production profile and the supplied reference for pacing, typography
+and sound. Preserve intentional pauses, fast cuts and black frames.
 
-When matching a supplied video, first follow the reference-analysis guidance in
-`references/design.md`. Its cuts, pacing and motion take precedence over design defaults.
-Preserve intentional fast edits and black frames.
+## Plan the edit
 
-## IMPORTANT: Plan before you write code
+1. Identify the audience, playback size and claim. Name the action or comparison that
+   demonstrates it. Check the source of each figure and the rights to each asset.
+2. Listen to the recording. Mark changes of intention, breaths and words that need emphasis.
+   Try the music against that recording before assigning shots. Leave room for a reaction.
+3. Sketch the setup and result. If both fit in one view, test the uninterrupted action first.
+   Change the angle when it reveals an otherwise hidden detail. Carry a recognizable object,
+   a look or a sound across the cut. Keep the camera still while the viewer reads a result.
+4. Test the hardest join with its lead and reaction. Use the `editing-decisions` skill when
+   available. Compare one change at a time. Check what becomes harder to follow if the
+   transition, extra sound or explanatory text disappears.
 
-Do not open the template and start animating. First:
+Remove template logos, sample values, scene numbers and progress bars unless they belong
+in the brief. If changing the title would make the sequence fit another subject, show a
+specific action, location or consequence before adding decoration.
 
-1. Pin down the brief: who watches it and where (the platform decides format and length), the
-   one thing the viewer must remember, the tone, and the assets that exist (logo, product
-   shots, footage, music, voice-over). Ask the user for what is missing and matters.
-2. When the video is cut to music or a voice, choose the sound first. Its tempo, beats and
-   phrases set the timing of everything else.
-3. Plan the motion design first, sync the motion design to the audio beat and flow to make a single
-   unique flow: where the elements will appear from, how they will transform, align it with the pace.
-   Create a unique motion design for every scene so it looks unique, detailed, and interesting.
-   The video shouldn't look like a slide show or presentation, unless the user asks for a slide show.
-4. Try to reason about the feeling for the person that is watching the final video need to feel and adjust
-   every piece of design & motion you do accordingly: the flow, tempo, beats, motion, and colors.
+### Project files
 
-### No slop
-
-Slop is a video made of default choices: it could be about any product with only the text
-changed, and viewers recognise it within a second. Unless the user asks for it, do not ship:
-
-- Template leftovers: the starter layout, colors, font or decorations, placeholder text, fake logos, invented numbers.
-- Beat spam: the whole frame zooming, shaking or flashing on every beat. Sync small things to
-  the beat (a stroke, a word, a spark) and change the whole frame only at a few cuts.
-- One motion for everything: every element fading up 40 px with the same easing and duration.
-- Static scenes: one thing appears, holds and fades while nothing else moves.
-- Large amount of text: people can't preserve much of a text on a screen, try to limit the text to absolute bare minimum required to represent the thought
-- Bottom progressbar of a current scene / video
-- Corner text with a current scene number or name
-
-### The video is the Rust crate and `media/`
-
-The Rust crate and its media data define which part of a file plays, when and at what speed,
-how a voice syncs with its picture, captions, music, grading and the export settings.
-Keep reusable drawing behavior in Rust; timed caption text and per-word enum metadata can
-live in VTT/JSON loaded through the same media provider. Put source files into `media/`
-as the user gave them.
+Keep clip ranges, playback rates, animation, grading and the mix in Rust.
+Store original assets in `media/`. Load timed captions and per-word metadata from VTT
+or JSON through the same media provider.
 
 - Do not write Python, shell or ffmpeg scripts that cut, join, retime or grade media, that
   generate Rust code or data tables, or that change the file after `F render` (remux, retag,
   replace the audio). Reading files to measure them (`ffprobe`, a sync offset) is fine.
-- Footage: make one scene for each spoken segment. `Clip::new("IMG_0926.mov", 19.2..24.7)`
+- Group footage by action. Keep a continuous take together across phrases. `Clip::new("IMG_0926.mov", 19.2..24.7)`
   plays seconds 19.2 to 24.7 of the file. The scene's `fn audio` places the voice recorded
   with it, so picture and voice move together when an earlier scene changes. Inserts and
   picture in picture are clips of the same scene (`.at(1.2)`). `clip.image(&frame, ctx)` gives
-  an image: draw it with your own size, crop, transform, filter, mask or shader. To remove a
+  an image. Apply the crop, transform, filter, mask or shader there. To remove a
   phrase, split the clip into two clips. See `references/api.md`.
 - Write measured values (the offset between a camera file and an audio recorder) as named
   constants with a comment that says what was measured and in which direction.
-- If fframes cannot express something the user asked for, stop and tell the user what was
-  asked, which part fframes cannot do, and the closest result that works. Do not work around
-  it with an external tool.
+- Document any unsupported effect and the closest available result. Keep the final
+  render reproducible in fframes.
 
 ## 1. Install
 
@@ -97,7 +75,11 @@ fframes README.
 
 ## 2. Create a project
 
-For a new project, install or update `cargo-fframes` to get the latest template. Skip setup for existing projects.
+In the fframes repository, run `just new my-video` at the root and work inside
+`projects/my-video/`. Run Cargo there. Save versioned exports in the project output folder
+and link them in the local project catalog. Skip setup for existing projects.
+
+For a standalone installation outside the repository, install or update `cargo-fframes`.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/scripts/new-video.sh | FFRAMES_REINSTALL=1 bash -s -- my-video --yes
@@ -115,13 +97,12 @@ Options: `--template single-scene|multi-scene`, `--format landscape|portrait|squ
 matches the installed `cargo-fframes`; `--git` uses the repository's `main` branch instead. Always pass `--yes` so nothing waits for input.
 
 Templates:
-- `single-scene` (default): one scene. It adapts to every format; start here for single-shot
+- `single-scene` (default): one scene. It adapts to every format. Start here for single-shot
   clips, title cards and portrait video.
-- `multi-scene`: two scenes. Start here for anything with several scenes; it only accepts
+- `multi-scene`: two scenes. Start here for anything with several scenes. It accepts only
   `landscape` and `uhd`.
 
-The template content is placeholder code that shows the API. Replace its layout, colors,
-fonts and decorations with a design made for the video the user asked for.
+Replace the template artwork and text with the project's assets.
 
 The default Skia backend supports native preview on Metal (macOS) and Vulkan
 (Linux and Windows). Use `--backend cpu` for a headless project without Skia.
@@ -138,25 +119,30 @@ F() { cargo run --release -- "$@"; }
 Invoke the function as `F frame 2s`. In a workspace, select the video with `-p <package>`;
 add `--bin <name>` if it has several binaries. After building an edit, reuse the binary in
 `target/release/` for further checks or runtime argument changes. Run Cargo again after source
-or embedded-media edits. Use only the requested checks for a narrow text/layout change;
-broaden the review when timing, scenes or audio change.
+or embedded-media edits. Use only the requested checks for a narrow text/layout change.
+Broaden the review when timing, scenes or audio change.
 
 To try title text in a generated project, run `./target/release/my-video frame 2s --title "Take two"`
 with the project's binary name. Save the chosen title as the default in `src/main.rs` once.
 
 ## 3. Review the video
 
-Validate video content with the CLI and rendered frames. Skip test harnesses for creative edits.
+For framework and profile tests, generate synthetic media in a temporary directory.
+Leave previous production workspaces, builds and exports untouched.
+
+Play the export once at the intended size with sound. Check the action with captions hidden
+and listen without picture for extra hits or clipped words. Inspect the last movement before
+each suspect cut and the first movement after it. Compare the encoded result with the mix.
+Report exactly which checks ran when playback is unavailable.
 
 ### Follow live preview comments
 
-Unless the user opts out, open the first cut with `F preview --json`. Start revisions
+For live review, open the first cut with `F preview --json`. Start revisions
 just before the change, for example `F preview 8.5s --json`. If a window cannot open,
 show a strip. In the player, right-click to comment, right-drag to draw and press
 Enter to submit.
 
-Keep reading stdout until the window closes, including the last lines on exit, unless
-the user only wants the preview launched. Each `fframes.review` line is a separate
+During review, read stdout until the window closes. Include the final lines on exit. Each `fframes.review` line is a separate
 comment, even on the same frame. Use its zero-based frame and inspect `image_path`
 when present. Coordinates are video pixels from the top left. **Copy all** recovers
 comments while the window is open if the stream is unavailable.
@@ -191,7 +177,7 @@ times with commas.
 | command | use it to |
 | --- | --- |
 | `timeline` | see scenes, durations, audio tracks and their mix settings |
-| `inspect [RANGE] [--every 0.1s \| --all-frames] [--fail-on warning] [--pops]` | find problems without rendering pixels; `--pops` also finds elements that pop in or out |
+| `inspect [RANGE] [--every 0.1s \| --all-frames] [--fail-on warning] [--pops]` | find problems without rendering pixels. `--pops` also finds elements that pop in or out |
 | `strip [RANGE \| TIMES] -n N [--columns 4] [--width 480] [--crop x,y,w,h]` | review flow and motion in one image |
 | `frame TIMES [-o dir] [--svg] [--crop x,y,w,h] [--zoom N] [--ids]` | full-size PNGs (and the laid-out SVG) of chosen frames, sharp crops, labelled elements |
 | `onion RANGE -n N` | see a movement's trajectory and easing |
@@ -199,7 +185,7 @@ times with commas.
 | `preview [TIME] [--paused] [--mute] [--json]` | real-time window with sound and live review events |
 | `render [RANGE] [-o out.mp4] [--draft]` | encode the video or a part of it (audio cut to match) |
 | `audio analyze [RANGE] [--waveform w.png]` | loudness (LUFS), true peak, clipping, silence, per scene |
-| `audio at TIMES` | which sounds play at a moment, where in their file and how loud |
+| `audio at TIMES` | inspect active tracks, source positions and gain at a sample |
 | `audio render [RANGE] -o a.wav` | the mix as a WAV file |
 
 ### Browser editor
@@ -208,8 +194,7 @@ fframes also has a web editor with a timeline and scrubbing, useful when a perso
 tweak a video interactively. It runs the video compiled to WebAssembly and needs Node.js plus
 `wasm-pack`; the setup is the `editor/` folder of the hello-world example in the fframes
 repository (<https://github.com/dmtrKovalenko/fframes/tree/main/examples/hello-world>).
-Mention it when the user asks for a GUI editor. For watching use `preview`, and for your own
-review use the CLI.
+Use `preview` for playback and the CLI for frame checks.
 
 ## 4. Writing the video
 
@@ -236,13 +221,13 @@ impl Video for MyVideo<'_> {
 - For dynamic values or calls outside that optimized pattern (including `animate_loop`),
   construct timelines once on `self` and sample them by reference. Use cached
   `AnimationRuntime` values for starts that change after construction or custom/subframe
-  clocks. Camera parameters and shader uniforms can use these APIs too; do not duplicate
+  clocks. Camera parameters and shader uniforms can use these APIs too. Do not duplicate
   springs or tween interpolation. See `references/design.md` and `references/api.md`.
 - Markup without `{}` is cached across frames. Keep decoration literal and put an animated
   opacity on a wrapping `<g opacity={..}>`. Everything under a `transform={..}` is drawn again
-  in every frame; write a transform that never changes as a literal to keep the cache.
+  in every frame. Write a transform that never changes as a literal to keep the cache.
 - `render_frame` runs for every frame on several threads: no panics, file reads or heavy work
-  in it. Prepare data in the constructor or a `OnceLock`. Media lookups return `Option`; fall
+  in it. Prepare data in the constructor or a `OnceLock`. Media lookups return `Option`. Fall
   back to `Svgr::empty()` instead of `expect`.
 - Put every font file in `media/` and refer to it by family name, with a numeric
   `font-weight`.
@@ -254,7 +239,7 @@ impl Video for MyVideo<'_> {
   per-word effects. Never parse JSON or rebuild tracks per frame.
 - Camera or phone footage plays through `fframes::Clip` inside scenes (see the rules at the
   top). `frame.video_frame_at(ctx, file, seconds, None)` is one frame of a file (a freeze frame).
-- GPU shaders (SkSL or Shadertoy GLSL) run on the Skia backend through `fframes::Shader`; they
+- GPU shaders (SkSL or Shadertoy GLSL) run on the Skia backend through `fframes::Shader`. They
   take images and synced video frames as input (green-screen keying, color grading). See
   `references/api.md`.
 - 3D shots (products, devices, logos in a material, camera moves through a set) come from
@@ -274,10 +259,9 @@ AudioMap::from([
 ])
 ```
 
-Time sound effects from the same constants that drive the animation. Check levels with
-`F audio analyze --waveform w.png` (about -14 LUFS integrated for web video, true peak below
--1 dBTP, no unintended silence) and `F audio at 3.1s` for what plays at an event. Then let
-the user listen in `F preview`.
+Place the audible accent using the [source offset and playback rate](references/audio.md#timing-an-accent).
+Use `F audio at 3.1s` to identify active tracks. Use `F audio analyze --waveform w.png` to
+check the mix against the delivery target. Listen for masked words and repeated cues in the export.
 
 ## 6. Deliver
 

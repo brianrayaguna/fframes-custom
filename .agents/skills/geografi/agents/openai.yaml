@@ -1,4 +1,4 @@
 interface:
   display_name: "Geografi"
   short_description: "Sutradarai video pendek dengan peta dan narasi."
-  default_prompt: "Gunakan $geografi untuk menyusun video dengan peta berdasarkan narasi saya."
+  default_prompt: "Gunakan $geografi untuk menyusun video dengan peta berdasarkan rekaman narasi."
