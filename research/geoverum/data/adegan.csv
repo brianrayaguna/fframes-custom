@@ -1,0 +1,234 @@
+video,id,awal,akhir_eksklusif,mulai_s,hingga_s,caption_awal_id,aksi,Y05,Y50,Y95,S_persen
+covid,1,0,109,0.000000,1.816667,1,Wajah kecil di kiri bawah. Empat tokoh berwarna mengelilingi api. Wajah memudar sebelum daftar nama.,2.5,20.3,99.9,51.3
+covid,2,109,243,1.816667,4.050000,0,Caption hilang. Label merah muncul bergiliran di bawah tiap tokoh. Posisi mereka tetap.,5.4,21.3,85.7,59.7
+covid,3,243,402,4.050000,6.700000,2,Kelelawar lalu burung melintas di depan api. Ruang kosong menunjukkan tokoh yang sudah pergi.,4.2,20.6,88.3,57.5
+covid,4,402,522,6.700000,8.700000,4,Potong ke langit. Pertahankan arah terbang dan sisakan jarak vertikal antara kedua hewan.,43.4,67.5,150.9,64.3
+covid,5,522,738,8.700000,12.300000,6,Potong ke ruang merah. Mata dan air mata membedakan si biru dari salinannya yang lebih kecil.,5.6,18.5,78.8,62.6
+covid,6,738,834,12.300000,13.900000,8,Kembali ke satu tokoh. Ubah ekspresi sebelum memperlihatkan lokasi dari luar.,7.5,23.9,79.3,64.5
+covid,7,834,1020,13.900000,17.000000,9,Tarik pandangan dari lingkaran di badan kelelawar sampai kedua sayap terlihat.,39.7,65.0,115.6,67.2
+covid,8,1020,1262,17.000000,21.033333,11,Potong ke pasar. Tokoh biru berpindah di antara kelelawar dan kepala pria. Mata pria mengikuti perpindahan.,0.0,20.1,136.7,55.2
+covid,9,1262,1513,21.033333,25.216667,15,Mulai montase berita pertama. Dua tingkat teks merah menahan tahun dan nama saat klip berganti.,20.1,62.7,151.1,28.7
+covid,10,1513,1682,25.216667,28.033333,18,"Ganti berita dengan petugas di lorong. Lebarkan kuda-kuda, lalu munculkan cahaya di belakang tubuh.",21.9,38.1,122.8,12.4
+covid,11,1682,1937,28.033333,32.283333,20,Turunkan caption di bawah wajah yang tertidur. Ulangi pendekatan si biru di atas kain piknik.,9.5,37.5,172.3,42.1
+covid,12,1937,2054,32.283333,34.233333,23,"Di gurun, tambahkan lengan besar ke tokoh yang sama. Caption masih rendah, tetapi naik satu tingkat.",5.5,41.5,98.0,84.2
+covid,13,2054,2268,34.233333,37.800000,26,"Tarik kamera agar tokoh kecil, unta dan penunggang terlihat dalam satu bidang.",13.4,49.6,81.1,54.6
+covid,14,2268,2541,37.800000,42.350000,29,Ulangi tata letak berita. Ganti tahun dan nama. Kembalikan caption ke posisi awal.,28.6,95.6,207.1,22.5
+covid,15,2541,2739,42.350000,45.650000,32,Ulangi lorong dan cahaya. Ganti kostum dan perlihatkan si biru terlempar.,25.0,39.6,160.6,10.3
+covid,16,2739,2864,45.650000,47.733333,34,Kembali ke ruang merah. Janggut putih mengisi jeda waktu. Hilangkan janggut saat ekspresi berubah.,6.3,18.2,122.7,60.0
+covid,17,2864,2998,47.733333,49.966667,36,Kembali ke pasar dengan lingkaran pada tubuh manusia. Lepas lingkaran setelah lokasinya terbaca.,0.0,9.8,136.4,29.8
+covid,18,2998,3303,49.966667,55.050000,38,Montase berita ketiga. Lebarkan baris kedua label. Tahan caption meski gambar sumber berganti beberapa kali.,14.5,70.7,165.0,33.2
+covid,19,3303,3412,55.050000,56.866667,40,Ulangi pose petugas. Sisakan ruang di kanan atas untuk si biru.,24.1,39.7,178.2,9.8
+covid,20,3412,3603,56.866667,60.050000,41,"Di ruang merah, pertahankan posisi pembaca. Tambahkan tumpukan buku saat narasi berubah.",6.3,18.3,92.4,60.0
+covid,21,3603,3725,60.050000,62.083333,44,Kembali ke kelelawar di langit. Lingkaran di tubuhnya memudar sebelum wajah narator muncul.,41.2,65.4,116.6,66.8
+covid,22,3725,3842,62.083333,64.033333,46,Narator memenuhi layar. Tatapan dan telunjuk mulai mengarah ke bawah.,1.0,24.7,138.4,17.8
+covid,23,3842,3878,64.033333,64.633333,0,Ganti caption dengan dua tombol ajakan di bawah jari.,0.4,25.1,136.8,18.8
+dino,1,0,17,0.000000,0.566667,1,Narator memandang kamera. Mikrofon masuk dari kiri.,0.0,41.5,105.9,21.7
+dino,2,17,74,0.566667,2.466667,1,Kerangka melintasi bingkai museum. Caption pembuka masih bertahan lima frame.,4.2,57.3,141.6,28.6
+dino,3,74,126,2.466667,4.200000,3,"Kaburkan gambar ke arah pusat. Balon ucapan, angka emas dan karakter berkacamata mengambil alih pertanyaan.",0.0,1.0,221.9,22.0
+dino,4,126,148,4.200000,4.933333,4,Narator mengucapkan tanggapan pendek sebelum contoh penggalian.,0.0,41.5,114.8,21.3
+dino,5,148,218,4.933333,7.266667,5,Tahan garis permukaan tanah. Tokoh turun selangkah demi selangkah saat jalur putih mulai terlihat.,11.8,48.3,128.4,40.4
+dino,6,218,262,7.266667,8.733333,7,Dekati lapisan putih. Ayunan alat kembali berakhir di garis yang sama.,6.4,39.3,103.3,47.2
+dino,7,262,335,8.733333,11.166667,9,Ganti tanah dengan bola bumi. Buka separuh penampang lalu arahkan panah ke lapisan luar.,0.0,0.0,141.5,16.7
+dino,8,335,403,11.166667,13.433333,11,Bingkai foto tanah di atas kisi. Garis tipis menautkan titik di tanah dengan batu dalam lingkaran.,0.0,0.0,252.0,10.4
+dino,9,403,438,13.433333,14.600000,13,Tangan masuk dari kiri. Jepit batu tepat di posisi lingkaran. Pudarkan lingkaran dan ganti foto dengan laboratorium.,0.0,37.9,233.6,20.7
+dino,10,438,485,14.600000,16.166667,15,Lembaran uang melintas di depan tangan. Pertahankan benda kecil di sela jari.,9.5,95.9,238.1,16.0
+dino,11,485,568,16.166667,18.933333,17,Ganti batu dengan benda yang lebih besar di ruang gelap. Buka bagian berkilau di permukaannya.,0.0,0.0,95.6,3.1
+dino,12,568,698,18.933333,23.266667,20,"Tangan memegang sampel di depan monitor. Dekati layar, susun digit hijau, lalu tahan hasilnya.",0.1,37.2,180.6,35.6
+dino,13,698,762,23.266667,25.400000,23,Pindah ke peta pesisir. Pertahankan penanda di bawah arah gerak kamera.,45.8,93.0,155.2,38.7
+dino,14,762,860,25.400000,28.666667,26,Tumpangkan peta berwarna. Buka panah dua arah dan angka lebar di atas bidang ukur.,24.4,97.0,219.3,46.0
+dino,15,860,883,28.666667,29.433333,27,"Narator muncul dua frame sebelum kata ""artinya"".",0.0,41.5,115.9,21.6
+dino,16,883,1037,29.433333,34.566667,29,"Benda terang mendekati bumi. Titik benturan berkembang menjadi bola api, lalu asap menutupi sebagian bumi.",0.0,12.8,172.0,41.0
+dino,17,1037,1115,34.566667,37.166667,33,Lewati asap menuju tanah gelap. Ulangi lingkaran batu agar penonton mengenali sampel awal.,2.4,26.9,112.1,31.6
+dino,18,1115,1255,37.166667,41.833333,35,Langit terang berubah menjadi kelabu. Salju muncul sebelum tubuh menjadi kerangka.,26.4,87.9,129.2,11.3
+dino,19,1255,1322,41.833333,44.066667,39,Potong ke hutan bersalju. Satu hewan kecil bergerak ke kanan di balik batang.,0.0,37.6,75.1,24.7
+dino,20,1322,1359,44.066667,45.300000,42,Siluet putih menutupi hewan sebelum ayam muncul. Batang di depan membatasi bagian yang harus berganti.,6.6,43.5,112.3,30.1
+dino,21,1359,1445,45.300000,48.166667,44,Ulangi siluet sambil berganti ke meja restoran. Tahan piring setelah bentuk kedua terbaca.,0.0,45.3,94.0,39.0
+dino,22,1445,1499,48.166667,49.966667,46,Kembali ke bumi yang kecil. Benda terang sekarang masuk dari kanan bawah.,0.0,0.0,64.5,19.3
+dino,23,1499,1543,49.966667,51.433333,48,Larutkan gambar ke wajah narator. Telunjuk mengarah ke kolom komentar.,0.0,41.5,112.7,21.2
+korea,1,0,24,0.000000,0.800000,1,Narator membuka kalimat langsung ke kamera.,0.0,38.4,125.8,21.0
+korea,2,24,67,0.800000,2.233333,1,Bendera tetap di kiri. Mata tokoh bergerak di depan barisan orang.,12.4,46.1,93.7,31.6
+korea,3,67,125,2.233333,4.166667,3,Ganti barisan di sekitar tokoh tengah. Objek vertikal bergerak ke atas di belakangnya.,5.0,40.1,77.0,22.3
+korea,4,125,183,4.166667,6.100000,4,Kartu grafik menutup tokoh. Perbesar bagian bawah daftar sambil meredupkan latar.,8.0,72.0,253.0,13.8
+korea,5,183,222,6.100000,7.400000,6,Penjepit turun di depan grafik. Pertahankan posisinya saat latar berganti menjadi ruang gelap.,0.0,9.2,92.4,27.5
+korea,6,222,259,7.400000,8.633333,8,Lewatkan penjepit lain secara mendatar hingga berganti ke tokoh berikutnya.,0.0,9.2,89.2,28.3
+korea,7,259,362,8.633333,12.066667,9,Pertahankan wajah dan bahu. Panjangkan rambut di kedua sisi wajah.,1.0,28.1,51.1,36.8
+korea,8,362,419,12.066667,13.966667,13,"Tarik kamera ke tangan, rambut dan wadah. Tangan kedua masuk dari kiri.",1.0,39.9,96.4,27.8
+korea,9,419,499,13.966667,16.633333,16,Potong ke sudut pandang pemegang rambut. Karung masuk dari kanan. Pegang kedua benda dalam frame.,0.8,53.1,237.0,21.1
+korea,10,499,556,16.633333,18.533333,18,Pindah ke peta. Ikon bergerak dari satu bendera ke bendera lain.,22.6,66.1,124.0,51.8
+korea,11,556,632,18.533333,21.066667,21,Tokoh naik dari bawah. Tambahkan tumpukan di belakangnya setelah ia berhenti.,4.8,37.9,167.0,31.6
+korea,12,632,662,21.066667,22.066667,23,"Potong ke wajah narator hanya untuk pembatas ""yang legal"".",0.0,38.2,136.0,21.6
+korea,13,662,738,22.066667,24.600000,23,Masukkan klip mesin mendatar. Versi gelap gambar mengisi ruang atas dan bawah.,0.0,29.6,196.1,16.2
+korea,14,738,831,24.600000,27.700000,27,Ubah sudut mesin. Tambahkan label merah lalu panah putih ke lembar yang bergerak.,0.0,16.1,183.1,9.6
+korea,15,831,900,27.700000,30.000000,29,Tampilkan uang di tangan. Gerakkan cahaya biru di atas lembar tanpa memindahkan bangunan.,6.8,51.6,148.7,19.3
+korea,16,900,962,30.000000,32.066667,32,Potong ke gedung. Wajah muncul dari balik atap.,18.9,72.9,175.8,14.5
+korea,17,962,1008,32.066667,33.600000,34,Narator mengalihkan pembahasan. Caption terakhirnya bertahan saat sumber berikutnya masuk.,0.0,39.2,132.9,21.3
+korea,18,1008,1098,33.600000,36.600000,34,Kartu berita membesar di atas kisi. Garis merah menyorot bagian judul setelah kartu berhenti.,0.0,0.0,252.1,6.1
+korea,19,1098,1171,36.600000,39.033333,37,Buka gulungan biru di meja. Pertahankan sudut miring meja dan lembar.,0.0,47.1,105.4,60.5
+korea,20,1171,1241,39.033333,41.366667,40,Satu benda bercahaya menggantung di tengah gudang yang redup.,0.0,13.9,64.7,34.9
+korea,21,1241,1333,41.366667,44.433333,43,Tampilkan klip kendaraan di atas latar yang dikaburkan.,1.4,19.0,118.7,41.0
+korea,22,1333,1431,44.433333,47.700000,45,Tarik garis melintasi peta. Munculkan dua reaksi di ujungnya secara bergantian.,9.1,24.7,84.7,74.6
+korea,23,1431,1492,47.700000,49.733333,49,Kembali ke narator. Perubahan tatapan menutup lelucon.,0.0,38.4,132.0,21.6
+operasi,1,0,42,0.000000,1.400000,1,Narator menyampaikan situasi sambil sedikit mendekat.,1.5,32.4,118.0,21.3
+operasi,2,42,95,1.400000,3.166667,1,Lihat perekam dari belakang. Tripod menjadi titik tengah antara pintu dan meja.,13.1,79.6,132.1,36.9
+operasi,3,95,142,3.166667,4.733333,2,Balik sudut pandang. Wajah perekam baru terlihat saat kamera sudah dikenali.,16.6,79.2,130.6,45.0
+operasi,4,142,202,4.733333,6.733333,4,Tumpangkan foto di depan ruangan. Isolasi foto pada kisi lalu tambahkan nama dan panah.,0.0,0.0,207.1,7.2
+operasi,5,202,251,6.733333,8.366667,6,Pertahankan wajah foto saat tokoh berganti menjadi potongan tubuh. Mundur hingga tangan terlihat.,5.0,67.8,146.5,12.8
+operasi,6,251,287,8.366667,9.566667,7,Potong ke pasien dari atas. Kain biru mengapit perut di tengah.,44.5,139.2,167.3,46.1
+operasi,7,287,405,9.566667,13.500000,8,Dorong kamera ke perut lalu buka ke ruang duduk. Arah pandang dan cahaya berubah sebelum tangan memegang perut.,0.0,25.6,83.6,49.8
+operasi,8,405,459,13.500000,15.300000,11,Larutkan ruang duduk ke ruang konsultasi. Pasien membelakangi kamera.,2.9,52.7,209.8,19.6
+operasi,9,459,497,15.300000,16.566667,13,Dekati dokter. Ruang konsultasi berubah menjadi ruang operasi tanpa memindahkan wajah dokter.,31.1,77.4,174.3,43.6
+operasi,10,497,587,16.566667,19.566667,15,Kembali ke perut dari atas. Tahan kain hijau saat tanda dan ukurannya muncul.,34.3,51.4,75.9,64.2
+operasi,11,587,618,19.566667,20.600000,18,Garis digital melintasi perut. Ganti hijau menjadi biru dan pertahankan posisi organ.,38.9,63.5,123.1,51.5
+operasi,12,618,703,20.600000,23.433333,20,Tangan dan alat masuk dari kanan atas. Ujung alat mencapai lokasi tanda sebelumnya.,33.2,63.5,177.9,52.7
+operasi,13,703,744,23.433333,24.800000,22,Sisipkan narator ketika jumlah orang disebut.,2.0,32.4,116.3,21.1
+operasi,14,744,857,24.800000,28.566667,23,Potong ke palu lalu ke orang yang berjalan di ruang sidang.,4.0,46.2,90.4,55.7
+operasi,15,857,954,28.566667,31.800000,27,Ulangi kamera dan tripod dari awal. Petugas melangkah masuk lalu menyilangkan tangan.,17.4,82.4,146.0,36.6
+operasi,16,954,1002,31.800000,33.400000,31,Tampilkan siluet pada kisi. Label inisial dan panah menggantikan foto identitas kasus pertama.,0.0,0.0,61.0,5.8
+operasi,17,1002,1079,33.400000,35.966667,33,Tampilkan pasien berbaring. Dekati saku hingga layar perekam terlihat menembus kain.,0.4,34.7,126.5,30.5
+operasi,18,1079,1150,35.966667,38.333333,34,Tarik kamera melewati orang di depan hingga kelompok di sekitar meja terlihat.,9.0,45.5,183.3,37.5
+operasi,19,1150,1196,38.333333,39.866667,37,Kembali mendekati layar perekam. Posisi pasien menjaga arah pandang.,0.0,41.6,170.0,34.0
+operasi,20,1196,1255,39.866667,41.833333,38,Bergeser ke staf yang mengangkat jari ke mulut.,5.0,44.1,170.2,44.7
+operasi,21,1255,1298,41.833333,43.266667,39,Larutkan staf ke foto di ruang sidang. Nama dan panah menandai orang yang dibahas.,10.3,48.7,242.1,43.7
+operasi,22,1298,1374,43.266667,45.800000,41,Hakim dan palu mengulang lokasi kasus pertama. Tahan selama nominal diucapkan.,0.0,16.9,99.5,47.7
+operasi,23,1374,1450,45.800000,48.333333,43,Kembali ke narator dengan usulan jenaka yang mengacu pada kamera pembuka.,1.5,32.4,111.2,21.0
+pulau,1,0,41,0.000000,1.366667,1,Narator menekankan risiko sebelum lokasi disebut.,5.0,28.3,121.6,20.0
+pulau,2,41,141,1.366667,4.700000,2,Mulai dari pantai. Kaki masuk bergantian. Kamera tetap dekat pasir saat pijakan berikutnya turun.,3.0,92.7,148.3,56.3
+pulau,3,141,223,4.700000,7.433333,6,Ganti kaki dengan tangan yang meraih cahaya. Biarkan benda tujuan tersembunyi.,0.0,26.4,168.6,37.0
+pulau,4,223,280,7.433333,9.333333,9,Bentuk pulau memenuhi layar. Tarik kamera ke pantai benua dan tulisan BRAZIL.,32.1,45.6,85.1,81.3
+pulau,5,280,309,9.333333,10.300000,10,Kedipkan ikon mundur di atas garis digital. Peta berubah di balik ikon.,34.7,52.2,120.4,59.3
+pulau,6,309,444,10.300000,14.800000,12,Garis putih mengitari pulau. Ikon ular bergerak melewati sambungan darat ke sisi kanan.,15.3,25.0,56.0,74.5
+pulau,7,444,546,14.800000,18.200000,17,Pertahankan garis pantai pulau. Air menggantikan sambungan darat. Matikan garis setelah celah terlihat.,22.3,34.1,72.0,74.5
+pulau,8,546,629,18.200000,20.966667,20,Dorong kamera ke pantai. Tempatkan beberapa ular di kedalaman yang berbeda.,3.6,60.0,105.6,45.1
+pulau,9,629,698,20.966667,23.266667,22,Hewan kecil melintas di tanah lalu hilang di balik kepulan putih.,11.0,32.7,78.0,17.9
+pulau,10,698,736,23.266667,24.533333,25,Sapukan kamera ke langit. Satu burung membesar di depan kawanan.,76.3,142.8,198.5,37.6
+pulau,11,736,764,24.533333,25.466667,27,Ikuti turunnya burung. Ganti langit dengan cabang sebelum sayap menutup.,26.6,53.3,158.5,61.6
+pulau,12,764,808,25.466667,26.933333,28,Mundur untuk membuka ruang di kanan. Kepala ular mulai terlihat di sisi burung.,22.9,44.3,110.1,67.3
+pulau,13,808,921,26.933333,30.700000,29,"Gerak cepat berhenti pada kontak. Garis putih menuju detail bulat, lalu tengkorak dan mata merah muncul.",19.3,50.3,152.4,60.2
+pulau,14,921,1003,30.700000,33.433333,33,Geser pasangan ke kanan. Ganti latar dengan tanah dan tambah jumlah ular sambil menaikkan angka.,18.8,40.1,128.9,46.2
+pulau,15,1003,1099,33.433333,36.633333,36,Kembali ke pantai. Orang yang lewat menutupi sebagian papan larangan.,13.4,130.8,177.3,26.0
+pulau,16,1099,1191,36.633333,39.700000,39,Daun membuka. Latar meredup di belakang tubuh kuning yang tetap terang.,2.4,28.0,90.2,53.8
+pulau,17,1191,1248,39.700000,41.600000,42,Isolasi kepala di atas kisi. Pasang nama merah dan panah di atasnya.,0.0,1.0,140.2,15.1
+pulau,18,1248,1317,41.600000,43.900000,44,"Tampilkan klip mendatar di tengah dengan latar kabur, lalu ganti sudut di dalam klip.",0.0,20.5,168.8,65.6
+pulau,19,1317,1383,43.900000,46.100000,47,Bingkai jaring dari sudut pandang pemegang. Ular masuk dari kanan.,0.0,6.0,142.5,31.8
+pulau,20,1383,1397,46.100000,46.566667,50,Mulut memenuhi layar. Kaburkan gambar saat melewati taring dan pecah gambar sesaat.,0.0,39.8,145.4,65.7
+pulau,21,1397,1439,46.566667,47.966667,50,Kembali ke wajah narator untuk membalik nada peringatan.,4.5,28.3,124.6,20.2
+lebah,1,0,47,0.000000,0.784117,1,Wajah narator dan mikrofon memberi skala pembuka.,0.0,26.4,153.1,36.7
+lebah,2,47,146,0.784117,2.435767,2,Tampilkan pohon dan sarang. Ikuti tikus dari cabang ke lubang sarang.,7.1,39.1,121.9,66.4
+lebah,3,146,260,2.435767,4.337667,4,Kilatan putih dibatasi tepi foto. Tahan foto hasil akhir di depan kisi hitam.,0.0,0.0,154.6,12.5
+lebah,4,260,418,4.337667,6.973633,7,Tampilkan lebah dari depan. Pasang ikat kepala saat kalimat berbalik.,0.0,7.2,162.0,49.5
+lebah,5,418,581,6.973633,9.693017,10,Pertahankan tikus di tengah pola sarang. Lebah kecil bergerak mengitarinya.,2.6,34.9,99.8,74.9
+lebah,6,581,767,9.693017,12.796117,13,Silang merah menutup mata. Beberapa lebah menarik tubuh yang tetap di tempat.,2.6,34.6,95.3,75.8
+lebah,7,767,1052,12.796117,17.550867,17,Tubuh berubah gelap dan latar kehilangan warna keemasan. Uap hijau menjalar ke luar.,0.0,22.6,91.3,61.0
+lebah,8,1052,1120,17.550867,18.685333,23,"Narator muncul pada kata ""untungnya"" sebelum penjelasan bahan.",0.0,26.4,150.5,36.6
+lebah,9,1120,1254,18.685333,20.920900,25,Tampilkan lebah di batang pohon. Perbesar tetes kuning di titik sentuh.,0.0,17.4,121.5,57.2
+lebah,10,1254,1418,20.920900,23.656967,27,Munculkan lingkaran pertama di kiri. Tambahkan tetes biru di kanan tanpa menghilangkan lingkaran pertama.,0.0,20.5,153.9,56.4
+lebah,11,1418,1662,23.656967,27.727700,31,"Ganti sudut ke bawah lebah. Bahan terangkat dari tepi bawah, lalu cahaya menyala di belakangnya.",22.8,73.5,187.0,58.3
+lebah,12,1662,1731,27.727700,28.878850,36,Kembali ke tikus dan sarang yang sudah gelap. Silang pada mata tetap ada.,0.0,19.8,71.9,59.1
+lebah,13,1731,1938,28.878850,32.332300,38,Lapisan cokelat merambat melintasi tubuh. Tahan posisi kaki dan kepala.,0.0,20.7,74.8,61.8
+lebah,14,1938,2195,32.332300,36.619917,41,Simbol di luar lapisan bergerak. Warna cahaya berganti sebentar sebelum kembali hangat.,0.0,21.4,78.5,61.9
+lebah,15,2195,2427,36.619917,40.490450,46,Tarik ke pohon pembuka. Tambahkan beberapa lebah di sekitar sarang dan dekatkan kamera.,6.6,45.0,122.1,63.0
+lebah,16,2427,2561,40.490450,42.726017,50,Kembali ke wajah narator untuk meminta pengalaman penonton.,0.0,27.6,151.9,36.2
+amazon,1,0,19,0.000000,0.633333,1,Narator langsung meminta penonton memperhatikan gambar.,0.0,44.8,98.1,31.6
+amazon,2,19,65,0.633333,2.166667,1,Perlihatkan bentuk sungai berkelok di antara awan.,15.0,73.3,183.1,71.7
+amazon,3,65,146,2.166667,4.866667,3,Geser batas putih dari kiri. Tahan dua tampilan dengan kelokan sejajar lalu selesaikan sapuan.,28.9,137.3,209.5,79.6
+amazon,4,146,199,4.866667,6.633333,6,Pulihkan hutan hijau. Drone turun dengan kerucut hijau dan barisan titik di bawahnya.,12.2,61.1,165.5,64.5
+amazon,5,199,273,6.633333,9.100000,8,Buka nama alat di atas. Warna tanah berubah di bawah drone. Lingkaran merah dan tanda tanya menyusul.,55.9,126.6,170.4,35.0
+amazon,6,273,325,9.100000,10.833333,11,Kembali ke hutan. Kotak merah membatasi bagian yang akan didekati.,16.6,75.2,192.5,68.7
+amazon,7,325,405,10.833333,13.500000,13,"Perbesar area pilihan. Di sungai, angka di atas perahu bertambah hingga berhenti.",0.4,42.8,126.8,45.3
+amazon,8,405,459,13.500000,15.300000,16,Potong ke pandangan pemegang busur. Kamera mendongak mengikuti drone.,1.4,56.8,183.6,49.7
+amazon,9,459,512,15.300000,17.066667,17,Masukkan klip udara kecil tepat di atas drone. Besarkan klip dan ganti latar dengan kisi.,0.0,0.0,105.3,6.3
+amazon,10,512,593,17.066667,19.766667,20,Kembali ke kelokan sungai. Tambah jejak putus-putus dan tanda silang di ujungnya.,8.5,50.2,141.5,77.2
+amazon,11,593,663,19.766667,22.100000,23,Dekati silang sampai gambar berganti ke tokoh di hutan. Pertahankan arah pendekatan.,0.0,30.4,77.7,66.1
+amazon,12,663,735,22.100000,24.500000,25,Ponsel masuk dari bawah. Tampilan layar menggandakan bentuk yang ada di belakangnya.,0.0,35.3,164.3,61.4
+amazon,13,735,807,24.500000,26.900000,26,Tarik kembali ke titik silang. Jejak berlanjut di sepanjang sungai.,8.6,55.0,171.4,74.3
+amazon,14,807,868,26.900000,28.933333,29,Gambar berwarna naik di tengah. Kisi hitam menggantikan hutan.,0.0,0.0,149.4,24.1
+amazon,15,868,914,28.933333,30.466667,31,Peta kedua menutup peta pertama. Pindahkan caption ke bawah bidang yang lebih tinggi.,0.0,0.0,187.6,6.4
+amazon,16,914,983,30.466667,32.766667,33,Label usia muncul. Lengkung panah mengarah ke pusat objek pada peta.,0.0,0.0,188.3,9.3
+amazon,17,983,1027,32.766667,34.233333,35,Kembali ke layar penuh dengan bukit dan tanda tanya. Naikkan caption ke jalur utama.,15.2,60.2,193.4,33.0
+amazon,18,1027,1091,34.233333,36.366667,35,Potong ke pandangan atas. Cabang garis tumbuh ke beberapa arah.,14.7,47.2,109.0,28.8
+amazon,19,1091,1119,36.366667,37.300000,37,"Sisipkan narator sebelum frasa ""tapi kita tahu"".",0.0,44.8,96.9,32.3
+amazon,20,1119,1181,37.300000,39.366667,38,Perlihatkan bangunan berlumut. Tahan sudut kamera sebelum garis digital muncul.,3.0,57.0,157.7,28.9
+amazon,21,1181,1218,39.366667,40.600000,41,Ganti reruntuhan dengan bangunan utuh. Label waktu muncul di atas rombongan.,11.6,62.4,134.6,29.3
+amazon,22,1218,1299,40.600000,43.300000,42,Potong lewat tubuh di depan kamera. Beberapa ikon mengelilingi tokoh. Nama kecil muncul di dekat ikon.,6.4,36.6,119.3,47.9
+amazon,23,1299,1394,43.300000,46.466667,45,Sapuan mendatar membuka kelompok berikutnya. Kurangi jumlah tokoh dalam bidang yang sama.,15.6,46.3,100.6,55.5
+amazon,24,1394,1451,46.466667,48.366667,48,Kembali ke narator. Frame terakhir mempertahankan caption di atas hitam.,0.0,44.8,98.3,31.3
+bakteri,1,0,20,0.000000,0.666667,1,"Narator menunjuk tokoh lewat kata ""orang ini"".",0.0,38.2,132.0,22.2
+bakteri,2,20,98,0.666667,3.266667,2,Kenalkan tokoh dan gelas. Dekatkan gelas ke mulut lalu geser tokoh keluar.,18.3,46.9,229.7,9.9
+bakteri,3,98,138,3.266667,4.600000,4,Rekan di sisi lain menunjuk ke kiri. Arah tangan mempertahankan hubungan dengan tokoh tadi.,5.9,50.6,193.1,10.8
+bakteri,4,138,194,4.600000,6.466667,5,Potong ke foto penghargaan dengan mata tempel. Hasil mendahului penjelasan.,0.0,16.5,215.8,41.8
+bakteri,5,194,231,6.466667,7.700000,7,Kembali ke narator untuk beralih ke dugaan awal.,0.0,38.2,128.8,21.6
+bakteri,6,231,258,7.700000,8.600000,8,Tampilkan tubuh utuh. Turunkan caption dua frame kemudian agar organ terlihat.,0.0,32.8,122.3,59.7
+bakteri,7,258,356,8.600000,11.866667,9,Perbesar organ. Cairan naik dan kapsul melintas. Pertahankan batas dinding di tepi layar.,0.4,29.4,146.8,66.1
+bakteri,8,356,401,11.866667,13.366667,13,Kembali ke tokoh di meja. Caption kembali naik tiga frame kemudian.,0.0,41.2,221.3,33.4
+bakteri,9,401,461,13.366667,15.366667,15,Balon pikiran terbuka. Gambar garis turun dan tambahkan simbol hati.,0.0,53.2,235.2,31.1
+bakteri,10,461,569,15.366667,18.966667,17,Potong ke apotek. Dekati kedua tangan saat uang bertemu barang di depan etalase.,0.0,44.1,197.2,24.5
+bakteri,11,569,667,18.966667,22.233333,21,Kembali ke warna hijau. Satu tokoh kecil memakai kacamata dan pelampung.,18.1,121.9,146.6,84.7
+bakteri,12,667,720,22.233333,24.000000,25,Buka ke kelompok yang menertawakan tokoh. Tahan arah telunjuk sambil ia melirik.,0.4,62.0,212.0,29.7
+bakteri,13,720,810,24.000000,27.000000,26,Pandangan atas mangkuk. Turunkan caption sebelum tangan kiri dan kanan memenuhi bidang.,0.0,78.6,182.2,24.4
+bakteri,14,810,887,27.000000,29.566667,30,Kembali ke sudut depan. Mangkuk tetap di tangan. Gerak sendok menghubungkan kedua sudut.,17.8,56.4,208.5,22.3
+bakteri,15,887,947,29.566667,31.566667,33,Perlihatkan reaksi di sofa. Caption menyatakan waktu yang berlalu.,8.7,48.1,211.3,33.8
+bakteri,16,947,1005,31.566667,33.500000,34,Lewati gerakan kabur ke bagian dalam tubuh. Label merah dan panah menandai tokoh hijau.,0.0,22.9,117.7,75.3
+bakteri,17,1005,1113,33.500000,37.100000,37,Lepas label. Titik kuning menyebar dan bidang bening terbentuk di sekitar tokoh.,0.0,22.7,115.6,75.6
+bakteri,18,1113,1192,37.100000,39.733333,41,Ikuti bidang bening ke dinding. Bekas di dinding menetap meski pusat gerak berpindah.,0.0,22.9,116.2,74.9
+bakteri,19,1192,1307,39.733333,43.566667,44,Kapsul masuk. Percikan menggantikan bidang bening dan menyingkap latar.,0.0,22.7,118.4,74.3
+bakteri,20,1307,1395,43.566667,46.500000,47,Masukkan foto penghargaan di atas gambar lama lalu sisakan kisi. Foto memperlihatkan dua orang.,0.0,0.0,161.4,12.6
+bakteri,21,1395,1456,46.500000,48.533333,48,"Narator kembali sebelum kata ""tapi"". Angkat satu jari ketika menyampaikan peringatan.",0.0,38.2,134.5,21.8
+granat,1,0,63,0.000000,1.051050,1,Narator membuka dengan tahun.,0.8,49.6,138.3,32.9
+granat,2,63,178,1.051050,2.969633,2,Dua tangan menyibak dedaunan untuk menyingkap objek yang berkarat.,1.8,23.7,108.8,47.9
+granat,3,178,382,2.969633,6.373033,5,Potong ke layar komputer. Bawa objek dari kanan bawah sampai menutupi sebagian layar.,0.0,20.5,200.4,46.2
+granat,4,382,471,6.373033,7.857850,10,Tangan kedua masuk. Sisipan video kecil muncul di atas gerak utama.,0.0,30.0,213.9,40.7
+granat,5,471,662,7.857850,11.044367,12,Pindah ke interior kedua. Pertahankan pandangan orang pertama. Sisipan muncul kembali di atas tangan.,0.0,35.3,107.2,26.0
+granat,6,662,861,11.044367,14.364350,15,Ulangi pola di luar rumah. Api mengisi bagian bawah dan sisipan berada di atasnya.,3.6,27.6,158.0,61.8
+granat,7,861,995,14.364350,16.599917,20,Beralih ke sudut rendah. Roda bergerak melintasi benda. Sisipan terakhir menampilkan sudut kedua.,0.2,28.5,160.3,39.6
+granat,8,995,1091,16.599917,18.201517,22,Tahan gambar sesudah gerakan. Satu kata pendek memisahkan kejadian dari pertanyaan.,3.0,33.9,172.1,34.6
+granat,9,1091,1134,18.201517,18.918900,24,Narator bertanya langsung ke kamera.,0.6,48.7,139.9,34.0
+granat,10,1134,1336,18.918900,22.288933,25,"Di depan kisi, sejajarkan dua versi objek yang permukaannya berbeda.",0.0,0.0,134.5,8.8
+granat,11,1336,1616,22.288933,26.960267,28,Pertahankan satu tangan sambil mengganti kisi dengan latar berasap.,31.2,78.8,157.8,25.4
+granat,12,1616,2034,26.960267,33.933900,33,Ganti tampak luar dengan penampang di atas kisi. Warna di dalam gambar berpindah sementara siluet tetap.,0.0,0.0,137.1,10.1
+granat,13,2034,2059,33.933900,34.350983,40,"Kilatan memenuhi bingkai. Setelah frasa berganti, api masih menutupi sebagian wajah.",121.3,204.8,245.0,16.2
+granat,14,2059,2183,34.350983,36.419717,41,Narator terlihat di balik sisa kilatan. Tahan wajah ketika ia menyebut angka pertama.,0.9,48.7,142.2,34.3
+granat,15,2183,2412,36.419717,40.240200,44,Kembali ke hutan. Ubah permukaan benda sambil mempertahankan posisi di jalan setapak.,0.1,17.4,74.2,42.7
+granat,16,2412,2540,40.240200,42.375667,47,Hewan masuk dari dua sisi. Keduanya mengarahkan perhatian ke pusat bawah.,1.5,23.9,106.2,37.0
+granat,17,2540,2664,42.375667,44.444400,49,Ganti jalan setapak dengan trotoar dari atas. Sepatu muncul di bawah sebagai pembanding ukuran.,4.7,66.0,142.3,32.8
+granat,18,2664,2828,44.444400,47.180467,52,Akhiri pada narator. Sisakan satu caption khusus untuk angka penutup.,0.6,49.3,141.8,33.6
+puasa,1,0,42,0.000000,0.700000,1,Narator mengajukan pertanyaan pendek.,2.1,31.1,134.0,15.8
+puasa,2,42,227,0.700000,3.783333,2,Dahulukan piring kosong di tengah meja. Tokoh masuk dari kanan sambil memegang perut.,12.2,59.2,202.2,35.3
+puasa,3,227,314,3.783333,5.233333,4,Dekati tubuh. Ganti adegan dengan jam digital merah dan gambar organ di bawahnya.,3.6,12.0,147.7,16.3
+puasa,4,314,407,5.233333,6.783333,6,Angka pada jam berubah. Ekspresi pada organ menyusul.,3.6,12.0,148.7,16.3
+puasa,5,407,617,6.783333,10.283333,7,Ganti organ dengan sel tunggal. Tangan mengambil bagian kecil dan membawa bagian itu ke mulut.,3.6,10.6,115.9,11.8
+puasa,6,617,791,10.283333,13.183333,10,Ulangi sel dengan kotak merah di dalam. Pertahankan ukuran batas luar.,3.6,9.6,159.2,13.7
+puasa,7,791,847,13.183333,14.116667,12,Tokoh manusia masuk sebentar dari sudut bawah. Sel tetap di atas.,3.6,13.0,198.5,15.6
+puasa,8,847,1134,14.116667,18.900000,13,Kotak keluar satu per satu. Ganti mulut dengan acungan jempol setelah bidang kembali bersih.,3.6,9.0,155.9,13.9
+puasa,9,1134,1289,18.900000,21.483333,17,Tahan pose akhir. Label istilah masuk di bawah sel sebelum narator mengucapkan namanya.,3.6,10.0,165.8,16.3
+puasa,10,1289,1426,21.483333,23.766667,19,Kembali ke laboratorium. Tokoh dan lembar foto naik dari bawah. Nama terbagi dua baris.,9.1,62.8,195.1,15.8
+puasa,11,1426,1554,23.766667,25.900000,21,Pindah ke cawan dari atas. Label merah menempati ruang kosong di atas cawan.,63.0,87.0,183.3,2.7
+puasa,12,1554,1675,25.900000,27.916667,23,Tangan masuk dari kiri dan satu benda menghilang.,63.0,86.0,183.4,4.5
+puasa,13,1675,1986,27.916667,33.100000,25,Perbesar cawan. Sisakan ruang di kiri sel sampai ikon kecil muncul.,63.1,88.0,186.1,2.5
+puasa,14,1986,2201,33.100000,36.683333,29,Ganti cawan dengan latar gelap. Ulangi tangan dan gerak mengambil pada jenis sel kedua.,3.6,11.0,173.2,12.3
+puasa,15,2201,2462,36.683333,41.033333,32,Kembali ke laboratorium dari samping. Tokoh mendekati mikroskop. Panah merah menghubungkan lingkaran ke alat.,2.2,36.4,170.1,19.4
+puasa,16,2462,2620,41.033333,43.666667,36,Sel pertama menempati sisi kiri. Pasangannya muncul di kanan. Kacamata turun bersamaan.,3.6,10.0,130.0,12.6
+puasa,17,2620,2825,43.666667,47.083333,38,Pertahankan kedua sel ketika lingkaran baru mengisi ruang di tengah atas.,3.6,10.0,162.3,13.4
+puasa,18,2825,3040,47.083333,50.666667,40,Kembali ke meja dan piring pembuka. Tatapan naik ke ikon merah.,12.2,62.1,212.3,35.3
+puasa,19,3040,3183,50.666667,53.050000,43,Narator menutup dengan ajakan membagikan video.,3.0,31.9,127.0,14.9
+laut,1,0,11,0.000000,0.366667,1,Wajah muncul sebentar. Caption pertama melintasi perpindahan ke laut.,0.0,37.2,100.8,32.7
+laut,2,11,69,0.366667,2.300000,1,Turun dari kapal ke dua hewan di bawah air. Permukaan tetap terlihat untuk menjelaskan kedalaman.,5.0,38.6,112.0,52.2
+laut,3,69,124,2.300000,4.133333,2,Klip lebar mengisi tengah. Latar biru tua mengisi sisa layar.,4.4,13.8,71.1,87.9
+laut,4,124,183,4.133333,6.100000,5,Satu tubuh vertikal bergerak ke atas. Tandai bagian dalamnya dengan cahaya merah.,0.4,8.5,48.0,84.4
+laut,5,183,251,6.100000,8.366667,7,Putar sudut pandang ke samping. Dekati kepala dan tambahkan kurung ukuran di atasnya.,0.7,22.4,82.4,87.4
+laut,6,251,316,8.366667,10.533333,10,Geser paus ke kiri. Cumi masuk dari kanan dengan ruang kosong di atas.,0.7,20.6,63.2,92.2
+laut,7,316,373,10.533333,12.433333,12,"Bus turun, berputar hingga mendatar lalu berhenti sejajar dengan tubuh cumi.",0.7,20.2,85.6,91.1
+laut,8,373,461,12.433333,15.366667,14,Singkirkan bus. Kedua hewan bertemu dan berpisah sebelum kamera naik ke kapal.,0.7,20.9,60.3,91.7
+laut,9,461,490,15.366667,16.333333,17,Naik melewati garis air. Tahan kapal sampai pertanyaan narator.,8.6,45.3,106.8,43.8
+laut,10,490,517,16.333333,17.233333,17,Sisipkan wajah. Pertanyaan bertahan di atas kisi setelah wajah hilang.,0.0,37.5,104.8,31.8
+laut,11,517,618,17.233333,20.600000,18,Masukkan foto luka. Panah melengkung baru muncul ketika penonton sudah bisa membaca foto.,0.0,0.0,190.7,6.0
+laut,12,618,682,20.600000,22.733333,21,Bentuk bertekstur menutup bidang foto. Tumpangkan tentakel tepat di atas pola itu.,0.0,0.0,189.0,2.9
+laut,13,682,743,22.733333,24.766667,24,Ganti biru dengan hijau. Tautkan lingkaran detail ke salah satu lengan.,13.5,37.1,180.9,74.3
+laut,14,743,815,24.766667,27.166667,25,Potong ke permukaan tubuh paus. Gerak lengan berakhir di kulit.,1.9,29.4,80.7,68.3
+laut,15,815,924,27.166667,30.800000,27,Kembali ke klip mendatar. Pertahankan ruang gelap di bawah untuk caption.,7.3,15.7,42.6,72.6
+laut,16,924,998,30.800000,33.266667,33,Kembali ke potongan gambar menyamping. Kedua hewan melaju ke kanan.,3.0,7.6,48.5,92.5
+laut,17,998,1065,33.266667,35.500000,34,Beberapa busur cahaya bergerak menjauhi kepala. Biarkan busur terakhir memudar saat kepala bergerak.,3.0,6.1,69.2,88.6
+laut,18,1065,1104,35.500000,36.800000,36,"Ganti sudut ke depan. Paus muncul dari bawah, tepat pada sumbu cumi.",0.0,0.9,69.8,51.3
+laut,19,1104,1219,36.800000,40.633333,37,Ikuti kedua tubuh yang kini bersentuhan saat bergerak ke atas.,0.7,25.9,110.8,59.2
+laut,20,1219,1321,40.633333,44.033333,40,Peta menggantikan tubuh besar. Ulangi pasangan dalam ukuran kecil di berbagai titik.,10.2,22.7,119.8,60.9
+laut,21,1321,1387,44.033333,46.233333,43,Pindah ke perahu di permukaan. Pertahankan laut gelap dan kecilkan sosok manusia.,4.2,47.6,110.8,37.6
+laut,22,1387,1445,46.233333,48.166667,45,Narator meminta penonton memilih satu dari dua hewan.,0.0,37.5,101.8,32.7

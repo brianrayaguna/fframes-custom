@@ -1,0 +1,130 @@
+video,id,kelas,acuan_F,acuan_s,mulai_s,hingga_s,pita,puncak_s,RMS_puncak_dBFS,selisih_ms,catatan
+covid,1,B,109,1.816667,1.72,3.97,H,2.05743,-23.97,240.8,Empat nama dibaca terpisah. Dengarkan sela antarucapan sebelum memberi bunyi pada tiap label.
+covid,2,B,351,5.850000,5.78,6.32,S,5.89779,-32.07,47.8,Desir pendek melintasi api bersama sayap putih.
+covid,3,B,603,10.050000,9.75,11.00,M,10.91756,-16.14,867.6,Bunyi berair menyertai kemunculan salinan kecil. Suara narator masih dominan.
+covid,4,B,834,13.900000,13.70,14.32,S,14.00230,-34.70,102.3,Aksen mendahului tampak luar kelelawar.
+covid,5,B,1121,18.683333,18.38,19.10,S,18.68532,-31.57,2.0,Aksen tinggi saat tokoh berpindah ke arah orang di pasar.
+covid,6,A,1535,25.583333,25.40,26.98,S,25.78935,-32.84,206.0,Dentuman dan desis panjang mengiringi perubahan pose petugas.
+covid,7,A,1650,27.500000,27.35,27.72,H,27.69205,-28.60,192.1,Sisipan pendek bernada sengau setelah pose. Bandingkan pengulangan pada kostum kedua.
+covid,8,B,1850,30.833333,30.67,31.59,M,31.14035,-13.96,307.0,"Pukulan kering memisahkan kata ""gagal"" dan ""beradaptasi""."
+covid,9,B,2123,35.383333,35.15,36.47,S,35.38529,-31.55,2.0,Dua puncak mengapit lompatan kecil di depan unta.
+covid,10,A,2552,42.533333,42.25,43.80,S,42.55620,-32.74,22.9,Aksen perubahan pose kedua mengulang yang pertama.
+covid,11,A,2656,44.266667,44.12,44.52,H,44.37264,-31.50,106.0,Sisipan sengau kembali tepat sebelum narator melanjutkan kalimat.
+covid,12,B,2815,46.916667,46.45,47.40,M,47.22178,-14.51,305.1,Suara pendek bernada rendah mengisi perubahan janggut menjadi ekspresi.
+covid,13,A,3315,55.250000,54.96,56.65,S,55.25618,-32.69,6.2,Aksen lorong ketiga tetap terdengar walau adegannya lebih singkat.
+covid,14,B,3842,64.033333,63.92,64.58,H,64.20745,-27.01,174.1,"Ucapan ""klik"" dan bunyi singkat mengakhiri gerak telunjuk."
+dino,1,B,75,2.500000,2.48,3.10,S,2.68010,-36.50,180.1,Aksen pendek membuka sanggahan dalam balon.
+dino,2,B,180,6.000000,5.35,6.93,M,5.55194,-13.99,-448.1,Benturan kecil berulang di bawah bunyi ucapan ketika tanah digali.
+dino,3,A,365,12.166667,12.05,12.32,H,12.25446,-27.86,87.8,Klik kecil pada pembesaran mineral. Bandingkan dengan kemunculan lingkaran kedua.
+dino,4,B,449,14.966667,14.73,15.74,M,15.68128,-12.81,714.6,Bunyi gesek berlalu bersama aliran lembaran di depan kamera.
+dino,5,A,883,29.433333,29.40,30.58,S,30.33849,-29.71,905.2,Desir panjang mengikuti benda terang. Bagian awalnya berulang mendekati akhir.
+dino,6,A,946,31.533333,31.23,32.13,S,31.54278,-26.33,9.4,Tekanan rendah membesar ketika cahaya menutup titik benturan.
+dino,7,A,1075,35.833333,35.72,36.03,H,35.86269,-29.13,29.4,Klik pada penunjuk kembali saat batu dikenali.
+dino,8,B,1330,44.333333,44.10,45.07,S,44.65675,-47.62,323.4,Aksen pendek mengiringi perubahan siluet menjadi ayam.
+dino,9,A,1446,48.200000,48.05,49.95,S,48.97171,-29.51,771.7,Desir kedatangan kedua mereda pada peralihan ke wajah.
+korea,1,B,67,2.233333,2.04,2.57,M,2.50269,-13.47,269.4,Sisipan suara pendek saat pertanyaan dimulai.
+korea,2,B,109,3.633333,3.34,5.25,S,4.04865,-37.92,415.3,Desis panjang di belakang tokoh berakhir ketika grafik memenuhi layar.
+korea,3,B,217,7.233333,6.83,7.58,M,7.01570,-12.84,-217.6,"Nada terang di dekat kata ""wig"" memberi aksen pada jawaban pertama."
+korea,4,B,364,12.133333,11.95,12.52,H,12.36654,-32.07,233.2,Serangan tipis saat tangan dan rambut berganti posisi.
+korea,5,B,499,16.633333,16.58,17.23,M,17.03475,-13.09,401.4,Bunyi berintonasi pendek saat ikon mulai melintasi peta.
+korea,6,A,632,21.066667,21.02,21.55,S,21.21237,-37.61,145.7,Suara reaksi singkat mengikuti potongan kembali ke narator.
+korea,7,B,751,25.033333,24.78,25.40,H,25.33550,-24.51,302.2,Periksa klik di sela kata sebelum menambah aksen ke label.
+korea,8,B,962,32.066667,32.00,32.62,M,32.26727,-12.93,200.6,Potong bersih ke wajah. Ucapan menjadi penanda perubahan topik.
+korea,9,B,1171,39.033333,38.98,40.32,M,39.27498,-14.79,241.6,Nada panjang di belakang ucapan mengiringi perpindahan ke gudang.
+korea,10,A,1383,46.100000,45.80,47.28,S,46.12076,-36.31,20.8,Beberapa aksen berdekatan saat dua gambar reaksi muncul di peta.
+operasi,1,B,109,3.633333,3.39,4.05,M,3.56588,-14.38,-67.4,Sisipan suara kecil muncul saat posisi perekam terungkap.
+operasi,2,B,202,6.733333,6.36,7.46,M,7.04475,-13.29,311.4,Seruan pendek melintasi perpindahan foto ke potongan tokoh.
+operasi,3,A,291,9.700000,9.55,10.14,S,9.82885,-15.67,128.9,Sapuan pendek menyeberangi pergantian ranjang ke kursi.
+operasi,4,B,481,16.033333,15.67,16.38,S,15.82414,-34.07,-209.2,Aksen tajam menekankan reaksi dokter sebelum gambar organ.
+operasi,5,A,601,20.033333,19.42,20.61,H,19.90529,-22.97,-128.0,Suara putar balik melintasi perubahan kain. Polanya serupa dengan Pulau.
+operasi,6,B,770,25.666667,25.28,25.82,S,25.55364,-34.69,-113.0,Ketukan singkat saat palu turun.
+operasi,7,B,914,30.466667,30.10,30.89,M,30.37652,-14.07,-90.1,Aksen bernada pendek saat gerakan menolak.
+operasi,8,A,1042,34.733333,34.42,35.04,S,34.69552,-15.68,-37.8,Ulangi sapuan pendek saat mendekati perekam di saku.
+operasi,9,A,1083,36.100000,35.64,36.95,S,36.25461,-9.94,154.6,Gunakan sapuan yang lebih panjang untuk membuka ruang di sekitar pasien.
+operasi,10,B,1258,41.933333,41.57,42.08,H,41.96382,-32.21,30.5,Klik di dekat masuknya nama di ruang sidang.
+operasi,11,B,1374,45.800000,45.68,46.72,M,46.13713,-11.84,337.1,"Beri ruang pada ucapan ""ide bisnis"" setelah nominal."
+pulau,1,B,119,3.966667,3.59,4.89,S,3.99709,-33.11,30.4,Hembusan latar menyertai langkah. Suara di atas pasir tidak terus mengikuti kaki.
+pulau,2,A,254,8.466667,8.09,9.38,S,8.68795,-10.10,221.3,Sapuan panjang membuka tampilan pantai benua.
+pulau,3,A,290,9.666667,9.37,10.31,H,10.08661,-28.38,419.9,Bunyi putar balik melintasi ikon dan pergantian bentuk daratan.
+pulau,4,A,546,18.200000,17.38,19.60,S,18.45160,-9.30,251.6,Bunyi rendah mulai saat peta masih terlihat dan menguat pada peralihan ke pantai.
+pulau,5,B,635,21.166667,20.80,21.49,M,20.97935,-14.48,-187.3,Suara melengking pendek menyertai hewan kecil di tanah.
+pulau,6,A,701,23.366667,23.07,24.05,S,23.51080,-14.67,144.1,Sapuan lebar mengantar mata ke kawanan di langit.
+pulau,7,B,761,25.366667,24.92,25.55,M,25.05078,-15.83,-315.9,Bunyi kecil di sekitar sayap yang menutup.
+pulau,8,B,831,27.700000,27.10,28.34,M,27.81668,-12.79,116.7,Aksen tinggi mengikuti lingkaran pembesar.
+pulau,9,A,941,31.366667,31.23,31.54,H,31.49441,-35.06,127.7,Klik bertepatan dengan penghitung agar satu rangkaian angka terbaca sebagai satu aksi.
+pulau,10,B,1100,36.666667,36.54,37.38,S,36.96545,-45.91,298.8,Gesekan di sekitar perubahan daun dan sorotan.
+pulau,11,B,1201,40.033333,39.77,40.27,H,40.02162,-24.93,-11.7,Bunyi singkat mendahului label nama.
+pulau,12,A,1384,46.133333,45.99,46.87,S,46.36729,-33.10,234.0,Serangan dan desis menyambung mulut yang membesar ke wajah narator.
+lebah,1,B,47,0.784117,0.72,2.00,M,1.18450,-14.08,400.4,Bunyi mencicit mengikuti gerak tikus ke atas.
+lebah,2,B,146,2.435767,2.31,2.94,H,2.58180,-22.85,146.0,Aksen tajam sangat pendek di dekat kilatan foto.
+lebah,3,B,418,6.973633,6.88,8.57,M,8.25654,-13.63,1282.9,Dengung lebih jelas ketika lebah muncul mengitari tubuh.
+lebah,4,B,581,9.693017,9.60,10.22,M,9.90960,-12.92,216.6,Aksen bernada tinggi ketika perhatian berpindah ke tikus.
+lebah,5,B,890,14.848167,14.55,15.21,S,14.78695,-39.27,-61.2,Iringan dan efek bertumpuk saat warna hijau mulai muncul.
+lebah,6,B,1052,17.550867,17.31,18.14,M,17.99003,-12.64,439.2,"Intonasi pada ""untungnya"" mengalihkan perhatian. Iringan masih terdengar."
+lebah,7,B,1254,20.920900,20.85,21.60,M,21.48207,-12.40,561.2,Bunyi ringan untuk lingkaran pertama.
+lebah,8,B,1346,22.455767,22.13,22.92,M,22.42189,-13.15,-33.9,Nada berikutnya menyertai tetes biru.
+lebah,9,B,1472,24.557867,24.26,25.57,M,24.67001,-12.89,112.1,Nada tinggi berlanjut sesudah bahan mencapai posisi atas.
+lebah,10,B,1911,31.881850,31.32,32.26,S,31.88851,-35.55,6.7,Aksen menonjol mendekati akhir pelapisan.
+lebah,11,B,2427,40.490450,40.34,42.70,M,41.31028,-13.94,819.8,Iringan tetap ada di bawah pertanyaan kepada penonton.
+amazon,1,B,81,2.700000,2.42,2.90,H,2.82257,-28.10,122.6,Klik singkat ketika batas putih mendekati posisi tengah.
+amazon,2,B,146,4.866667,4.57,6.94,M,5.02455,-12.69,157.9,Dengung mengikuti drone. Nada tinggi muncul dekat sebutan laser.
+amazon,3,B,297,9.900000,9.52,10.21,H,9.92881,-19.18,28.8,Aksen pendek setelah tanda tanya menghilang.
+amazon,4,A,331,11.033333,10.69,11.99,S,11.28788,-16.09,254.5,Sapuan panjang masuk di atas peta dan mencapai puncak saat perahu terlihat.
+amazon,5,B,435,14.500000,14.28,15.18,M,14.31289,-14.26,-187.1,Sisipan suara pendek saat arah pandang mengikuti drone.
+amazon,6,B,525,17.500000,17.23,18.49,S,17.58806,-33.70,88.1,Desir berlanjut ke arah jalur putus-putus.
+amazon,7,A,604,20.133333,19.70,20.33,S,19.96221,-15.44,-171.1,Sapuan pendek mendahului titik pergantian peta ke hutan.
+amazon,8,B,681,22.700000,22.57,23.14,S,22.67863,-39.54,-21.4,Bunyi singkat saat ponsel berada di tengah.
+amazon,9,B,735,24.500000,24.26,25.46,S,24.68799,-34.65,188.0,Sapuan berakhir sesudah peta kembali.
+amazon,10,A,883,29.433333,29.25,29.65,H,29.39613,-29.37,-37.2,Klik pada peta kedua saat posisi caption sudah turun.
+amazon,11,B,914,30.466667,30.45,30.98,H,30.66842,-24.45,201.8,Klik baru di sekitar kemunculan label usia.
+amazon,12,B,1195,39.833333,39.17,40.50,S,40.21112,-46.76,377.8,Tekstur patah mengikuti gambar yang berpindah zaman.
+bakteri,1,B,98,3.266667,2.56,4.27,M,3.09656,-11.69,-170.1,Suara lain menyela narasi saat rekan menunjuk.
+bakteri,2,B,138,4.600000,4.51,6.35,S,5.30117,-36.50,701.2,Nada mengembang di sekitar kemunculan penghargaan.
+bakteri,3,A,416,13.866667,13.73,14.08,H,13.85793,-29.11,-8.7,Klik pendek mengikuti grafik dalam balon.
+bakteri,4,B,569,18.966667,18.78,19.98,M,19.13418,-13.35,167.5,Sisipan bernada muncul di atas permukaan hijau.
+bakteri,5,B,667,22.233333,21.98,23.28,M,22.14901,-12.28,-84.3,Tawa menyertai reaksi kelompok.
+bakteri,6,B,770,25.666667,25.27,26.70,M,26.32586,-12.37,659.2,Gesekan kecil berimpit dengan gerak sendok. Ucapan menutup sebagian detail.
+bakteri,7,B,887,29.566667,29.46,30.43,M,30.30561,-13.10,738.9,Sisipan suara memberi jeda pada perubahan ekspresi.
+bakteri,8,B,956,31.866667,31.62,32.41,H,31.77598,-24.03,-90.7,Aksen di sekitar tulisan merah dan panah.
+bakteri,9,B,1095,36.500000,36.02,36.87,M,36.17115,-13.32,-328.9,Dengarkan peralihan nada saat lingkaran bening muncul.
+bakteri,10,B,1307,43.566667,42.85,44.53,S,43.69026,-35.20,123.6,Aksen menonjol ketika foto masuk dan menutup ilustrasi.
+bakteri,11,B,1395,46.500000,46.42,48.47,M,47.01795,-14.30,517.9,Sisakan ruang untuk peringatan pada wajah narator.
+granat,1,B,190,3.169833,3.01,3.71,S,3.34505,-36.39,175.2,Gerak pendek di sekitar komputer disertai bunyi singkat.
+granat,2,B,288,4.804800,4.53,5.15,M,5.11867,-12.78,313.9,Nada bersiul menyela ucapan saat balasan muncul dalam cerita.
+granat,3,B,438,7.307300,6.83,7.67,S,7.45099,-36.55,143.7,Aksen singkat saat tangan dan sisipan bergerak.
+granat,4,B,574,9.576233,9.33,9.99,M,9.62187,-13.75,45.6,Ketukan kering menonjol di tengah ucapan.
+granat,5,B,744,12.412400,12.01,13.83,M,13.23398,-14.40,821.6,Tekstur api berlanjut saat sisipan berpindah.
+granat,6,B,963,16.066050,15.60,16.44,S,16.17468,-36.34,108.6,Tekanan rendah ketika roda mencapai tengah.
+granat,7,B,1091,18.201517,18.01,18.82,M,18.48967,-12.35,288.2,Pertanyaan singkat mendahului tampilan dua benda.
+granat,8,B,1336,22.288933,21.68,23.64,S,22.53373,-37.36,244.8,Iringan bernada rendah makin jelas di latar baru.
+granat,9,B,1616,26.960267,26.38,27.72,S,26.47171,-39.54,-488.6,Ketukan berlanjut saat gambar berubah menjadi penampang.
+granat,10,A,2036,33.967267,33.72,34.84,S,34.07609,-33.87,108.8,Bunyi lebar di sekitar kilatan. Awal kata berikutnya masih terdengar sebelum api surut.
+granat,11,B,2412,40.240200,39.70,41.26,M,40.44759,-13.55,207.4,Dengung di belakang ucapan saat benda berubah warna.
+granat,12,B,2778,46.346300,46.29,47.18,M,46.51187,-15.24,165.6,Narator memisahkan pengucapan tiap digit.
+puasa,1,B,100,1.666667,1.37,2.30,M,1.83439,-14.73,167.7,Nada pendek memisahkan pertanyaan pembuka dari reaksi tokoh.
+puasa,2,B,229,3.816667,3.68,4.22,S,3.91037,-34.48,93.7,Iringan bergerak ke nada berikut saat jam muncul.
+puasa,3,B,314,5.233333,4.93,5.66,M,5.08724,-15.10,-146.1,Nada sekitar perubahan jam bercampur dengan suara narator.
+puasa,4,B,469,7.816667,7.49,8.57,M,8.31366,-14.66,497.0,Bunyi kecil mengikuti gerak tangan ke sel.
+puasa,5,B,791,13.183333,12.65,13.78,M,13.34636,-14.98,163.0,Aksen bernada muncul dekat kembalinya tokoh.
+puasa,6,B,1065,17.750000,17.52,18.13,S,17.75570,-27.45,5.7,Puncak menonjol saat kotak merah hilang dan tangan muncul.
+puasa,7,B,1176,19.600000,19.44,20.39,H,19.70205,-26.43,102.1,Aksen singkat mengantar pembacaan istilah.
+puasa,8,B,1321,22.016667,21.79,22.67,H,22.13112,-24.27,114.5,Bunyi kecil saat nama dua baris muncul di atas tokoh.
+puasa,9,B,1582,26.366667,26.07,27.21,M,26.61164,-15.32,245.0,Aksen tipis saat tangan masuk ke atas cawan.
+puasa,10,B,1850,30.833333,30.48,31.33,M,30.75160,-16.73,-81.7,Bunyi rendah di bawah pengungkapan ikon kecil.
+puasa,11,B,2290,38.166667,38.06,39.42,M,38.67217,-13.98,505.5,Gesekan di sekitar mikroskop dan panah.
+puasa,12,B,2620,43.666667,43.40,44.37,M,43.95348,-14.32,286.8,Bunyi pendek saat kedua sel memakai kacamata.
+puasa,13,B,2825,47.083333,46.80,47.86,M,47.26092,-13.78,177.6,Aksen ringan ketika meja kembali terlihat.
+puasa,14,B,3040,50.666667,50.52,53.04,M,51.25477,-14.32,588.1,Pertahankan iringan di belakang ajakan berbagi.
+laut,1,B,11,0.366667,0.27,1.26,M,0.37046,-12.36,3.8,Hembusan dan nada rendah mengiringi turunnya sudut pandang.
+laut,2,A,162,5.400000,4.98,7.44,S,5.35883,-34.26,-41.2,Nada memanjang ketika tubuh paus mengisi layar lalu terdengar lebih pelan.
+laut,3,A,211,7.033333,6.82,7.31,H,7.02255,-28.10,-10.8,Aksen pendek di sekitar pembukaan kurung ukur.
+laut,4,B,330,11.000000,10.72,11.45,M,10.92339,-13.63,-76.6,Bunyi singkat ketika bus turun sejajar.
+laut,5,A,468,15.600000,15.25,15.87,S,15.49554,-28.34,-104.5,Sapuan sebentar mengantar kamera naik ke permukaan.
+laut,6,B,541,18.033333,17.77,18.28,S,17.95230,-33.73,-81.0,Aksen tinggi saat foto masuk.
+laut,7,A,618,20.600000,20.55,20.91,H,20.69582,-29.01,95.8,Klik ketika bentuk luka menutupi foto.
+laut,8,B,711,23.700000,23.42,24.05,M,23.66602,-13.57,-34.0,Gesekan pendek di sekitar lingkaran detail.
+laut,9,B,815,27.166667,26.86,27.64,M,27.43824,-12.85,271.6,Nada panjang timbul di dekat peralihan ke klip mendatar.
+laut,10,B,924,30.800000,30.57,31.43,M,30.98954,-11.63,189.5,Sisipan suara pendek menyertai pergantian arah.
+laut,11,A,1005,33.500000,33.25,34.96,S,33.52344,-37.77,23.4,Bunyi berdenyut muncul saat busur cahaya melebar.
+laut,12,A,1065,35.500000,35.25,36.74,S,35.69727,-42.49,197.3,Pengulangan dua detik kemudian melintasi perubahan sudut pandang.
+laut,13,A,1350,45.000000,44.09,47.46,S,45.07071,-30.18,70.7,Aksen rendah yang panjang mengiringi perahu dan melintasi awal pertanyaan akhir.

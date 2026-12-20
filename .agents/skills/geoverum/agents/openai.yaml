@@ -1,4 +1,4 @@
 interface:
-  display_name: "geoverum"
-  short_description: "Buat video edukasi pendek atau perbarui gaya penyuntingannya."
-  default_prompt: "Gunakan $geoverum untuk membuat video di fframes berdasarkan narasi saya dan panduan produksi Geoverum."
+  display_name: "Geoverum"
+  short_description: "Produksi dan analisis video edukasi pendek berbahasa Indonesia."
+  default_prompt: "Gunakan $geoverum untuk menyusun dan merender video di fframes sesuai rekaman narasi dan panduan produksi."
