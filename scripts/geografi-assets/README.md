@@ -4,7 +4,7 @@
 
 ## Instalasi
 
-Siapkan Bash, curl, uv, Rust (rustc), Cairo, FFmpeg dan ImageMagick 7. Skrip memakai Python 3.12 dan [versi pustaka yang dikunci](requirements.txt). Sediakan sekitar 8 GB ruang kosong untuk koleksi dan lingkungan kerja. Unduhan sumber berjumlah 5,85 GB, termasuk arsip GEBCO 2026 sekitar 4,25 GB. Arsip ini tetap terkompresi.
+Siapkan Bash, curl, uv, Rust (rustc), Cairo, FFmpeg dan ImageMagick 7. Skrip memakai Python 3.12 dan [versi pustaka yang dikunci](requirements.txt). Sediakan sekitar 8 GB ruang kosong untuk koleksi dan lingkungan kerja. Unduhan sumber berjumlah 6,11 GB, termasuk arsip GEBCO 2026 sekitar 4,25 GB. Arsip ini tetap terkompresi.
 
 Jalankan dari akar repositori.
 
@@ -12,7 +12,7 @@ Jalankan dari akar repositori.
 scripts/geografi-assets/restore.sh
 ```
 
-Skrip membangun koleksi di `projects/geografi-assets/`. Buka `katalog.html` di folder tersebut untuk mencari aset. Salin PNG dari `ready/`, TTF statis dari `fonts/`, dan suara dari `audio/` sesuai kebutuhan episode. Tinjau `licenses/README.md` sebelum publikasi. Folder lokal ini juga berisi `licenses/inventory.csv` dengan ukuran dan SHA-256 setiap berkas hasil audit.
+Skrip membangun koleksi di `projects/geografi-assets/`. Buka `katalog.html` di folder tersebut untuk mencari aset. Salin PNG dari `ready/`, TTF statis dari `fonts/`, dan suara dari `audio/` sesuai kebutuhan episode. Cari audio menurut kegunaan seperti "sejarah", "pesisir" atau "data". Buka `licenses/audio.md` untuk menyalin kredit lagu. Tinjau `licenses/README.md` sebelum publikasi. Folder lokal ini juga berisi `licenses/inventory.csv` dengan ukuran dan SHA-256 setiap berkas hasil audit.
 
 Untuk memakai salinan cache lengkap tanpa mengambil ulang aset, berikan folder keluaran baru lalu lokasi koleksi lama. Pertahankan folder tersembunyi `.cache/` di dalam koleksi sumber. uv tetap memerlukan akses ke Python dan pustaka, baik dari cache uv maupun dari jaringan.
 
@@ -24,7 +24,7 @@ Tujuan harus kosong saat pertama kali dipakai. Bila proses terhenti, ulangi peri
 
 ## Pemeriksaan
 
-[Manifest](sources.json) mengunci alamat, ukuran dan SHA-256 untuk 47 unduhan termasuk teks lisensi. [Metadata regional](metadata/) mengidentifikasi citra dan batas yang dipilih. Untuk menguji sumber yang ada tanpa membangun ulang koleksi, jalankan dari akar repositori.
+[Manifest](sources.json) mengunci alamat, ukuran dan SHA-256 untuk 79 unduhan termasuk teks lisensi. [Metadata regional](metadata/) mengidentifikasi citra dan batas yang dipilih. Untuk menguji sumber yang ada tanpa membangun ulang koleksi, jalankan dari akar repositori.
 
 ```sh
 cd projects/geografi-assets

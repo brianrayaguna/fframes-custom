@@ -6,6 +6,11 @@ timing and leave judgments about clarity and balance open.
 
 ## Files
 
+When available, search `projects/geografi-assets/katalog.html` by action or location.
+Check `licenses/audio.md` in that collection for attribution. The shared CC0 collection
+at `projects/sfx/katalog.html` lists sources in `katalog.csv`. Audition candidates under
+the actual narration. Copy only the selected files and retain their credits.
+
 - Short SFX and music can live in `media/` (embedded, decoded at compile time; mp3, wav, flac,
   aac, ogg, m4a). Embedded audio is mono unless the macro gets the `stereo` option:
   `include_media_dir!(pub struct Media, "media", stereo)` keeps both channels (twice the size).
@@ -50,13 +55,12 @@ fn audio(&self) -> AudioMap<'_> {
   with the scene when durations change.
 - Measure `PASS_ACCENT` and `POP_ACCENT` in the source files. Use the audible event
   that identifies the action. The largest waveform peak may belong to a different sound.
-- Gain guidelines relative to a normalised voice at 0 dB: music under voice -16 to -22 dB
-  (plus ducking), music alone -8 to -12 dB, UI SFX -8 to -14 dB, whooshes -8 to -12 dB.
+- Set voice level first. Match effects by ear under the actual voice. Check the
+  result after ducking. A gain change alone cannot predict perceived loudness.
 - `duck_under_voice()` = -12 dB, 0.2 s attack before the voice, 0.3 s hold, 0.8 s release,
   voice gaps under 0.8 s merged. `.duck(Ducking { depth_db: -15., ..Default::default() })` to tune.
-- The master bus sums linearly and limits peaks at -1 dBFS (`RenderOptions::audio_mix`), so
-  loud overlaps do not distort, but a limiter working hard squashes the mix: fix gains rather
-  than relying on it.
+- The default limiter controls sample peaks. Reduce competing tracks if overlaps
+  flatten the voice. Check true peak after encoding.
 
 ## Timing an accent
 
@@ -76,6 +80,11 @@ Ducking follows the scheduled voice range, including pauses inside a long file. 
 a gap in the score, end the music phrase and resume with the next phrase using `.offset()`.
 Listen to the last syllable and the room sound before adding an effect. A fade reduces
 the recorded sound. A reverb tail requires audio that contains the decay.
+
+Keep the attack of a short click intact. Fade the tail if it masks the next word.
+Use `fade_in` and `fade_out` in seconds. Try `FadeCurve::EqualPower` for overlapping
+unrelated clips and `FadeCurve::Exponential` for a long exit. Listen at the midpoint
+for a jump in level. If the song already has a useful rest, keep one continuous track.
 
 ## Check the mix
 

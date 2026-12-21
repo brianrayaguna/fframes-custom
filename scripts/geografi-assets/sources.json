@@ -114,26 +114,6 @@
     "bytes": 118811253,
     "sha256": "21b4a2b77788da7b6273cc41727bffb281013d3bcc919420c774c0017aeb9b3a"
   },
-  "audio/music/Investigations.mp3": {
-    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Investigations.mp3",
-    "bytes": 3745876,
-    "sha256": "699f7a3cd227dfe5c1e88099b45af57202bfe9d56f86b8b43e4252b65dd96768"
-  },
-  "audio/music/Sneaky Snitch.mp3": {
-    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Snitch.mp3",
-    "bytes": 5466943,
-    "sha256": "db1710333d68a215277f77e4e17e1a64bf4ed38f87c70f8d0f56b16b6aa4f884"
-  },
-  "audio/music/Carefree.mp3": {
-    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
-    "bytes": 6566713,
-    "sha256": "8433b770a630d9b1594fd484442c677907ece899a4d149954cd2e74fd733e311"
-  },
-  "audio/music/Monkeys Spinning Monkeys.mp3": {
-    "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
-    "bytes": 5005207,
-    "sha256": "a5bb345c23849ad0786aa0bc5157a9f2d4039660fe00282e55754d475f36dc14"
-  },
   "maps/blue-marble/world.topo.bathy.200408.3x21600x10800.jpg": {
     "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/august/world.topo.bathy.200408.3x21600x10800.jpg",
     "bytes": 27216225,
@@ -233,5 +213,329 @@
     "url": "https://raw.githubusercontent.com/tilezen/joerd/master/docs/attribution.md",
     "bytes": 12300,
     "sha256": "2ce4d3414b4592d17ad56a5af57feb480686ddcfb0a3e4ea0b566d28cde13567"
+  },
+  "audio/music/Discovery.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2020/01/sb_discovery.mp3",
+    "bytes": 9415765,
+    "sha256": "e4629422bd18a927950167dabfbe7c77c061595329da367f2407a8b4021fb832",
+    "page": "https://www.scottbuckley.com.au/library/discovery/",
+    "license": "CC BY 4.0",
+    "usage": "Eksplorasi · Pembukaan peta dunia dan perjalanan lintas pulau. Coba mulai pada detik 12.",
+    "credit": "'Discovery' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/Horizons.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2020/02/sb_horizons.mp3",
+    "bytes": 11738571,
+    "sha256": "e61b3588333d284fab24411f3f7dcc495890235c49e465e33ceb072012df45c6",
+    "page": "https://www.scottbuckley.com.au/library/horizons/",
+    "license": "CC BY 4.0",
+    "usage": "Eksplorasi · Rute baru, pola permukiman dan penjelasan jarak.",
+    "credit": "'Horizons' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/The Miracle of Flight.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2020/08/sb_themiracleofflight.mp3",
+    "bytes": 8475381,
+    "sha256": "b5f9b2e110ccfb52c7dd0c810d06ac2cbbfefb85262afa8bad56f068959f56e0",
+    "page": "https://www.scottbuckley.com.au/library/the-miracle-of-flight/",
+    "license": "CC BY 4.0",
+    "usage": "Eksplorasi · Perjalanan udara dan perpindahan antarkota.",
+    "credit": "'The Miracle of Flight' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/The Great Sea.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2024/01/TheGreatSea.mp3",
+    "bytes": 11279896,
+    "sha256": "f2c2d69a0c89656e676c0fac3da23a201237951c8be7e77dcaa1705dca5b9cf8",
+    "page": "https://www.scottbuckley.com.au/library/the-great-sea/",
+    "license": "CC BY 4.0",
+    "usage": "Eksplorasi · Pelayaran panjang dan samudra terbuka.",
+    "credit": "'The Great Sea' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/Within Our Nature.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2023/05/WithinOurNature.mp3",
+    "bytes": 15974651,
+    "sha256": "38951d15d52ca55958384983db4226a9d36a33583f4eccabdc6c8ca02f32e028",
+    "page": "https://www.scottbuckley.com.au/library/within-our-nature/",
+    "license": "CC BY 4.0",
+    "usage": "Alam · Bentang pegunungan, hutan dan konservasi.",
+    "credit": "'Within Our Nature' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/Permafrost.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2022/08/Permafrost.mp3",
+    "bytes": 17939045,
+    "sha256": "9585b9825339e7bd421db06368695bab7bc726e98611c7e15cd7d4dfc0c539ab",
+    "page": "https://www.scottbuckley.com.au/library/permafrost/",
+    "license": "CC BY 4.0",
+    "usage": "Alam · Kutub dan medan luas. Pembukaan tenang untuk narasi.",
+    "credit": "'Permafrost' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/Signal to Noise.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2020/04/sb_signaltonoise.mp3",
+    "bytes": 14143939,
+    "sha256": "47a2f15ecd65f1d7ef0418ee17ae31f4e724bdf73b2c2838aaa39ac1703d094e",
+    "page": "https://www.scottbuckley.com.au/library/signal-to-noise/",
+    "license": "CC BY 4.0",
+    "usage": "Data · Sinyal, jaringan komunikasi dan zona waktu.",
+    "credit": "'Signal to Noise' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/Emergent.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/11/sb_emergent.mp3",
+    "bytes": 9247535,
+    "sha256": "653e6a1e22ae7a122d7d2db87ddb3183f7bd30fe9a9ff709e93647a8f71c48e5",
+    "page": "https://www.scottbuckley.com.au/library/emergent/",
+    "license": "CC BY 4.0",
+    "usage": "Data · Pertumbuhan kota dan arus perdagangan. Irama menguat di tengah.",
+    "credit": "'Emergent' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/Catalyst.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2020/06/sb_catalyst.mp3",
+    "bytes": 11106408,
+    "sha256": "8dabdc650ed2db00c9b5b685e5c9ddbc9e14e5d9f4a8dcd3f87db3ccf139e41e",
+    "page": "https://www.scottbuckley.com.au/library/catalyst/",
+    "license": "CC BY 4.0",
+    "usage": "Data · Perubahan cepat. Gunakan pembukaan untuk hitung mundur.",
+    "credit": "'Catalyst' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/Passage Of Time.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2022/01/PassageOfTime.mp3",
+    "bytes": 10857533,
+    "sha256": "0066b940bec49211769790ceaf086289a634c84189bb9131002252d8495997a4",
+    "page": "https://www.scottbuckley.com.au/library/passage-of-time/",
+    "license": "CC BY 4.0",
+    "usage": "Sejarah · Perubahan batas wilayah antartahun.",
+    "credit": "'Passage Of Time' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/The Exodus.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/07/sb_monomyth_5_theexodus.mp3",
+    "bytes": 9199440,
+    "sha256": "234f048795471c5168d790a3ff4770863757280678f6a7824000c2e45cdda1a7",
+    "page": "https://www.scottbuckley.com.au/library/the-exodus/",
+    "license": "CC BY 4.0",
+    "usage": "Sejarah · Migrasi dan perjalanan penduduk.",
+    "credit": "'The Exodus' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/The Fall.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/07/sb_monomyth_9_thefall.mp3",
+    "bytes": 15324628,
+    "sha256": "8434fdb837d3e54a7ad7ae6c27ce21fb2fc9cad5c1f3580242c44961a812325f",
+    "page": "https://www.scottbuckley.com.au/library/the-fall/",
+    "license": "CC BY 4.0",
+    "usage": "Sejarah · Runtuhnya kekuasaan dan dampak konflik.",
+    "credit": "'The Fall' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/The Restoration.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/07/sb_monomyth_12_therestoration.mp3",
+    "bytes": 7509851,
+    "sha256": "00d343a7ac4b94d41cd7dffdc38bbcf95ce2684047cb312c676e15a55a85a55e",
+    "page": "https://www.scottbuckley.com.au/library/the-restoration/",
+    "license": "CC BY 4.0",
+    "usage": "Sejarah · Pemulihan kota dan pembangunan kembali.",
+    "credit": "'The Restoration' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/Into The Unknown.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2022/06/IntoTheUnknown.mp3",
+    "bytes": 10479526,
+    "sha256": "94ff76f82df2a40556355571cd497e32cf0fe471f324ddd2bc526811b79de6fb",
+    "page": "https://www.scottbuckley.com.au/library/into-the-unknown/",
+    "license": "CC BY 4.0",
+    "usage": "Ketegangan · Memasuki wilayah yang belum dikenal.",
+    "credit": "'Into The Unknown' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/Omega.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/08/sb_omega.mp3",
+    "bytes": 9812666,
+    "sha256": "ec56d1dd6c9a7a4610b4d2c62babdc8b4056de28f0d00e8a5fd5266088dab9db",
+    "page": "https://www.scottbuckley.com.au/library/omega/",
+    "license": "CC BY 4.0",
+    "usage": "Ketegangan · Risiko bencana dan evakuasi.",
+    "credit": "'Omega' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/The Distant Sun.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/07/sb_monomyth_1_thedistantsun.mp3",
+    "bytes": 8978977,
+    "sha256": "d36718692cbc0fddb36700dc754b90a5205495d3b89eb0b3ab8f4af0cbf6c57e",
+    "page": "https://www.scottbuckley.com.au/library/the-distant-sun/",
+    "license": "CC BY 4.0",
+    "usage": "Misteri · Memperkenalkan lokasi terpencil.",
+    "credit": "'The Distant Sun' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/The Vision.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/07/sb_monomyth_4_thevision.mp3",
+    "bytes": 10334200,
+    "sha256": "d977b626880db284b45c50c38e1a48a4bcef0400db6557f80f5685badea86032",
+    "page": "https://www.scottbuckley.com.au/library/the-vision/",
+    "license": "CC BY 4.0",
+    "usage": "Misteri · Jeda sebelum menjawab pertanyaan.",
+    "credit": "'The Vision' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/Undertow.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/12/sb_undertow.mp3",
+    "bytes": 10000906,
+    "sha256": "4652007dad67295f1f5c87c8cbc8e2df1a530e7671266a29f693a084375d3910",
+    "page": "https://www.scottbuckley.com.au/library/undertow/",
+    "license": "CC BY 4.0",
+    "usage": "Refleksi · Dampak perubahan lingkungan pada warga.",
+    "credit": "'Undertow' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/Meanwhile.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2025/01/Meanwhile.mp3",
+    "bytes": 13036146,
+    "sha256": "39fd49bfb138bcee806fb99d8f2c9b7bf89fc72bb7b730125ef20f0c6b2635b7",
+    "page": "https://www.scottbuckley.com.au/library/meanwhile/",
+    "license": "CC BY 4.0",
+    "usage": "Refleksi · Kehidupan sehari-hari dan perubahan kecil.",
+    "credit": "'Meanwhile' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/Beautiful Oblivion.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2020/10/sb_beautifuloblivion.mp3",
+    "bytes": 17051943,
+    "sha256": "19c8f2ad5cabf4f21980ab923948f5e8cb3ce02c4d8c211a7954559e3831f863",
+    "page": "https://www.scottbuckley.com.au/library/beautiful-oblivion/",
+    "license": "CC BY 4.0",
+    "usage": "Refleksi · Tempat yang hilang atau ditinggalkan.",
+    "credit": "'Beautiful Oblivion' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/Reverie.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2020/03/sb_reverie.mp3",
+    "bytes": 8950768,
+    "sha256": "ca1e7194d7d6f49127c77ff2f4011d07182525c826bb7ded3d3944e69ca678d2",
+    "page": "https://www.scottbuckley.com.au/library/reverie/",
+    "license": "CC BY 4.0",
+    "usage": "Narasi tenang · Petikan lembut untuk kisah warga.",
+    "credit": "'Reverie' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/The Long Way Home.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2021/05/sb_thelongwayhome.mp3",
+    "bytes": 6910102,
+    "sha256": "ff17b42958379dced60facab369e5365a2d6786d651864b32d2d9d1837a6bbd2",
+    "page": "https://www.scottbuckley.com.au/library/the-long-way-home/",
+    "license": "CC BY 4.0",
+    "usage": "Penutup · Perjalanan pulang dan kisah personal.",
+    "credit": "'The Long Way Home' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/A Kind Of Hope.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2022/10/AKindOfHope.mp3",
+    "bytes": 13708261,
+    "sha256": "d0dc554c0db9ea208b4f59e4f0c1b4446aa7ef622c7bfeffca278130a46c51f1",
+    "page": "https://www.scottbuckley.com.au/library/a-kind-of-hope/",
+    "license": "CC BY 4.0",
+    "usage": "Penutup · Harapan setelah krisis.",
+    "credit": "'A Kind Of Hope' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/music/The Rise.mp3": {
+    "url": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/07/sb_monomyth_10_therise.mp3",
+    "bytes": 6787813,
+    "sha256": "c80b34440b8763f7e23aef6fca328209a1b166abc171050689290582c3e3e7f2",
+    "page": "https://www.scottbuckley.com.au/library/the-rise/",
+    "license": "CC BY 4.0",
+    "usage": "Klimaks · Hasil perjalanan. Gunakan bagian padat saat narasi memberi ruang.",
+    "credit": "'The Rise' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au"
+  },
+  "audio/ambience/ombak-pantai.mp3": {
+    "url": "https://cdn.freesound.org/previews/376/376795_6128004-hq.mp3",
+    "bytes": 2326176,
+    "sha256": "f77b81b66f3a5ea3dcd0ff502a3b0b76bea1b77833d47321220c15205dec2551",
+    "page": "https://freesound.org/people/amholma/sounds/376795/",
+    "license": "CC0 1.0",
+    "usage": "Pesisir · Deburan ombak kecil",
+    "credit": "Gentle Waves - Quiet Beach by amholma"
+  },
+  "audio/ambience/mesin-kapal.mp3": {
+    "url": "https://cdn.freesound.org/previews/715/715171_11084783-hq.mp3",
+    "bytes": 415857,
+    "sha256": "effcbf8b74f1045dcea6ca8db4542c68a058f02c6296e4348e2affb16428c160",
+    "page": "https://freesound.org/people/Suhuy/sounds/715171/",
+    "license": "CC0 1.0",
+    "usage": "Pelayaran · Mesin kapal besar saat diam",
+    "credit": "Large Ship Engine Idle by Suhuy"
+  },
+  "audio/ambience/aliran-sungai.mp3": {
+    "url": "https://cdn.freesound.org/previews/517/517419_6891806-hq.mp3",
+    "bytes": 1186291,
+    "sha256": "ad13f4dc744af3e90210900326ec02cc7aacccaa4bf2c0923cc176728020c215",
+    "page": "https://freesound.org/people/Antonio_Lai/sounds/517419/",
+    "license": "CC0 1.0",
+    "usage": "Alam · Aliran air jarak dekat",
+    "credit": "River by Antonio_Lai"
+  },
+  "audio/ambience/pelabuhan.mp3": {
+    "url": "https://cdn.freesound.org/previews/561/561815_2247456-hq.mp3",
+    "bytes": 4154016,
+    "sha256": "bca8941e5439781dc449d454cc21d2f5f9199b3f434c1c91a88a2193693a7592",
+    "page": "https://freesound.org/people/Kinoton/sounds/561815/",
+    "license": "CC0 1.0",
+    "usage": "Pesisir · Dermaga, air dan burung",
+    "credit": "Genaral Habour Ambience by Kinoton"
+  },
+  "audio/ambience/angin-gunung.mp3": {
+    "url": "https://cdn.freesound.org/previews/688/688899_6567280-hq.mp3",
+    "bytes": 1908041,
+    "sha256": "8c6ea5a3e9400c573ccb520450ada8b4c7c43284ae0574e71b599a56db5a81c7",
+    "page": "https://freesound.org/people/Partiels/sounds/688899/",
+    "license": "CC0 1.0",
+    "usage": "Alam · Hembusan angin pegunungan",
+    "credit": "Partiels_Wind_Mountain_Drome.wav by Partiels"
+  },
+  "audio/ambience/hujan.mp3": {
+    "url": "https://cdn.freesound.org/previews/136/136540_1050391-hq.mp3",
+    "bytes": 3058896,
+    "sha256": "d9b2f072f5c454df1869bf2fd706165a32b122b8dc0fb88c85143aabd0cf7b88",
+    "page": "https://freesound.org/people/kvgarlic/sounds/136540/",
+    "license": "CC0 1.0",
+    "usage": "Cuaca · Tetes hujan dan percikan",
+    "credit": "AutumnRainWithTingNov2011.wav by kvgarlic"
+  },
+  "audio/sfx/pesawat.mp3": {
+    "url": "https://cdn.freesound.org/previews/865/865941_16960025-hq.mp3",
+    "bytes": 408480,
+    "sha256": "3f5116619e2a4f1901bc9241628be52625ec0b73f611efe7013936e98e99c418",
+    "page": "https://freesound.org/people/h.prestwood/sounds/865941/",
+    "license": "CC0 1.0",
+    "usage": "Transportasi · Pesawat melintas di atas pendengar",
+    "credit": "Plane flying overhead by h.prestwood"
+  },
+  "audio/sfx/buka-peta.mp3": {
+    "url": "https://cdn.freesound.org/previews/447/447931_9159316-hq.mp3",
+    "bytes": 36580,
+    "sha256": "18c427aa9581e87a5e2579e1b7aeb8b5bc37cd56d83ce6acd252f578e328e848",
+    "page": "https://freesound.org/people/Breviceps/sounds/447931/",
+    "license": "CC0 1.0",
+    "usage": "Kartografi · Membuka lipatan peta",
+    "credit": "Unfold a map by Breviceps"
+  },
+  "audio/sfx/garis-pensil.mp3": {
+    "url": "https://cdn.freesound.org/previews/683/683424_14670263-hq.mp3",
+    "bytes": 10848,
+    "sha256": "da68fc5ff336a20a6c743fa9cacb9f00d6aff1e31609e4896981f5f231d56cd2",
+    "page": "https://freesound.org/people/SholeColtis/sounds/683424/",
+    "license": "CC0 1.0",
+    "usage": "Kartografi · Menggores satu garis pendek",
+    "credit": "Pencil_Draw_Line_1.wav by SholeColtis"
+  },
+  "audio/sfx/kereta.mp3": {
+    "url": "https://cdn.freesound.org/previews/141/141272_2051721-hq.mp3",
+    "bytes": 284578,
+    "sha256": "4728ae1712ef41f81a905a3ba8c245ab08724fea0234765e81d1c42c51ff3805",
+    "page": "https://freesound.org/people/OroborosNZ/sounds/141272/",
+    "license": "CC0 1.0",
+    "usage": "Transportasi · Kereta melewati peron",
+    "credit": "Train Pass by by OroborosNZ"
+  },
+  "audio/sfx/mobil.mp3": {
+    "url": "https://cdn.freesound.org/previews/841/841294_18294953-hq.mp3",
+    "bytes": 259967,
+    "sha256": "424c55c47692e105ef518687f7ce00609956e84417647dca45fdcdaf534192a0",
+    "page": "https://freesound.org/people/peoplearehappy/sounds/841294/",
+    "license": "CC0 1.0",
+    "usage": "Transportasi · Mobil melintas di jalan",
+    "credit": "car_passing_by1 by peoplearehappy"
+  },
+  "audio/sfx/klakson-kapal.mp3": {
+    "url": "https://cdn.freesound.org/previews/64/64601_782688-hq.mp3",
+    "bytes": 1048230,
+    "sha256": "b46c01f5e119adb6c651e2aebe74c990b1f9c10cdd83dc8eba061287491bb0e6",
+    "page": "https://freesound.org/people/Grotelue/sounds/64601/",
+    "license": "CC0 1.0",
+    "usage": "Pelayaran · Klakson kapal, pilih satu bunyi",
+    "credit": "Ship Horn.mp3 by Grotelue"
   }
 }

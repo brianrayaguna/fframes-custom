@@ -6,8 +6,8 @@ Nama berkas di bawah mengacu pada folder `licenses/` di koleksi lokal.
 
 ## Musik, bunyi, huruf, dan gambar
 
-- [Incompetech](https://incompetech.com/music/royalty-free/licenses/) menyediakan Investigations, Carefree, Sneaky Snitch, dan Monkeys Spinning Monkeys karya Kevin MacLeod dengan [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cantumkan judul setiap lagu, pembuat, situs, tautan lisensi dan perubahan pada deskripsi publik atau kredit.
-- Semua WAV di audio/sfx dan audio/ambience dibuat oleh sintesis lokal tanpa sampel pihak ketiga. Suara kendaraan dan cuaca bersifat ilustratif.
+- Musik Scott Buckley tersedia gratis dengan [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Salin kredit lagu dari `licenses/audio.md` ke deskripsi YouTube. Cantumkan tautan sumber, lisensi, dan perubahan yang dilakukan. Lihat [ketentuan pencipta](https://www.scottbuckley.com.au/library/using-this-music/).
+- Rekaman MP3 di `audio/sfx` dan `audio/ambience` berasal dari pratinjau HQ Freesound dengan [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Katalog mencantumkan sumber tiap rekaman. WAV di kedua folder merupakan sintesis lokal tanpa sampel pihak ketiga.
 - Font statis berasal dari berkas variabel Google Fonts. Teks SIL OFL 1.1 tersedia untuk Inter (`Inter-OFL.txt`), Montserrat (`Montserrat-OFL.txt`), dan Source Serif 4 (`SourceSerif4-OFL.txt`). Sertakan pemberitahuan hak cipta dan OFL jika berkas font ikut dibagikan. Nama-nama ini pilihan produksi berdasarkan bentuk huruf yang terlihat di referensi.
 - Bendera berasal dari [flag-icons](https://github.com/lipis/flag-icons), termasuk bendera pada karakter. Ikon berasal dari [Tabler Icons](https://github.com/tabler/tabler-icons) 3.60.0. Pertahankan pemberitahuan MIT flag-icons (`flag-icons-MIT.txt`) dan MIT Tabler (`tabler-MIT.txt`) saat membagikan materi terkait. Periksa juga ketentuan merek atau lambang yang ditampilkan.
 - [Paper004](https://ambientcg.com/view?id=Paper004) dari ambientCG berlisensi [CC0](https://docs.ambientcg.com/license/). Untuk latar 2D, ambil berkas Color. Displacement, Normal dan Roughness dipakai bila membuat pencahayaan material.

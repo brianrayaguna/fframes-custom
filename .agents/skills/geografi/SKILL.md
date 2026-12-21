@@ -12,9 +12,11 @@ description: >-
 
 Baca [panduan produksi](references/panduan.md) sebelum merancang adegan. Ikuti bahasa, gaya, durasi, dan materi yang ditetapkan untuk episode. Gunakan skill `fframes-video` untuk produksi.
 
-Uji profil di direktori sementara dengan gambar dan suara sintetis. Jangan membuka atau menjalankan proyek produksi terdahulu untuk pengujian.
+Gunakan `editing-decisions` untuk memilih potongan. Ikuti [panduan audio](../../../skills/fframes-video/references/audio.md) saat memilih dan menempatkan efek suara.
 
-Tempatkan warga, kendaraan, barang, angka, dan nama sesuai lokasinya di peta. Ikuti objek dari tempat asal sampai tujuan. Tunjukkan apa yang berubah saat objek tiba. Gunakan [sisipan foto](references/panduan.md#cerita-di-atas-peta) hanya jika penonton perlu melihat wujud asli subjek.
+## Produksi
+
+Ikat objek dan label pada lokasinya. Tampilkan perubahan di peta. Gunakan [sisipan foto](references/panduan.md#cerita-di-atas-peta) jika penonton perlu melihat detail yang tidak tampak di peta.
 
 1. Dengarkan seluruh narasi jika tersedia. Pertahankan rekaman dan urutan narasi kecuali arahan produksi mengizinkan perubahan. Catat dugaan awal penonton, bukti yang mengubahnya, dan gambar penutup. Periksa tahun, satuan, nama, bentuk, dan status wilayah. Bedakan klaim atas wilayah, kendali aktual, dan hasil pemungutan suara.
 2. Sebelum menulis kode, buat beberapa sketsa. Coba tunjukkan lokasi dari seberang, ikuti seorang warga, atau ikuti benda yang berpindah. Pilih urutan yang paling jelas saat teks disembunyikan. Simpan alasannya di catatan proyek.
@@ -22,8 +24,12 @@ Tempatkan warga, kendaraan, barang, angka, dan nama sesuai lokasinya di peta. Ik
 4. Uji bagian tersulit sebelum merender seluruh episode. Untuk perpindahan sudut, [ikuti satu perjalanan](references/panduan.md#ikuti-satu-perjalanan) hingga akibatnya terlihat. Bandingkan dengan versi yang mempertahankan sudut pertama. Untuk adegan terbang, gunakan kamera perspektif. Saat kamera bergerak, periksa posisi tulisan di tanah, objek di depan kamera, dan caption narator.
 5. Putar hasil dan referensi pada kecepatan normal di layar seukuran ponsel. Periksa [lokasi dan akibat tiap aksi](references/pengukuran.md#audit-lokasi-dan-akibat), lalu [ukur gerak dan caption](references/pengukuran.md#audit-episode-baru). Laporkan temuan beserta keterbatasan pengukuran.
 
-Cari aset di `projects/geografi-assets/katalog.html`. Jika koleksi belum tersedia, ikuti [panduan pemulihan aset](../../../scripts/geografi-assets/README.md). Salin hanya aset yang dipakai. Periksa tahun data batas dan resolusi citra. Ikuti [ketentuan lisensi dan kredit](../../../scripts/geografi-assets/credits.md).
+## Aset dan referensi
+
+Cari musik dan efek berdasarkan fungsi adegan di `projects/geografi-assets/katalog.html`. Dengarkan pilihan bersama narasi sebelum menentukan durasi gerak kamera. Salin kredit lagu dari `projects/geografi-assets/licenses/audio.md`. Periksa [lisensi aset](../../../scripts/geografi-assets/credits.md), tahun data batas, dan resolusi citra. Jika koleksi belum tersedia, ikuti [panduan pemulihan](../../../scripts/geografi-assets/README.md).
 
 Lihat [perbandingan empat video dengan Jungholz](../../../research/geografi/penyutradaraan/README.md) untuk contoh gerak kamera dan penyutradaraan. [Analisis lima video awal](../../../research/geografi/README.md) dan [audit 15 aspek](../../../research/geografi/audit.md) memuat contoh akting, ukuran, dan waktu.
 
-Untuk analisis, simpan hasilnya secara terpisah. Terapkan revisi satu episode di proyek yang bersangkutan. Untuk perubahan permanen, perbarui panduan dan catatan pengukuran di sini. Simpan media sumber secara lokal. Periksa izin penggunaan setiap aset.
+## Pemeliharaan profil
+
+Uji perubahan profil di direktori sementara dengan gambar dan suara sintetis. Jangan gunakan proyek produksi terdahulu sebagai bahan uji. Sampaikan laporan audit secara terpisah. Terapkan revisi satu episode di proyek yang bersangkutan. Untuk perubahan permanen, perbarui panduan dan catatan pengukuran di sini. Simpan media sumber secara lokal.

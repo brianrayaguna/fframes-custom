@@ -104,6 +104,8 @@ Uji ini hanya mencakup caption berkotak. Lihat [metode pengukuran huruf](../../.
 
 ### Waktu label dan bunyi
 
+Catat saat kontak, aksen bunyi, dan hasil pertama yang terlihat. Ukur waktu sampai teks atau potongan berikutnya menutupi hasil. Bandingkan versi dengan dan tanpa musik pada level narasi yang sama jika trek tersedia terpisah.
+
 Dalam [uji stempel](../../../../research/editing-decisions/README.md#pemeriksaan-di-fframes), gerak turun mulai pada F96. Stempel menyentuh kertas pada F102. Bekas merah muncul saat kontak. Label "1 cap" baru muncul pada F110. Pertahankan waktu kontak saat menguji perubahan waktu masuk label.
 
 Trek efek mulai pada detik 3,315. Aksen dalam rekaman berada pada detik 0,210. Pemutaran mulai dari detik 0,040 dengan laju dua kali kecepatan asli. Selang menuju aksen menjadi 85 milidetik. Puncaknya jatuh pada detik 3,400 di F102. Jika trek baru mulai saat kontak, puncaknya jatuh pada detik 3,485 di F104.

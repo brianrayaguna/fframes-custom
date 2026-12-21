@@ -22,14 +22,13 @@ and sound. Preserve intentional pauses, fast cuts and black frames.
 
 1. Identify the audience, playback size and claim. Name the action or comparison that
    demonstrates it. Check the source of each figure and the rights to each asset.
-2. Listen to the recording. Mark changes of intention, breaths and words that need emphasis.
-   Try the music against that recording before assigning shots. Leave room for a reaction.
-3. Sketch the setup and result. If both fit in one view, test the uninterrupted action first.
-   Change the angle when it reveals an otherwise hidden detail. Carry a recognizable object,
-   a look or a sound across the cut. Keep the camera still while the viewer reads a result.
-4. Test the hardest join with its lead and reaction. Use the `editing-decisions` skill when
-   available. Compare one change at a time. Check what becomes harder to follow if the
-   transition, extra sound or explanatory text disappears.
+2. Use `editing-decisions` to plan the sequence. Listen to the full recording when available.
+   Mark the words, pauses and sounds that determine the timing. If the scene needs music,
+   choose it before setting clip lengths or animation keyframes.
+3. Sketch the action and its result. Start with one continuous shot if both are visible.
+   Try another angle where the first hides a detail. Carry a visible object or sound across the cut.
+4. Render the hardest transition with the action on both sides. Remove one effect at a time.
+   Keep it if the viewer can follow the action or hear the reaction more clearly.
 
 Remove template logos, sample values, scene numbers and progress bars unless they belong
 in the brief. If changing the title would make the sequence fit another subject, show a
@@ -196,7 +195,7 @@ tweak a video interactively. It runs the video compiled to WebAssembly and needs
 repository (<https://github.com/dmtrKovalenko/fframes/tree/main/examples/hello-world>).
 Use `preview` for playback and the CLI for frame checks.
 
-## 4. Writing the video
+## 4. Write the video
 
 ```rust
 impl Video for MyVideo<'_> {
@@ -214,15 +213,8 @@ impl Video for MyVideo<'_> {
 ```
 
 - Inside a scene `frame.seconds()` counts from the scene start.
-- Default to `frame.animate(fframes::timeline!(...))` directly in `svgr!` attributes for
-  motion with fixed values. `svgr!` lifts these animations into cached statics. Define easings
-  inline in the timeline, including `Easing::Spring { mass: 1.0, stiffness: 180.0, damping: 20.0 }`;
-  named easing constants are optional. Leave the end time off a spring so it settles on its own.
-- For dynamic values or calls outside that optimized pattern (including `animate_loop`),
-  construct timelines once on `self` and sample them by reference. Use cached
-  `AnimationRuntime` values for starts that change after construction or custom/subframe
-  clocks. Camera parameters and shader uniforms can use these APIs too. Do not duplicate
-  springs or tween interpolation. See `references/design.md` and `references/api.md`.
+- Follow the [animation guide](references/api.md#animation) for inline and stored timelines.
+  Use a shared clock when a movement continues across scenes.
 - Markup without `{}` is cached across frames. Keep decoration literal and put an animated
   opacity on a wrapping `<g opacity={..}>`. Everything under a `transform={..}` is drawn again
   in every frame. Write a transform that never changes as a literal to keep the cache.
@@ -246,7 +238,7 @@ impl Video for MyVideo<'_> {
   `fframes::three_d` (feature `3d`), a three.js style scene graph that renders into an `<image>` with SVG below
   and above it. Build the scene once, pose it per frame. See `references/3d.md`.
 
-## 5. Sound
+## 5. Mix the audio
 
 Put audio files in `media/` (compiled in, mono unless `include_media_dir!(.., "media", stereo)`)
 or load a folder at runtime with `MediaDirectory`, then place them:
@@ -260,8 +252,7 @@ AudioMap::from([
 ```
 
 Place the audible accent using the [source offset and playback rate](references/audio.md#timing-an-accent).
-Use `F audio at 3.1s` to identify active tracks. Use `F audio analyze --waveform w.png` to
-check the mix against the delivery target. Listen for masked words and repeated cues in the export.
+Follow the [mix checks](references/audio.md#check-the-mix) before delivery.
 
 ## 6. Deliver
 

@@ -7,9 +7,16 @@ description: Plan or critique video edits shot by shot. Use for rough cuts, stor
 
 Before a cut, identify what the viewer expects. After it, point to the change that confirms or overturns that expectation. Keep the take running when uninterrupted action proves the claim.
 
+## Build the sequence
+
+1. Name the question each section answers. Open with the result if it raises that question. Delay it if the surprise depends on the setup.
+2. For scenes with music, compare tracks at matched levels before filming or timing the animation. If narration exists, use the same voice recording for each comparison. Mark the pulse, phrase endings and places where the music thins. Try a scene change in a lull. Keep cause and effect together even if that means missing a beat.
+3. To compress one action, try equal lengths for its successive views. Cut on the same phase of the movement. Trim any repeated motion and hold the result until the viewer can recognize it.
+4. Listen to the action without the score when separate tracks are available. Keep a continuous sound across views of the same event. For a listening demonstration, hold the picture steady while the audience hears each example.
+
 ## Review the sequence
 
-1. Play the setup through the reaction with sound at delivery speed. For longer material, use samples to locate candidate edits. Check each candidate with consecutive frames and the original audio. Report the intervals, sampling and speed used. If audio or footage is unavailable, identify what still needs a playback test.
+1. Play the setup through the reaction at delivery speed with sound. Check fast cuts with consecutive frames. When studying a lesson, distinguish what the speaker recommends from what the edit does. Treat chapter and song counts as practice constraints. State which intervals you sampled and what you could not verify.
 2. Mark when the viewer can locate the subject, when the action changes and when its result becomes readable. These moments can occur within one shot. Follow a visible detail across the cut. Check its screen position and how far it travels over equal intervals on each side.
 3. Listen with the picture hidden. Identify the cue, its accent and its decay. A sound can introduce the next location before the cut. A voice can continue over the listener's reaction. Count how many events the mix suggests.
 4. Test one change with the same surrounding shots and playback level. Compare a direct cut, a longer hold or a mix without the competing cue. Keep the version that makes the intended action, emotion or surprise clearer. If both work equally well, keep the simpler edit.

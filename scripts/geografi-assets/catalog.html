@@ -129,14 +129,14 @@
       <input
         id="query"
         type="search"
-        placeholder="Cari nama berkas, misalnya ship"
+        placeholder="Cari aset, misalnya pesisir"
         aria-label="Cari aset"
       />
     </header>
     <nav></nav>
     <footer>
-      <small id="total"></small
-      ><a href="licenses/README.md">Lisensi dan kredit</a>
+      <small id="total"></small><a href="licenses/audio.md">Kredit audio</a>
+      <a href="licenses/README.md">Lisensi dan kredit</a>
     </footer>
     <section></section>
     <footer>
@@ -150,7 +150,16 @@
     </p>
   </main>
   <script>
-    const data = ASSET_INDEX;
+    const { files: data, audio } = ASSET_INDEX;
+    document.addEventListener(
+      "play",
+      event => {
+        for (const player of document.querySelectorAll("audio, video")) {
+          if (player !== event.target) player.pause();
+        }
+      },
+      true
+    );
     const $ = q => document.querySelector(q),
       el = t => document.createElement(t);
     let group = "Pilihan",
@@ -174,7 +183,12 @@
       const q = $("#query").value.trim().toLowerCase();
       const list = (
         q ? [...new Set(Object.values(data).flat())] : data[group]
-      ).filter(f => f.toLowerCase().includes(q));
+      ).filter(f =>
+        [f, audio[f]?.usage, audio[f]?.license, audio[f]?.credit]
+          .join(" ")
+          .toLowerCase()
+          .includes(q)
+      );
       const end = Math.min(start + limit, list.length);
       $("#total").textContent =
         (q ? "Semua kategori" : group) +
@@ -195,8 +209,9 @@
           ext = f.split(".").pop();
         link.href = f;
         link.textContent = f;
-        if (["wav", "mp3"].includes(ext)) {
-          const a = el("audio");
+        if (["wav", "mp3", "mp4"].includes(ext)) {
+          const a = el(ext === "mp4" ? "video" : "audio");
+          if (ext === "mp4") a.style.width = "100%";
           a.controls = true;
           a.preload = "none";
           a.src = f;
@@ -229,6 +244,18 @@
           v.append(s);
         }
         card.append(v, link);
+        if (audio[f]) {
+          const info = audio[f];
+          const source = el("a");
+          source.textContent = info.license
+            ? info.license + " · Sumber"
+            : "Sintesis lokal";
+          source.href = info.page || "licenses/README.md";
+          const usage = el("p");
+          usage.style.margin = "0 16px";
+          usage.textContent = info.usage;
+          card.append(usage, source);
+        }
         grid.append(card);
       }
     }

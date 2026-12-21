@@ -5,8 +5,8 @@
 - Probe the reference's dimensions, rational frame rate and frame count. Map cuts and short
   transitions in source frames. Compare when each action starts, changes and ends.
 - Extract consecutive frames around fast effects and cut boundaries. Sparse contact sheets
-  can miss a sub-second reveal or conceal independent object motion. Compare reference and
-  output at the same source frames, including full-size text and logo details.
+  can miss a sub-second reveal or conceal independent object motion. When frame rates differ,
+  compare matching actions by elapsed time. Check text and logos at full size.
 - Identify which motion belongs to the camera and which belongs to individual objects.
   A single transformed wall cannot reproduce cards separating at different depths. Use
   separate object poses and perspective projection for that effect. SVG skew is a 2D transform.
@@ -20,9 +20,12 @@
 
 ## Pacing
 
-Start with the action that must coincide with a word or musical accent. At 30 fps, a
-six-frame reach needs 0.2 seconds before contact. To hit frame 90, start the reach at
-frame 84. Cut on frame 90 itself if the first sight of the object is the surprise.
+At a steady tempo, one beat lasts `60 / BPM` seconds. Convert each boundary from
+absolute time to frames to avoid cumulative rounding errors. Across camera cuts,
+sample the same action timeline. Account for scene start times when using local frames.
+
+Work back from the contact. At 30 fps, a reach that takes 0.2 seconds starts at
+frame 84 for contact on frame 90. Cut straight to contact if the reveal is the point.
 
 Track one detail through a change of angle. Check its size, screen position and distance
 travelled over equal intervals. A second windup can turn one action into two. Preserve
@@ -52,7 +55,8 @@ Cache measurements for repeated text.
 
 ## Color
 
-Identify the first object that draws attention on each side of the cut. Reduce a
+Match the light and object colors first. Compare the same frame before and after grading.
+Check highlights, shadow detail and the meaning of any color key. Reduce a
 competing background color before increasing the subject's saturation. Pair color with
 a shape or name when it carries information. Aim for text contrast of at least 4.5:1.
 Check the moving background at its brightest and darkest. Cache static blur and shadow
@@ -60,10 +64,7 @@ layers or use Skia for animated filters.
 
 ## Motion
 
-Use **`frame.animate(fframes::timeline!(...))` directly in `svgr!` attributes** as the default
-for motion with fixed values. `svgr!` lifts these inline timelines into cached statics, so
-their easing runtimes are initialized once, not rebuilt every frame. Write the easing directly
-inside the `timeline!` block.
+Use the [animation API](api.md#animation) to choose how to store and sample the timeline.
 
 Choose an easing from `fframes::animation::Easing`. Use a measured curve when matching a reference.
 

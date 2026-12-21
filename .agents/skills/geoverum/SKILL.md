@@ -10,16 +10,16 @@ description: >-
 
 Baca [panduan produksi](references/panduan.md) sebelum menyusun adegan. Utamakan arahan khusus untuk setiap proyek. Ikuti panduan teknis `fframes-video` saat membuat dan mengekspor video.
 
-Uji profil di direktori sementara dengan gambar dan suara sintetis. Jangan membuka atau menjalankan proyek produksi terdahulu untuk pengujian.
+Gunakan `editing-decisions` untuk memilih potongan. Ikuti [panduan audio](../../../skills/fframes-video/references/audio.md) saat memilih dan menempatkan efek suara.
 
 ## Produksi dari narasi
 
 1. Dengarkan seluruh rekaman. Tandai pembuka, bagian yang menjawabnya, dan kalimat penutup. Catat perubahan tempo, emosi, dan jeda. Pertahankan durasi rekaman kecuali ada arahan untuk memotongnya.
-2. Susun adegan berdasarkan isi narasi. Tentukan perubahan yang harus terlihat saat kata penting terdengar. [Hitung mundur dari aksi](references/panduan.md#hitung-mundur-dari-aksi) untuk menempatkan persiapan gerak. Sisakan ruang bagi reaksi narator dengan meredakan atau menghentikan musik.
+2. Coba iringan bersama narasi sebelum mengatur waktu animasi. Tandai bagian musik yang mereda. Manfaatkan jeda itu untuk memperdengarkan bunyi tindakan atau reaksi. [Hitung mundur dari aksi](references/panduan.md#hitung-mundur-dari-aksi) agar gerak mencapai sasaran pada kata yang ditekankan.
 3. Catat waktu aksi dan waktu caption secara terpisah. Ganti caption mengikuti frasa narator. Pilih [bentuk dan posisi caption](references/panduan.md#atur-caption-dan-label) sesuai acuan visual proyek.
 4. Putar hasil ekspor pada kecepatan normal. Uji satu potongan tanpa efek tambahan. Pertahankan efek jika membantu mengenali aksi atau mendengar reaksinya. Periksa keterbacaan teks dan kesinambungan gerak. Jika kalimat terakhir berlanjut ke pembuka, putar bagian akhir dan awal secara berurutan. Catat hasil pemeriksaan dan kendala yang tersisa.
 
-Video referensi menjadi acuan teknik penyuntingan. Gunakan kembali musik, wajah, logo, atau rekaman narasi sesuai kebutuhan proyek dan izin penggunaan tiap aset.
+Gunakan referensi untuk mempelajari teknik penyuntingan. Periksa izin sebelum memakai rekaman atau aset dari video tersebut.
 
 ## Cakupan revisi
 
@@ -41,6 +41,6 @@ Video referensi menjadi acuan teknik penyuntingan. Gunakan kembali musik, wajah,
 
 Perbarui [panduan produksi](references/panduan.md) di tempat. Git menyimpan riwayatnya. Hindari salinan bernomor dan arsip ZIP.
 
-Catat sumber, waktu contoh, hasil pengukuran, dan alasan perubahan dalam [catatan pengukuran](references/pengukuran.md). Simpan laporan Markdown dan tabel CSV di `research/<nama>/`. Simpan video sumber, audio, subtitel SRT, dan pemutar HTML hanya di komputer lokal.
+Uji perubahan profil di direktori sementara dengan gambar dan suara sintetis. Jangan gunakan proyek produksi terdahulu sebagai bahan uji. Simpan sumber, waktu contoh, dan hasil ukur yang mendasari panduan dalam [catatan pengukuran](references/pengukuran.md). Sampaikan laporan audit secara terpisah. Simpan media sumber secara lokal.
 
 Cocokkan aturan dengan [data referensi dan metode pengukuran](../../../research/geoverum/README.md). Untuk menguji dua penyuntingan, gunakan rekaman narasi yang sama. Bandingkan keterbacaan caption, waktu aksi, dan kejelasan ucapan.

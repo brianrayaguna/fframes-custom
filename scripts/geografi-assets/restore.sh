@@ -43,7 +43,7 @@ cp "$tools/metadata"/S2A_*.json maps/sentinel-2/
 "$python" "$tools/art.py"
 rustc -O "$tools/sound.rs" -o .cache/sound
 .cache/sound
-cp audio/music/Investigations.mp3 audio/sfx/{pop,flyby,chime,whoosh-long,tick}.wav media/
+cp audio/music/Discovery.mp3 audio/sfx/{pop,flyby,chime,whoosh-long,tick}.wav media/
 "$python" "$tools/export.py" characters/flags/*.svg characters/presenter.svg characters/expressions/*.svg illustrations/*.svg
 "$python" "$tools/export.py" textures/*.svg --width 2160
 "$python" "$tools/export.py" flags/4x3/{id,gb,nr,ar,nl,us,ca,fr}.svg \

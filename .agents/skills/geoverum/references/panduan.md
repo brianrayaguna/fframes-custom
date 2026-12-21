@@ -10,7 +10,7 @@ Lihat [catatan pengukuran](pengukuran.md) untuk contoh per frame, ukuran label, 
 
 Dengarkan rekaman sampai selesai. Pertahankan durasi, tarikan napas, jeda, dan tawa kecuali ada arahan untuk memotong rekaman. Tandai kata yang memicu perubahan gambar atau bunyi.
 
-Tampilkan narator atau benda yang dibahas sejak frame pertama. Jika wajah memenuhi layar, gunakan 0,7 detik sebagai acuan waktu untuk beralih ke objek. Biarkan frasa pertama selesai di atas gambar berikutnya. Jika hubungan beberapa tokoh perlu terlihat sekaligus, buka dengan seluruh kelompok. Narator bisa muncul di sudut lalu memudar seperti di COVID.
+Buka dengan tindakan yang memancing pertanyaan atau dengan narator yang mengajukannya. Beralih ke objek saat penonton perlu melihat bukti. Biarkan ucapan berlanjut selama objek terlihat. Jika hubungan beberapa tokoh perlu terlihat sekaligus, buka dengan seluruh kelompok. Narator bisa muncul di sudut lalu memudar seperti di COVID.
 
 Tentukan fungsi setiap kemunculan narator. Di Korea Utara, narator kembali untuk membatasi klaim dengan kata "yang legal". Di Dinosaurus, ia mengawali kesimpulan dengan "artinya". Di Laut, ia menanyakan asal bukti. Tampilkan wajah selama satu frasa, lalu potong ke bukti yang dibahas. Jika rekaman wajah tidak tersedia, tahan objek yang memunculkan pertanyaan itu.
 
@@ -26,10 +26,10 @@ Ikuti nada rekaman. Jika narator tetap serius, tunjukkan lelucon lewat tatapan a
 | Menunjukkan lokasi | Pilih satu bentuk yang mudah dikenali. Tandai tujuan sebelum mendekat. Kembali ke bentuk yang sama sebelum menuju titik kedua. | Di Amazon, kelokan sungai bertahan saat warna peta berubah. Kotak merah dan ujung jejak menandai dua tempat. |
 | Mengulang kejadian | Ulangi latar, arah gerak, dan bunyi yang sudah dikenali. Ubah bagian yang memberi informasi baru. | Di Operasi, petugas menghalangi tripod pada kunjungan kedua. Di COVID, tiga montase kembali ke lorong dengan kostum berbeda. |
 
-Jika narator tampil di awal, tampilkan kembali wajahnya menjelang akhir. Tanpa rekaman wajah, ulangi benda atau ekspresi pembuka. Pilih akhir sesuai kalimat terakhir.
+Pilih gambar penutup sesuai kalimat terakhir. Kembali ke wajah atau benda pembuka bila reaksinya menjawab pertanyaan awal.
 
 * Jika kalimat menyambung ke pembuka seperti di Kasir, putar akhir dan awal berurutan. Jaga setiap kata tetap utuh.
-* Jika narator menutup dengan pilihan, lelucon, ajakan, atau peringatan, biarkan kalimat selesai. Alokasikan sekitar dua detik untuk penutup dan sesuaikan dengan durasi ucapan. Di Laut, kedua pilihan terdengar di depan kamera. Di Bakteri, narator mengangkat jari saat memberi peringatan.
+* Jika narator menutup dengan pilihan, lelucon, ajakan, atau peringatan, biarkan kalimat selesai. Di Laut, kedua pilihan terdengar di depan kamera. Di Bakteri, narator mengangkat jari saat memberi peringatan.
 
 ### Hitung mundur dari aksi
 
@@ -37,7 +37,7 @@ Tentukan apa yang harus terlihat pada kata yang mendapat tekanan. Untuk adegan p
 
 Untuk perbandingan, sejajarkan ujung alat pada kedua permukaan. Periksa arah dan jarak tempuhnya selama selang waktu yang sama di kedua sisi potongan. Lanjutkan fase gerak berikutnya jika aksinya berlanjut. Ulangi ancang-ancang hanya untuk memperlihatkan percobaan kedua. Pertahankan bunyi gesekan selama satu usapan. Ganti karakter bunyi saat permukaannya berubah.
 
-Coba dengarkan narasi bersama suara aksi sebelum memilih musik. Saat narator mengoreksi ucapannya, tahan benda yang memicu koreksi. Dengarkan apakah napas atau perubahan nada sudah menjelaskan lelucon. Tambahkan reaksi tokoh hanya jika reaksi itu memberi informasi baru.
+Jika gesekan membedakan dua bahan, dengarkan kedua usapan pada volume yang sama. Kurangi iringan jika perbedaannya hilang. Saat narator mengoreksi ucapannya, tahan benda yang memicu koreksi. Dengarkan apakah napas atau perubahan nada sudah menjelaskan lelucon. Tambahkan reaksi tokoh hanya jika reaksi itu memberi informasi baru.
 
 ## Atur caption dan label
 
@@ -80,6 +80,8 @@ Pilih penunjuk sesuai hubungan yang ingin diperlihatkan. Gunakan panah putih mel
 
 ## Atur gerak dan warna
 
+Samakan pencahayaan saat membandingkan dua permukaan. Pilih warna benda yang kontras dengan latar. Periksa frame yang sama sebelum dan sesudah koreksi warna agar bukti seperti noda atau goresan tetap terlihat.
+
 Pisahkan latar, tubuh, lengan, mata, benda, bayangan, penunjuk, dan caption. Samakan perspektif dan arah cahaya. Gerakkan mata bersama kepala, lalu arahkan pupil ke benda berikutnya. Saat tangan bergerak, pertahankan posisi bagian tubuh lain yang menjadi tumpuan.
 
 | Perubahan | Gerak yang dipakai |
@@ -93,17 +95,17 @@ Pisahkan latar, tubuh, lengan, mata, benda, bayangan, penunjuk, dan caption. Sam
 | Membandingkan dua tampilan tempat yang sama | Sejajarkan garis pantai atau kelokan. Geser garis putih ke tengah, tahan sekitar 0,7 detik, lalu percepat sampai keluar. Jika gambar kembali ke peta pertama, persingkat sapuan balik seperti di Amazon F144 sampai F151. Pertahankan caption di depan garis. |
 | Menunjukkan dua tahap perubahan bentuk | Tutup tepi lama dengan siluet putih sesaat. Ganti bentuk di dalam siluet sebelum memulihkan tekstur. Di Dinosaurus, ulangi cara ini pada perubahan kedua. |
 
-Saat menyisipkan bukti, pertahankan rasio gambar sumber. Letakkan foto atau dokumen di atas kisi gelap bila seluruh tepinya perlu terbaca. Untuk dua sudut kejadian yang sama, kecilkan sudut kedua dan letakkan di atas gerak utama. Pindahkan sisipan jika menutupi tangan. Tandai reka ulang jika penonton dapat mengiranya sebagai rekaman kejadian.
+Saat menyisipkan bukti, pertahankan rasio gambar sumber. Letakkan foto atau dokumen di atas kisi gelap bila seluruh tepinya perlu terbaca. Potong ke sudut kedua saat detailnya diperlukan. Tampilkan dua sudut sekaligus hanya bila penonton perlu membandingkan gerak pada saat yang sama. Jaga agar tangan tetap terlihat. Tandai reka ulang jika penonton dapat mengiranya sebagai rekaman kejadian.
 
 Redupkan atau kaburkan latar yang mengalihkan perhatian dari objek. Sesuaikan warna tiap adegan dengan bahannya. Pada nasi yang terang, pertahankan batas tiap bulir. Pada kayu yang gelap, pertahankan seratnya. Untuk menonjolkan benda setelah kilas balik, kembalikan warna benda lebih dahulu, lalu warna latar.
 
 ## Pilih musik
 
-Tentukan dulu bagian yang membutuhkan iringan. Untuk cerita dengan banyak sisipan suara, ikuti tempo narator. Di Operasi, dengarkan perbedaan antara pembicaraan di kursi dan dua sapuan di sekitar perekam. Di Laut, beri ruang pada dua bunyi berdenyut yang berselang dua detik. Jika musik terus mengalun seperti di Puasa, pertahankan pola di balik pergantian lokasi.
+Dengarkan narasi dan bunyi tindakan terlebih dahulu. Pilih bagian lagu yang mereda saat penonton perlu mendengar kontak atau reaksi. Untuk cerita dengan banyak sisipan suara, ikuti tempo narator. Di Operasi, dengarkan perbedaan antara pembicaraan di kursi dan dua sapuan di sekitar perekam. Di Laut, beri ruang pada dua bunyi berdenyut yang berselang dua detik. Jika musik terus mengalun seperti di Puasa, pertahankan pola di balik pergantian lokasi.
 
-Ikuti tempo ucapan. Mulai dengan nada pendek yang mereda di sela kata. Tambahkan ketukan saat aksi makin ramai. Kurangi atau hentikan musik saat penonton perlu mendengar reaksi. Jika akhir kalimat menyambung ke awal video, pertahankan irama tanpa aksen penutup yang keras.
+Jika akhir kalimat menyambung ke awal video, pertahankan irama tanpa aksen penutup yang keras.
 
-Jika perlu acuan tempo, pilih salah satu pola berikut. Perkiraan tempo ini berasal dari empat video dengan caption bergaris tepi.
+Tabel ini memuat perkiraan tempo dari empat contoh. Pilih iringan berdasarkan ritme ucapan dan tindakan dalam adegan.
 
 | Contoh | Tempo awal | Susunan musik |
 | --- | --- | --- |
@@ -113,15 +115,15 @@ Jika perlu acuan tempo, pilih salah satu pola berikut. Perkiraan tempo ini beras
 
 ## Sinkronkan efek suara
 
-Tandai frame saat benda bersentuhan atau berubah bentuk. Bedakan [awal trek dan aksen yang terdengar](pengukuran.md#waktu-label-dan-bunyi). Jika titik kontak terjadi pada detik 2,400 dan aksen ada 0,085 detik setelah awal rekaman, mulai trek pada 2,315 untuk pemutaran biasa tanpa pemangkasan. Coba geser bunyi beberapa frame lebih awal atau lebih lambat sambil menonton gerakannya.
+Tandai frame saat benda bersentuhan atau berubah bentuk. Bedakan [awal trek dan aksen yang terdengar](pengukuran.md#waktu-label-dan-bunyi). Jika titik kontak terjadi pada detik 2,400 dan aksen ada 0,085 detik setelah awal rekaman, mulai trek pada 2,315 untuk pemutaran biasa tanpa pemangkasan. Jika kontak terasa terlambat, periksa posisi aksen di dalam rekaman sebelum menggeser trek.
 
 | Aksi | Cara menempatkan bunyi |
 | --- | --- |
-| Sapuan pendek | Coba mulai 3 sampai 6 frame sebelum perpindahan. Cocokkan puncak dengan gerak tercepat. Jika satu gerakan melintasi beberapa sudut, gunakan satu sapuan. Cari "short airy bass whoosh". |
+| Sapuan pendek | Coba mulai 3 sampai 6 frame sebelum perpindahan. Coba sejajarkan aksen yang terdengar dengan gerak tercepat. Jika satu gerakan melintasi beberapa sudut, gunakan satu sapuan. Cari "short airy bass whoosh". |
 | Perubahan skala besar | Mulai embusan rendah sebelum gambar berganti. Biarkan bunyi mereda saat lokasi baru terlihat. Cari "deep transition rumble". |
 | Pergantian waktu | Untuk kilas balik, coba satu bunyi "tape rewind zip" sepanjang transisi. |
-| Gesekan | Bedakan bunyi bilah pisau dari bulu sikat. Ulangi bunyi yang sama untuk kontak sejenis. Hentikan gesekan saat arah berbalik. |
-| Cairan | Letakkan bunyi pendek saat cairan mengenai permukaan. Hentikan suara tetes saat gerak cairan selesai. |
+| Gesekan | Bedakan bunyi bilah pisau dari bulu sikat. Ulangi bunyi yang sama untuk kontak sejenis. Jika alat tetap menyentuh permukaan, pertahankan gesekan saat arah berubah. |
+| Cairan | Pertahankan satu bunyi tuangan meski sudut kamera berubah. Biarkan tetesan terakhir mereda. Perpendek ekornya jika menutupi ucapan. |
 | Label | Coba tanpa klik. Jika nama perlu penekanan, bandingkan klik saat kotak muncul dan saat nama terbaca. Untuk deret berirama, periksa jarak antarklik tanpa gambar. |
 | Objek bertambah | Ikuti kemunculan kelompok objek. Di Nasgor, tiga bunyi pop berselang 10 lalu 11 frame, terlepas dari ketukan musik. |
 | Reaksi lisan | Sisakan jeda untuk satu interjeksi singkat sebelum narator melanjutkan kalimat. |
@@ -134,6 +136,6 @@ Satu rekaman efek bisa memuat desis dan bas sekaligus. Dengarkan keduanya sebelu
 
 1. Tandai narasi dengan `.voice()`. Atur waktu mulai setiap `AudioTrack` dalam detik. Sesuaikan volume tiap bunyi agar semua kata tetap jelas.
 2. Jika memakai `.duck_under_voice()`, dengarkan bagian dengan ucapan panjang. Efek ini mengikuti rentang trek suara, termasuk jeda di dalam berkas. Untuk memberi ruang bagi reaksi, atur akhir dan awal bagian musik secara terpisah. Biarkan bunyi tempat tetap terdengar.
-3. Gunakan −16,5 LUFS sebagai acuan untuk kelompok video dengan caption bergaris tepi dan −18 LUFS untuk kelompok dengan caption berkotak. Cocokkan dengan referensi yang dipilih dan jaga kejelasan ucapan. Periksa bagian yang padat dengan `audio at` dan keseluruhan campuran dengan `audio analyze`. Ukur kembali berkas setelah enkode AAC. Jaga puncak sinyal di bawah −1 dBTP.
+3. Ikuti target kenyaringan platform atau arahan proyek. Gunakan [hasil pengukuran referensi](pengukuran.md#memilih-acuan) sebagai pembanding. Periksa trek yang aktif dengan `audio at` dan ukur campuran dengan `audio analyze`. Setelah enkode AAC, ukur kembali puncak sejati dan jaga nilainya di bawah −1 dBTP.
 4. Putar video tanpa suara. Periksa urutan aksi, caption terpanjang di layar ponsel, dan frame sebelum serta sesudah setiap kontak cepat. Bedakan potongan yang disengaja dari kedipan gambar.
 5. Dengarkan pada volume rendah, lalu dalam mono. Periksa sinkronisasi, akhir bunyi, dan kalimat penutup. Jika akhir menyambung ke pembuka, periksa satu putaran penuh. Cocokkan durasi audio dengan gambar. Pastikan jumlah frame sesuai dan semua aset muncul.
