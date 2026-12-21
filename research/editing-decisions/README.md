@@ -132,9 +132,11 @@ Pilih bukti sesuai pertanyaan penonton. Riwayat pendiri membantu menjawab siapa 
 
 ### 18 · [VETTED · Fixe Studio on Mixed Media](https://x.com/actuallyvetted/status/2068044580822368455)
 
-**Artikel dan klip B, 00:05–00:14.** Fixe menjelaskan proses mencetak dan memindai unggahan. Dalam video Whop, uang kertas beralih ke halaman koran, unggahan dan angka yang membesar mengikuti musik. Klip A merinci hambatan usaha, C mengiringi roket dengan klik dan distorsi, sedangkan D beralih dari berita ke kolase ketikan.
+Urutan video dalam artikel ialah B, A, C, D sesuai kode di [tabel cakupan](cakupan.csv). Fixe menjelaskan proses mencetak lalu memindai unggahan. Pada klip B, tangan yang memegang uang berganti sudut di F189. Pola uang kertas memenuhi layar sebelum halaman koran muncul di F209. Unggahan menyusul di F271. Di klip A, rekaman wawancara mengantar daftar pekerjaan mendirikan usaha. Klip D beralih dari berita ke kolase ketikan.
 
-Bandingkan hasil pindai dan teks bersih pada ukuran layar ponsel dengan durasi yang sama. Jika angka sulit dibaca, gunakan tekstur pada kertas dan pertahankan angka pada lapisan tersendiri.
+**Klip B, 00:10,367 sampai 00:11,067.** Pada 30 fps, F311 sampai F330 memuat sepuluh nilai yang masing-masing bertahan dua frame. Nilai terakhir hanya tampak di F331. F332 sudah berisi teks lain. Bandingkan hasil pindai dengan teks bersih pada ukuran dan durasi yang sama. Jika jumlahnya perlu diingat, uji waktu baca nilai akhir secara terpisah.
+
+**Klip C, 00:04 sampai 00:11,233.** Pada 30 fps, gambar berganti di F120, F150, F181, F210, F240 dan F269. Aksen sekitar 4,13, 5,11, 6,13, 7,11, 8,13 dan 9,11 detik mengikuti pergantian itu. Waktu aksen merupakan perkiraan dari kenaikan spektrum campuran dengan langkah 10 milidetik. Selisih ini tidak menentukan waktu bunyi kontak pada video lain. F294 sampai F336 tampak hitam selama nada menanjak. F337 memperlihatkan panel surya. Bandingkan dengan versi yang menahan gambar sebelumnya sambil mempertahankan suara.
 
 ### 19 · [VETTED · Red5 on Editing](https://x.com/actuallyvetted/status/2052724566179610766)
 

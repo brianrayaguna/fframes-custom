@@ -186,7 +186,7 @@ reads the raw JSON value.
 - One `Captions` per treatment, built once. Changing font or layout settings means
   building a new one. Layout and font measurements are cached inside it.
 - Build `Shader`s and any glyph textures once; change only uniforms per frame.
-- Drawing costs about a microsecond per visible word; the size of the track does not matter.
+- Check the densest overlap at delivery size. Layout caching still leaves the cost of drawing each visible word.
 
 ## Check it
 

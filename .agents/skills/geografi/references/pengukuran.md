@@ -8,6 +8,8 @@ Catat frame awal setiap adegan dan frame pertama adegan berikutnya. Misalnya, in
 
 Masukkan adegan ke kategori peta jika bentuk wilayah atau jaringan rute terlihat dan lokasi memengaruhi tindakan. Peta lama yang masih bisa dikenali juga termasuk. Catat sisipan bukti, diagram, dan foto latar secara terpisah. Bagi jumlah frame peta dengan jumlah seluruh frame. Gunakan persentase ini untuk membandingkan versi. Nilai kejelasan perjalanan secara terpisah.
 
+Untuk [perbandingan dua masa](panduan.md#bandingkan-dua-masa), catat tahun yang digambarkan, tahun penerbitan, proyeksi, dan sumber tiap peta jika diketahui. Pada sudut dan skala yang sama, ukur selisih posisi patokan tetap di beberapa sisi batas. Bila selisihnya sebanding dengan pergeseran yang hendak dijelaskan, hindari kesimpulan tentang jarak dari gambar itu. Periksa kapan tahun, batas, dan tempat yang terdampak terlihat bersama.
+
 Matikan suara dan sembunyikan caption. Periksa pembuka, setiap perpindahan, dan penutup. Tandai frame yang menunjukkan asal, perjalanan, kedatangan, dan akibatnya. Jika penonton sulit mengenali penerima barang, perbaiki adegan meskipun peta sudah mendominasi layar. Saat sudut berganti, periksa arah gerak terhadap satu patokan medan di kedua sisi potongan. Periksa posisi objek dan arah bayangannya. Saat cahaya berubah, bandingkan titik daratan yang sama sebelum dan sesudahnya dengan warna pada legenda. Sembunyikan nama wilayah. Jika bayangan tampak seperti batas baru, kurangi kontras relief atau pertegas garis batas. Tandai rute atau simbol yang hanya berfungsi sebagai ilustrasi. Lihat [indeks adegan referensi](../../../../research/geografi/penyutradaraan/adegan.csv).
 
 [Catatan adegan Iquitos](../../../../research/geografi/penyutradaraan/ruang-iquitos.csv) membandingkan dua versi pada 30 fps. Perhitungan berikut memakai batas adegan yang ditandai secara manual.
@@ -19,9 +21,22 @@ Matikan suara dan sembunyikan caption. Periksa pembuka, setiap perpindahan, dan 
 
 Pada v02, peta muncul dalam interval `[0, 37)`, `[162, 632)`, `[706, 854)`, `[1003, 1076)`, dan `[1233, 1326)`. Sebanyak 24 dari 72 pasangan frame yang menunjukkan gerakan lolos uji perspektif. Hasil itu tidak menjelaskan apakah barang sampai ke warga. Periksa urutan pengiriman tanpa caption. Pada v03, dua sisipan di luar peta memperlihatkan cara merakit rumah besi dan wujud bangunan itu.
 
+### Perubahan cakupan dan perspektif
+
+Pisahkan cakupan geografis dari teknik render. Catat wilayah yang terlihat dan pertanyaan yang dijawab. Peta kawasan dan tampak dekat sama-sama bisa memakai kamera 3D. Untuk membandingkan dua versi, gunakan rekaman yang sama dan hitung durasi dengan batas adegan yang sama maknanya.
+
+Pada contoh Märket berdurasi 1.584 frame, pembagian mengikuti jenis adegan yang aktif. Peta kawasan mencakup gerak mendekati selat. Tampak atas mencakup diagram pulau. Adegan di permukaan menampilkan karang, mercusuar atau kapal dengan model 3D. Huruf dan ikon yang muncul di atas gambar tidak membentuk adegan baru.
+
+| Pengambilan gambar | Peta kawasan (frame) | Tampak atas pulau (frame) | Adegan di permukaan (frame) |
+|---|---:|---:|---:|
+| Kamera datar | 268 | 1.316 | 0 |
+| Kamera perspektif dan tampak atas | 646 | 573 | 365 |
+
+Pada pengambilan kedua, periksa kapan bagian mercusuar terpasang (00:21–00:22), kapan kedua bidang bisa dibandingkan (00:40) dan apakah kapal menutupi caption saat mendekat (00:46–00:47). Gunakan pertanyaan serupa pada episode lain. Pembagian waktu mengikuti kebutuhan cerita.
+
 ### Waktu trek dan gerak peta
 
-Bandingkan dua versi perjalanan dengan narasi yang sama. Catat kapan kamera berhenti, kendaraan tiba, bunyi mesin mereda, dan penerima mendapat barang. Periksa letak kapal terhadap dermaga saat kamera bergerak. Kapal yang tetap di tengah layar bisa terus mendekati tujuan. Jika arah layar berbalik, periksa urutan penanda yang dilalui sebelum menyimpulkan ada kesalahan.
+Bandingkan dua versi perjalanan dengan narasi yang sama. Untuk rute memutar, catat kapan jalur langsung dapat dikenali, kapan kendaraan menyimpang, dan kapan penghalang terlihat. Putar tanpa garis rute. Jika penghalang baru terlihat setelah jalur pembanding keluar dari bingkai, uji sudut yang memuat keduanya. Catat kapan kamera berhenti, kendaraan tiba, bunyi mesin mereda, dan penerima mendapat barang. Periksa letak kapal terhadap dermaga saat kamera bergerak. Kapal yang tetap di tengah layar bisa terus mendekati tujuan. Jika arah layar berbalik, periksa urutan penanda yang dilalui sebelum menyimpulkan ada kesalahan.
 
 Uji sintetis memakai peta skematis 360 × 640 piksel pada 30 fps. Kendaraan merah melintasi jembatan. Warna daratan berubah pada F36. Pada F35, F36 dan F37, pusat kendaraan berada di sekitar x = 175,5, 179,5 dan 183,5 piksel. Perpindahannya tetap empat piksel per frame. Gunakan titik yang sama pada kendaraan untuk memeriksa kesinambungan gerak saat lapisan peta berganti.
 
@@ -47,6 +62,18 @@ python3 "$a/perspektif.py" 1 "$video" > "$out/perspektif.csv"
 Periksa cuplikan PNG jika jumlah kandidat jauh berbeda dari jumlah caption yang terlihat. Pada V9, median posisi tepi atas caption berada di y = 1.339 piksel. Area pencarian semula hanya mencakup dua rentang. Setelah area itu bergeser delapan piksel ke atas, skrip menemukan 75 kandidat. Koordinat dalam [tabel frasa](../../../../research/geografi/penyutradaraan/frasa.csv) tetap mengacu pada layar penuh. Awan terang, bayangan, kompresi, dan gerakan dapat membuat satu caption terhitung sebagai beberapa rentang.
 
 ### Kamera dan huruf
+
+Pada keluaran `perspektif.py`, ambil median `gerak_px` dan median nilai absolut `beda_skala_pp` per video. Yang pertama mengukur perpindahan fitur selama enam frame. Yang kedua membandingkan perubahan skala di bagian atas dan bawah bidang uji, dalam poin persentase. Laporkan jumlah pasangan yang lolos. Bagian laut yang seragam, potongan cepat dan objek pada kedalaman berbeda bisa mengurangi jumlah pasangan yang terlacak.
+
+| Video | Pasangan terlacak | Gerak median (px) | Median selisih skala absolut (poin persentase) |
+|---|---:|---:|---:|
+| Florida | 389 | 12,59 | 0,171 |
+| Dingo Fence | 235 | 6,97 | 0,044 |
+| Halifax | 245 | 22,07 | 0,040 |
+| Märket, kamera datar | 228 | 7,71 | 0,005 |
+| Märket, perspektif dan tampak atas | 172 | 15,14 | 0,206 |
+
+Gerak objek ikut memengaruhi hasil. Sebuah kamera yang diam saat dua wilayah dibandingkan dapat memberi hasil yang lebih jelas. Periksa gambar sebelum mengubah kecepatan. Jangan gabungkan angka ini dengan perpindahan antarframe dari `banding.py`.
 
 Pada V9, ukur angka tahun di area x = 240 sampai 889 dan y = 0 sampai 649. Pilih piksel dengan nilai minimal 170 pada setiap kanal warna. Pisahkan keempat digit dari salju di tepi layar. Ukur lebar dari tepi kiri digit pertama hingga tepi kanan digit terakhir. Pada F600, bagian atas angka sudah terpotong.
 

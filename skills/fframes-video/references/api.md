@@ -4,10 +4,10 @@ For VTT/JSON subtitles, typed word metadata, reusable highlights and caching, se
 [captions.md](captions.md). The `captions` feature adds SVG rendering; subtitle parsing
 and media loading remain available without it.
 
-Examples in the fframes repository worth reading: [beta](https://github.com/dmtrKovalenko/fframes/tree/main/examples/beta) (scenes, images), [audio-announce](https://github.com/dmtrKovalenko/fframes/tree/main/examples/audio-announce)
-(audio visualisation, video sources), [teej-podcast](https://github.com/dmtrKovalenko/fframes/tree/main/examples/teej-podcast) (Skia backend, stereo
-media loaded at runtime), [shaders](https://github.com/dmtrKovalenko/fframes/tree/main/examples/shaders) and [neon-triangle](https://github.com/dmtrKovalenko/fframes/tree/main/examples/neon-triangle) (GPU
-shaders).
+In a local checkout, see `cargo-fframes/templates/lib_multi_scene.rs.tmpl` for scene
+composition and `main_cpu.rs.tmpl` or `main_skia.rs.tmpl` in the same directory for
+renderer setup. The CLI tests in `fframes/src/renderer/tests/preview_tests.rs`
+include scene and media examples.
 
 ## svgr!
 
@@ -56,7 +56,7 @@ impl Video for MyVideo<'_> {
 impl Scene for Intro<'_> {
     fn duration(&self) -> Duration<'_>;
     fn render_frame<'a>(&'a self, frame: Frame, ctx: &FFramesContext<'a, '_>) -> Svgr<'a>;
-    fn overlap(&self) -> Overlap { Overlap::Previous(0.4) }  // optional cross-fade window
+    fn overlap(&self) -> Overlap { Overlap::Previous(0.4) }  // optional overlap window
     fn audio(&self) -> AudioMap<'_> { .. }                   // optional, relative to the scene
 }
 ```
@@ -65,12 +65,17 @@ impl Scene for Intro<'_> {
   are the struct names (`Intro`, `IntroScene` both match `IntroScene`). Override
   `fn name(&self) -> &'static str` to name scenes yourself, e.g. one `Shot { kind }` struct
   used for every scene and still addressed as `Smooch@2s` in the CLI.
-- `Overlap` is added on top of `duration()`: with `Overlap::Previous(0.5)` the scene starts
-  0.5 s before the previous one ends and runs `duration() + 0.5` s. To land scene `i` on a cue
-  (a lyric, a beat) after a 0.5 s transition, use `duration = cue[i + 1] - cue[i]` and
-  `Overlap::Previous(0.5)`; the scene then covers `cue[i] - 0.5 .. cue[i + 1]`. Check with
-  `timeline`.
-- `ctx.render_scenes(&frame)` in the video's `render_frame` renders the active scene(s).
+- `Overlap::Previous` starts the incoming scene early. Keep the overlap within the
+  available preceding time. At 30 fps, two 30-frame scenes with `Previous(0.4)` on
+  the second occupy `0..30` and `18..60`. Local frame 0 of the second is global
+  frame 18. Check the resolved ranges with `F timeline`.
+- `ctx.render_scenes(&frame)` draws active scenes in order. An opaque incoming
+  scene covers the first immediately. For a dissolve between opaque pictures,
+  keep the outgoing picture opaque. Set the incoming group's opacity to
+  `(frame.index as f32 / 12.0).min(1.0)` inside the second scene in this example.
+  Check frames 18, 24 and 30 for the first picture, equal weights and the second
+  picture. Fading both groups exposes the background. Draw shared captions once
+  above the scenes. Schedule [audio fades](audio.md#pauses-and-transitions) separately.
 - `frame.index` / `frame.seconds()` are scene relative inside a scene; `frame.global_index`
   is the video frame. `ctx.get_scene_info(&self.intro)` gives a scene's resolved range.
 - `ctx.current_video_size` is the output size (scaled by `--scale`); trees drawn at
@@ -138,18 +143,17 @@ fframes::svgr!(
 
 ### Matching a fractional-rate reference
 
-`Video::FPS` is currently an integer. A 30000/1001 fps source played at 30 fps has different
-timing even when every frame is retained. Keep edit boundaries as integer source frames;
-for source-time effects, compute `source_frame * fps_den / fps_num` and sample an easing
-runtime or bind a custom shader clock. Ordinary `frame.animate` follows the frame's integer
-fps; placing keyframes at `source_frame / Video::FPS` preserves their frame positions.
+`Video::FPS` takes an integer. To preserve elapsed time for a constant-rate source,
+convert each zero-based source frame to seconds with `n as f64 * fps_den / fps_num`
+using floating-point rates. Round each absolute time to the nearest project frame
+for visual cues. Keep audio cues in seconds. For variable rates, use presentation
+timestamps relative to the chosen origin.
 
-When exact source timing is required, retime the final export and verify every frame is
-retained. For the specific 30000/1001 case, FFmpeg video options
-`-vf 'settb=1/30000,setpts=N*1001' -r 30000/1001 -fps_mode cfr -video_track_timescale 30000`
-give a 1001-tick frame interval. Do not combine output `-r` with `-fps_mode passthrough`.
-This export step does not change the native preview's clock. See `audio.md` for preserving
-the original soundtrack during muxing.
+At 24000/1001 fps, source frame 24000 occurs at 1001 s. At 24 fps that instant
+falls on frame 24024. Keeping the same frame number would put the cue one second
+early. Inspect the first and last sync points and any repeated or skipped poses.
+If delivery requires the exact fractional rate, report the limitation before
+choosing an integer rate. Keep the render on the project clock.
 
 ## Text
 

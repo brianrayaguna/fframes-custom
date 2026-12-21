@@ -1,5 +1,11 @@
 # Sound for fframes videos
 
+Before recording a full take, test the loudest phrase with the system audio playing.
+Keep microphone and system audio separate when possible. Check each for clipping,
+speaker bleed and a second copy of the same signal. Compare a visible action with
+its sound near both ends of a long take. Check [sync drift](captions.md#speech-across-cuts)
+before trimming.
+
 Listen to the source and the encoded result at normal speed when audio is available.
 Use the waveform to locate events. If playback is unavailable, report the measured
 timing and leave judgments about clarity and balance open.
@@ -62,6 +68,26 @@ fn audio(&self) -> AudioMap<'_> {
 - The default limiter controls sample peaks. Reduce competing tracks if overlaps
   flatten the voice. Check true peak after encoding.
 
+## Placing sound in space
+
+`AudioTrack::pan` sets one value per track, clamped to −1 (left) through +1
+(right). A centered mono source feeds both channels. For stereo, panning
+attenuates the opposite channel. A hard pan can remove content recorded on
+that side. `width(0.0)` folds stereo to mono and `width(1.0)` preserves stereo
+width. On mono input, positive width adds a delayed, filtered side signal.
+
+For distinct contacts, place separate cues at the audible events and pan each
+from the listener's position. For one continuous moving source, keep a continuous
+recording. If the pan must vary smoothly, prepare a stereo stem and load it with
+`MediaDirectory` or embed it with the `stereo` option. Keep the dry source out
+of the mix when the stem already contains it. The mixer does not derive pan,
+distance attenuation or Doppler shift from a 3D camera. `rate` changes pitch
+and duration together.
+
+Use `audio at` to check placement and active tracks. Compare the decoded left
+and right channels around the pass, then listen in mono for missing cues or a
+second attack. A visual cut does not require restarting the sound.
+
 ## Timing an accent
 
 Measure times in seconds. For an accent at source time `A`, a source offset `O` and a
@@ -70,20 +96,42 @@ the offset does not remove the accent. For a contact at 3.400 s with the accent 
 0.210 s, offset 0.040 s and rate 2, start at 3.315 s. A negative start requires earlier
 picture or a shorter lead. Keep the accent intact.
 
-Place a sound that spans scenes on the video timeline. One passing vehicle can cross
-three camera angles with a single rise and fall. If a sound motivates a look, start it
-while the listener is visible. Keep dialogue over a reaction when the face explains the
-line. For rhythmic clicks, listen for equal intervals. Keep a visible switch or footfall
-in sync even when it breaks the rhythm.
+For a regular pulse, compute each target as `first + i * period` in seconds.
+For a visible contact, use its presentation time. For a buildup, work back
+from the audible resolution. In a reference, measure several accent times
+minus their corresponding visual times. A repeated offset describes that
+sequence. Check the sound source before applying any correction.
+
+Place continuous sound in the video's `audio()` across scene changes.
+Start an offscreen cue while the listener is still visible if it prompts a turn.
+Let a line continue over the listener's reaction when that face explains the line.
+
+For an intentional blackout, draw an opaque black rectangle inside the root SVG
+over the picture for the chosen frame range. Keep any required captions above
+it. Compare against the same mix with the picture held. Inspect the last lit
+frame, both ends of the dark interval and the first returning frame. Check
+the WAV and encoded audio through the gap, including the tail of the cue.
 
 ### Pauses and transitions
 
-Ducking follows scheduled voice ranges, including internal pauses. Use it for speech
-clearance. For a planned break, schedule two music ranges. At normal speed, if a
-track starts at 0 and stops at 8 s, resume at 10 s with `.offset(8.)` to continue
-the phrase or `.offset(10.)` to stay on the original clock. Check the next accent.
-With default settings, a nonzero offset softens the entrance and an early cut
-softens the exit over 5 ms. Check short transients after trimming.
+Choose the clock before splitting music. At normal speed, if the first range plays
+source seconds 0 to 8 and the next starts at timeline second 10, use `.offset(8.)`
+to resume the phrase or `.offset(10.)` to preserve sync with a running performance.
+At rate `R`, the latter offset is the original offset plus elapsed timeline seconds
+times `R`. Check the next downbeat and any visible playing gesture.
+
+For a level change that the audience must hear, keep the source position continuous.
+Try adjacent ranges at different `gain_db` values. Default de-click fades on cuts
+and offsets can leave a brief dip. For a gradual change, overlap aligned copies
+only during the ramp. Give the outgoing range a `fade_out` and the incoming range
+a `fade_in` of that duration. Set `.fade_curve(FadeCurve::Linear)` on both for
+identical, phase-aligned material. Equal-power fades can raise the midpoint of
+correlated audio. Check the sum before, during and after the ramp in the WAV.
+A spoken percentage on a volume control does not specify a gain in dB.
+
+Use `duck_under_voice()` for speech clearance. It follows scheduled voice ranges,
+including internal pauses. A command inside one long voice track needs its own
+timed change. Verify the source position with `F audio at` on both sides.
 
 With aligned stems, keep a common start and source offset. Mute one part at a time
 under the voice. Avoid doubling the full mix with its stems. With only a stereo master,

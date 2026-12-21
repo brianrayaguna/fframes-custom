@@ -16,13 +16,15 @@ Read [design](references/design.md) before planning shots. Use the [API guide](r
 for implementation, [audio](references/audio.md) for the mix, [captions](references/captions.md)
 for timed text and [3D](references/3d.md) for camera projection and scene geometry.
 Follow the selected production profile and the supplied reference for pacing, typography
-and sound. Preserve intentional pauses, fast cuts and black frames.
+and sound. For mixed media, check [layer timing and texture](references/design.md#mixed-media)
+and [sound across picture changes](references/audio.md#timing-an-accent). Preserve
+intentional pauses, fast cuts and black frames.
 
 ## Build the first cut
 
 1. Use `editing-decisions` to choose the sequence. Check the evidence for each claim,
    asset rights and the intended playback size.
-2. Set the duration and place the timing cues in `audio()`. Use `F audio render -o rough.wav`
+2. Set the duration and place sound cues in `audio()`. Use `F audio render -o rough.wav`
    to check a voice-led opening. For a timed demonstration, place the source clip first.
 3. Use simple shapes or selected clips for the full sequence. Check scene boundaries with
    `F timeline`. Run `F render --draft -o rough.mp4` and watch through the ending.
@@ -190,11 +192,10 @@ times with commas.
 
 ### Browser editor
 
-fframes also has a web editor with a timeline and scrubbing, useful when a person wants to
-tweak a video interactively. It runs the video compiled to WebAssembly and needs Node.js plus
-`wasm-pack`; the setup is the `editor/` folder of the hello-world example in the fframes
-repository (<https://github.com/dmtrKovalenko/fframes/tree/main/examples/hello-world>).
-Use `preview` for playback and the CLI for frame checks.
+For a project with a WebAssembly editor bridge, use the browser editor for
+scrubbing. Check the project for a bridge before starting it. The standalone
+templates provide a native CLI. Verify decoded footage, fonts and shaders in
+the delivery renderer.
 
 ## 4. Write the video
 
@@ -237,7 +238,8 @@ impl Video for MyVideo<'_> {
   `references/api.md`.
 - 3D shots (products, devices, logos in a material, camera moves through a set) come from
   `fframes::three_d` (feature `3d`), a three.js style scene graph that renders into an `<image>` with SVG below
-  and above it. Build the scene once, pose it per frame. See `references/3d.md`.
+  and above it. Build the scene once, pose it per frame. For an orbit or a flyover, see
+  [camera paths and terrain](references/3d.md#camera-paths-and-terrain).
 
 ## 5. Mix the audio
 
@@ -253,6 +255,7 @@ AudioMap::from([
 ```
 
 Place the audible accent using the [source offset and playback rate](references/audio.md#timing-an-accent).
+For moving sources, check [stereo placement](references/audio.md#placing-sound-in-space).
 Follow the [mix checks](references/audio.md#check-the-mix) before delivery.
 
 ## 6. Deliver

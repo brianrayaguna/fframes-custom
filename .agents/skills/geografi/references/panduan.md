@@ -1,21 +1,29 @@
 # Panduan produksi Geografi
 
-Mulai dengan pertanyaan yang bisa dijawab lewat perubahan pada peta. Tentukan gambar penutup sebelum membuat gerak pembuka. Gunakan kanvas 1080 × 1920 pada 30 fps sebagai acuan. Sesuaikan koordinat jika resolusinya berubah.
+Tentukan hubungan geografis yang perlu dipahami penonton. Jika narasi langsung menyebut hasilnya, buka dengan letak atau jalur yang membuat hasil itu menarik. Pilih gambar penutup yang menjelaskan penyebab atau akibatnya. Gunakan kanvas 1080 × 1920 pada 30 fps sebagai acuan. Sesuaikan koordinat jika resolusinya berubah.
 
 ## Cerita di atas peta
 
 Tentukan letak permukiman, jalan, alur sungai, dan tempat penyerahan barang. Pilih satu ciri medan yang mudah dikenali, misalnya kelokan sungai. Saat kamera mundur, pertahankan posisi warga terhadap kelokan itu. Saat kamera mendekat, perlihatkan detail yang sebelumnya terlalu kecil untuk terlihat.
 
-Pertahankan peta selama letak, jarak, atau arah membantu menjelaskan peristiwa. Ubah skala atau sudut kamera untuk memperlihatkan bukti. Sisipkan gambar lain bila penonton perlu melihat detail yang tidak tampak di peta.
+Gunakan peta kawasan untuk memperlihatkan siapa yang bertetangga, dari mana perjalanan dimulai, atau seberapa jauh kedua tempat terpisah. Dekati lokasi saat kendala baru terlihat di sana. Turun ke permukaan bila penonton perlu melihat apa yang dialami seseorang. Saat kembali ke peta, cari lagi objek tadi dan tunjukkan dampaknya pada wilayah sekitar. Lewati perpindahan yang tidak memberi informasi baru.
 
 | Topik narasi | Aksi di peta | Cara memeriksa |
 |---|---|---|
 | Jumlah penduduk | Munculkan bangunan dan warga di permukiman. Naikkan angka hingga mencapai jumlah yang disebut narator. Mundurkan kamera untuk memperlihatkan daerah sekitarnya. | Pastikan warga tetap di darat dan angka tetap terbaca. Pertahankan kata seperti "hampir". Ikon hanya menggambarkan kerumunan, kecuali jika setiap ikon mewakili jumlah tertentu. Lihat Tristan F117 sampai F216. |
 | Pengiriman barang | Ikuti satu kendaraan. Muat barang sesuai urutan penyebutan. Setelah kendaraan tiba, tunjukkan barang berpindah ke penerima. | Sembunyikan caption. Periksa arah perjalanan di setiap tikungan. Pastikan penonton bisa mengenali barang yang sama saat dimuat dan diserahkan. Lihat Tristan F1955 sampai F2093 dan Zona Waktu F1095 sampai F1279. |
-| Perbandingan wilayah atau perubahan sejarah | Mundurkan kamera hingga kedua wilayah terlihat. Ubah warna dan pelaku di tiap wilayah. Tandai pergantian periode lewat tekstur peta, tahun, dan simbol setempat. | Periksa letak ikon seperti pada Virginia F1565 sampai F1767. Pertahankan bentuk pesisir dan jalur air saat skala berubah seperti pada Kaspia F951 sampai F1184. |
+| Perbandingan wilayah atau perubahan sejarah | Tampilkan kedua wilayah pada skala yang sama bila luasnya dibandingkan. Untuk perubahan batas, pertahankan sudut kamera dan tandai tahun setiap keadaan. | Periksa letak ikon seperti pada Virginia F1565 sampai F1767. Pertahankan bentuk pesisir dan jalur air saat skala berubah seperti pada Kaspia F951 sampai F1184. |
 | Wujud asli subjek | Sisipkan foto singkat jika penonton perlu melihat bangunan, dokumen, atau saksi. Hubungkan foto dengan bentuk atau lokasi yang sudah dikenal. | Sebutkan pertanyaan yang hanya bisa dijawab lewat foto. Jika ikon sudah menjelaskan peristiwa, tampilkan ikon di peta. |
 
 Gunakan kamera yang sama untuk memproyeksikan posisi kaki warga, lambung kapal, dan pangkal tulisan. Sesuaikan ukuran, sudut, dan bayangan tiap objek dengan jaraknya dari kamera. Periksa objek mana yang menutupi objek lain. Pastikan kendaraan tetap mengikuti jalurnya saat kamera bergerak. Pertahankan posisi caption narator di layar.
+
+### Bandingkan dua masa
+
+Pilih arsip yang menjelaskan perubahan di lokasi tertentu. Misalnya, tunjukkan desa di dekat sungai, perlihatkan pasal perjanjian yang menyebut sungai itu, lalu kembali ke desa untuk menunjukkan letak batas baru. Bedakan tanggal penandatanganan dari waktu berlakunya batas. Cantumkan sumber dan tahun peta. Tandai rekonstruksi.
+
+Sebelum menumpuk dua peta, samakan proyeksi dan skala. Periksa beberapa patokan yang tidak berubah di sekitar wilayah pembanding. Jika hanya satu patokan yang cocok, tampilkan kedua peta secara terpisah dengan tahun masing-masing. Hindari gerak yang membuat perbedaan gambar tampak seperti perpindahan garis pantai.
+
+Gunakan [tekstur dan gerak bertahap](../../../../skills/fframes-video/references/design.md#mixed-media) pada lembar dokumen bila membantu mengenali arsip. Pertahankan keterbacaan tanggal, batas, dan legenda. Saat kembali ke peta, periksa apakah penonton masih dapat menemukan desa dan menjelaskan apa yang berubah.
 
 ## Sutradarai perjalanan sebelum membuat grafis
 
@@ -32,13 +40,13 @@ Buat sketsa dari beberapa sudut pandang. Apa yang terlihat dari seberang? Apa ya
 
 Lihat [indeks adegan](../../../../research/geografi/penyutradaraan/adegan.csv) dan [contoh rancangan ulang Jungholz](../../../../research/geografi/penyutradaraan/README.md). V1 sampai V5 merujuk pada lima referensi awal. V6 sampai V9 mengikuti urutan tabel di atas. V10 adalah Jungholz v01.
 
-Di catatan proyek, buat satu baris setiap kali fokus penonton berubah. Tuliskan pertanyaan penonton, kata pemicu, dan nomor frame saat aksi mencapai puncaknya. Catat posisi kamera, benda yang diikuti, perubahan gambar, unsur yang tetap terlihat, dan bunyi yang menandai aksi. Jelaskan hubungan dengan gambar berikutnya. Tahan kamera jika tindakan tokoh atau perubahan wilayah sudah terlihat jelas. Jika hanya tulisan atau ikon yang berganti, tunjukkan apa yang terjadi di lokasi.
+Di catatan proyek, tandai perubahan fokus. Catat pertanyaan penonton, kata pemicu, aksi yang menjawabnya dan frame saat akibatnya terbaca. Untuk perpindahan yang sulit, sketsakan bingkai sebelum dan sesudahnya. Tandai posisi kamera, patokan yang masih terlihat, arah gerak dan suara yang menghubungkan kedua gambar.
 
 Pilih resolusi citra berdasarkan jarak terdekat kamera. Untuk jalan atau desa, gunakan proyeksi yang sama untuk batas wilayah, jalan, relief, dan citra. Periksa persimpangan dan garis batas di titik awal, sepanjang rute, dan di tujuan. Jika data hanya tersedia di tingkat negara, cari data lokal yang boleh digunakan. Jika rute masih berupa perkiraan, tampilkan sebagai skema terpisah dan beri keterangan.
 
 ### Ikuti satu perjalanan
 
-Saat iringan menipis, coba mundurkan kamera untuk memperlihatkan penyebab perubahan arah, misalnya karang yang menghalangi kapal. Tahan gambar sampai kedua jalur dapat dibandingkan. Tandai pemadatan waktu jika lama perjalanan memengaruhi kesimpulan.
+Saat kapal berbelok, coba mundurkan kamera untuk memperlihatkan karang yang menghalangi jalur langsung. Jika aksen musik mendahului belokan, pertahankan waktu belok sesuai lintasan. Tahan gambar sampai kedua jalur dapat dibandingkan. Tandai pemadatan waktu jika lama perjalanan memengaruhi kesimpulan.
 
 Jika kapal, muatan, dan penerima sudah terlihat bersama, biarkan kamera mengikuti kapal sampai barang berpindah tangan. Potongan ke dermaga berguna bila jarak membuat penyerahan sulit dilihat.
 
@@ -62,13 +70,24 @@ Pertahankan urutan narasi yang sudah direkam. Bila naskah masih bisa diubah, let
 
 ### Dari kalimat ke gambar
 
-Putar sketsa peta sepanjang narasi. Gunakan garis untuk rute dan penanda sederhana untuk pelaku. Tandai tempat pertama yang sulit ditemukan dan akibat yang belum terlihat. Coba lepas satu penerbangan kamera. Pertahankan jika lintasannya menjelaskan jarak atau hambatan yang hilang saat gambar langsung berpindah. Periksa kapan petunjuk pertama muncul kembali. Baca kalimat terakhir sambil melihat gambar penutup. Jika jawabannya masih memerlukan penjelasan panjang, perbaiki gambar atau persempit pertanyaan.
+Cari kata kerja yang mengubah keadaan. Untuk “batas berubah”, tanyakan apa yang berpindah, apa yang tetap, dan siapa yang merasakan akibatnya. Coba gambarkan jawaban tanpa mengandalkan nama, angka atau tanda centang. Jika narator sudah menjelaskan hasilnya, gambar dapat memperlihatkan bagaimana hasil itu tercapai.
+
+| Kesulitan | Pilihan adegan | Uji saat diputar |
+|---|---|---|
+| Lokasi yang sama terus muncul | Ikuti satu keputusan dari dua jarak. Tunjukkan mengapa kapal menuju karang, lalu lihat dari dekat apa yang dibangun. | Saat kembali ke kawasan, bisakah penonton menemukan karang itu? Bila perjalanan tidak diketahui, gunakan penanda tujuan dan potong langsung ke lokasi. |
+| Angka sulit dibayangkan | Bandingkan dengan benda yang dikenal pada skala yang sama. Gunakan gambar teknik atau penampang jika prosesnya tersembunyi di balik permukaan. | Periksa apakah ukuran benda atau kedalaman bisa disalahartikan sebagai hasil ukur. Tandai bagian yang diperbesar. |
+| Dua pihak mencapai kesepakatan | Perlihatkan syarat yang harus dipenuhi. Misalnya, seimbangkan dua bidang tanah lalu tunjukkan batas akhirnya dari atas. | Matikan suara. Apakah jelas apa yang setara dan bagian mana yang tetap? Kembali ke data luas sebelum menyimpulkan dari gambar perspektif. |
+| Konsekuensi hanya disebutkan | Ikuti pengguna jalur setelah aturan berubah. Jika akses tetap terbuka, perlihatkan perahu yang masih bisa lewat. | Bedakan hak melintas dari perjalanan yang benar-benar tercatat. Hak tangkap yang sama juga tidak menjamin hasil tangkapan yang sama. |
+
+Pelajari fungsi adegan pada tiga referensi. Di Florida (00:44 dan 01:16), tokoh dan meja perundingan memperlihatkan siapa yang mengambil keputusan. Di Dingo Fence (00:28 dan 00:59), peragaan gerak menjelaskan kemampuan hewan, lalu posisi kawanan menjelaskan fungsi pagar. Di Halifax (00:14, 00:24, 00:46 dan 00:59), perpindahan dari kawasan ke pelabuhan, kereta, lalu pohon menghubungkan bencana dengan tradisi.
+
+Putar sketsa sepanjang rekaman. Jika beberapa kalimat hanya mengganti ikon di lokasi yang sama, coba ikuti tindakan pelaku sampai akibatnya tampak. Lepas satu gerak kamera dan periksa apakah jarak atau hambatan masih terbaca. Bila penjelasan memang bergantung pada satu bentuk, pertahankan sudutnya. Baca kalimat terakhir sambil melihat gambar penutup. Periksa apakah petunjuk dari pembuka kini memiliki arti yang lebih jelas.
 
 Dalam [audit lima referensi](../../../../research/geografi/audit.md), median satu bagian 4,60 detik dan satu aksi 36 frame. Separuh tengah bagian memuat 11 sampai 18 kata bahasa Inggris. Pakai angka ini untuk mengenali bagian padat. Ikuti tempo rekaman Indonesia dan biarkan kalimat panjang melintasi beberapa aksi bila tempat dan pertanyaannya tetap.
 
 ## Arahkan perhatian
 
-- Buka dengan tindakan yang menimbulkan pertanyaan. Misalnya, ikuti kapal yang melewati pelabuhan terdekat. Perlihatkan hambatannya ketika penonton perlu memahami alasan kapal memutar.
+- Jika kapal melewati pelabuhan terdekat, beri kesempatan untuk melihat pilihan itu sebelum mengikuti kapal. Coba putar tanpa panah rute. Jika pelabuhan luput dari perhatian, lebarkan bingkai lebih awal. Bila tujuan adegan hanya menunjukkan lokasi pelabuhan, langsung tandai tempatnya.
 - Untuk pulau kecil, beri titik atau panah ketika daratan masih sulit dikenali. Setelah bentuk pulau terbaca, ganti penunjuk dengan nama. Simpan paling sedikit satu acuan posisi saat mengubah skala.
 - Pertahankan sudut kamera untuk membandingkan batas. Jika satu wilayah terpecah, ubah isi tiap poligon sambil mempertahankan garis pantainya. Jika dua tempat berjauhan, mundur sampai keduanya terlihat sebelum menggambar jalur.
 - Saat narator menyebut daftar, tambahkan objek sesuai urutan ucapan. Tahan objek sebelumnya jika penonton harus menghitung. Ganti satu per satu jika objek menempati posisi yang sama.
@@ -84,7 +103,7 @@ Atur kecerahan laut dan daratan agar garis pantai terbaca. Jika narasi membandin
 | Permukaan dan batas | Gerakkan bersama kamera. Gunakan geometri yang sesuai dengan tahun cerita. |
 | Nama, ikon dan rute | Ikat titik asal ke koordinat peta. Batasi pertumbuhan huruf saat kamera mendekat. Tahan ujung rute pada titik tujuan. |
 | Pembanding dan angka | Pertahankan satuan di dekat nilai. Gunakan kuning untuk angka kunci jika kontrasnya cukup. Samakan proyeksi dan skala saat membandingkan luas. |
-| Masa lalu atau ilustrasi | Gunakan peta kertas ketika narasi berpindah ke dokumen atau istilah lama. Gunakan bidang berkisi ketika siluet perlu dibandingkan tanpa latar. |
+| Masa lalu atau ilustrasi | Pertahankan ciri dokumen asli. Gunakan bidang berkisi bila penonton perlu membandingkan siluet tanpa latar. |
 | Caption narator | Pertahankan posisi terhadap layar saat peta bergerak. Jangan ikut memutar caption. |
 
 Periksa keterbacaan pada latar salju, awan, permukiman dan garis batas. Pindahkan label peta atau tambahkan bayangan gelap jika dua teks bertumpuk. Pada simulasi, nyatakan asumsi dalam ucapan atau label. Bedakan elevasi permukaan, genangan saat ini dan risiko banjir.
@@ -107,9 +126,17 @@ Gunakan [sampel warna](../../../../research/geografi/warna.csv) sebagai acuan sa
 
 ### Terbang di atas medan
 
-Untuk adegan terbang, tentukan posisi kamera saat berangkat, di tengah lintasan, dan saat tiba. Tunjukkan tempat asal dan arah perjalanan. Gerakkan kamera mendekati tujuan. Periksa pergeseran objek dekat terhadap latar yang lebih jauh. Atur kemiringan agar jalur tetap terlihat. Pertahankan satu patokan sampai penonton mengenali lokasi baru. Kurangi putaran sebelum tiba. Saat membandingkan batas, luas, atau jarak, gunakan proyeksi yang sesuai dan arahkan kamera tegak lurus ke permukaan.
+Rancang bingkai awal dan akhir sebelum memilih lintasan. Tentukan apa yang harus terlihat di tengah perjalanan. Sisakan ruang di depan objek yang bergerak dan di sekitar tempat kemunculan bukti berikutnya. Arahkan gerakan ke sasaran yang bisa ditemukan penonton.
 
-Lihat [proyeksi kamera](../../../../skills/fframes-video/references/3d.md#composing-3d-with-the-rest-of-the-video). Aktifkan fitur `3d` dan gunakan `Camera::perspective`. Untuk peta datar, letakkan tekstur pada bidang XZ dengan sumbu Y mengarah ke atas. Pada globe, ikat rute dan penanda ke permukaan bola. Gunakan model relief jika lereng menutupi jalan. Pakai proyeksi geografis yang sama untuk batas, rute, dan posisi label. Siapkan geometri dan tekstur sebelum merender. Atur titik sasaran, jarak, azimut, dan elevasi dengan `orbit`. Nyatakan kedua sudut dalam derajat. Hindari posisi tepat di kutub orbit agar gambar tidak terbalik. Saat mengganti resolusi citra, cocokkan letak dua penanda di kedua citra.
+| Tujuan | Gerak yang bisa dicoba | Saat perlu mengubah pilihan |
+|---|---|---|
+| Memperlihatkan hubungan antartempat | Mulai dari globe untuk hubungan lintas benua atau peta kawasan untuk dua pesisir. Terbang mengikuti jalur dan pertahankan satu tanjung atau kota sebagai patokan. | Potong ke peta lokal jika lintasan panjang hanya melewati bidang kosong. Cocokkan posisi tujuan pada kedua gambar. |
+| Mengungkap kejutan | Dekati detail yang memicu pertanyaan, lalu mundur atau naik hingga penyebabnya terlihat. | Jika penyebab sudah terlihat sejak awal, coba tahan kamera dan biarkan pelaku menemukannya. |
+| Menjelaskan bentuk dan ketinggian | Rendahkan kamera ke dekat permukaan. Putari bangunan sampai sisi yang tertutup terlihat. Gunakan pergeseran objek dekat terhadap latar untuk memperjelas kedalaman. | Periksa sisi belakang, tepi medan dan garis horizon. Batasi putaran jika objek tampak setipis kertas atau arah perjalanan menjadi ambigu. |
+| Mengikuti pelaku | Ikuti kendaraan dari samping. Saat tiba, biarkan kamera berhenti di tujuan dan teruskan aksi kendaraan atau penumpang. | Jika perjalanan terasa diam, pertahankan patokan yang dilewati. Bila dua objek sudah terlihat, coba alihkan fokus tanpa menggeser kamera. |
+| Membandingkan bidang | Akhiri putaran sebelum perbandingan. Gunakan tampak atas dengan orientasi tetap. Untuk luas, gunakan proyeksi setara luas atau nilai dari sumber. | Tampak tegak tetap mewarisi distorsi peta dasar. Jangan mengukur luas dari jumlah piksel pada peta yang proyeksinya tidak sesuai. |
+
+Untuk penerbangan dengan perubahan perspektif, ikuti [kamera, medan dan koordinat tekstur](../../../../skills/fframes-video/references/3d.md#camera-paths-and-terrain). Pada globe, ikat rute ke permukaan bola. Untuk ruas yang tertutup bukit, gunakan relief yang sesuai. Cocokkan patokan saat beralih ke citra beresolusi lebih tinggi. Uji [cahaya dan bahan](../../../../skills/fframes-video/references/3d.md#lighting-and-tone-mapping) pada sudut terendah dan jarak terdekat. Periksa bayangan kontak, arah cahaya, pantulan dan keterbacaan garis di balik kabut.
 
 Pisahkan lapisan berdasarkan perilakunya saat kamera bergerak.
 
@@ -127,8 +154,8 @@ Sembunyikan tiap lapisan secara bergiliran. Jika semua unsur bergeser dan membes
 Gunakan [contoh per frame](pengukuran.md) sebagai titik awal. Tentukan waktu tiba berdasarkan kata yang harus dipahami. Hitung mundur untuk memulai gerak.
 
 - Untuk dua cakupan wilayah, geser pembagi dari tepi ke pusat. Contoh Belanda menempuh 17 interval frame. Mulai pelan, percepat saat melintasi bidang kosong, lalu perlambat sebelum berhenti.
-- Untuk berpindah ke sudut pandang orang, gerakkan bingkai masuk dengan cepat. Pada contoh lensa, tepi atas naik 853 piksel dalam delapan interval lalu sedikit turun. Tahan horizon selama narator membandingkan dua pemandangan.
-- Untuk pergantian pembicara, percepat lintasan melintasi latar. Kurangi kabur gerak sebelum kata utama terbaca. Pada Nauru, amati frame 557 sampai 568.
+- Jika pandangan seseorang mengarahkan perhatian ke detail kecil, coba mendekat dengan cepat. Pada contoh lensa, tepi atas naik 853 piksel dalam delapan interval lalu sedikit turun. Tahan horizon selama narator membandingkan dua pemandangan.
+- Bila penutur berikutnya berada di luar bingkai, coba sapuan cepat mengikuti tatapan. Bandingkan dengan potongan langsung. Kurangi kabur gerak sebelum kata utama terbaca. Pada Nauru, amati frame 557 sampai 568.
 - Untuk reaksi singkat, hentikan gerak latar dan munculkan teks langsung. Untuk daftar, pakai gerak masuk konsisten. Hindari gerak memantul pada nama yang perlu dibaca sambil menghitung.
 - Pertahankan satu gerak kamera selama beberapa caption bila pertanyaan tetap sama. Ganti sudut jika bukti berikutnya tersembunyi. Saat kapal tiba, coba tahan kamera pada dermaga dan teruskan gerak muatan. Jika suara mesin mereda sebelum kapal bersandar, periksa apakah kapal terkesan berhenti terlalu dini.
 
@@ -163,16 +190,19 @@ Lihat [potongan tinta](../../../../research/geografi/huruf.csv) sebelum meniru j
 
 ## Arahkan suara dan humor
 
-Jika merekam narasi, beri jeda sebelum pilihan terakhir. Tekankan kata yang mengubah arti, seperti jumlah, nama baru, atau penolakan. Untuk rekaman yang sudah jadi, ikuti jeda penutur.
+Jika pilihan terakhir mengubah dugaan penonton, coba beri jeda sebelum menyebutnya. Tekankan kata yang mengubah arti, seperti jumlah, nama baru, atau penolakan. Untuk rekaman yang sudah jadi, ikuti jeda penutur.
 
-Pilih bagian musik yang memberi ruang bagi penjelasan. Saat tokoh menyela, bandingkan iringan yang mereda dengan suara lokasi saja. Jika tokoh menoleh karena mendengar kapal, mulai bunyi mesin sebelum kamera berpindah. Tunda bunyi jika kemunculan kapal harus mengejutkan. Coba perpindahan cepat tanpa desir lebih dahulu. Dengarkan ulang tanpa gambar untuk memastikan konsonan tetap terdengar.
+Pilih bagian musik yang memberi ruang bagi penjelasan. Saat tokoh menyela, bandingkan iringan yang mereda dengan suara lokasi saja. Jika tokoh menoleh karena mendengar kapal, mulai bunyi mesin sebelum kamera berpindah. Tunda bunyi jika kemunculan kapal harus mengejutkan. Jika narasi menyisipkan dokumen saat kapal masih berjalan, coba teruskan suara mesin. Hentikan jika bunyi itu memberi kesan bahwa kapal hadir dalam peristiwa sejarah yang berbeda. Coba perpindahan cepat tanpa desir lebih dahulu. Dengarkan ulang tanpa gambar untuk memastikan konsonan tetap terdengar.
+
+Pisahkan suara yang menjelaskan lokasi, tindakan dan reaksi. Misalnya, pertahankan angin di dermaga, dekatkan bunyi tali saat tangan menariknya, lalu dengarkan apakah kontak masih perlu aksen tambahan. Untuk [posisi stereo](../../../../skills/fframes-video/references/audio.md#placing-sound-in-space), tentukan apakah pendengar ikut bergerak atau tetap di dermaga. Uji dalam mono. Jika dua bunyi mengesankan dua benturan padahal hanya ada satu, selaraskan atau lepaskan salah satunya.
 
 Pilih lelucon yang memperjelas hubungan. Naikkan permintaan bertahap bila persoalannya pemborosan. Beri ekspresi pada wilayah bila ia bereaksi terhadap keputusan tetangganya. Jika sebuah benda akan disebut lagi, perlihatkan cukup lama pada kemunculan pertama. Tandai dialog rekaan sebagai dramatisasi bila berisiko terbaca sebagai kutipan sejarah. Lewati lelucon jika mengaburkan korban atau ketidakpastian.
 
 ### Arahkan akting dan waktu bunyi
 
-- Tunjukkan sasaran lewat arah mata lebih dulu. Dalam V5 F2180, lebar pupil sekitar separuh lebar mata. Pertahankan ukuran kedua titik terang ketika arah pandang berubah. Gerakkan tangan setelah benda yang akan diambil jelas.
+- Jika tokoh baru menyadari kesalahan, arahkan pupil ke penyebabnya. Coba hentikan pekerjaan sejenak sebelum alis atau badan bereaksi. Uji apakah penonton dapat menunjuk apa yang dilihat tokoh. Pada V5 F2180, lebar pupil sekitar separuh lebar mata. Pertahankan ukuran titik terang saat mata bergerak.
 - Untuk jawaban datar, kunci latar selama reaksi pertama. Di V5 F2137 sampai F2153, posisi pusat hampir tetap. Pertanyaan berikutnya disertai gerak mendekat. Papan yang disiapkan sekitar F1403 terlihat lagi pada F2175.
+- Untuk [tokoh bersendi](../../../../skills/fframes-video/references/3d.md#articulated-objects), pilih titik putar sesuai gerak tubuh. Saat benda berpindah tangan, perlihatkan genggaman sebelum benda terangkat. Setelah dilepas, ikuti berat dan arah geraknya sampai benda tertahan atau berhenti. Jika simbol hanya menunjukkan lokasi, munculkan di tempatnya agar penonton tidak mengira simbol itu menempuh suatu rute.
 - Tandai waktu ancang-ancang, gerak, dan kontak. Satu rekaman dapat memuat ketiganya. Pada V5, telur turun F3045 sampai F3046 dan percikan mulai F3047. Tahan akibatnya sesudah benda utuh hilang di F3050. Cocokkan bunyi dengan kontak sambil memeriksa campuran pada kecepatan normal.
 - Gunakan [tempo per bagian](../../../../research/geografi/tempo.csv) untuk membedakan waktu untuk reaksi, pemaparan, dan transisi. Periksa bunyi pada rekaman asli saat ingin meniru jeda. Level campuran saja tidak menunjukkan instrumen atau gain tiap trek.
 
@@ -180,7 +210,7 @@ Pilih lelucon yang memperjelas hubungan. Naikkan permintaan bertahap bila persoa
 
 Render bagian tersulit beserta beberapa frame sebelum dan sesudahnya. Misalnya, uji saat kamera mendekati peta, melewati label, lalu mencapai jalan. Bandingkan dengan adegan referensi yang dipilih. Gunakan `strip` untuk melihat lintasan, `frame` untuk memeriksa posisi berurutan, dan `audio at` untuk memeriksa [waktu aktif trek](pengukuran.md#waktu-trek-dan-gerak-peta). Dengarkan hasil enkode untuk memastikan benturan terdengar tepat saat benda bersentuhan.
 
-Bandingkan [hasil pengukuran](pengukuran.md#audit-episode-baru) dengan adegan referensi yang memiliki tujuan serupa. Tandai frame kosong, label yang menutupi bukti, dan angka yang muncul terlalu dini. Periksa langsung setiap temuan sebelum mengubah adegan. Perintah `inspect` tidak menilai apakah penonton bisa mengikuti perjalanan.
+Bandingkan [hasil pengukuran](pengukuran.md#audit-episode-baru) dengan adegan referensi yang memiliki tujuan serupa. Tandai frame kosong, label yang menutupi bukti, dan angka yang muncul terlalu dini. Jika adegan terasa berulang, bandingkan kapan skala, pelaku atau akibat berubah pada kedua video. Periksa langsung setiap temuan sebelum mengubah adegan. Perintah `inspect` tidak menilai apakah penonton bisa mengikuti perjalanan.
 
 1. Matikan suara dan sembunyikan caption. Periksa apakah penonton bisa mengenali asal, arah perjalanan, tujuan, dan akibatnya. Jika arah perjalanan membingungkan, tampilkan titik asal lebih dahulu.
 2. Dengarkan tanpa gambar. Pastikan pertanyaan mendapat jawaban dan perubahan penutur terdengar. Periksa efek terhadap kata penting.

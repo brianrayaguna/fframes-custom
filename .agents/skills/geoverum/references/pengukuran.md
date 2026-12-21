@@ -100,9 +100,13 @@ Uji ini hanya mencakup caption berkotak. Lihat [metode pengukuran huruf](../../.
 | Mengubah cuaca | Dinosaurus F1115 sampai F1124 lalu F1141 sampai F1160 | Median luma Y50 turun dari 136,4 ke 89,5. Saturasi turun dari 31,7% ke 12,6%. Posisi leher hewan menunjukkan lokasinya tetap. |
 | Sorotan selektif | Pulau F1099 sampai F1110 lalu F1130 sampai F1184 | Median Y50 turun dari 84,8 ke 27,4 saat daun terbuka. Tubuh kuning tetap terlihat. Pertahankan warna objek ketika menurunkan terang latar. |
 
+Untuk kolase, catat frame pertama saat nilai dan satuannya lengkap serta frame pertama saat salah satunya tertutup atau berubah. Hitung selisih waktunya. Pisahkan durasi kenaikan angka dari waktu baca hasil. Sebagai pembanding, [penghitung pada iklan](../../../../research/editing-decisions/README.md#18--vetted--fixe-studio-on-mixed-media) memperlihatkan kenaikan cepat, tetapi nilai akhirnya hanya muncul satu frame.
+
 [Ukuran 19 label](../../../../research/geoverum/data/label.csv) memperlihatkan dua penempatan. Di Operasi F183, nama di atas foto berukuran 682 × 110 pada x = 190, y = 356. Di Puasa F1230, istilah di bawah objek berukuran 571 × 117 pada x = 255, y = 973. Tiga blok berita COVID selalu mulai di y = 260, tetapi lebarnya berubah mengikuti baris kedua. Warna hasil dekode bergantung pada konversi warna. Pertahankan merah proyek sebagai acuan.
 
 ### Waktu label dan bunyi
+
+Untuk perbandingan bunyi, catat waktu tindakan, saat perbedaannya mulai terdengar, dan saat narator menjelaskan hasilnya. Dengarkan tanpa gambar sebelum membaca label. Ulangi dengan iringan pada volume pemutaran yang sama. Jika pendengar hanya mengenali perubahan lewat label, periksa apakah iringan menutupi bunyi atau rekamannya memang tidak membedakan kedua bahan.
 
 Jika ucapan melintasi potongan, catat frame terakhir wajah terlihat, awal sisipan bukti, dan saat wajah kembali. Tandai batas frasa secara terpisah. Periksa apakah caption berkedip atau mengulang kata saat sudut berubah. Untuk dialog yang disinkronkan, bandingkan gerak bibir di awal dan akhir dengan rekaman. Jika mulut tertutup objek, catat bagian yang tidak dapat dinilai.
 

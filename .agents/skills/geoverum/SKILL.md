@@ -8,15 +8,15 @@ description: >-
 
 # Geoverum
 
-Baca [panduan produksi](references/panduan.md) sebelum menyusun adegan. Utamakan arahan khusus untuk setiap proyek. Ikuti panduan teknis `fframes-video` saat membuat dan mengekspor video.
+Baca [panduan produksi](references/panduan.md) sebelum menyusun adegan. Utamakan arahan khusus untuk setiap proyek. Ikuti [panduan teknis fframes-video](../../../skills/fframes-video/SKILL.md) saat membuat dan mengekspor video.
 
-Gunakan [editing-decisions](../../../skills/editing-decisions/SKILL.md) untuk menyusun cerita dan menilai potongan. Untuk implementasi, lihat [adegan dan animasi](../../../skills/fframes-video/references/api.md#video-and-scene), [kamera 3D](../../../skills/fframes-video/references/3d.md), [caption](../../../skills/fframes-video/references/captions.md), [waktu gerak](../../../skills/fframes-video/references/design.md#pacing), dan [campuran audio](../../../skills/fframes-video/references/audio.md).
+Gunakan [editing-decisions](../../../skills/editing-decisions/SKILL.md) untuk menyusun cerita dan menilai potongan. Untuk narasi yang melintasi potongan, ikuti [waktu caption](../../../skills/fframes-video/references/captions.md#speech-across-cuts). Saat menyisipkan bukti, periksa [pembingkaian detail](../../../skills/fframes-video/references/design.md#motion) dan [perubahan iringan](../../../skills/fframes-video/references/audio.md#pauses-and-transitions).
 
 ## Produksi dari narasi
 
 1. Dengarkan seluruh rekaman. Tandai pembuka, bagian yang menjawabnya, dan kalimat penutup. Catat perubahan tempo, emosi, dan jeda. Pertahankan durasi rekaman kecuali ada arahan untuk memotongnya.
 2. Susun versi kasar hingga kalimat terakhir. Coba iringan bersama narasi dan bunyi tindakan. Periksa apakah reaksi masih terdengar. [Hitung mundur dari aksi](references/panduan.md#hitung-mundur-dari-aksi) agar gerak mencapai sasaran pada kata yang ditekankan.
-3. Catat waktu aksi dan waktu caption secara terpisah. Ganti caption mengikuti frasa narator. Pilih [bentuk dan posisi caption](references/panduan.md#atur-caption-dan-label) sesuai acuan visual proyek.
+3. Catat waktu aksi dan waktu caption secara terpisah. Untuk [kolase dan dokumen](references/panduan.md#susun-kolase-dan-dokumen), tentukan detail yang harus diingat setelah sekali putar. Ganti caption mengikuti frasa narator. Pilih [bentuk dan posisi caption](references/panduan.md#atur-caption-dan-label) sesuai acuan visual proyek.
 4. Putar hasil ekspor pada kecepatan normal. Uji satu potongan tanpa efek tambahan. Pertahankan efek jika membantu mengenali aksi atau mendengar reaksinya. Periksa keterbacaan teks dan kesinambungan gerak. Jika kalimat terakhir berlanjut ke pembuka, putar bagian akhir dan awal secara berurutan. Catat hasil pemeriksaan dan kendala yang tersisa.
 
 Gunakan referensi untuk mempelajari teknik penyuntingan. Periksa izin sebelum memakai rekaman atau aset dari video tersebut.

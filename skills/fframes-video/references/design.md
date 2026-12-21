@@ -41,6 +41,43 @@ viewer compares two figures. Start the reading interval when the last digit and 
 settle. End it when motion, occlusion or the next label interferes. Play once at phone
 size and check recall. Shorten the entrance first if the result disappears too soon.
 
+## Mixed media
+
+For a collage, keep the source scan, the annotation and the narration caption
+separate. Group the scan and anything printed on it under the same transform.
+Clip grain to the paper. Place an editorial callout above the treatment and keep
+[spoken captions](captions.md#speech-across-cuts) on the video clock. Preserve
+the source lettering when it is evidence. Compare the original with the encoded
+crop at delivery size, especially dates, decimal points and attribution.
+
+To give a cutout a stepped motion, sample its pose less often. At 30 fps this
+example holds each pose for two frames, starting at local frame 5. The paper
+moves two pixels per elapsed frame on average until it reaches its destination.
+
+```rust
+let start = 5;
+let paper = (frame.index >= start).then(|| {
+    let elapsed = frame.index - start;
+    let pose = elapsed / 2 * 2;
+    let x = 20 + 2 * pose.min(40);
+    fframes::svgr!(<rect x={x} y="115" width="80" height="110" fill="#efcf99" />)
+});
+```
+
+Insert `{paper}` inside the moving camera group. Sample the camera every frame.
+At F5 through F10 the paper's local x positions are 20, 20, 24, 24, 28, 28.
+Check against a landmark in that group. Screen positions can change even during
+a hold. For one action across scenes, use `frame.global_index` and a global start
+for both the visibility test and elapsed time. Keep real-time evidence on the
+original clock. If the final pose falls between steps, set it explicitly at the
+cue and allow time to read it.
+
+Use a static scan when the surface stays still. For animated distortion, pass
+the image to a [Skia shader](api.md#gpu-shaders-skia-backend) and bind the pose
+time as a custom uniform if the texture must move in steps too. Check the target
+renderer. Use a [3D texture](3d.md#composing-3d-with-the-rest-of-the-video) when
+a page turns in perspective or passes behind another object.
+
 ## Layout
 
 Keep captions and essential controls clear of platform overlays. For an initial portrait
@@ -90,10 +127,15 @@ For interface elements, try these starting values and check the action at playba
 - Enter with ease-out or a spring from a short distance (40-120 px) and fade in.
   Exit with ease-in, faster, to a shorter distance or just opacity.
 - Stagger related items by 60-120 ms (lists, words, letters by 20-40 ms).
-- Animate transform and opacity. Animating font size or layout causes jitter.
-- Scale from 0.9-0.96, not from 0. Rotation within ±6°.
-- One focal movement at a time. Secondary elements move less and later.
-- Loops (`frame.animate_loop`) for ambient motion: long (6-12 s), small amplitude.
+- Keep the line breaks fixed while animating a group. If text jumps, check whether
+  a changing font size forced the line to wrap.
+- Choose the transform origin at the point that needs to stay still. For a screen
+  detail at source point `p`, use uniform scale `s` and translation `target - s * p`
+  in the same coordinates. Include the crop origin in the mapping. Check the pointer,
+  the control and the result at both ends. Keep the wider view if the result falls
+  outside the crop.
+- Stagger independent entrances when their order matters. Keep linked parts on
+  the same clock. Check a loop across its wrap for a jump in position or speed.
 
 ### Recipes
 
@@ -146,7 +188,7 @@ the threshold matters, animate the last few increments.
 
 For a route, animate `stroke-dashoffset` along a path with a known length. Keep the
 endpoint attached to the destination as the camera moves. For a change of location,
-use `Overlap::Previous(0.4)` only if the images need to coexist for 0.4 seconds.
+use [overlapping scenes](api.md#video-and-scene) when both views need to be visible.
 Check for double labels and a dip in brightness during the overlap.
 
 ## Review checklist
