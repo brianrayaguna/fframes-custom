@@ -12,7 +12,7 @@ description: >-
 
 Baca [panduan produksi](references/panduan.md) sebelum merancang adegan. Ikuti bahasa, gaya, durasi, dan materi yang ditetapkan untuk episode. Gunakan skill `fframes-video` untuk produksi.
 
-Gunakan `editing-decisions` untuk memilih potongan. Ikuti [panduan audio](../../../skills/fframes-video/references/audio.md) saat memilih dan menempatkan efek suara.
+Gunakan [editing-decisions](../../../skills/editing-decisions/SKILL.md) untuk menyusun cerita dan menilai potongan. Untuk implementasi, lihat [adegan dan animasi](../../../skills/fframes-video/references/api.md#video-and-scene), [kamera 3D](../../../skills/fframes-video/references/3d.md), [caption](../../../skills/fframes-video/references/captions.md), [waktu gerak](../../../skills/fframes-video/references/design.md#pacing), dan [campuran audio](../../../skills/fframes-video/references/audio.md).
 
 ## Produksi
 
@@ -26,7 +26,7 @@ Ikat objek dan label pada lokasinya. Tampilkan perubahan di peta. Gunakan [sisip
 
 ## Aset dan referensi
 
-Cari musik dan efek berdasarkan fungsi adegan di `projects/geografi-assets/katalog.html`. Dengarkan pilihan bersama narasi sebelum menentukan durasi gerak kamera. Salin kredit lagu dari `projects/geografi-assets/licenses/audio.md`. Periksa [lisensi aset](../../../scripts/geografi-assets/credits.md), tahun data batas, dan resolusi citra. Jika koleksi belum tersedia, ikuti [panduan pemulihan](../../../scripts/geografi-assets/README.md).
+Cari musik dan efek berdasarkan fungsi adegan di `projects/geografi-assets/katalog.html`. Coba iringan bersama narasi. Beri penonton waktu untuk mengikuti rute meskipun kamera tiba setelah ketukan. Salin kredit lagu dari `projects/geografi-assets/licenses/audio.md`. Periksa [lisensi aset](../../../scripts/geografi-assets/credits.md), tahun data batas, dan resolusi citra. Jika koleksi belum tersedia, ikuti [panduan pemulihan](../../../scripts/geografi-assets/README.md).
 
 Lihat [perbandingan empat video dengan Jungholz](../../../research/geografi/penyutradaraan/README.md) untuk contoh gerak kamera dan penyutradaraan. [Analisis lima video awal](../../../research/geografi/README.md) dan [audit 15 aspek](../../../research/geografi/audit.md) memuat contoh akting, ukuran, dan waktu.
 

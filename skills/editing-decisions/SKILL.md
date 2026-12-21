@@ -5,14 +5,14 @@ description: Plan or critique video edits shot by shot. Use for rough cuts, stor
 
 # Editing decisions
 
-Before a cut, identify what the viewer expects. After it, point to the change that confirms or overturns that expectation. Keep the take running when uninterrupted action proves the claim.
+Before a cut, identify what the viewer expects. After it, point to the change that confirms or overturns that expectation. Keep the take running when uninterrupted action proves the claim. For a listening demonstration, hold the picture steady while the audience hears each example.
 
 ## Build the sequence
 
 1. Name the question each section answers. Open with the result if it raises that question. Delay it if the surprise depends on the setup.
-2. For scenes with music, compare tracks at matched levels before filming or timing the animation. If narration exists, use the same voice recording for each comparison. Mark the pulse, phrase endings and places where the music thins. Try a scene change in a lull. Keep cause and effect together even if that means missing a beat.
-3. To compress one action, try equal lengths for its successive views. Cut on the same phase of the movement. Trim any repeated motion and hold the result until the viewer can recognize it.
-4. Listen to the action without the score when separate tracks are available. Keep a continuous sound across views of the same event. For a listening demonstration, hold the picture steady while the audience hears each example.
+2. If speech sets the pace, listen to the opening with the voice, a possible score and any sound that prompts a response. Mark where you expect to see something. If the image must prove an uninterrupted action, time that first. Compare music at matched levels with the same voice.
+3. Assemble the whole sequence with the simplest shots that show what happens. Play it through before polishing a section. Mark the first unexplained change, redundant view or missing reaction. Remove a favorite shot for one pass. Restore it if the audience loses orientation, evidence or time to feel the consequence.
+4. Compare the busiest passage with the one beside it. Note how often the picture changes, how much moves inside it and what you hear. Vary one at the turn in the story. A held shot can intensify as footsteps approach. A cut can release tension if the noise stops. Keep a steady rhythm when the audience needs it to compare actions.
 
 ## Review the sequence
 

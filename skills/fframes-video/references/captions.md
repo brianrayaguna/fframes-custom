@@ -3,6 +3,17 @@
 Use this for subtitles, lyrics and any typography driven by speech. Other videos do not
 need a caption track.
 
+## Speech across cuts
+
+Keep a phrase that spans camera angles on the video clock. For a speaking
+character, mark visible mouth closures and releases against the final recording.
+Store pose times separately from the caption cues. Sample both against the same
+time origin, including any source trim. A word boundary alone cannot time a lip
+closure. For recorded footage, check a visible consonant near each end of the
+take. A constant offset suggests a start error. Increasing drift calls for a
+rate check. Inspect the frames around each anchor and replay with audio before
+moving the caption.
+
 ## The data
 
 A caption track is a WebVTT file or a JSON file in `media/`. `CaptionTrack::parse` detects

@@ -50,14 +50,15 @@ for f in files:
             assert "fvar" not in ft
     if suffix == ".wav":
         with wave.open(str(f)) as src:
+            width, channels = (2, 2) if f.parent.name == "music" else (3, 1)
             assert (src.getframerate(), src.getsampwidth(), src.getnchannels()) == (
                 48000,
-                3,
-                1,
+                width,
+                channels,
             )
             assert (
                 src.getnframes() > 0
-                and len(src.readframes(src.getnframes())) == 3 * src.getnframes()
+                and len(src.readframes(src.getnframes())) == width * channels * src.getnframes()
             )
     if suffix == ".mp3":
         subprocess.run(

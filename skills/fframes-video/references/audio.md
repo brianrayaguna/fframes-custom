@@ -76,10 +76,19 @@ while the listener is visible. Keep dialogue over a reaction when the face expla
 line. For rhythmic clicks, listen for equal intervals. Keep a visible switch or footfall
 in sync even when it breaks the rhythm.
 
-Ducking follows the scheduled voice range, including pauses inside a long file. To leave
-a gap in the score, end the music phrase and resume with the next phrase using `.offset()`.
-Listen to the last syllable and the room sound before adding an effect. A fade reduces
-the recorded sound. A reverb tail requires audio that contains the decay.
+### Pauses and transitions
+
+Ducking follows scheduled voice ranges, including internal pauses. Use it for speech
+clearance. For a planned break, schedule two music ranges. At normal speed, if a
+track starts at 0 and stops at 8 s, resume at 10 s with `.offset(8.)` to continue
+the phrase or `.offset(10.)` to stay on the original clock. Check the next accent.
+With default settings, a nonzero offset softens the entrance and an early cut
+softens the exit over 5 ms. Check short transients after trimming.
+
+With aligned stems, keep a common start and source offset. Mute one part at a time
+under the voice. Avoid doubling the full mix with its stems. With only a stereo master,
+choose a quieter passage or change the whole track's gain. A fade cannot create a
+reverb tail. Use a recording that includes the decay.
 
 Keep the attack of a short click intact. Fade the tail if it masks the next word.
 Use `fade_in` and `fade_out` in seconds. Try `FadeCurve::EqualPower` for overlapping
@@ -103,7 +112,16 @@ Frame numbers, scene names and percentages select frame positions. At 30 fps,
 the CLI cannot distinguish those times.
 
 The track list reports scheduled gain and source position. A track can contain silence.
-Listen before, during and after the cue. Check the encoded mix in mono at low volume.
+At the first sample of a fade, an active track can also have zero gain. Inspect
+the waveform and listen across the boundary.
+
+For a stereo reference, compare the RMS levels of the difference `(L - R) / 2`
+and the mono sum `(L + R) / 2` over the same interval at the source sample rate.
+If the difference nearly vanishes, check the sum for rhythmic accents. Two
+channels can carry almost identical audio. Neither measurement identifies a
+muted instrument, a pan setting or a ducking processor.
+
+Check the encoded mix in mono at low volume.
 If a consonant disappears, mute the competing effect first and compare at the same level.
 
 Use the profile or delivery specification for loudness. Without a target, start near

@@ -62,7 +62,7 @@ Pertahankan urutan narasi yang sudah direkam. Bila naskah masih bisa diubah, let
 
 ### Dari kalimat ke gambar
 
-Tandai kapan penonton pertama kali melihat petunjuk dan kapan petunjuk itu muncul kembali. Baca kalimat terakhir sambil melihat gambar penutup. Jika jawabannya masih memerlukan penjelasan panjang, perbaiki gambar atau persempit pertanyaan.
+Putar sketsa peta sepanjang narasi. Gunakan garis untuk rute dan penanda sederhana untuk pelaku. Tandai tempat pertama yang sulit ditemukan dan akibat yang belum terlihat. Coba lepas satu penerbangan kamera. Pertahankan jika lintasannya menjelaskan jarak atau hambatan yang hilang saat gambar langsung berpindah. Periksa kapan petunjuk pertama muncul kembali. Baca kalimat terakhir sambil melihat gambar penutup. Jika jawabannya masih memerlukan penjelasan panjang, perbaiki gambar atau persempit pertanyaan.
 
 Dalam [audit lima referensi](../../../../research/geografi/audit.md), median satu bagian 4,60 detik dan satu aksi 36 frame. Separuh tengah bagian memuat 11 sampai 18 kata bahasa Inggris. Pakai angka ini untuk mengenali bagian padat. Ikuti tempo rekaman Indonesia dan biarkan kalimat panjang melintasi beberapa aksi bila tempat dan pertanyaannya tetap.
 
@@ -73,11 +73,11 @@ Dalam [audit lima referensi](../../../../research/geografi/audit.md), median sat
 - Pertahankan sudut kamera untuk membandingkan batas. Jika satu wilayah terpecah, ubah isi tiap poligon sambil mempertahankan garis pantainya. Jika dua tempat berjauhan, mundur sampai keduanya terlihat sebelum menggambar jalur.
 - Saat narator menyebut daftar, tambahkan objek sesuai urutan ucapan. Tahan objek sebelumnya jika penonton harus menghitung. Ganti satu per satu jika objek menempati posisi yang sama.
 - Untuk pengalaman orang, coba turunkan kamera mendekati pelaku di peta. Bila perspektif lain diperlukan untuk menjelaskan sesuatu, kembali lewat benda atau bentuk yang tadi terlihat. Di Great Lakes, lensa turun dan membuka kembali peta dalam badai.
-- Saat tokoh berdialog, tetapkan sisi masing-masing. Geser ke penutur berikutnya pada giliran bicara. Tahan kamera pada reaksi penting meski narator mulai kalimat berikutnya.
+- Saat tokoh berdialog, tetapkan sisi masing-masing. Jika kedua tokoh terlihat, coba pertahankan bingkai dan bedakan penutur lewat gerak atau letak dialog. Geser kamera bila giliran bicara mengalihkan perhatian ke lokasi lain. Tahan reaksi yang menjelaskan jawaban.
 
 ## Bedakan lapisan gambar
 
-Atur kecerahan laut dan daratan agar garis pantai terbaca. Pertahankan detail relief dan warna legenda saat cahaya berubah. Beri garis tipis pada batas yang perlu dibandingkan. Pasangkan warna dengan nama, ikon atau pola. Jangan mewajibkan satu warna untuk satu makna di semua episode.
+Atur kecerahan laut dan daratan agar garis pantai terbaca. Jika narasi membandingkan wilayah, pertahankan arah cahaya dan skala warna. Jika perubahan siang dan malam justru menjelaskan peristiwa, biarkan bayangan bergerak. Pertahankan legenda di luar lapisan yang menerima [pencahayaan](../../../../skills/fframes-video/references/3d.md#lighting-and-tone-mapping). Beri garis tipis pada batas yang perlu dibandingkan. Pasangkan warna dengan nama, ikon atau pola. Jangan mewajibkan satu warna untuk satu makna di semua episode.
 
 | Lapisan | Perlakuan |
 |---|---|
@@ -109,7 +109,7 @@ Gunakan [sampel warna](../../../../research/geografi/warna.csv) sebagai acuan sa
 
 Untuk adegan terbang, tentukan posisi kamera saat berangkat, di tengah lintasan, dan saat tiba. Tunjukkan tempat asal dan arah perjalanan. Gerakkan kamera mendekati tujuan. Periksa pergeseran objek dekat terhadap latar yang lebih jauh. Atur kemiringan agar jalur tetap terlihat. Pertahankan satu patokan sampai penonton mengenali lokasi baru. Kurangi putaran sebelum tiba. Saat membandingkan batas, luas, atau jarak, gunakan proyeksi yang sesuai dan arahkan kamera tegak lurus ke permukaan.
 
-Baca bagian 3D di skill `fframes-video`. Aktifkan fitur `3d` dan gunakan `Camera::perspective`. Untuk peta datar, letakkan tekstur pada bidang XZ dengan sumbu Y mengarah ke atas. Pada globe, ikat rute dan penanda ke permukaan bola. Gunakan model relief jika lereng menutupi jalan. Pakai proyeksi geografis yang sama untuk batas, rute, dan posisi label. Siapkan geometri dan tekstur sebelum merender. Atur titik sasaran, jarak, azimut, dan elevasi dengan `orbit`. Nyatakan kedua sudut dalam derajat. Hindari posisi tepat di kutub orbit agar gambar tidak terbalik. Saat mengganti resolusi citra, cocokkan letak dua penanda di kedua citra.
+Lihat [proyeksi kamera](../../../../skills/fframes-video/references/3d.md#composing-3d-with-the-rest-of-the-video). Aktifkan fitur `3d` dan gunakan `Camera::perspective`. Untuk peta datar, letakkan tekstur pada bidang XZ dengan sumbu Y mengarah ke atas. Pada globe, ikat rute dan penanda ke permukaan bola. Gunakan model relief jika lereng menutupi jalan. Pakai proyeksi geografis yang sama untuk batas, rute, dan posisi label. Siapkan geometri dan tekstur sebelum merender. Atur titik sasaran, jarak, azimut, dan elevasi dengan `orbit`. Nyatakan kedua sudut dalam derajat. Hindari posisi tepat di kutub orbit agar gambar tidak terbalik. Saat mengganti resolusi citra, cocokkan letak dua penanda di kedua citra.
 
 Pisahkan lapisan berdasarkan perilakunya saat kamera bergerak.
 
@@ -130,7 +130,7 @@ Gunakan [contoh per frame](pengukuran.md) sebagai titik awal. Tentukan waktu tib
 - Untuk berpindah ke sudut pandang orang, gerakkan bingkai masuk dengan cepat. Pada contoh lensa, tepi atas naik 853 piksel dalam delapan interval lalu sedikit turun. Tahan horizon selama narator membandingkan dua pemandangan.
 - Untuk pergantian pembicara, percepat lintasan melintasi latar. Kurangi kabur gerak sebelum kata utama terbaca. Pada Nauru, amati frame 557 sampai 568.
 - Untuk reaksi singkat, hentikan gerak latar dan munculkan teks langsung. Untuk daftar, pakai gerak masuk konsisten. Hindari gerak memantul pada nama yang perlu dibaca sambil menghitung.
-- Pertahankan satu gerak kamera selama beberapa caption bila pertanyaan tetap sama. Potong saat sudut pandang, tempat, waktu atau jenis bukti berubah.
+- Pertahankan satu gerak kamera selama beberapa caption bila pertanyaan tetap sama. Ganti sudut jika bukti berikutnya tersembunyi. Saat kapal tiba, coba tahan kamera pada dermaga dan teruskan gerak muatan. Jika suara mesin mereda sebelum kapal bersandar, periksa apakah kapal terkesan berhenti terlalu dini.
 
 Pada peta datar, simpan geometri sebelum render dan gabungkan permukaan serta batas dalam satu transformasi. Ikat pangkal penanda pada peta dan pisahkan caption layar. Gunakan keyframe posisi terukur jika kurva standar menggeser waktu tiba. Ukur teks dengan font yang ikut dikirim dalam proyek.
 

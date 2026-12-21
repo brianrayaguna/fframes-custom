@@ -8,7 +8,7 @@ Catat frame awal setiap adegan dan frame pertama adegan berikutnya. Misalnya, in
 
 Masukkan adegan ke kategori peta jika bentuk wilayah atau jaringan rute terlihat dan lokasi memengaruhi tindakan. Peta lama yang masih bisa dikenali juga termasuk. Catat sisipan bukti, diagram, dan foto latar secara terpisah. Bagi jumlah frame peta dengan jumlah seluruh frame. Gunakan persentase ini untuk membandingkan versi. Nilai kejelasan perjalanan secara terpisah.
 
-Matikan suara dan sembunyikan caption. Periksa pembuka, setiap perpindahan, dan penutup. Tandai frame yang menunjukkan asal, perjalanan, kedatangan, dan akibatnya. Jika penonton sulit mengenali penerima barang, perbaiki adegan meskipun peta sudah mendominasi layar. Saat sudut berganti, periksa arah gerak terhadap satu patokan medan di kedua sisi potongan. Periksa posisi objek dan arah bayangannya. Tandai rute atau simbol yang hanya berfungsi sebagai ilustrasi. Lihat [indeks adegan referensi](../../../../research/geografi/penyutradaraan/adegan.csv).
+Matikan suara dan sembunyikan caption. Periksa pembuka, setiap perpindahan, dan penutup. Tandai frame yang menunjukkan asal, perjalanan, kedatangan, dan akibatnya. Jika penonton sulit mengenali penerima barang, perbaiki adegan meskipun peta sudah mendominasi layar. Saat sudut berganti, periksa arah gerak terhadap satu patokan medan di kedua sisi potongan. Periksa posisi objek dan arah bayangannya. Saat cahaya berubah, bandingkan titik daratan yang sama sebelum dan sesudahnya dengan warna pada legenda. Sembunyikan nama wilayah. Jika bayangan tampak seperti batas baru, kurangi kontras relief atau pertegas garis batas. Tandai rute atau simbol yang hanya berfungsi sebagai ilustrasi. Lihat [indeks adegan referensi](../../../../research/geografi/penyutradaraan/adegan.csv).
 
 [Catatan adegan Iquitos](../../../../research/geografi/penyutradaraan/ruang-iquitos.csv) membandingkan dua versi pada 30 fps. Perhitungan berikut memakai batas adegan yang ditandai secara manual.
 
@@ -20,6 +20,8 @@ Matikan suara dan sembunyikan caption. Periksa pembuka, setiap perpindahan, dan 
 Pada v02, peta muncul dalam interval `[0, 37)`, `[162, 632)`, `[706, 854)`, `[1003, 1076)`, dan `[1233, 1326)`. Sebanyak 24 dari 72 pasangan frame yang menunjukkan gerakan lolos uji perspektif. Hasil itu tidak menjelaskan apakah barang sampai ke warga. Periksa urutan pengiriman tanpa caption. Pada v03, dua sisipan di luar peta memperlihatkan cara merakit rumah besi dan wujud bangunan itu.
 
 ### Waktu trek dan gerak peta
+
+Bandingkan dua versi perjalanan dengan narasi yang sama. Catat kapan kamera berhenti, kendaraan tiba, bunyi mesin mereda, dan penerima mendapat barang. Periksa letak kapal terhadap dermaga saat kamera bergerak. Kapal yang tetap di tengah layar bisa terus mendekati tujuan. Jika arah layar berbalik, periksa urutan penanda yang dilalui sebelum menyimpulkan ada kesalahan.
 
 Uji sintetis memakai peta skematis 360 × 640 piksel pada 30 fps. Kendaraan merah melintasi jembatan. Warna daratan berubah pada F36. Pada F35, F36 dan F37, pusat kendaraan berada di sekitar x = 175,5, 179,5 dan 183,5 piksel. Perpindahannya tetap empat piksel per frame. Gunakan titik yang sama pada kendaraan untuk memeriksa kesinambungan gerak saat lapisan peta berganti.
 

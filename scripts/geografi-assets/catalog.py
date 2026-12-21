@@ -20,7 +20,7 @@ assets = {
         "maps/**/*.gz",
     ],
     "Font": ["fonts/*.ttf"],
-    "Musik": ["audio/music/*.mp3"],
+    "Musik": ["audio/music/*.mp3", "audio/music/*.wav"],
     "Efek": ["audio/sfx/*.mp3", "audio/sfx/*.wav"],
     "Suasana": ["audio/ambience/*.mp3", "audio/ambience/*.wav"],
     "Bendera": ["flags/**/*.svg"],
@@ -64,7 +64,7 @@ synth = {
     "storm": "Cuaca · Badai ilustratif",
 }
 for path in data["Efek"] + data["Suasana"]:
-    if path.endswith(".wav"):
+    if path.endswith(".wav") and path not in audio:
         audio[path] = {"usage": synth.get(Path(path).stem, "Efek lokal")}
 
 credits = [

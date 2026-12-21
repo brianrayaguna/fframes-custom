@@ -27,10 +27,14 @@ sample the same action timeline. Account for scene start times when using local 
 Work back from the contact. At 30 fps, a reach that takes 0.2 seconds starts at
 frame 84 for contact on frame 90. Cut straight to contact if the reveal is the point.
 
-Track one detail through a change of angle. Check its size, screen position and distance
-travelled over equal intervals. A second windup can turn one action into two. Preserve
-a real stop or reversal when it explains the result. Compare with a direct cut before
-adding blur, a flash or a dissolve.
+To hold a pose, sample the object's animation at the hold time. For footage, use
+`frame.video_frame_at(ctx, file, source_seconds, fallback)` with a fixed source time
+and handle a missing frame. Keep captions and audio on the running clock.
+For a pause of N frames starting at H, sample frame H through H + N and resume
+at H + N + 1 with pose H + 1. This adds N frames to the action. Extend the shot
+if the ending must survive. To skip elapsed action instead, return to the live
+clock and check the jump. Inspect the last moving frame, the hold and the first
+resumed frame. Avoid skipping a step the viewer needs to verify.
 
 Give stillness a purpose. Hold the evidence while the speaker corrects a claim or the
 viewer compares two figures. Start the reading interval when the last digit and unit
@@ -55,12 +59,14 @@ Cache measurements for repeated text.
 
 ## Color
 
-Match the light and object colors first. Compare the same frame before and after grading.
-Check highlights, shadow detail and the meaning of any color key. Reduce a
-competing background color before increasing the subject's saturation. Pair color with
-a shape or name when it carries information. Aim for text contrast of at least 4.5:1.
-Check the moving background at its brightest and darkest. Cache static blur and shadow
-layers or use Skia for animated filters.
+Render the same frame with the camera, pose and materials fixed. Test
+[light direction](3d.md#lighting-and-tone-mapping) before adjusting exposure or grading.
+Compare a bright patch, a shadow and the detail that proves the claim. Check
+adjacent frames for a jump in highlight position. Apply the grade to the image
+layer and keep captions and color keys outside it. Compare the encoded colors
+at both extremes of the moving background. Aim for text contrast of at least
+4.5:1 and pair meaningful colors with a shape or name. Cache static blur and
+shadow layers or use Skia for animated filters.
 
 ## Motion
 

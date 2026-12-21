@@ -18,17 +18,18 @@ for timed text and [3D](references/3d.md) for camera projection and scene geomet
 Follow the selected production profile and the supplied reference for pacing, typography
 and sound. Preserve intentional pauses, fast cuts and black frames.
 
-## Plan the edit
+## Build the first cut
 
-1. Identify the audience, playback size and claim. Name the action or comparison that
-   demonstrates it. Check the source of each figure and the rights to each asset.
-2. Use `editing-decisions` to plan the sequence. Listen to the full recording when available.
-   Mark the words, pauses and sounds that determine the timing. If the scene needs music,
-   choose it before setting clip lengths or animation keyframes.
-3. Sketch the action and its result. Start with one continuous shot if both are visible.
-   Try another angle where the first hides a detail. Carry a visible object or sound across the cut.
-4. Render the hardest transition with the action on both sides. Remove one effect at a time.
-   Keep it if the viewer can follow the action or hear the reaction more clearly.
+1. Use `editing-decisions` to choose the sequence. Check the evidence for each claim,
+   asset rights and the intended playback size.
+2. Set the duration and place the timing cues in `audio()`. Use `F audio render -o rough.wav`
+   to check a voice-led opening. For a timed demonstration, place the source clip first.
+3. Use simple shapes or selected clips for the full sequence. Check scene boundaries with
+   `F timeline`. Run `F render --draft -o rough.mp4` and watch through the ending.
+   Mark missing actions and redundant views before refining motion, lighting or the mix.
+4. Recheck [action timing](references/design.md#pacing) and [audio accents](references/audio.md#timing-an-accent)
+   after replacing temporary music. Render the affected range with both sides of each cut.
+   Check small type and fine detail at delivery resolution.
 
 Remove template logos, sample values, scene numbers and progress bars unless they belong
 in the brief. If changing the title would make the sequence fit another subject, show a
@@ -161,7 +162,7 @@ Match checks to the edit. Inspect the resulting PNGs.
 - Check stderr for shader errors, decode failures and backend fallbacks that `inspect`
   can miss. Use `-v` for encoder details or `-vv` for libav logs. Keep stdout available
   for `--json` by logging with `fframes::log`.
-- For an encoded sample, `F render Intro --draft` renders one scene at half resolution.
+- For an encoded sample, `F render Intro --draft` renders one scene at half resolution by default.
 
 ### Addressing time
 

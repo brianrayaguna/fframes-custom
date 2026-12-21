@@ -104,7 +104,9 @@ Uji ini hanya mencakup caption berkotak. Lihat [metode pengukuran huruf](../../.
 
 ### Waktu label dan bunyi
 
-Catat saat kontak, aksen bunyi, dan hasil pertama yang terlihat. Ukur waktu sampai teks atau potongan berikutnya menutupi hasil. Bandingkan versi dengan dan tanpa musik pada level narasi yang sama jika trek tersedia terpisah.
+Jika ucapan melintasi potongan, catat frame terakhir wajah terlihat, awal sisipan bukti, dan saat wajah kembali. Tandai batas frasa secara terpisah. Periksa apakah caption berkedip atau mengulang kata saat sudut berubah. Untuk dialog yang disinkronkan, bandingkan gerak bibir di awal dan akhir dengan rekaman. Jika mulut tertutup objek, catat bagian yang tidak dapat dinilai.
+
+Catat awal gambar, kontak, aksen bunyi, dan hasil pertama yang terlihat. Saat pose ditahan, catat juga pergantian caption dan gerak pertama sesudahnya. Periksa apakah tindakan terulang atau ada langkah yang hilang. Bedakan jeda ucapan, hilangnya ketukan, dan sisa suara latar. Jika mengukur hening, laporkan ambang, panjang jendela, dan kanal yang diperiksa. Ukur waktu sampai teks atau potongan berikutnya menutupi hasil. Bandingkan versi dengan dan tanpa musik pada level narasi yang sama jika trek tersedia terpisah.
 
 Dalam [uji stempel](../../../../research/editing-decisions/README.md#pemeriksaan-di-fframes), gerak turun mulai pada F96. Stempel menyentuh kertas pada F102. Bekas merah muncul saat kontak. Label "1 cap" baru muncul pada F110. Pertahankan waktu kontak saat menguji perubahan waktu masuk label.
 
