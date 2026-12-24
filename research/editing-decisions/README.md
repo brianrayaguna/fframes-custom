@@ -168,7 +168,7 @@ Dua video uji berdurasi lima detik memakai gambar dan suara sintetis. Seluruh 15
 
 ### Perjalanan pada peta
 
-Kendaraan melintasi jembatan saat warna daratan berubah pada F36. Posisi horizontal pusat kendaraan pada F35, F36 dan F37 berturut-turut 175,5, 179,5 dan 183,5 piksel. Satu nada mengiringi perjalanan dari 0,225 sampai 2,175 detik. Puncaknya terjadi pada 1,200 detik. [Panduan Geografi](../../.agents/skills/geografi/references/panduan.md#ikuti-satu-perjalanan) menerapkan pemeriksaan ini saat sudut pandang berubah.
+Kendaraan melintasi jembatan saat warna daratan berubah pada F36. Posisi horizontal pusat kendaraan pada F35, F36 dan F37 berturut-turut 175,5, 179,5 dan 183,5 piksel. Satu nada mengiringi perjalanan dari 0,225 sampai 2,175 detik. Puncaknya terjadi pada 1,200 detik. [Panduan Geografi](../../.agents/skills/geografi/references/panduan.md#gerakkan-kamera) menerapkan pemeriksaan ini saat sudut pandang berubah.
 
 ### Bunyi stempel
 

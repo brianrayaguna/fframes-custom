@@ -1,6 +1,6 @@
 # Pulihkan koleksi Geografi
 
-[Profil Geografi](../../.agents/skills/geografi/SKILL.md) dan [pengukuran lima referensi](../../research/geografi/README.md) dapat dibaca langsung setelah clone. Jalankan pemulihan bila memerlukan peta, font, bendera, ikon, karakter, ilustrasi, tekstur, musik, atau efek suara.
+[Profil Geografi](../../.agents/skills/geografi/SKILL.md) dan [analisis tiga video standar](../../research/geografi/README.md) dapat dibaca langsung setelah clone. Jalankan pemulihan bila memerlukan peta, font, bendera, ikon, karakter, ilustrasi, tekstur, musik, atau efek suara.
 
 ## Instalasi
 

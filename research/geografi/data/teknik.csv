@@ -1,0 +1,17 @@
+teknik,video,contoh,frame_terlihat,frame_kata_mulai,urutan
+wilayah menyala,florida,Louisiana,16,21,Putih penuh F20. Warna tetap sekitar F36.
+wilayah menyala,florida,Alaska,106,103,Putih penuh F110. Warna tetap F127.
+wilayah menyala,florida,Texas,424,430,Bendera jatuh F424. Pucat F426. Warna tetap F444.
+wilayah menyala,florida,Meksiko,2664,2670,Putih penuh F2666. Warna tetap F2692.
+wilayah menyala,halifax,Kanada,7,15,Putih penuh F9. Warna tetap F30.
+huruf bergiliran,halifax,judul Canada,8,15,Satu huruf baru tiap frame. Huruf terakhir utuh sekitar F17.
+huruf bergiliran,dingo,tulisan Fence,246,247,Satu huruf baru tiap frame. Lima huruf terlihat pada F250.
+benda beraksi,halifax,kapak dan pohon,84,91,Ancang-ancang F84 sampai F92. Kena F96 sampai F98. Pohon mulai miring F112 dan rebah F118.
+benda beraksi,halifax,ledakan,798,809,Titik terang F798. Kamera sudah mundur sejak F783.
+pindah dunia,florida,desa ke satelit,1670,1691,Gambar mengecil dan kabur F1670 sampai F1681. Potong F1681. Gambar baru mengecil sampai sekitar F1700.
+pindah dunia,dingo,peta kertas ke satelit,1550,1558,Gambar mengecil dan kabur sampai F1558. Potong F1559. Gambar baru mengecil sampai sekitar F1576.
+pindah dunia,halifax,satelit ke peta perang,248,271,Kamera bergeser cepat. Potong F262 di tengah gerak pada letak benua yang sama.
+layar terbagi,dingo,dua jarak,534,,Garis pembagi masuk dari kanan mulai F534.
+layar terbagi,halifax,dua ledakan,891,,Garis pembagi masuk F891. Kedua sisi terbaca F897. Angka mulai F903.
+menukik ke kota,halifax,Halifax,557,572,F557 sampai F649. Citra berganti ke resolusi lebih rinci di tengah gerak.
+mundur dari lahan,dingo,pagar ke benua,289,293,F289 sampai F380. Citra berganti pada F331.

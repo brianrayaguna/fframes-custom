@@ -1,134 +1,194 @@
-"""Ukur video referensi Geografi asli. Urutkan masukan sesuai nomor video."""
+"""Ukur satu video referensi Geografi: ucapan, potongan, kamera, caption, dan suara.
+
+Pakai: python ukur.py KODE VIDEO DIREKTORI
+Hasil: KODE-kata.csv, KODE-frame.csv, KODE-potongan.csv, KODE-gerak.csv,
+KODE-caption.csv, dan KODE-ringkasan.json. Nomor frame dimulai dari F0.
+Skrip hanya memberi kandidat. Cocokkan dengan gambar asli sebelum menulis temuan.
+"""
 
 import csv
+import json
+import re
+import subprocess
 import sys
 from pathlib import Path
 
-import av
+import cv2
 import numpy as np
 
-HEADER = (
-    "video",
-    "frame",
-    "pts",
-    "detik",
-    "luma",
-    "delta_luma",
-    "berubah_pct",
-    "putih_pita_px",
-    "delta_pita_px",
-    "rms_dbfs",
-    "peak_dbfs",
-)
-RATE = 44100
-STEP = RATE // 30
+W, H = 540, 960  # ukuran analisis, setengah ukuran asli
+CAPTION = (slice(655, 712), slice(20, 520))  # y 1310-1424, x 40-1040 pada ukuran asli
+RATE = 16000
 
 
-def levels(samples):
-    def db(value):
-        return round(20 * np.log10(max(value, 1e-6)), 2)
+def write(path, head, rows):
+    with open(path, "w", newline="") as f:
+        out = csv.writer(f, lineterminator="\n")
+        out.writerow(head)
+        out.writerows(rows)
 
-    return db(np.sqrt(np.mean(samples**2))), db(np.max(np.abs(samples)))
+
+def probe(video):
+    data = subprocess.check_output(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+         "stream=width,height,avg_frame_rate,nb_frames", "-of", "json", video]
+    )
+    s = json.loads(data)["streams"][0]
+    if (s["width"], s["height"], s["avg_frame_rate"]) != (1080, 1920, "30/1"):
+        raise SystemExit(f"Butuh 1080 x 1920 pada 30 fps, dapat {s}")
+    return int(s["nb_frames"])
 
 
-def measure(path, number, writer):
-    with av.open(path) as source:
-        audio = source.streams.audio[0]
-        if (
-            audio.codec_context.sample_rate != RATE
-            or audio.start_time != 0
-            or audio.time_base * RATE != 1
-        ):
-            raise ValueError("Periksa waktu audio")
-        data = np.concatenate([a.to_ndarray() for a in source.decode(audio=0)], axis=1)
-        data = data[:, : audio.duration]
-        if data.shape[1] != audio.duration or data.dtype != np.float32:
-            raise ValueError("Periksa sampel AAC")
-    with av.open(path) as source:
-        video = source.streams.video[0]
-        if (
-            video.codec_context.width,
-            video.codec_context.height,
-            video.average_rate,
-        ) != (1080, 1920, 30):
-            raise ValueError("Referensi memerlukan 1080 x 1920 pada 30 fps")
-        video.codec_context.thread_type = "AUTO"
-        count = 0
-        previous = old_white = None
-        for n, frame in enumerate(source.decode(video=0)):
-            if frame.pts * frame.time_base * 30 != n:
-                raise ValueError(f"Waktu tayang tidak berurutan di {number}, frame {n}")
-            plane = frame.planes[0]
-            y = np.frombuffer(plane, np.uint8, count=plane.line_size * frame.height)
-            y = y.reshape(frame.height, plane.line_size)[:, : frame.width]
-            grid = y[::6, ::6].astype(np.int16)
-            white = y[1344:1398, 54:1026] >= 210
-            change = share = band = ""
-            if n:
-                diff = np.abs(grid - previous)
-                change = round(diff.mean(), 3)
-                share = round(100 * (diff >= 20).mean(), 2)
-                band = np.count_nonzero(white != old_white)
-            segment = data[:, n * STEP : (n + 1) * STEP]
-            if segment.shape[1] != STEP:
-                raise ValueError("Audio berakhir sebelum frame terakhir")
-            writer.writerow(
-                [
-                    number,
-                    n,
-                    frame.pts,
-                    f"{frame.time:.6f}",
-                    round(grid.mean(), 2),
-                    change,
-                    share,
-                    white.sum(),
-                    band,
-                    *levels(segment),
-                ]
-            )
-            previous, old_white = grid, white
-            count += 1
-        if count != video.frames or count / 30 != float(
-            video.duration * video.time_base
-        ):
-            raise ValueError("Jumlah frame berbeda dari metadata")
-        tail = data[:, count * STEP :]
-        return [
-            number,
-            count,
-            str(video.time_base),
-            f"{count / 30:.6f}",
-            data.shape[1],
-            tail.shape[1],
-            *levels(tail),
-        ]
+def frames(video):
+    pipe = subprocess.Popen(
+        ["ffmpeg", "-v", "error", "-i", video, "-an", "-vf", f"scale={W}:{H}:flags=area",
+         "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+        stdout=subprocess.PIPE,
+    )
+    while len(raw := pipe.stdout.read(W * H * 3)) == W * H * 3:
+        yield np.frombuffer(raw, np.uint8).reshape(H, W, 3)
+    if pipe.wait():
+        raise SystemExit("FFmpeg gagal membaca gambar")
+
+
+def camera(prev, gray, mask):
+    """Gerak kamera antarframe: geser (px ukuran asli), skala, porsi titik yang setuju."""
+    pts = cv2.goodFeaturesToTrack(prev, 300, 0.01, 12, mask=mask)
+    if pts is None or len(pts) < 12:
+        return None
+    new, ok, _ = cv2.calcOpticalFlowPyrLK(prev, gray, pts, None, winSize=(31, 31), maxLevel=4)
+    back, ok2, _ = cv2.calcOpticalFlowPyrLK(gray, prev, new, None, winSize=(31, 31), maxLevel=4)
+    good = (ok & ok2).ravel().astype(bool) & (np.abs(back - pts).max(axis=(1, 2)) < 1)
+    if good.sum() < 12:
+        return None
+    m, inl = cv2.estimateAffinePartial2D(pts[good], new[good], ransacReprojThreshold=1.5)
+    if m is None:
+        return None
+    c = m @ np.array([W / 2, H / 2, 1])
+    shift = 2 * float(np.hypot(c[0] - W / 2, c[1] - H / 2))
+    return shift, float(np.hypot(m[0, 0], m[1, 0])), float(inl.sum()) / len(pts)
+
+
+def text_mask(img):
+    """Piksel huruf caption: putih atau kuning terang."""
+    b, g, r = (c.astype(int) for c in cv2.split(img[CAPTION]))
+    white = np.minimum(np.minimum(b, g), r) > 225
+    yellow = (r > 195) & (g > 150) & (b < 160) & (r - b > 70)
+    return white, yellow
+
+
+def words(pcm):
+    from faster_whisper import WhisperModel
+
+    model = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=3)
+    parts, _ = model.transcribe(pcm, beam_size=3, word_timestamps=True)
+    return [(round(w.start, 2), round(w.end, 2), w.word.strip()) for p in parts for w in p.words]
+
+
+def runs(flags, gap=0):
+    """Interval [awal, akhir) dari deret benar, celah sampai `gap` digabung."""
+    out = []
+    for i in np.flatnonzero(flags):
+        if out and i - out[-1][1] <= gap:
+            out[-1][1] = int(i) + 1
+        else:
+            out.append([int(i), int(i) + 1])
+    return out
+
+
+def main(code, video, folder):
+    out = Path(folder)
+    out.mkdir(parents=True, exist_ok=True)
+    count = probe(video)
+    pcm = np.frombuffer(
+        subprocess.check_output(["ffmpeg", "-v", "error", "-i", video, "-vn", "-ac", "1", "-ar", str(RATE), "-f", "f32le", "-"]),
+        np.float32,
+    )
+    spoken = words(pcm)
+    write(out / f"{code}-kata.csv", ["awal", "akhir", "kata"], spoken)
+
+    mask = np.full((H, W), 255, np.uint8)
+    mask[640:725] = 0
+    rows, prev, prev_hist, prev_text = [], None, None, None
+    for i, img in enumerate(frames(video)):
+        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        small = cv2.resize(img, (90, 160), interpolation=cv2.INTER_AREA)
+        hist = cv2.calcHist([small], [0, 1, 2], None, [8, 8, 8], [0, 256] * 3)
+        cv2.normalize(hist, hist, 1, 0, cv2.NORM_L1)
+        white, yellow = text_mask(img)
+        text = white | yellow
+        diff = corr = 0.0
+        same = 1.0
+        cam = None
+        if prev is not None:
+            diff = float(cv2.absdiff(prev, gray).mean())
+            corr = float(cv2.compareHist(prev_hist, hist, cv2.HISTCMP_BHATTACHARYYA))
+            union = (text | prev_text).sum()
+            same = float((text & prev_text).sum() / union) if union else 1.0
+            cam = camera(prev, gray, mask)
+        part = pcm[i * RATE // 30 : (i + 1) * RATE // 30]
+        level = 20 * np.log10(max(float(np.sqrt(np.mean(part**2))) if len(part) else 0, 1e-5))
+        shift, scale, agree = cam or ("", "", 0)
+        rows.append([i, round(diff, 2), round(corr, 3), shift and round(shift, 2), scale and round(scale, 5),
+                     round(agree, 2), int(text.sum()), int(yellow.sum()), round(same, 2), round(float(level), 1)])
+        prev, prev_hist, prev_text = gray, hist, text
+    if len(rows) != count:
+        raise SystemExit(f"Jumlah frame berbeda: {len(rows)} dan {count}")
+    write(out / f"{code}-frame.csv",
+          ["frame", "beda_luma", "beda_warna", "geser_px", "skala", "porsi_setuju", "piksel_huruf", "piksel_kuning", "huruf_sama", "rms_dbfs"], rows)
+
+    # Potongan: gambar berubah mendadak dan titik lama tidak dapat diikuti.
+    cuts = [r[0] for r in rows[1:] if r[2] > 0.2 and r[1] > 12 and r[5] < 0.05]
+    cuts = [c for k, c in enumerate(cuts) if k == 0 or c - cuts[k - 1] > 5]
+    write(out / f"{code}-potongan.csv", ["frame", "detik"], [(c, round(c / 30, 2)) for c in cuts])
+
+    # Kamera: geser lebih dari 1,5 px atau skala berubah lebih dari 0,15% per frame.
+    known = np.array([r[5] >= 0.35 for r in rows])
+    moving = np.array([r[5] >= 0.35 and (r[3] > 1.5 or abs(r[4] - 1) > 0.0015) for r in rows])
+    moves = []
+    for a, b in runs(moving, gap=2):
+        if b - a >= 6:
+            seg = [r for r in rows[a:b] if r[5] >= 0.35]
+            zoom = float(np.prod([r[4] for r in seg]))
+            moves.append((a, b, b - a, round(zoom, 2), round(max(r[3] for r in seg), 1)))
+    write(out / f"{code}-gerak.csv", ["awal", "akhir_eksklusif", "frame", "kali_skala", "geser_maks_px"], moves)
+
+    # Caption: rentang huruf yang tetap sama.
+    caps = []
+    start = 0
+    for r in rows[1:] + [[count, 0, 0, 0, 0, 0, 0, 0, 0, 0]]:
+        if r[8] < 0.45:
+            if r[0] - start >= 5 and rows[start + 2][6] > 250:
+                caps.append((start, r[0], r[0] - start, max(q[7] for q in rows[start : r[0]])))
+            start = r[0]
+    write(out / f"{code}-caption.csv", ["awal", "akhir_eksklusif", "frame", "piksel_kuning"], caps)
+
+    loud = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", video, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"],
+                          capture_output=True, text=True).stderr
+    tail = loud[loud.rindex("Summary") :]
+    shots = np.diff([0, *cuts, count]) / 30
+    gaps = [b[0] - a[1] for a, b in zip(spoken, spoken[1:])]
+    summary = {
+        "frame": count,
+        "detik": round(count / 30, 2),
+        "potongan": len(cuts),
+        "bidikan_median_detik": round(float(np.median(shots)), 2),
+        "bidikan_kuartil_detik": [round(float(x), 2) for x in np.percentile(shots, [25, 75])],
+        "porsi_frame_terlacak": round(float(known.mean()), 2),
+        "porsi_kamera_bergerak": round(float(moving.sum() / max(known.sum(), 1)), 2),
+        "caption_median_frame": float(np.median([c[2] for c in caps])) if caps else None,
+        "kata": len(spoken),
+        "kata_per_menit": round(len(spoken) / (spoken[-1][1] - spoken[0][0]) * 60),
+        "jeda_ucapan_di_atas_0,4_detik": int(sum(g > 0.4 for g in gaps)),
+        "lufs": float(re.search(r"I:\s+(-?[\d.]+)", tail)[1]),
+        "rentang_kenyaringan_lu": float(re.search(r"LRA:\s+(-?[\d.]+)", tail)[1]),
+        "puncak_sejati_dbtp": float(re.search(r"Peak:\s+(-?[\d.]+)", tail)[1]),
+    }
+    (out / f"{code}-ringkasan.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
+    print(code, json.dumps(summary, ensure_ascii=False))
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 7:
-        sys.exit("python ukur.py folder_hasil 1.mp4 2.mp4 3.mp4 4.mp4 5.mp4")
-    folder = Path(sys.argv[1])
-    folder.mkdir(parents=True, exist_ok=True)
-    with (
-        (folder / "frames.csv").open("w", newline="") as frames,
-        (folder / "sumber.csv").open("w", newline="") as sources,
-    ):
-        writer = csv.writer(frames, lineterminator="\n")
-        writer.writerow(HEADER)
-        summary = csv.writer(sources, lineterminator="\n")
-        summary.writerow(
-            [
-                "video",
-                "frames",
-                "time_base",
-                "durasi_gambar_s",
-                "sampel_per_kanal",
-                "sisa_per_kanal",
-                "sisa_rms_dbfs",
-                "sisa_peak_dbfs",
-            ]
-        )
-        for number, path in enumerate(sys.argv[2:], 1):
-            row = measure(path, number, writer)
-            summary.writerow(row)
-            print(row, flush=True)
+    if len(sys.argv) != 4:
+        raise SystemExit(__doc__)
+    main(*sys.argv[1:])

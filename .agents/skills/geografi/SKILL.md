@@ -1,36 +1,36 @@
 ---
 name: geografi
 description: >-
-  Gunakan jika pengguna memilih profil Geografi, meminta revisi profil Geografi,
-  atau meminta video pendek bernarasi dengan gaya peta bergerak seperti video
-  Nauru, Britania, Great Lakes, Belanda, Falkland, Tristan da Cunha, Laut Kaspia,
-  Zona Waktu, Virginia, Florida, Dingo Fence, atau Halifax.
+  Gunakan jika pengguna memilih profil Geografi, meminta video pendek bernarasi
+  dengan gaya peta bergerak seperti video Florida, Dingo Fence, atau Halifax,
+  meminta analisis video untuk profil ini, atau meminta perubahan aturannya.
   Topik geografi saja tidak cukup untuk memilih profil ini.
 ---
 
 # Geografi
 
-Profil ini mengatur video pendek bernarasi yang menjelaskan hubungan tempat lewat peta bergerak.
+Profil ini mengatur video pendek bernarasi yang menjelaskan kejadian dan hubungan tempat lewat peta bergerak. Standar kualitasnya adalah video Florida, Dingo Fence, dan Halifax.
 
 ## Berkas yang dibaca
 
 | Kebutuhan | Berkas |
 |---|---|
-| Aturan produksi. Baca sebelum menyusun adegan. | [Panduan produksi](references/panduan.md) |
-| API, render, dan pemeriksaan hasil | [fframes-video](../../../skills/fframes-video/SKILL.md) |
-| Susunan cerita dan penilaian potongan | [editing-decisions](../../../skills/editing-decisions/SKILL.md) |
-| Cara mengukur video dan angka referensi | [Catatan pengukuran](references/pengukuran.md) |
-| Contoh adegan menurut fungsinya | [Indeks adegan](../../../research/geografi/penyutradaraan/adegan.csv) |
+| Membuat atau merevisi video | [Panduan produksi](references/panduan.md) |
+| Menganalisis video atau mengubah profil | [Aturan analisis](references/analisis.md) |
+| Memeriksa bukti sebuah aturan | [Laporan tiga video](../../../research/geografi/README.md) |
+| Memakai API, merender, dan memeriksa hasil | [fframes-video](../../../skills/fframes-video/SKILL.md) |
+| Menilai susunan cerita dan potongan | [editing-decisions](../../../skills/editing-decisions/SKILL.md) |
 
-## Urutan kerja
+## Urutan produksi
 
 1. Dengarkan seluruh narasi. Catat pertanyaan pembuka, jawabannya, dan kalimat penutup.
-2. Periksa nama, tahun, satuan, dan status wilayah dengan sumber. Bedakan klaim, kendali aktual, dan hasil pemungutan suara.
-3. Susun adegan dengan [aturan memilih gambar](references/panduan.md#pilih-gambar-dari-narasi).
-4. Buat dua sketsa untuk bagian tersulit dengan rekaman yang sama. Sketsa pertama menahan kamera. Sketsa kedua mengubah jarak atau sudut. Pilih dengan [aturan kamera](references/panduan.md#tentukan-kamera).
+2. Periksa nama, tahun, satuan, dan status wilayah dengan sumber.
+3. Bagi cerita menjadi [dunia visual](references/panduan.md#pilih-dunia-visual).
+4. Tulis satu kejadian untuk setiap frasa dengan [tabel gambar](references/panduan.md#pilih-gambar-dari-narasi).
 5. Pilih aset dan periksa izinnya.
-6. Render, lalu jalankan [pemeriksaan akhir](references/panduan.md#periksa-hasil).
-7. Laporkan masalah beserta waktunya, perbaikannya, dan hal yang belum diperiksa.
+6. Buat bagian tersulit lebih dahulu. Bandingkan dengan adegan sejenis dari video standar.
+7. Susun seluruh video, lalu jalankan [pemeriksaan akhir](references/panduan.md#periksa-hasil).
+8. Laporkan masalah beserta waktunya, perbaikannya, dan hal yang belum diperiksa.
 
 ## Aset
 
@@ -39,17 +39,10 @@ Profil ini mengatur video pendek bernarasi yang menjelaskan hubungan tempat lewa
 3. Salin kredit lagu dari `projects/geografi-assets/licenses/audio.md` ke proyek.
 4. Jika kamera mengitari objek, periksa sisi samping dan belakang objek sebelum memilihnya.
 
-## Cakupan revisi
+## Cakupan permintaan
 
 | Permintaan | Tindakan |
 |---|---|
-| Analisis | Laporkan temuan. Jangan ubah panduan. |
+| Analisis | Perbarui laporan dan usulkan aturan. Jangan ubah panduan. |
 | Revisi satu episode | Ubah proyek episode itu saja. |
-| Perubahan untuk semua video berikutnya | Ubah panduan. Jika angka referensi berubah, ubah juga catatan pengukuran. |
-
-## Pemeliharaan profil
-
-- Tulis aturan di panduan. Tulis angka referensi dan metode di catatan pengukuran. Tulis temuan per video dan hasil uji di `research/geografi/`.
-- Uji perubahan profil di direktori sementara dengan gambar dan suara sintetis. Jangan pakai proyek produksi terdahulu.
-- Ikuti [cara menambah video](../../../research/geografi/penyutradaraan/analisis.md#menambah-video) untuk memperluas data.
-- Simpan media sumber di luar Git.
+| Perubahan untuk semua video berikutnya | Ikuti [aturan analisis](references/analisis.md), lalu ubah panduan. |

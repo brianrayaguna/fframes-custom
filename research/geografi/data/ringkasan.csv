@@ -1,0 +1,15 @@
+ukuran,florida,dingo,halifax
+frame,2704,1863,1851
+detik,90.13,62.1,61.7
+potongan,9,2,1
+bidikan_median_detik,6.73,11.03,30.85
+bidikan_kuartil_detik,3.26 sampai 11.02,10.58 sampai 25.98,19.79 sampai 41.91
+porsi_frame_terlacak,0.98,0.94,0.93
+porsi_kamera_bergerak,0.53,0.54,0.73
+caption_median_frame,21.0,23.0,15.5
+kata,245,190,208
+kata_per_menit,165,185,204
+"jeda_ucapan_di_atas_0,4_detik",21,14,9
+lufs,-14.3,-14.4,-14.3
+rentang_kenyaringan_lu,2.8,2.1,2.4
+puncak_sejati_dbtp,0.1,0.1,0.1
