@@ -1,46 +1,58 @@
 ---
 name: geoverum
 description: >-
-  Gunakan Geoverum di fframes untuk membuat video edukasi pendek dengan narasi
-  bahasa Indonesia, termasuk video bergaya Tempe, Tahu, atau Torani. Gunakan
-  profil ini juga untuk menganalisis video referensi dan memperbarui panduan produksi.
+  Gunakan untuk membuat atau merevisi video edukasi pendek bernarasi bahasa
+  Indonesia di fframes, termasuk video bergaya Tempe, Tahu, atau Torani.
+  Gunakan juga untuk menganalisis video referensi Geoverum dan memperbarui
+  panduannya. Jangan gunakan jika pengguna memilih profil Geografi.
 ---
 
 # Geoverum
 
-Baca [panduan produksi](references/panduan.md) sebelum menyusun adegan. Utamakan arahan khusus untuk setiap proyek. Ikuti [panduan teknis fframes-video](../../../skills/fframes-video/SKILL.md) saat membuat dan mengekspor video.
+Profil ini mengatur video edukasi pendek yang menjelaskan proses, perbandingan, atau kejadian lewat ilustrasi dan narasi bahasa Indonesia.
 
-Gunakan [editing-decisions](../../../skills/editing-decisions/SKILL.md) untuk menyusun cerita dan menilai potongan. Untuk narasi yang melintasi potongan, ikuti [waktu caption](../../../skills/fframes-video/references/captions.md#speech-across-cuts). Saat menyisipkan bukti, periksa [pembingkaian detail](../../../skills/fframes-video/references/design.md#motion) dan [perubahan iringan](../../../skills/fframes-video/references/audio.md#pauses-and-transitions).
+## Berkas yang dibaca
 
-## Produksi dari narasi
+| Kebutuhan | Berkas |
+| --- | --- |
+| Aturan produksi. Baca sebelum menyusun adegan. | [Panduan produksi](references/panduan.md) |
+| API, render, dan pemeriksaan hasil | [fframes-video](../../../skills/fframes-video/SKILL.md) |
+| Susunan cerita dan penilaian potongan | [editing-decisions](../../../skills/editing-decisions/SKILL.md) |
+| Angka referensi dan metode ukur | [Catatan pengukuran](references/pengukuran.md) |
+| Laporan tiap video referensi | [Riset Geoverum](../../../research/geoverum/README.md) |
 
-1. Dengarkan seluruh rekaman. Tandai pembuka, bagian yang menjawabnya, dan kalimat penutup. Catat perubahan tempo, emosi, dan jeda. Pertahankan durasi rekaman kecuali ada arahan untuk memotongnya.
-2. Susun versi kasar hingga kalimat terakhir. Coba iringan bersama narasi dan bunyi tindakan. Periksa apakah reaksi masih terdengar. [Hitung mundur dari aksi](references/panduan.md#hitung-mundur-dari-aksi) agar gerak mencapai sasaran pada kata yang ditekankan.
-3. Catat waktu aksi dan waktu caption secara terpisah. Untuk [kolase dan dokumen](references/panduan.md#susun-kolase-dan-dokumen), tentukan detail yang harus diingat setelah sekali putar. Ganti caption mengikuti frasa narator. Pilih [bentuk dan posisi caption](references/panduan.md#atur-caption-dan-label) sesuai acuan visual proyek.
-4. Putar hasil ekspor pada kecepatan normal. Uji satu potongan tanpa efek tambahan. Pertahankan efek jika membantu mengenali aksi atau mendengar reaksinya. Periksa keterbacaan teks dan kesinambungan gerak. Jika kalimat terakhir berlanjut ke pembuka, putar bagian akhir dan awal secara berurutan. Catat hasil pemeriksaan dan kendala yang tersisa.
+## Urutan kerja
 
-Gunakan referensi untuk mempelajari teknik penyuntingan. Periksa izin sebelum memakai rekaman atau aset dari video tersebut.
+1. Dengarkan seluruh rekaman. Tandai pembuka, jawabannya, kalimat penutup, jeda, dan perubahan nada.
+2. Pilih satu [gaya caption](references/panduan.md#pilih-gaya-caption) untuk seluruh video.
+3. Susun versi kasar sampai kalimat terakhir. Catat waktu aksi dan waktu caption secara terpisah.
+4. [Hitung mundur dari aksi](references/panduan.md#hitung-mundur-dari-aksi) agar kontak jatuh pada kata yang ditekankan.
+5. Tambahkan musik dan efek suara. Pastikan ucapan dan reaksi tetap terdengar.
+6. Render, lalu jalankan [pemeriksaan akhir](references/panduan.md#periksa-hasil).
+7. Laporkan masalah beserta waktunya, perbaikannya, dan hal yang belum diperiksa.
+
+Pakai video referensi untuk mempelajari teknik. Periksa izin sebelum memakai rekaman atau asetnya.
 
 ## Cakupan revisi
 
-| Cakupan | Tindakan |
+| Permintaan | Tindakan |
 | --- | --- |
-| Analisis | Laporkan perbedaan dengan panduan produksi. Pertahankan isi panduan. |
-| Satu episode | Terapkan perubahan hanya pada episode tersebut. |
-| Satu unsur | Batasi revisi pada unsur yang ditentukan, misalnya efek suara. |
-| Seluruh produksi berikutnya | Perbarui panduan dan catatan pengukuran sesuai cakupan perubahan. |
+| Analisis | Laporkan perbedaan dengan panduan. Jangan ubah panduan. |
+| Revisi satu episode | Ubah proyek episode itu saja. |
+| Revisi satu unsur, misalnya efek suara | Ubah unsur itu saja. |
+| Perubahan untuk semua video berikutnya | Ubah panduan. Jika angka referensi berubah, ubah juga catatan pengukuran. |
 
 ## Analisis referensi
 
-1. Catat resolusi, durasi, laju frame, dan waktu tayang setiap frame yang diperiksa. Gunakan detik untuk membandingkan video dengan laju frame berbeda.
-2. Periksa urutan frame di sekitar potongan, transisi, perubahan caption, dan gerakan cepat. Untuk analisis per frame, periksa seluruh rentang yang ditentukan.
-3. Dengarkan audio sampai akhir. Tandai waktu masuk musik dan efek suara. Nyatakan sebagai perkiraan jika bunyi lain menutupi awalnya.
-4. Cantumkan sumber dan waktu setiap contoh. Jelaskan kapan teknik itu cocok digunakan. Bedakan pola berulang dari kejadian tunggal.
+1. Catat resolusi, durasi, dan laju frame. Bandingkan video dengan satuan detik.
+2. Periksa frame berurutan di sekitar potongan, transisi, pergantian caption, dan gerak cepat.
+3. Dengarkan audio sampai akhir. Catat awal musik dan efek. Tulis "perkiraan" jika bunyi lain menutupi awalnya.
+4. Tulis sumber dan waktu setiap contoh. Bedakan pola berulang dari kejadian tunggal.
 
 ## Pemeliharaan profil
 
-Perbarui [panduan produksi](references/panduan.md) di tempat. Git menyimpan riwayatnya. Hindari salinan bernomor dan arsip ZIP.
-
-Uji perubahan profil di direktori sementara dengan gambar dan suara sintetis. Jangan gunakan proyek produksi terdahulu sebagai bahan uji. Simpan sumber, waktu contoh, dan hasil ukur yang mendasari panduan dalam [catatan pengukuran](references/pengukuran.md). Sampaikan laporan audit secara terpisah. Simpan media sumber secara lokal.
-
-Cocokkan aturan dengan [data referensi dan metode pengukuran](../../../research/geoverum/README.md). Untuk menguji dua penyuntingan, gunakan rekaman narasi yang sama. Bandingkan keterbacaan caption, waktu aksi, dan kejelasan ucapan.
+- Tulis aturan di panduan. Tulis angka dan metode di catatan pengukuran. Tulis temuan per video di `research/geoverum/`.
+- Ubah berkas di tempat. Git menyimpan riwayatnya. Jangan membuat salinan bernomor atau arsip ZIP.
+- Uji perubahan profil di direktori sementara dengan gambar dan suara sintetis. Jangan pakai proyek produksi terdahulu.
+- Untuk membandingkan dua penyuntingan, pakai rekaman narasi yang sama.
+- Simpan media sumber di luar Git.

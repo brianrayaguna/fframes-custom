@@ -1,36 +1,55 @@
 ---
 name: geografi
 description: >-
-  Gunakan profil ini jika pengguna memilih Geografi, meminta revisi profil Geografi,
-  atau menginginkan gaya video Nauru, Britania, Great Lakes, Belanda, Falkland,
-  Tristan da Cunha, Laut Kaspia, Zona Waktu Kanada dan AS, Virginia, Florida,
-  Dingo Fence, atau pohon Natal dari Halifax untuk Boston.
-  Buat atau sunting video pendek bernarasi dengan peta bergerak di fframes.
-  Jangan memilih profil ini hanya karena topiknya geografi.
+  Gunakan jika pengguna memilih profil Geografi, meminta revisi profil Geografi,
+  atau meminta video pendek bernarasi dengan gaya peta bergerak seperti video
+  Nauru, Britania, Great Lakes, Belanda, Falkland, Tristan da Cunha, Laut Kaspia,
+  Zona Waktu, Virginia, Florida, Dingo Fence, atau Halifax.
+  Topik geografi saja tidak cukup untuk memilih profil ini.
 ---
 
 # Geografi
 
-Baca [panduan produksi](references/panduan.md) sebelum merancang adegan. Ikuti bahasa, gaya, durasi, dan materi yang ditetapkan untuk episode. Buka [fframes-video](../../../skills/fframes-video/SKILL.md) untuk memilih API, merender, dan memeriksa hasil.
+Profil ini mengatur video pendek bernarasi yang menjelaskan hubungan tempat lewat peta bergerak.
 
-Gunakan [editing-decisions](../../../skills/editing-decisions/SKILL.md) untuk menyusun cerita dan menilai potongan. Gunakan [proyeksi objek dan label](../../../skills/fframes-video/references/3d.md#composing-3d-with-the-rest-of-the-video) untuk menjaga posisi di peta. Periksa [waktu adegan yang bertumpang tindih](../../../skills/fframes-video/references/api.md#video-and-scene) dan [waktu aksen suara](../../../skills/fframes-video/references/audio.md#timing-an-accent).
+## Berkas yang dibaca
 
-## Produksi
+| Kebutuhan | Berkas |
+|---|---|
+| Aturan produksi. Baca sebelum menyusun adegan. | [Panduan produksi](references/panduan.md) |
+| API, render, dan pemeriksaan hasil | [fframes-video](../../../skills/fframes-video/SKILL.md) |
+| Susunan cerita dan penilaian potongan | [editing-decisions](../../../skills/editing-decisions/SKILL.md) |
+| Cara mengukur video dan angka referensi | [Catatan pengukuran](references/pengukuran.md) |
+| Contoh adegan menurut fungsinya | [Indeks adegan](../../../research/geografi/penyutradaraan/adegan.csv) |
 
-Mulai dari [kejadian yang mengubah pemahaman penonton](references/panduan.md#dari-kalimat-ke-gambar). Pilih [cakupan dan gerak kamera](references/panduan.md#terbang-di-atas-medan) yang memperlihatkan sebab dan akibatnya. Ikat objek dan label pada lokasi masing-masing. Saat membandingkan dua masa, [periksa kecocokan peta](references/panduan.md#bandingkan-dua-masa).
+## Urutan kerja
 
-1. Dengarkan seluruh narasi jika tersedia. Pertahankan rekaman dan urutan narasi kecuali arahan produksi mengizinkan perubahan. Catat dugaan awal penonton, bukti yang mengubahnya, dan gambar penutup. Periksa tahun, satuan, nama, bentuk, dan status wilayah. Bedakan klaim atas wilayah, kendali aktual, dan hasil pemungutan suara.
-2. Uji beberapa sketsa dengan narasi. Bandingkan apa yang terlihat dari peta kawasan, dari lokasi kejadian dan dari sudut pandang pelaku. Pilih urutan yang tetap jelas tanpa caption.
-3. Cari adegan dengan tujuan serupa di [indeks adegan](../../../research/geografi/penyutradaraan/adegan.csv). Periksa [cuplikan lokal](../../../research/geografi/penyutradaraan/README.md#contoh-visual-lokal) jika tersedia. Catat kapan tiap aksi terjadi, apa yang memicu gerak kamera, dan apa yang menghubungkan dua adegan.
-4. Uji bagian tersulit sebelum merender seluruh episode. Untuk perpindahan sudut, [ikuti satu perjalanan](references/panduan.md#ikuti-satu-perjalanan) hingga akibatnya terlihat. Bandingkan dengan versi yang mempertahankan sudut pertama. Untuk gerak terbang, uji perspektif dari sudut terendah. Saat kamera bergerak, periksa posisi tulisan di tanah, objek di depan kamera, dan caption narator.
-5. Putar hasil dan referensi pada kecepatan normal di layar seukuran ponsel. Periksa [lokasi dan akibat tiap aksi](references/pengukuran.md#audit-lokasi-dan-akibat), lalu [ukur gerak dan caption](references/pengukuran.md#audit-episode-baru). Laporkan temuan beserta keterbatasan pengukuran.
+1. Dengarkan seluruh narasi. Catat pertanyaan pembuka, jawabannya, dan kalimat penutup.
+2. Periksa nama, tahun, satuan, dan status wilayah dengan sumber. Bedakan klaim, kendali aktual, dan hasil pemungutan suara.
+3. Susun adegan dengan [aturan memilih gambar](references/panduan.md#pilih-gambar-dari-narasi).
+4. Buat dua sketsa untuk bagian tersulit dengan rekaman yang sama. Sketsa pertama menahan kamera. Sketsa kedua mengubah jarak atau sudut. Pilih dengan [aturan kamera](references/panduan.md#tentukan-kamera).
+5. Pilih aset dan periksa izinnya.
+6. Render, lalu jalankan [pemeriksaan akhir](references/panduan.md#periksa-hasil).
+7. Laporkan masalah beserta waktunya, perbaikannya, dan hal yang belum diperiksa.
 
-## Aset dan referensi
+## Aset
 
-Cari musik dan efek berdasarkan fungsi adegan di `projects/geografi-assets/katalog.html`. Periksa bentuk objek dari jarak terdekat. Untuk gerak mengitari objek, uji siluet samping dan belakang sebelum memilih model atau ilustrasi. Coba iringan bersama narasi. Beri penonton waktu untuk mengikuti rute meskipun kamera tiba setelah ketukan. Salin kredit lagu dari `projects/geografi-assets/licenses/audio.md`. Periksa [lisensi aset](../../../scripts/geografi-assets/credits.md), tahun data batas, dan resolusi citra. Jika koleksi belum tersedia, ikuti [panduan pemulihan](../../../scripts/geografi-assets/README.md).
+1. Cari musik, efek, dan gambar di `projects/geografi-assets/katalog.html`. Jika koleksi belum ada, ikuti [petunjuk pemulihan](../../../scripts/geografi-assets/README.md).
+2. Periksa [lisensi aset](../../../scripts/geografi-assets/credits.md), tahun data batas, dan resolusi citra pada jarak kamera terdekat.
+3. Salin kredit lagu dari `projects/geografi-assets/licenses/audio.md` ke proyek.
+4. Jika kamera mengitari objek, periksa sisi samping dan belakang objek sebelum memilihnya.
 
-Lihat [perbandingan empat video dengan Jungholz](../../../research/geografi/penyutradaraan/README.md) untuk contoh gerak kamera dan penyutradaraan. [Analisis lima video awal](../../../research/geografi/README.md) dan [audit 15 aspek](../../../research/geografi/audit.md) memuat contoh akting, ukuran, dan waktu.
+## Cakupan revisi
+
+| Permintaan | Tindakan |
+|---|---|
+| Analisis | Laporkan temuan. Jangan ubah panduan. |
+| Revisi satu episode | Ubah proyek episode itu saja. |
+| Perubahan untuk semua video berikutnya | Ubah panduan. Jika angka referensi berubah, ubah juga catatan pengukuran. |
 
 ## Pemeliharaan profil
 
-Uji perubahan profil di direktori sementara dengan gambar dan suara sintetis. Jangan gunakan proyek produksi terdahulu sebagai bahan uji. Sampaikan laporan audit secara terpisah. Terapkan revisi satu episode di proyek yang bersangkutan. Untuk perubahan permanen, perbarui panduan dan catatan pengukuran di sini. Simpan media sumber secara lokal.
+- Tulis aturan di panduan. Tulis angka referensi dan metode di catatan pengukuran. Tulis temuan per video dan hasil uji di `research/geografi/`.
+- Uji perubahan profil di direktori sementara dengan gambar dan suara sintetis. Jangan pakai proyek produksi terdahulu.
+- Ikuti [cara menambah video](../../../research/geografi/penyutradaraan/analisis.md#menambah-video) untuk memperluas data.
+- Simpan media sumber di luar Git.

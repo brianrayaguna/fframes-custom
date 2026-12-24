@@ -1,94 +1,84 @@
 # Catatan pengukuran Geografi
 
-Nomor V1 sampai V5 mengikuti urutan [lima referensi awal](../../../../research/geografi/README.md#cakupan). Frame pertama bernomor 0. Pada 30 fps, setiap frame berlangsung 1/30 detik. Titik (0, 0) berada di sudut kiri atas gambar berukuran 1080 × 1920 piksel. [Laporan lengkap](../../../../research/geografi/README.md) menjelaskan cerita dan metode pengukuran.
+Berkas ini memuat metode dan angka referensi. Aturan produksi ada di [panduan](panduan.md). Angka di sini menggambarkan video yang diukur dan bukan target.
+
+## Konvensi
+
+- Frame pertama bernomor F0. Pada 30 fps, satu frame berlangsung 1/30 detik.
+- Titik (0, 0) berada di sudut kiri atas gambar 1080 × 1920 piksel.
+- Interval `[awal, akhir)` mencakup frame awal dan mengecualikan frame akhir. Kolom `akhir_eksklusif` memakai aturan yang sama.
+- Tulisan "F31 sampai F48" mencakup kedua ujungnya.
+
+| Nomor | Video | Laporan |
+|---|---|---|
+| V1 sampai V5 | Nauru, Britania, Great Lakes, Belanda, Falkland | [Lima referensi awal](../../../../research/geografi/README.md#cakupan) |
+| V6 sampai V9 | Tristan da Cunha, Laut Kaspia, Zona Waktu, Virginia | [Empat referensi tambahan](../../../../research/geografi/penyutradaraan/README.md) |
+| V10 | Jungholz v01, produksi sendiri sebagai pembanding | [Laporan yang sama](../../../../research/geografi/penyutradaraan/README.md) |
+| V11 sampai V13 | Florida, Dingo Fence, Halifax | [Analisis gerak dan suara](../../../../research/geografi/penyutradaraan/analisis.md) |
+
+Video baru mulai dari V14.
 
 ## Audit lokasi dan akibat
 
-Catat frame awal setiap adegan dan frame pertama adegan berikutnya. Misalnya, interval `[0, 37)` mencakup F0 sampai F36. Saat dua adegan bertumpang tindih, gunakan saat fokus berpindah sebagai batas. Hitung setiap frame sekali dan cocokkan jumlahnya dengan jumlah frame dalam video.
+1. Catat interval setiap adegan. Jika dua adegan bertumpang tindih, pakai frame saat fokus berpindah sebagai batas. Jumlah semua interval harus sama dengan jumlah frame video.
+2. Tandai adegan sebagai peta jika bentuk wilayah atau jaringan rute terlihat dan lokasinya memengaruhi tindakan. Catat foto, diagram, dan dokumen secara terpisah.
+3. Bagi jumlah frame peta dengan jumlah seluruh frame. Angka ini membandingkan dua versi. Angka ini tidak menilai kejelasan.
+4. Matikan suara dan sembunyikan caption. Catat frame yang menunjukkan asal, perjalanan, kedatangan, dan akibatnya.
+5. Pada setiap pergantian sudut, bandingkan arah gerak dengan satu patokan di kedua sisi potongan.
+6. Untuk [perbandingan dua masa](panduan.md#bandingkan-dua-masa), catat tahun, proyeksi, dan sumber tiap peta. Ukur selisih posisi patokan. Jika selisihnya sebesar perubahan yang dijelaskan, jangan simpulkan jarak dari gambar itu.
 
-Masukkan adegan ke kategori peta jika bentuk wilayah atau jaringan rute terlihat dan lokasi memengaruhi tindakan. Peta lama yang masih bisa dikenali juga termasuk. Catat sisipan bukti, diagram, dan foto latar secara terpisah. Bagi jumlah frame peta dengan jumlah seluruh frame. Gunakan persentase ini untuk membandingkan versi. Nilai kejelasan perjalanan secara terpisah.
-
-Untuk [perbandingan dua masa](panduan.md#bandingkan-dua-masa), catat tahun yang digambarkan, tahun penerbitan, proyeksi, dan sumber tiap peta jika diketahui. Pada sudut dan skala yang sama, ukur selisih posisi patokan tetap di beberapa sisi batas. Bila selisihnya sebanding dengan pergeseran yang hendak dijelaskan, hindari kesimpulan tentang jarak dari gambar itu. Periksa kapan tahun, batas, dan tempat yang terdampak terlihat bersama.
-
-Matikan suara dan sembunyikan caption. Periksa pembuka, setiap perpindahan, dan penutup. Tandai frame yang menunjukkan asal, perjalanan, kedatangan, dan akibatnya. Jika penonton sulit mengenali penerima barang, perbaiki adegan meskipun peta sudah mendominasi layar. Saat sudut berganti, periksa arah gerak terhadap satu patokan medan di kedua sisi potongan. Periksa posisi objek dan arah bayangannya. Saat cahaya berubah, bandingkan titik daratan yang sama sebelum dan sesudahnya dengan warna pada legenda. Sembunyikan nama wilayah. Jika bayangan tampak seperti batas baru, kurangi kontras relief atau pertegas garis batas. Tandai rute atau simbol yang hanya berfungsi sebagai ilustrasi. Lihat [indeks adegan referensi](../../../../research/geografi/penyutradaraan/adegan.csv).
-
-[Catatan adegan Iquitos](../../../../research/geografi/penyutradaraan/ruang-iquitos.csv) membandingkan dua versi pada 30 fps. Perhitungan berikut memakai batas adegan yang ditandai secara manual.
-
-| Versi | Frame peta | Penduduk | Pengiriman barang |
-|---|---|---|---|
-| v02 | 821 dari 1.326 (61,9%) | Pada F57, ikon warga muncul di atas foto tanpa penanda lokasi kota. | Pada F1216, kapal keluar dari bingkai dengan muatan yang masih utuh. |
-| v03 | 1.224 dari 1.326 (92,3%) | Pada F54, ikon warga dan jumlah penduduk tampak di peta kota. | Pada F1185, kapal masih membawa tiga barang. Kapal mendekati warga pada F1206. Pada F1224, karung terakhir sedang berpindah ke darat. Pada F1236, ketiga barang sudah di darat dan kapal tampak kosong. |
-
-Pada v02, peta muncul dalam interval `[0, 37)`, `[162, 632)`, `[706, 854)`, `[1003, 1076)`, dan `[1233, 1326)`. Sebanyak 24 dari 72 pasangan frame yang menunjukkan gerakan lolos uji perspektif. Hasil itu tidak menjelaskan apakah barang sampai ke warga. Periksa urutan pengiriman tanpa caption. Pada v03, dua sisipan di luar peta memperlihatkan cara merakit rumah besi dan wujud bangunan itu.
-
-### Perubahan cakupan dan perspektif
-
-Pisahkan cakupan geografis dari teknik render. Catat wilayah yang terlihat dan pertanyaan yang dijawab. Peta kawasan dan tampak dekat sama-sama bisa memakai kamera 3D. Untuk membandingkan dua versi, gunakan rekaman yang sama dan hitung durasi dengan batas adegan yang sama maknanya.
-
-Pada contoh Märket berdurasi 1.584 frame, pembagian mengikuti jenis adegan yang aktif. Peta kawasan mencakup gerak mendekati selat. Tampak atas mencakup diagram pulau. Adegan di permukaan menampilkan karang, mercusuar atau kapal dengan model 3D. Huruf dan ikon yang muncul di atas gambar tidak membentuk adegan baru.
-
-| Pengambilan gambar | Peta kawasan (frame) | Tampak atas pulau (frame) | Adegan di permukaan (frame) |
-|---|---:|---:|---:|
-| Kamera datar | 268 | 1.316 | 0 |
-| Kamera perspektif dan tampak atas | 646 | 573 | 365 |
-
-Pada pengambilan kedua, periksa kapan bagian mercusuar terpasang (00:21–00:22), kapan kedua bidang bisa dibandingkan (00:40) dan apakah kapal menutupi caption saat mendekat (00:46–00:47). Gunakan pertanyaan serupa pada episode lain. Pembagian waktu mengikuti kebutuhan cerita.
+Lihat [hasil audit antarversi](../../../../research/geografi/penyutradaraan/uji-versi.md) untuk contoh pengisian.
 
 ### Waktu trek dan gerak peta
 
-Bandingkan dua versi perjalanan dengan narasi yang sama. Untuk rute memutar, catat kapan jalur langsung dapat dikenali, kapan kendaraan menyimpang, dan kapan penghalang terlihat. Putar tanpa garis rute. Jika penghalang baru terlihat setelah jalur pembanding keluar dari bingkai, uji sudut yang memuat keduanya. Catat kapan kamera berhenti, kendaraan tiba, bunyi mesin mereda, dan penerima mendapat barang. Periksa letak kapal terhadap dermaga saat kamera bergerak. Kapal yang tetap di tengah layar bisa terus mendekati tujuan. Jika arah layar berbalik, periksa urutan penanda yang dilalui sebelum menyimpulkan ada kesalahan.
+Catat saat jalur langsung dikenali, kendaraan menyimpang, penghalang terlihat, kendaraan tiba, bunyi mesin mereda, dan penerima mendapat barang. Periksa letak kendaraan terhadap tujuan, bukan terhadap layar. Kendaraan yang tetap di tengah layar dapat terus bergerak di peta.
 
-Uji sintetis memakai peta skematis 360 × 640 piksel pada 30 fps. Kendaraan merah melintasi jembatan. Warna daratan berubah pada F36. Pada F35, F36 dan F37, pusat kendaraan berada di sekitar x = 175,5, 179,5 dan 183,5 piksel. Perpindahannya tetap empat piksel per frame. Gunakan titik yang sama pada kendaraan untuk memeriksa kesinambungan gerak saat lapisan peta berganti.
-
-Satu nada menandai perjalanan. Trek mulai pada 0,225 detik, mencapai puncak pada 1,200 detik di F36 dan berakhir pada 2,175 detik. Perintah `audio at 224ms,225ms,1.2s,2.175s --json` membedakan dua waktu dalam F6. Pada 48.000 sampel per detik, trek belum aktif di sampel 10.752 dan mulai di sampel 10.800. Periksa puncak pada rekaman hasil render. Daftar trek hanya menunjukkan waktu aktif dan pengaturan volume.
-
-Lihat [metode uji dan hasil pengukuran](../../../../research/editing-decisions/README.md#pemeriksaan-di-fframes). Kecepatan kendaraan dan bentuk nada hanya berlaku untuk uji ini.
+`audio at` menunjukkan waktu aktif trek dan pengaturan volumenya. Periksa puncak bunyi pada rekaman hasil render. Lihat [contoh uji sintetis](../../../../research/editing-decisions/README.md#pemeriksaan-di-fframes).
 
 ## Audit episode baru
 
-Jalankan perintah berikut dari akar repositori untuk video 1080 × 1920 dengan audio pada 30 fps. Ganti jalur contoh dengan jalur video yang akan diperiksa. Siapkan Python, NumPy, dan OpenCV. Pastikan FFmpeg dan ffprobe tersedia di `PATH`. Skrip pertama mencatat perubahan gambar dan suara tiap frame serta kandidat caption. Skrip kedua menguji perubahan perspektif setiap enam frame.
+Siapkan Python, NumPy, OpenCV, FFmpeg, dan ffprobe. Video harus berukuran 1080 × 1920 pada 30 fps dan memiliki audio. Jalankan dari akar repositori.
 
 ```sh
 set -e
 a=.agents/skills/geografi/scripts/audit
 out=$(mktemp -d)
 video=/jalur/ke/video-uji.mp4
-python3 "$a/banding.py" "$out" "$video"
-python3 "$a/perspektif.py" 1 "$video" > "$out/perspektif.csv"
+nomor=14
+python3 "$a/banding.py" "$out/banding" "$video" --start "$nomor"
+python3 "$a/perspektif.py" "$nomor" "$video" > "$out/perspektif.csv"
 ```
 
-[Audit pembanding](../../../../research/geografi/penyutradaraan/README.md) mencatat hasil lima video tambahan mulai V6. Opsi `--start 6` menentukan nomor awal. Opsi `--offset` menggeser area pencarian caption menurut urutan berkas. Periksa posisi caption pada video uji sebelum menentukan besar pergeseran.
+`banding.py` mencatat perubahan gambar dan suara tiap frame serta kandidat caption. `perspektif.py` menguji perubahan perspektif setiap enam frame.
 
-Periksa cuplikan PNG jika jumlah kandidat jauh berbeda dari jumlah caption yang terlihat. Pada V9, median posisi tepi atas caption berada di y = 1.339 piksel. Area pencarian semula hanya mencakup dua rentang. Setelah area itu bergeser delapan piksel ke atas, skrip menemukan 75 kandidat. Koordinat dalam [tabel frasa](../../../../research/geografi/penyutradaraan/frasa.csv) tetap mengacu pada layar penuh. Awan terang, bayangan, kompresi, dan gerakan dapat membuat satu caption terhitung sebagai beberapa rentang.
+Jika jumlah kandidat jauh berbeda dari jumlah caption yang terlihat, periksa cuplikan PNG. Geser area pencarian dengan `--offset` sesuai posisi caption. Contohnya, median tepi atas caption V9 berada di y = 1339 dan memerlukan geseran delapan piksel ke atas. Koordinat dalam [tabel frasa](../../../../research/geografi/penyutradaraan/frasa.csv) tetap mengacu pada layar penuh. Awan, bayangan, kompresi, dan gerak dapat memecah satu caption menjadi beberapa kandidat.
 
 ### Kamera dan huruf
 
-Pada keluaran `perspektif.py`, ambil median `gerak_px` dan median nilai absolut `beda_skala_pp` per video. Yang pertama mengukur perpindahan fitur selama enam frame. Yang kedua membandingkan perubahan skala di bagian atas dan bawah bidang uji, dalam poin persentase. Laporkan jumlah pasangan yang lolos. Bagian laut yang seragam, potongan cepat dan objek pada kedalaman berbeda bisa mengurangi jumlah pasangan yang terlacak.
+Dari `perspektif.py`, ambil median `gerak_px` dan median nilai absolut `beda_skala_pp`. Kolom pertama mengukur perpindahan titik selama enam frame. Kolom kedua mengukur selisih perubahan skala antara bagian bawah dan atas gambar dalam poin persentase. Laporkan juga jumlah pasangan yang terlacak.
 
 | Video | Pasangan terlacak | Gerak median (px) | Median selisih skala absolut (poin persentase) |
 |---|---:|---:|---:|
-| Florida | 389 | 12,59 | 0,171 |
-| Dingo Fence | 235 | 6,97 | 0,044 |
-| Halifax | 245 | 22,07 | 0,040 |
-| Märket, kamera datar | 228 | 7,71 | 0,005 |
-| Märket, perspektif dan tampak atas | 172 | 15,14 | 0,206 |
+| V11 Florida | 389 | 12,59 | 0,171 |
+| V12 Dingo Fence | 235 | 6,97 | 0,044 |
+| V13 Halifax | 245 | 22,07 | 0,040 |
 
-Gerak objek ikut memengaruhi hasil. Sebuah kamera yang diam saat dua wilayah dibandingkan dapat memberi hasil yang lebih jelas. Periksa gambar sebelum mengubah kecepatan. Jangan gabungkan angka ini dengan perpindahan antarframe dari `banding.py`.
+Gerak objek memengaruhi hasil. Laut yang seragam dan potongan cepat mengurangi jumlah pasangan. Jangan gabungkan angka ini dengan perpindahan antarframe dari `banding.py`.
 
-Pada V9, ukur angka tahun di area x = 240 sampai 889 dan y = 0 sampai 649. Pilih piksel dengan nilai minimal 170 pada setiap kanal warna. Pisahkan keempat digit dari salju di tepi layar. Ukur lebar dari tepi kiri digit pertama hingga tepi kanan digit terakhir. Pada F600, bagian atas angka sudah terpotong.
+Pada V9, angka tahun membesar saat kamera mendekat. Pengukuran memakai piksel bernilai minimal 170 pada setiap kanal di x = 240 sampai 889 dan y = 0 sampai 649. Pada F600, bagian atas angka sudah terpotong.
 
 | Frame | 570 | 576 | 582 | 588 | 594 | 600 |
 |---|---:|---:|---:|---:|---:|---:|
 | Lebar tinta, px | 217 | 249 | 300 | 374 | 470 | 583 |
 | Tepi atas, px | 563 | 510 | 418 | 286 | 118 | 0 |
 
-Gunakan [tabel perspektif](../../../../research/geografi/penyutradaraan/perspektif.csv) untuk membandingkan V9 F588 sampai F594 dengan gerak kamera pada V6 F468 sampai F474, V7 F984 sampai F990, V8 F564 sampai F570, dan V10 F90 sampai F96. Lacak posisi angka dan permukaan tanah secara terpisah. Pengukuran ini hanya menunjukkan perubahan yang terlihat di layar. Video tidak memuat data kedalaman huruf, panjang fokus lensa, atau posisi kamera asli.
+[Tabel perspektif](../../../../research/geografi/penyutradaraan/perspektif.csv) memuat V6 sampai V10. Video tidak menyimpan kedalaman huruf, panjang fokus lensa, atau posisi kamera asli.
 
 ## Pemeriksaan lima video awal pada 30 fps
 
 Video Understanding mengembalikan 12.488 gambar pada 72 × 128 piksel. Seluruh waktu dan gambar cocok dengan hasil dekode sumber pada ukuran yang sama. [Data tiap frame](../../../../research/geografi/video-understanding.csv) merujuk ke [324 rentang aksi](../../../../research/geografi/gerak.csv) dan [89 bagian cerita](../../../../research/geografi/adegan.csv). Pembagian aksi merupakan interpretasi urutan gambar. Periksa benda kecil pada sumber 1080 × 1920.
 
-| Sumber | Urutan yang diperiksa | Kapan digunakan |
+| Sumber | Urutan yang diperiksa | Penggunaan |
 |---|---|---|
 | Nauru | F324 jawaban sudah terbaca. F330 kunci biru terlihat di antara tangan. F358 kunci masih terlihat. | Saat ucapan menjanjikan benda, sisakan waktu untuk melihat perpindahan benda. |
 | Britania | F2447 empat angka. F2451 siluet putih. F2459 angka satu tegak. F2470 label satuan terlihat. | Saat mengganti satuan hitung, pertahankan garis pantai dan munculkan satuan sesudah angka. |
@@ -100,7 +90,7 @@ Lelucon lempar telur muncul pada dua video. Irlandia melempar ke Inggris sekitar
 
 ## Gerak dan suara yang bisa diperiksa
 
-| Video | Waktu dan frame | Pengamatan | Keputusan produksi |
+| Video | Waktu dan frame | Pengamatan | Arahan |
 |---|---|---|---|
 | 1. Nauru | 21,000 detik, F630 | Simbol jeda muncul sesudah penekanan jumlah pesawat. Piksel putih di area uji naik dari 34 menjadi 11.127. Level RMS naik dari -56,92 di F630 ke -30,17 dBFS di F631. | Biarkan pose akhir terbaca. Sisipkan bunyi setelah gambar berhenti. |
 | 2. Britania | 11,767 sampai 11,900 detik, F353 sampai F357 | Siluet berubah pucat sebelum hitungan satu. Area putih mencapai 164.182 piksel pada F355 lalu tinggal 10.661 pada F357. | Pakai sorotan singkat untuk mengubah cara menghitung pada peta tetap. |
@@ -131,7 +121,25 @@ Periksa [15 frasa pembuka](../../../../research/geografi/caption.csv). Tiga fras
 | Belanda F867 | 348 sampai 725 | 1347 sampai 1396 |
 | Falkland F162 | 314 sampai 765 | 1347 sampai 1395 |
 
-Kotak ini membatasi piksel abu-abu bernilai minimal 232 pada area x 40 sampai 1039 dan y 1320 sampai 1409. Contoh dipilih saat latar tidak menghasilkan titik terang lain. Tinggi tinta bergantung pada huruf yang turun di bawah garis dasar. Nilai ini tidak mengidentifikasi nama atau ukuran font. Saat dialog di kantor Nauru, teks berpindah ke atas kepala. Saat dialog bendera di Falkland, teks berada di atas pulau.
+Kotak ini membatasi piksel abu-abu bernilai minimal 232 pada area x 40 sampai 1039 dan y 1320 sampai 1409. Contoh dipilih saat latar tidak menghasilkan titik terang lain. Baris tanpa huruf berekor setinggi 39 piksel. Baris dengan huruf berekor setinggi 49 atau 50 piksel. Keduanya memakai ukuran font yang sama dan garis dasar di sekitar y = 1386. Perbedaan ini bukan rentang ukuran font. Nilai ini tidak mengidentifikasi nama atau ukuran font. Saat dialog di kantor Nauru, teks berpindah ke atas kepala. Saat dialog bendera di Falkland, teks berada di atas pulau.
+
+Rentang antarkuartil (Q1 sampai Q3) lebar kandidat caption adalah 245 sampai 416 piksel pada V1 sampai V5, 262 sampai 429 piksel pada V6 sampai V9, dan 540 sampai 799 piksel pada V10. Median durasi stabil V1 sampai V5 adalah 19 frame. Durasi stabil lebih pendek daripada waktu tayang karena tidak mencakup saat huruf masih memudar.
+
+V1 sampai V9 berbahasa Inggris. Jangan pakai jumlah kata atau durasinya sebagai target narasi Indonesia. Waktu caption Indonesia ada di [pengukuran Geoverum](../../geoverum/references/pengukuran.md#caption-berkotak-dan-hubungannya-dengan-aksi).
+
+## Ukuran unsur gambar
+
+| Contoh | Ukuran |
+|---|---|
+| V5 F725, menunjuk tempat kecil | Garis 3 px, titik 16 px, bendera 181 px |
+| V1 F1015, menghitung layanan | Rumah 116 px dalam lingkaran 213 px |
+| V5 F2180, percakapan | Dua badan selebar 360 dan 371 px, papan 218 × 78 px |
+| V4 F48, dua peta | Pembagi 14 px di tengah |
+| V4 F1540, koreksi | Tiga balon selebar 242, 292, dan 374 px. Teks biasa 27 px, koreksi 50 px |
+| Judul pada V1, V3, dan V4 | Empat contoh setinggi 72, 79, 119, dan 121 px |
+| Persentase pada V3 dan V5 | Dua contoh setinggi 80 dan 111 px |
+
+Lihat [fokus](../../../../research/geografi/fokus.csv), [rincian](../../../../research/geografi/rincian.csv), [huruf](../../../../research/geografi/huruf.csv), dan [warna](../../../../research/geografi/warna.csv). Identitas font asli tidak diketahui.
 
 ## Campuran audio
 
@@ -143,13 +151,13 @@ Kotak ini membatasi piksel abu-abu bernilai minimal 232 pada area x 40 sampai 10
 | 4 | -14,5 | -0,8 | 49,600 sampai 49,967 detik, sebelum pertanyaan tentang Dutch |
 | 5 | -14,6 | +0,2 | 37,267 sampai 37,900 detik, sebelum bantahan di kelas |
 
-FFmpeg 7.1.6 mengukur trek AAC utuh dengan filter `ebur128=peak=true`. Angka puncak positif menjelaskan mengapa panduan memberi ruang lebih pada ekspor baru. RMS di bawah ambang berarti campuran pelan. Musik yang terdengar surut belum tentu berhenti total. Tanpa trek terpisah, pengaturan gain tiap sumber tetap tidak diketahui.
+FFmpeg 7.1.6 mengukur trek AAC utuh dengan filter `ebur128=peak=true`. Median kelima video adalah −14,5 LUFS. Panduan memakai angka ini sebagai target awal. Tiga video mencapai 0 dBTP atau lebih, sehingga panduan meminta puncak di bawah −1 dBTP. RMS di bawah ambang berarti campuran pelan. Musik yang terdengar surut belum tentu berhenti total. Tanpa trek terpisah, pengaturan gain tiap sumber tetap tidak diketahui.
 
 ## Ulangi pengukuran lokal dari video sumber
 
 Tiga CSV di bawah mengukur sumber lokal. Untuk mengulang pemeriksaan Video Understanding, ikuti [metode di laporan](../../../../research/geografi/README.md).
 
-Gunakan [ukur.py](../scripts/ukur.py) dan [detail.py](../scripts/detail.py) hanya untuk kelima sumber asli dalam urutan yang sama. Jalankan dari akar repositori dengan Python 3.12, PyAV 19.1.0 dan NumPy 2.5.5. Contoh ini mengasumsikan salinan lokal bernama 1.mp4 sampai 5.mp4 di direktori kerja. Ganti parameter dengan jalur sumber bila perlu.
+Pakai [ukur.py](../scripts/ukur.py) dan [detail.py](../scripts/detail.py) hanya untuk kelima sumber asli dalam urutan yang sama. Jalankan dari akar repositori dengan Python 3.12, PyAV 19.1.0 dan NumPy 2.5.5. Contoh ini mengasumsikan salinan lokal bernama 1.mp4 sampai 5.mp4 di direktori kerja. Ganti parameter dengan jalur sumber bila perlu.
 
 ```sh
 dir=$(mktemp -d)

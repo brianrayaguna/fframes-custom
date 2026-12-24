@@ -64,13 +64,13 @@ Kelas A menandai bukti kuat, kelas B perkiraan, dan kelas C dugaan lemah. ΔF me
 | 42 · B | 904 sampai 915 · 400 ms | F908 · -4 | **Pindah ruang**. Sapu cepat ke penjual makanan. Ekor bertumpuk dengan ember. | 30,405 detik · 3470 Hz |
 | 43 · A | 922 sampai 951 · 1000 ms | F925 · -3 | **Aduk dan tetes**. Beberapa titik cair berbobot di ember, termasuk aksen dekat 31,30 detik. | 31,152 detik · 2265 Hz |
 | 45 · B | 980 sampai 990 · 367 ms | F985 · -5 | **Dekati tangan**. Gerak ringan, pertahankan penekanan pada kata saus. | 32,798 detik · 445 Hz |
-| 46 · C | 1056 sampai 1064 · 300 ms | F1060 · -4 | **Dorong akhir**. Nada musik lebih jelas dari sapuan. Tidak perlu menambahkan hit bila ucapan tetap kuat. | 35,402 detik · 3150 Hz |
+| 46 · C | 1056 sampai 1064 · 300 ms | F1060 · -4 | **Dorong akhir**. Nada musik lebih jelas dari sapuan. Tidak perlu menambahkan hit jika ucapan tetap kuat. | 35,402 detik · 3150 Hz |
 
 ## Urutan gambar
 
 Setiap baris merangkum satu tindakan atau fase transisi. Warna menunjukkan median luma dan saturasi HSV selama bagian tersebut. Frasa di kolom kedua adalah caption pada frame pertama bagian itu.
 
-| Frame | Caption awal | Gerak, lapisan dan tujuan | Y50 · S |
+| Frame | Caption awal | Gerak, lapisan, dan tujuan | Y50 · S |
 | --- | --- | --- | --- |
 | 0 sampai 23 | warna merah | Wajah narator tampak terang. Tangannya bergerak. Frasa kedua muncul dua frame sebelum potongan. | 51 · 20,5% |
 | 24 sampai 52 | di permen kalian | Potong ke pria bermata besar di depan warung. Permen kecil merah sejajar dengan mulut. | 68 · 27,6% |

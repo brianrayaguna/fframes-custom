@@ -20,7 +20,7 @@ Setiap baris dimulai pada frame yang tercantum di kolom pertama. Kolom terakhir 
 | ---: | ---: | --- | --- |
 | 0 | 0,000 | Narator memandang kamera. Mikrofon masuk dari kiri. | dinosaurus |
 | 17 | 0,567 | Kerangka melintasi bingkai museum. Caption pembuka masih bertahan lima frame. | dinosaurus |
-| 74 | 2,467 | Kaburkan gambar ke arah pusat. Balon ucapan, angka emas dan karakter berkacamata mengambil alih pertanyaan. | 66 juta tahun lalu |
+| 74 | 2,467 | Kaburkan gambar ke arah pusat. Balon ucapan, angka emas, dan karakter berkacamata mengambil alih pertanyaan. | 66 juta tahun lalu |
 | 126 | 4,200 | Narator mengucapkan tanggapan pendek sebelum contoh penggalian. | kalau gitu |
 | 148 | 4,933 | Tahan garis permukaan tanah. Tokoh turun selangkah demi selangkah saat jalur putih mulai terlihat. | kalian coba gali tanah |
 | 218 | 7,267 | Dekati lapisan putih. Ayunan alat kembali berakhir di garis yang sama. | lapisan |

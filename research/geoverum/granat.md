@@ -6,7 +6,7 @@
 
 Median durasi caption adalah 0,809 detik. [Tabel caption](data/frasa.csv) memuat teks dan koordinat setiap frasa dengan kode `granat`.
 
-Dua tangan di tepi bawah layar menunjukkan sudut pandang orang pertama. Sisipan dengan sudut membulat muncul di atas aksi pada F438, F620, F828 dan F1001. Letak mendatarnya berubah agar gerak utama tetap terlihat.
+Dua tangan di tepi bawah layar menunjukkan sudut pandang orang pertama. Sisipan dengan sudut membulat muncul di atas aksi pada F438, F620, F828, dan F1001. Letak mendatarnya berubah agar gerak utama tetap terlihat.
 
 Setelah rangkaian pendek, pertanyaan "kok bisa ya" membawa narator kembali. Ia muncul selama 43 frame, sekitar 0,72 detik. Dua permukaan yang berbeda lalu terlihat berdampingan di atas kisi.
 

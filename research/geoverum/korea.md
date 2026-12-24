@@ -25,7 +25,7 @@ Setiap baris dimulai pada frame yang tercantum di kolom pertama. Kolom terakhir 
 | 183 | 6,100 | Penjepit turun di depan grafik. Pertahankan posisinya saat latar berganti menjadi ruang gelap. | caranya |
 | 222 | 7,400 | Lewatkan penjepit lain secara mendatar hingga berganti ke tokoh berikutnya. | produksi wig |
 | 259 | 8,633 | Pertahankan wajah dan bahu. Panjangkan rambut di kedua sisi wajah. | rambut wanita |
-| 362 | 12,067 | Tarik kamera ke tangan, rambut dan wadah. Tangan kedua masuk dari kiri. | panjangin rambut |
+| 362 | 12,067 | Tarik kamera ke tangan, rambut, dan wadah. Tangan kedua masuk dari kiri. | panjangin rambut |
 | 419 | 13,967 | Potong ke sudut pandang pemegang rambut. Karung masuk dari kanan. Pegang kedua benda dalam frame. | dan ditukar untuk |
 | 499 | 16,633 | Pindah ke peta. Ikon bergerak dari satu bendera ke bendera lain. | dari pemerintah |
 | 556 | 18,533 | Tokoh naik dari bawah. Tambahkan tumpukan di belakangnya setelah ia berhenti. | dan jadi sumber pendapatan |

@@ -2,7 +2,7 @@
 
 Lima dari delapan adegan Jungholz v01 memakai skema desa yang sama. Skema itu terlihat selama 718 dari 1.377 frame, kadang di balik kartu atau lapisan gelap. Ketika narator membahas perjalanan, kode pos, lalu belanja, yang berganti hanya tulisan dan ikon. Kamera bisa mengikuti warga ke jalan, rumah, lalu toko.
 
-Panduan lama menjelaskan tampilan objek secara rinci, tetapi belum menjelaskan kapan kamera perlu berpindah lokasi atau mengikuti tokoh lain. Di Jungholz, kamera hanya menggeser peta dan memperbesar semua objek dengan rasio yang sama. Menambah potongan gambar saja akan mempertahankan kedua masalah ini.
+Di Jungholz, kamera hanya menggeser peta dan memperbesar semua objek dengan rasio yang sama. Menambah potongan gambar saja akan mempertahankan kedua masalah ini.
 
 ## Apa yang diperiksa
 
@@ -16,7 +16,7 @@ Panduan lama menjelaskan tampilan objek secara rinci, tetapi belum menjelaskan k
 
 [Tabel gambar dan suara](bidang.csv) mencakup 8.935 frame dari empat referensi dan 1.377 frame dari Jungholz. [Indeks adegan](adegan.csv) membagi setiap video menurut fungsi tiap bagian cerita. Setiap rentang mencakup frame awal hingga satu frame sebelum batas akhir. Semua rentang bersambung. Adegan ketiga Jungholz terbagi dua karena peta berganti menjadi diagram pada F432. Karena itu, tabel mencatat sembilan bagian cerita untuk delapan adegan.
 
-[Tabel frasa](frasa.csv) mencatat 316 kandidat caption pada empat referensi dan 33 pada Jungholz. Pada keempat referensi, median lebar caption mencapai 338 piksel dan median durasi stabilnya 18 frame. Perhitungkan perbedaan panjang kata dalam bahasa Inggris dan Indonesia. Skrip hanya mengukur waktu saat bentuk tulisan stabil. Penonton mungkin sudah bisa membacanya lebih awal.
+[Tabel frasa](frasa.csv) mencatat 316 kandidat caption pada empat referensi dan 33 pada Jungholz. Pada keempat referensi, median lebar caption mencapai 338 piksel dan median durasi stabilnya 18 frame. Keempat referensi berbahasa Inggris, sehingga lebar dan durasinya tidak setara dengan caption Indonesia. Skrip hanya mengukur waktu saat bentuk tulisan stabil. Penonton mungkin sudah bisa membacanya lebih awal.
 
 ## Contoh visual lokal
 
@@ -24,21 +24,21 @@ Folder lokal `bukti/` berisi 127 cuplikan berukuran 432 × 768 piksel. Nama berk
 
 | Yang diamati | Frame lokal |
 |---|---|
-| Pulau, pantai, kapten, perjalanan | V6 F150 · F1110 · F1710 · F1920 |
-| Kamera melintasi selat | V7 F990 · F1020 · F1080 · F1200 |
-| Perpindahan fokus dan dua jadwal | V8 F392 · F420 · F1170 · F1260 |
-| Tahun melintas, wilayah terbelah | V9 F582 · F588 · F594 · F840 · F864 |
-| Titik pertemuan batas, angka, mobil, dan pergantian adegan | V10 F187 · F188 · F275 · F459 · F782 · F1254 |
+| Pulau, pantai, kapten, perjalanan | V6 F150, F1110, F1710, F1920 |
+| Kamera melintasi selat | V7 F990, F1020, F1080, F1200 |
+| Perpindahan fokus dan dua jadwal | V8 F392, F420, F1170, F1260 |
+| Tahun melintas, wilayah terbelah | V9 F582, F588, F594, F840, F864 |
+| Titik pertemuan batas, angka, mobil, dan pergantian adegan | V10 F187, F188, F275, F459, F782, F1254 |
 
-## Cara empat video mengarahkan perhatian penonton
+## Cara empat video mengarahkan perhatian
 
-**V6 · Tristan da Cunha.** Gerakan jari mengawali gerak kamera mendekati pulau pada F60 sampai F150. Pada F205 sampai F474, kamera menjauh sampai pulau tetangga terlihat. Siluet Eropa membantu penonton memperkirakan jarak antarpulau. Saat peta berganti dengan pemandangan pantai pada F1044 sampai F1045, kamera tetap bergerak maju. Kamera lalu berhenti agar penonton bisa menghitung keluarga yang berdatangan. Pada F1380 sampai F1530, kamera mendekati kelompok warga lalu beralih ke kapten. Pada F1680 sampai F1739, kamera mendekat sesaat sebelum tokoh bereaksi. Kapal di pantai menghubungkan adegan itu dengan peta laut pada F1804 sampai F1805. Di Jungholz, mobil bisa menghubungkan rumah warga dengan peta jalan.
+**V6 Tristan da Cunha.** Gerakan jari mengawali gerak kamera mendekati pulau pada F60 sampai F150. Pada F205 sampai F474, kamera menjauh sampai pulau tetangga terlihat. Siluet Eropa membantu penonton memperkirakan jarak antarpulau. Saat peta berganti dengan pemandangan pantai pada F1044 sampai F1045, kamera tetap bergerak maju. Kamera lalu berhenti agar penonton bisa menghitung keluarga yang berdatangan. Pada F1380 sampai F1530, kamera mendekati kelompok warga lalu beralih ke kapten. Pada F1680 sampai F1739, kamera mendekat sesaat sebelum tokoh bereaksi. Kapal di pantai menghubungkan adegan itu dengan peta laut pada F1804 sampai F1805. Di Jungholz, mobil bisa menghubungkan rumah warga dengan peta jalan.
 
-**V7 · Laut Kaspia.** Pada F423 sampai F486, penonton bisa membandingkan tinggi gelombang dengan tinggi bangunan. Tampak atas berganti menjadi penampang pada F510 sampai F630 agar penonton bisa melihat kedalaman air. Pada F930 sampai F1210, kamera meninggalkan Kaspia untuk menelusuri hubungan Laut Hitam dengan Atlantik. Kamera mendekati Bosporus, mengikuti aliran air, lalu mundur sampai samudra terlihat. Setelah melihat jalur itu, penonton bisa memahami arti gembok di Kaspia pada F1260. Di Jungholz, tunjukkan mengapa mobil tidak bisa melaju lurus, lalu perlihatkan jalan memutar di sisi lain gunung.
+**V7 Laut Kaspia.** Pada F423 sampai F486, penonton bisa membandingkan tinggi gelombang dengan tinggi bangunan. Tampak atas berganti menjadi penampang pada F510 sampai F630 agar penonton bisa melihat kedalaman air. Pada F930 sampai F1210, kamera meninggalkan Kaspia untuk menelusuri hubungan Laut Hitam dengan Atlantik. Kamera mendekati Bosporus, mengikuti aliran air, lalu mundur sampai samudra terlihat. Setelah melihat jalur itu, penonton bisa memahami arti gembok di Kaspia pada F1260. Di Jungholz, tunjukkan mengapa mobil tidak bisa melaju lurus, lalu perlihatkan jalan memutar di sisi lain gunung.
 
-**V8 · Zona waktu.** Pada F392 sampai F466, jam tampak tajam di depan peta yang kabur. Pada F555 sampai F834, penonton membandingkan waktu di Calgary dan Destin. Pada F834 sampai F1094, perbandingan Vancouver dan Seattle memperlihatkan hasil berbeda meski kedua kota lebih dekat. Pada F1170 sampai F1350, kereta menempuh rute yang sama saat pergi dan pulang. Jadwal kedua muncul di samping jadwal pertama sebelum durasi perjalanan terlihat. Kamera tetap diam agar penonton bisa membandingkan keduanya. Di Jungholz, tunjukkan dua surat dengan kode pos berbeda yang tiba di rumah yang sama.
+**V8 Zona waktu.** Pada F392 sampai F466, jam tampak tajam di depan peta yang kabur. Pada F555 sampai F834, penonton membandingkan waktu di Calgary dan Destin. Pada F834 sampai F1094, perbandingan Vancouver dan Seattle memperlihatkan hasil berbeda meski kedua kota lebih dekat. Pada F1170 sampai F1350, kereta menempuh rute yang sama saat pergi dan pulang. Jadwal kedua muncul di samping jadwal pertama sebelum durasi perjalanan terlihat. Kamera tetap diam agar penonton bisa membandingkan keduanya. Di Jungholz, tunjukkan dua surat dengan kode pos berbeda yang tiba di rumah yang sama.
 
-**V9 · Virginia.** Pada F90 sampai F300, kamera memperlihatkan tiga pasangan negara bagian sebelum mendekati salah satunya. Pada F570 sampai F600, angka tahun melintas di depan kamera sementara bendera tetap di tanah. Pada F840 sampai F864, peta retak dan kedua sisinya menjauh. Warna tiap sisi menunjukkan kubu yang berbeda. Pada F1530 sampai F1740, kamera mendekati ikon kegiatan ekonomi lalu beralih ke warga. Pada F1810 sampai F2167, kamera mundur untuk memperlihatkan perubahan batas pada peta awal. Meski perpindahan ini tampak besar, persentase piksel yang berubah antara dua frame berurutan di V9 selalu di bawah 35%.
+**V9 Virginia.** Pada F90 sampai F300, kamera memperlihatkan tiga pasangan negara bagian sebelum mendekati salah satunya. Pada F570 sampai F600, angka tahun melintas di depan kamera sementara bendera tetap di tanah. Pada F840 sampai F864, peta retak dan kedua sisinya menjauh. Warna tiap sisi menunjukkan kubu yang berbeda. Pada F1530 sampai F1740, kamera mendekati ikon kegiatan ekonomi lalu beralih ke warga. Pada F1810 sampai F2167, kamera mundur untuk memperlihatkan perubahan batas pada peta awal. Meski perpindahan ini tampak besar, persentase piksel yang berubah antara dua frame berurutan di V9 selalu di bawah 35%.
 
 ## Menguji kesan kamera drone
 
@@ -56,7 +56,7 @@ Pada contoh V6 dan V10, titik yang terlacak menempuh jarak yang hampir sama. Di 
 
 Untuk memeriksa pola ini di seluruh video, pilih pasangan frame yang berhasil dilacak dengan median gerak minimal 10 piksel. Tandai pasangan jika galat kesebangunan minimal 3 piksel, galat homografi paling banyak separuh galat kesebangunan, dan nilai mutlak selisih skala minimal satu poin persentase. Pasangan yang memenuhi ketiga syarat itu berjumlah 30 dari 84 di V6, 77 dari 211 di V7, 83 dari 200 di V8, 94 dari 248 di V9, dan 0 dari 17 di V10. Gunakan hasil ini untuk memilih contoh yang perlu dilihat langsung. Hitungan ini mengecualikan adegan tenang dan pasangan yang gagal dilacak.
 
-**Gerak tulisan menunjukkan letaknya terhadap kamera.** Pada V9 F570 sampai F594, lebar angka tahun bertambah dari 217 menjadi 470 piksel. Tepi atasnya naik dari y = 563 ke y = 118. Pada F600, bagian atas angka sudah keluar dari bingkai. Di V7 F1020 sampai F1080, label besar mengikuti permukaan air hingga sebagian keluar dari layar. Nama selat tetap kecil. Di V8 F1260, tulisan di permukaan peta, penanda kota, kedua papan jadwal, dan caption menghadap ke arah yang berbeda. Kemiringan bidang, jarak antarlapisan, fokus, bayangan, dan posisi objek yang saling menutupi memberi kesan kedalaman. Dari video saja, kita tidak bisa memastikan apakah penyunting memakai huruf hasil ekstrusi atau model medan 3D.
+**Gerak tulisan menunjukkan letaknya terhadap kamera.** Pada V9 F570 sampai F594, lebar angka tahun bertambah dari 217 menjadi 470 piksel. Tepi atasnya naik dari y = 563 ke y = 118. Pada F600, bagian atas angka sudah keluar dari bingkai. Di V7 F1020 sampai F1080, label besar mengikuti permukaan air hingga sebagian keluar dari layar. Nama selat tetap kecil. Di V8 F1260, tulisan di permukaan peta, penanda kota, kedua papan jadwal, dan caption menghadap ke arah yang berbeda. Kemiringan bidang, jarak antarlapisan, fokus, bayangan, dan posisi objek yang saling menutupi memberi kesan kedalaman. Video jadi tidak menunjukkan apakah penyunting memakai huruf hasil ekstrusi atau model medan 3D.
 
 ## Hambatan produksi yang terlihat di Jungholz
 
@@ -70,7 +70,7 @@ Untuk memeriksa pola ini di seluruh video, pilih pasangan frame yang berhasil di
 
 Pada V6, saat kamera mendekat, nilai RMS audio naik dari −35,45 dBFS pada F1679 menjadi −19,16 dBFS pada F1680. Pada V8 F441 sampai F450, jam memenuhi layar dan nilai RMS berada di bawah −45 dBFS selama sepuluh frame. Durasi terpanjang di bawah ambang itu untuk V6 sampai V10 berturut-turut ialah 10, 11, 10, 18, dan 5 frame. Tingkat kenyaringan terintegrasi masing-masing mencapai −14,3, −14,3, −14,5, −14,7, dan −14,6 LUFS. Karena tingkat kenyaringan Jungholz mendekati keempat referensi, periksa perubahan volume saat aksi berganti. Pengukuran ini mencakup musik, ucapan, dan efek suara dalam satu campuran.
 
-## Contoh rancangan ulang dengan narasi yang sama
+## Rancangan ulang dengan narasi yang sama
 
 Dalam rancangan ini, **pengemudi melihat papan selamat datang di negaranya sendiri dua kali**. Mobil dan kotak surat di rumahnya menghubungkan perjalanan dengan pertanyaan tentang identitas. Rancangan ini belum dirender. Papan dan tindakan tokoh hanya ilustrasi. Periksa nama tujuan, rute, kode pos, dan detail sejarah sebelum produksi.
 

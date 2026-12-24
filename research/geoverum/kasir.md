@@ -65,7 +65,7 @@ Kelas A menandai bukti kuat, kelas B perkiraan, dan kelas C dugaan lemah. ΔF me
 
 Setiap baris merangkum satu tindakan atau fase transisi. Warna menunjukkan median luma dan saturasi HSV selama bagian tersebut. Frasa di kolom kedua adalah caption pada frame pertama bagian itu.
 
-| Frame | Caption awal | Gerak, lapisan dan tujuan | Y50 · S |
+| Frame | Caption awal | Gerak, lapisan, dan tujuan | Y50 · S |
 | --- | --- | --- | --- |
 | 0 sampai 23 | banyak minimarket | Narator berdiri di depan latar abu-abu gelap dengan mikrofon di depannya. Tatapan langsung membuka kalimat yang disambung dari akhir. | 41 · 22,5% |
 | 24 sampai 51 | di jepang | Potong ke kasir. Rak redup, tokoh di tengah, perampok kanan. Mata mengarah ke ancaman, oranye mengunci kiri bawah. | 85 · 14,3% |
@@ -84,7 +84,7 @@ Setiap baris merangkum satu tindakan atau fase transisi. Warna menunjukkan media
 | 277 sampai 298 | tujuan utamanya | Bola menyusut menuju punggung pelaku. Tangan tetap terulur sebagai titik asal. | 64 · 16,5% |
 | 299 sampai 334 | untuk tandain | Noda menggantikan bola di jaket. Pelaku menjauh menuju pintu, kamera ikut melonggar. | 66 · 14,6% |
 | 335 sampai 360 | perampok yang kabur | Ikon mundur berkedip, garis dan kilat hangat menutupi pergantian ke masa lalu. | 85 · 29,5% |
-| 361 sampai 438 | soalnya dulu | Monokrom. Pertahankan siluet toko, mobil dan petugas. Telur mengikuti lintasan ke mobil yang menjauh. | 38 · 0,3% |
+| 361 sampai 438 | soalnya dulu | Monokrom. Pertahankan siluet toko, mobil, dan petugas. Telur mengikuti lintasan ke mobil yang menjauh. | 38 · 0,3% |
 | 439 sampai 452 | penjahat | Pecah putih menyebar di kaca. Mobil dan cipratan mendekat bersama. | 45 · 0,2% |
 | 453 sampai 515 | ini malah gampang | Kain mengusap, bidang kaca memenuhi layar. Putih berkurang sampai bersih, kebalikan dari lantai. | 32 · 0,1% |
 | 516 sampai 525 | makanya diganti jadi | Bola oranye muncul kecil di atas mobil abu-abu, membesar dan sedikit mengendur. | 42 · 17,3% |
@@ -105,7 +105,7 @@ Setiap baris merangkum satu tindakan atau fase transisi. Warna menunjukkan media
 | 977 sampai 1006 | untuk ditandain | Tarik dari mobil ke pelempar lalu tahan bidang lebar. Tangan kembali turun. | 24 · 22,5% |
 | 1007 sampai 1023 | dengan ini | Pusaran pendek ke polisi, lanjut tarik mundur sampai wajah dan radio jelas. | 53 · 31,1% |
 | 1024 sampai 1066 | dengan ini | Polisi bermata kartun bersandar di mobil, menatap radio. Latar tetap redup. | 52 · 24,8% |
-| 1067 sampai 1127 | lebih gampang | Tarik keluar untuk mempertemukan polisi, noda dan pelat. Tetesan cat mengarah ke pelat. | 60 · 14,6% |
+| 1067 sampai 1127 | lebih gampang | Tarik keluar untuk mempertemukan polisi, noda, dan pelat. Tetesan cat mengarah ke pelat. | 60 · 14,6% |
 | 1128 sampai 1146 | bisa lacak platnya | Potong ke narator. Frasa sebelumnya bertahan dua frame lagi. Kata "pantesan" menyambung ke pembuka. | 41 · 22,6% |
 
 ## Data pengukuran

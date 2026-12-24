@@ -1,6 +1,13 @@
 # Pengukuran Geoverum
 
-[Panduan produksi](panduan.md) memakai 15 video. [Laporan tiap video](../../../../research/geoverum/README.md) memuat urutan gambar, cara ukur dan batas tafsiran. Semua nomor frame di sini dimulai dari F0. Rentang dalam teks mencakup kedua ujung. Di CSV, `akhir_eksklusif` adalah frame pertama setelah rentang.
+Berkas ini memuat angka dan metode dari 15 video referensi. Aturan produksi ada di [panduan](panduan.md). Angka di sini menggambarkan video yang diukur dan bukan target. [Laporan tiap video](../../../../research/geoverum/README.md) memuat urutan gambar, cara ukur, dan batas tafsiran.
+
+## Konvensi
+
+- Nomor frame mengikuti laju frame video sumber dan dimulai dari F0.
+- Rentang dalam teks mencakup kedua ujung. Di CSV, `akhir_eksklusif` adalah frame pertama setelah rentang.
+- Kelas A berarti bukti bunyi kuat. Kelas B berarti perkiraan karena bunyi lain ikut terdengar. Kelas C berarti dugaan lemah. Utamakan kelas A, dengarkan ulang kelas B, dan jangan memakai kelas C sebagai dasar aturan.
+- Tempe, Tahu, dan Torani adalah proyek produksi yang memakai gaya caption bergaris tepi. Ketiganya tidak termasuk 15 video yang diukur.
 
 ## Memilih acuan
 
@@ -82,7 +89,7 @@ Uji ini membandingkan [541 caption dengan enam hasil render per frasa](../../../
 | Inter 24pt | 53 | 4 | 0,638 |
 | Inter 24pt | 54 | 4 | 0,722 |
 
-Arial Bold 53 piksel memberi median IoU tertinggi pada setiap video. Di Amazon, selisih lebar mediannya nol, tetapi hanya 34 dari 49 caption yang lebarnya persis sama. Pada 492 caption dari sepuluh video lain, median selisih lebar adalah satu piksel. Hasil ini mendukung pilihan font untuk rekonstruksi. Identitas font asli tetap tidak diketahui.
+Arial Bold 53 piksel memberi median IoU tertinggi pada setiap video. Di antara ukuran Inter yang diuji, 54 piksel memberi median IoU tertinggi pada setiap video. Di Amazon, selisih lebar mediannya nol, tetapi hanya 34 dari 49 caption yang lebarnya persis sama. Pada 492 caption dari sepuluh video lain, median selisih lebar adalah satu piksel. Hasil ini mendukung pilihan font untuk rekonstruksi. Identitas font asli tetap tidak diketahui.
 
 Uji ini hanya mencakup caption berkotak. Lihat [metode pengukuran huruf](../../../../research/geoverum/README.md#uji-bentuk-huruf) untuk batas piksel dan toleransi posisi.
 
@@ -95,28 +102,27 @@ Uji ini hanya mencakup caption berkotak. Lihat [metode pengukuran huruf](../../.
 | Label yang melambat | Operasi F163 sampai F169 | Lebar label merah pada gambar 144 × 256 mencapai 46, 66, 77, 82, 86, 88, 90 piksel. Sekitar 0,20 detik memisahkan sampel pertama dan terakhir. Nama tetap terlihat saat panah menyusul. |
 | Label pada 60 fps | Puasa F1176, F1179, F1182, F1185, F1188 | Lebar berturut-turut 20, 44, 60, 68, 76 piksel pada gambar 144 × 256. Rentang waktu juga 0,20 detik. Caption istilah baru mulai F1199. |
 | Waktu cerita | Operasi F587 sampai F617 dan Pulau F280 sampai F308 | Operasi memakai gangguan garis di atas organ yang tetap di tempat. Pulau juga memakai ikon mundur. Pilih ikon bila arah waktu perlu dijelaskan. |
-| Menahan angka | Amazon F374 sampai F404 dan Pulau F985 sampai F1002 | Nilai akhir bertahan 1,03 dan 0,60 detik. Ular menutupi sebagian angka Pulau. Hindari persilangan itu saat nilai harus terbaca. |
+| Menahan angka | Amazon F374 sampai F404 dan Pulau F985 sampai F1002 | Nilai akhir bertahan 1,03 dan 0,60 detik. Ular menutupi sebagian angka Pulau, sehingga 0,60 detik tidak dipakai sebagai batas waktu baca. Panduan memakai 1 detik. |
 | Jam dan ucapan | Puasa F311 sampai F314 | Caption menyebut durasi sebelum angka jam berganti. Tiga frame sumber memberi selisih 0,05 detik. |
 | Mengubah cuaca | Dinosaurus F1115 sampai F1124 lalu F1141 sampai F1160 | Median luma Y50 turun dari 136,4 ke 89,5. Saturasi turun dari 31,7% ke 12,6%. Posisi leher hewan menunjukkan lokasinya tetap. |
 | Sorotan selektif | Pulau F1099 sampai F1110 lalu F1130 sampai F1184 | Median Y50 turun dari 84,8 ke 27,4 saat daun terbuka. Tubuh kuning tetap terlihat. Pertahankan warna objek ketika menurunkan terang latar. |
 
 Untuk kolase, catat frame pertama saat nilai dan satuannya lengkap serta frame pertama saat salah satunya tertutup atau berubah. Hitung selisih waktunya. Pisahkan durasi kenaikan angka dari waktu baca hasil. Sebagai pembanding, [penghitung pada iklan](../../../../research/editing-decisions/README.md#18--vetted--fixe-studio-on-mixed-media) memperlihatkan kenaikan cepat, tetapi nilai akhirnya hanya muncul satu frame.
 
-[Ukuran 19 label](../../../../research/geoverum/data/label.csv) memperlihatkan dua penempatan. Di Operasi F183, nama di atas foto berukuran 682 × 110 pada x = 190, y = 356. Di Puasa F1230, istilah di bawah objek berukuran 571 × 117 pada x = 255, y = 973. Tiga blok berita COVID selalu mulai di y = 260, tetapi lebarnya berubah mengikuti baris kedua. Warna hasil dekode bergantung pada konversi warna. Pertahankan merah proyek sebagai acuan.
+[Ukuran 19 label](../../../../research/geoverum/data/label.csv) memperlihatkan dua penempatan. Di Operasi F183, nama di atas foto berukuran 682 × 110 pada x = 190, y = 356. Di Puasa F1230, istilah di bawah objek berukuran 571 × 117 pada x = 255, y = 973. Tiga blok berita COVID selalu mulai di y = 260, tetapi lebarnya berubah mengikuti baris kedua. Warna hasil dekode bergantung pada konversi warna. Panduan memakai `#FC0000`.
 
 ### Waktu label dan bunyi
 
-Untuk perbandingan bunyi, catat waktu tindakan, saat perbedaannya mulai terdengar, dan saat narator menjelaskan hasilnya. Dengarkan tanpa gambar sebelum membaca label. Ulangi dengan iringan pada volume pemutaran yang sama. Jika pendengar hanya mengenali perubahan lewat label, periksa apakah iringan menutupi bunyi atau rekamannya memang tidak membedakan kedua bahan.
+Catat waktu berikut dalam detik:
 
-Jika ucapan melintasi potongan, catat frame terakhir wajah terlihat, awal sisipan bukti, dan saat wajah kembali. Tandai batas frasa secara terpisah. Periksa apakah caption berkedip atau mengulang kata saat sudut berubah. Untuk dialog yang disinkronkan, bandingkan gerak bibir di awal dan akhir dengan rekaman. Jika mulut tertutup objek, catat bagian yang tidak dapat dinilai.
+1. Awal gerak, kontak, aksen bunyi, dan frame pertama yang menunjukkan hasilnya.
+2. Frame saat teks atau potongan berikutnya menutupi hasil itu.
+3. Untuk ucapan yang melintasi potongan: frame terakhir wajah, awal sisipan bukti, frame saat wajah kembali, dan batas frasa.
+4. Untuk perbandingan bunyi: saat perbedaan mulai terdengar dan saat narator menjelaskannya.
 
-Catat awal gambar, kontak, aksen bunyi, dan hasil pertama yang terlihat. Saat pose ditahan, catat juga pergantian caption dan gerak pertama sesudahnya. Periksa apakah tindakan terulang atau ada langkah yang hilang. Bedakan jeda ucapan, hilangnya ketukan, dan sisa suara latar. Jika mengukur hening, laporkan ambang, panjang jendela, dan kanal yang diperiksa. Ukur waktu sampai teks atau potongan berikutnya menutupi hasil. Bandingkan versi dengan dan tanpa musik pada level narasi yang sama jika trek tersedia terpisah.
+Dengarkan tanpa gambar sebelum membaca label. Jika mengukur hening, tulis ambang, panjang jendela, dan kanal yang diperiksa. Jika mulut tertutup objek, catat bagian yang tidak dapat dinilai. Aksen yang menandai kontak dapat lebih pelan daripada puncak lain dalam rekaman yang sama.
 
-Dalam [uji stempel](../../../../research/editing-decisions/README.md#pemeriksaan-di-fframes), gerak turun mulai pada F96. Stempel menyentuh kertas pada F102. Bekas merah muncul saat kontak. Label "1 cap" baru muncul pada F110. Pertahankan waktu kontak saat menguji perubahan waktu masuk label.
-
-Trek efek mulai pada detik 3,315. Aksen dalam rekaman berada pada detik 0,210. Pemutaran mulai dari detik 0,040 dengan laju dua kali kecepatan asli. Selang menuju aksen menjadi 85 milidetik. Puncaknya jatuh pada detik 3,400 di F102. Jika trek baru mulai saat kontak, puncaknya jatuh pada detik 3,485 di F104.
-
-Pada 30 fps, `audio at 3314ms,3315ms,3.4s --json` memeriksa dua waktu dalam F99 dan satu waktu pada F102. Periksa posisi di dalam berkas melalui `file_seconds`. Dengarkan juga bunyi bersama gambar. Pada rekaman asli, aksen yang menjelaskan kontak bisa lebih pelan daripada puncak lain.
+[Uji sintetis](../../../../research/editing-decisions/README.md#pemeriksaan-di-fframes) memuat contoh perhitungan awal trek, `offset`, dan `rate`.
 
 ## Bunyi pada sebelas sumber
 
@@ -134,7 +140,7 @@ Di Operasi, puncak sapuan pertama ada pada detik 9,829 atau 129 milidetik setela
 
 Di Puasa, iringan terdengar melintasi pergantian tempat. Cuplikan selisih stereo detik 21 mirip dengan detik 6,564 dan 35,436 pada jendela satu detik. Di Operasi, perbedaan kiri dan kanan terutama menonjol pada sapuan. Selisih stereo yang kecil juga bisa berarti iringan berada di tengah. Dengarkan campuran asli untuk memastikan apakah musik terdengar.
 
-[Data campuran per sumber](../../../../research/geoverum/data/sumber.csv) menunjukkan rentang −19,32 sampai −17,32 LUFS. Puncak Operasi +0,05 dBTP dan Pulau +0,10 dBTP menunjukkan perlunya mengukur ulang puncak setelah enkode AAC. Sasaran produksi tetap di bawah −1 dBTP.
+[Data campuran per sumber](../../../../research/geoverum/data/sumber.csv) menunjukkan rentang −19,32 sampai −17,32 LUFS. Puncak Operasi +0,05 dBTP dan Pulau +0,10 dBTP menunjukkan perlunya mengukur ulang puncak setelah enkode AAC. Panduan meminta puncak di bawah −1 dBTP.
 
 ## Empat video dengan caption bergaris tepi
 
@@ -157,6 +163,18 @@ Caption terakhir Kasir muncul di F1130, dua frame setelah wajah narator kembali.
 | Talenan | 45 | 25 | 3 |
 | Permen | 43 | 27 | 2 |
 | Nasgor | 39 | 26 | 2 |
+
+Durasi awal caption di panduan mengikuti median kedua kelompok video. Dari caption berkotak, baris satu kata berisi 58 contoh, dua kata 193, tiga kata 188, empat kata 88, dan lima kata 14.
+
+| Kata | Caption bergaris tepi (detik) | Caption berkotak (detik) | Nilai awal (detik) |
+|---:|---:|---:|---:|
+| 1 | 0,50 | 0,55 | 0,5 |
+| 2 | 0,80 | 0,78 | 0,8 |
+| 3 | 1,03 | 1,09 | 1,1 |
+| 4 | 1,23 | 1,43 | 1,4 |
+| 5 | Tidak ada | 1,58 | 1,6 |
+
+Caption terlebar mencapai 855 px pada gaya bergaris tepi dan 847 px pada gaya berkotak. Batas 860 px di panduan berasal dari kedua angka ini.
 
 Dari 170 caption, 25 berisi satu kata, 69 berisi dua kata, 59 berisi tiga kata, dan 17 berisi empat kata. Median durasi gabungan adalah 25 frame atau 0,83 detik. Kata "tapi" di Talenan F814 sampai F819 hanya bertahan 6 frame. Frasa "dan warna kurang merata" di Permen F1060 sampai F1106 bertahan 47 frame.
 
@@ -244,7 +262,7 @@ Tabel berikut membedakan perkiraan awal bunyi, frame aksi yang dipakai sebagai a
 | Talenan, kemunculan anak | F862 | F865 | 28,855 | A |
 | Talenan, label usia anak | F878 | F878 | 29,388 | A |
 
-Dalam catatan audio, A menandai bukti kuat. B menandai perkiraan karena bunyi lain ikut terdengar. C menandai dugaan lemah. Dari 149 anotasi efek, 76 masuk kelas A, 68 kelas B, dan 5 kelas C.
+Dari 149 anotasi efek, 76 masuk kelas A, 68 kelas B, dan 5 kelas C.
 
 Di Nasgor, desis mulai sekitar F533 saat embusan rendah masih berlangsung. Embusan mereda setelah F560. Garis bas dan desis dapat mewakili bagian dari satu sampel. Interjeksi koki pada F367 sampai F386 mengisi jeda sebelum frasa "ala restoran".
 
@@ -276,4 +294,4 @@ LUFS mengukur kenyaringan keseluruhan. dBTP mengukur puncak sinyal termasuk perk
 
 Puncak Talenan dan Nasgor melampaui 0 dBTP. Panduan produksi menyisakan ruang agar hasil enkode tidak mencapai batas itu.
 
-Proyek Torani memakai −26 LUFS untuk musik dan −28,5 LUFS untuk kumpulan efek. Nilai tersebut berlaku untuk Torani. Empat rekaman di atas hanya menyediakan campuran akhir. Volume tiap jalur, kompresi, pemerataan frekuensi, gema, posisi stereo, dan penurunan musik saat narator berbicara tidak diketahui.
+Empat rekaman di atas hanya menyediakan campuran akhir. Volume tiap jalur, kompresi, pemerataan frekuensi, gema, posisi stereo, dan penurunan musik saat narator berbicara tidak diketahui.

@@ -30,7 +30,7 @@ Setiap baris dimulai pada frame yang tercantum di kolom pertama. Kolom terakhir 
 | 1513 | 25,217 | Ganti berita dengan petugas di lorong. Lebarkan kuda-kuda, lalu munculkan cahaya di belakang tubuh. | tapi manusia beradaptasi |
 | 1682 | 28,033 | Turunkan caption di bawah wajah yang tertidur. Ulangi pendekatan si biru di atas kain piknik. | berkali-kali mereka coba masuk |
 | 1937 | 32,283 | Di gurun, tambahkan lengan besar ke tokoh yang sama. Caption masih rendah, tetapi naik satu tingkat. | beradaptasi |
-| 2054 | 34,233 | Tarik kamera agar tokoh kecil, unta dan penunggang terlihat dalam satu bidang. | sekaligus dibantu tubuh unta |
+| 2054 | 34,233 | Tarik kamera agar tokoh kecil, unta, dan penunggang terlihat dalam satu bidang. | sekaligus dibantu tubuh unta |
 | 2268 | 37,800 | Ulangi tata letak berita. Ganti tahun dan nama. Kembalikan caption ke posisi awal. | kejadian ini mengakibatkan |
 | 2541 | 42,350 | Ulangi lorong dan cahaya. Ganti kostum dan perlihatkan si biru terlempar. | tapi manusia beradaptasi lagi |
 | 2739 | 45,650 | Kembali ke ruang merah. Janggut putih mengisi jeda waktu. Hilangkan janggut saat ekspresi berubah. | 7 tahun kemudian |

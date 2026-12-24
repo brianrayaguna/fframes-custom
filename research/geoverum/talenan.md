@@ -73,7 +73,7 @@ Kelas A menandai bukti kuat, kelas B perkiraan, dan kelas C dugaan lemah. ΔF me
 
 Setiap baris merangkum satu tindakan atau fase transisi. Warna menunjukkan median luma dan saturasi HSV selama bagian tersebut. Frasa di kolom kedua adalah caption pada frame pertama bagian itu.
 
-| Frame | Caption awal | Gerak, lapisan dan tujuan | Y50 · S |
+| Frame | Caption awal | Gerak, lapisan, dan tujuan | Y50 · S |
 | --- | --- | --- | --- |
 | 0 sampai 16 | salah pilih talenan | Baju dan mikrofon hitam narator memisahkan wajah dari latar kelabu. | 45 · 21,6% |
 | 17 sampai 37 | salah pilih talenan | Potong ke tangan mengiris kol. Talenan terang mengisi setengah bawah, tubuh membingkai dari atas. | 118 · 25,2% |

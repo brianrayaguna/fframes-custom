@@ -71,12 +71,12 @@ Kelas A menandai bukti kuat, kelas B perkiraan, dan kelas C dugaan lemah. ΔF me
 
 Setiap baris merangkum satu tindakan atau fase transisi. Warna menunjukkan median luma dan saturasi HSV selama bagian tersebut. Frasa di kolom kedua adalah caption pada frame pertama bagian itu.
 
-| Frame | Caption awal | Gerak, lapisan dan tujuan | Y50 · S |
+| Frame | Caption awal | Gerak, lapisan, dan tujuan | Y50 · S |
 | --- | --- | --- | --- |
 | 0 sampai 18 | kenapa | Narator membuka dengan satu kata. Caption berikutnya masuk lima frame sebelum potong. | 53 · 30,1% |
 | 19 sampai 38 | tukang nasgor | Potong ke gerobak malam. Pedagang bermata besar mengangkat nasi di atas wajan. | 30 · 29,6% |
 | 39 sampai 48 | lebih suka | Dorong mengikuti wadah. Panah putih melengkung lalu label BEKAS membuka dari tengah. | 90 · 40,3% |
-| 49 sampai 92 | lebih suka | Tahan bulir yang tertuang, spatula dan bumbu. Merah menjadi aksen di atas nasi. | 96 · 47,8% |
+| 49 sampai 92 | lebih suka | Tahan bulir yang tertuang, spatula, dan bumbu. Merah menjadi aksen di atas nasi. | 96 · 47,8% |
 | 93 sampai 105 | dan tanpa disadari | Tarik mundur sampai gerobak dan pemiliknya tampak lagi. | 31 · 27,1% |
 | 106 sampai 154 | dan tanpa disadari | Tanda tambah hijau tumbuh bergantian dan naik. Benda di tangan bergerak terpisah. | 30 · 27,5% |
 | 155 sampai 178 | dari nasi baru matang | Pose jempol dan senyum. Pertahankan tanda tambah sampai piring masuk. | 30 · 27,6% |

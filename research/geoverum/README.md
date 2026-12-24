@@ -4,9 +4,9 @@
 
 ## Sebelas video dengan caption berkotak
 
-**Pisahkan waktu aksi dari waktu caption.** Di Korea Utara, penjepit turun di depan grafik saat caption "caranya" masih terlihat. Di Lebah, narator kembali tepat saat caption "untungnya" muncul. Pada 122 dari 222 pergantian aksi setelah pembuka, caption sebelumnya masih tampil. Gunakan kata yang memicu aksi sebagai patokan.
+**Waktu aksi terpisah dari waktu caption.** Di Korea Utara, penjepit turun di depan grafik saat caption "caranya" masih terlihat. Di Lebah, narator kembali tepat saat caption "untungnya" muncul. Pada 122 dari 222 pergantian aksi setelah pembuka, caption sebelumnya masih tampil. Waktu aksi mengikuti kata pemicunya, bukan batas caption.
 
-**Pilih akhir berdasarkan ucapan.** Pada empat video dengan caption bergaris tepi, kalimat terakhir berlanjut ke pembuka. Pada sebelas video dengan caption berkotak, kalimat penutup selesai sebelum video berakhir. Delapan di antaranya menampilkan narator di tengah penjelasan. Di Laut, pertanyaan tentang asal bukti mengantar penonton ke foto. Di Bakteri, narator kembali di akhir untuk memberi peringatan.
+**Bentuk penutup mengikuti ucapan.** Pada empat video dengan caption bergaris tepi, kalimat terakhir berlanjut ke pembuka. Pada sebelas video dengan caption berkotak, kalimat penutup selesai sebelum video berakhir. Delapan di antaranya menampilkan narator di tengah penjelasan. Di Laut, pertanyaan tentang asal bukti mengantar penonton ke foto. Di Bakteri, narator kembali di akhir untuk memberi peringatan.
 
 Sebelas video ini mencakup 22.726 frame atau 550,123 detik gambar, 541 caption, 233 bagian aksi, dan 129 catatan dengar. Tautan pada judul mengarah ke urutan adegan dan waktu setiap bunyi.
 
@@ -55,9 +55,9 @@ Pada [Operasi](operasi.md) F1042, kamera mendekati perekam. Pada F1083, kamera b
 
 Nomor frame dan indeks sampel audio dimulai dari nol. Rentang di laporan mencakup kedua ujung. Di tabel CSV, batas akhir berada sesudah frame atau sampel terakhir yang termasuk. Kolom detik memakai titik desimal. Durasi gambar berasal dari jumlah frame dibagi laju. Audio berakhir sekitar 47 sampai 92 milidetik sesudah gambar. Pengukuran kenyaringan mencakup seluruh audio.
 
-### Gambar, gerak dan teks
+### Gambar, gerak, dan teks
 
-Semua frame melewati pengukuran otomatis. Pemeriksaan visual memakai lembar kontak berdasarkan urutan waktu, pergantian caption dan perubahan gambar besar. Urutan rapat di sekitar aksi terpilih, potongan teks beresolusi asli dan angka di layar diperiksa terpisah. Batas gerak yang berangsur adalah pilihan penyunting.
+Semua frame melewati pengukuran otomatis. Pemeriksaan visual memakai lembar kontak berdasarkan urutan waktu, pergantian caption, dan perubahan gambar besar. Urutan rapat di sekitar aksi terpilih, potongan teks beresolusi asli dan angka di layar diperiksa terpisah. Batas gerak yang berangsur adalah pilihan penyunting.
 
 | Berkas | Cara memakai |
 | --- | --- |
@@ -66,9 +66,9 @@ Semua frame melewati pengukuran otomatis. Pemeriksaan visual memakai lembar kont
 | [Frasa](data/frasa.csv) | Satu baris per caption utama. Teks mengikuti ejaan layar, termasuk salah ketik. Jumlah kata mengikuti spasi. Garis dasar merupakan taksiran. |
 | [Label](data/label.csv) | Sembilan belas contoh kotak merah. Koordinat menyatakan pojok kiri atas pada 1080 × 1920. Kotak bertingkat diukur bersama. |
 
-MAD adalah rata-rata beda absolut kanal RGB terhadap frame sebelumnya pada 144 × 256. Kilatan dan gerak cepat juga dapat menghasilkan MAD tinggi. Untuk Y05, Y50 dan Y95, gunakan persentil luma 0,2126 R + 0,7152 G + 0,0722 B pada skala 0 sampai 255. Kolom `S_persen` berisi rata-rata saturasi HSV. Warna memakai tiap piksel kedua pada kedua sumbu. Tabel adegan memakai median nilai per frame. Untuk kurva label, ukur lebar bidang merah pada gambar 144 × 256. Untuk mengukur garis putih Amazon, gunakan bidang luma asli 1080 × 1920. Ambil sampel setiap dua baris. Pilih kolom yang lebih dari 84% sampelnya memiliki luma di atas 214 pada skala video. Pusat garis adalah titik tengah antara batas kiri kolom pertama dan batas kanan kolom terakhir. Saat garis keluar layar, hasilnya hanya mencakup bagian yang terlihat. Di [laporan Amazon](amazon.md), lihat F65 sampai F114 dan F144 sampai F151.
+MAD adalah rata-rata beda absolut kanal RGB terhadap frame sebelumnya pada 144 × 256. Kilatan dan gerak cepat juga dapat menghasilkan MAD tinggi. Untuk Y05, Y50, dan Y95, gunakan persentil luma 0,2126 R + 0,7152 G + 0,0722 B pada skala 0 sampai 255. Kolom `S_persen` berisi rata-rata saturasi HSV. Warna memakai tiap piksel kedua pada kedua sumbu. Tabel adegan memakai median nilai per frame. Untuk kurva label, ukur lebar bidang merah pada gambar 144 × 256. Untuk mengukur garis putih Amazon, gunakan bidang luma asli 1080 × 1920. Ambil sampel setiap dua baris. Pilih kolom yang lebih dari 84% sampelnya memiliki luma di atas 214 pada skala video. Pusat garis adalah titik tengah antara batas kiri kolom pertama dan batas kanan kolom terakhir. Saat garis keluar layar, hasilnya hanya mencakup bagian yang terlihat. Di [laporan Amazon](amazon.md), lihat F65 sampai F114 dan F144 sampai F151.
 
-Untuk caption, cari perubahan bentuk huruf terang yang berdekatan dengan hitam. Periksa jalur yang lebih rendah saat teks menghilang. Contohnya ada di COVID, Amazon dan Bakteri. Pada F1255 sampai F1257 di Amazon, label kecil di dekat teks sempat memicu deteksi. Caption tetap sama. Balon ucapan, tombol ajakan, label merah dan tulisan bawaan klip tidak dihitung sebagai caption utama.
+Untuk caption, cari perubahan bentuk huruf terang yang berdekatan dengan hitam. Periksa jalur yang lebih rendah saat teks menghilang. Contohnya ada di COVID, Amazon, dan Bakteri. Pada F1255 sampai F1257 di Amazon, label kecil di dekat teks sempat memicu deteksi. Caption tetap sama. Balon ucapan, tombol ajakan, label merah, dan tulisan bawaan klip tidak dihitung sebagai caption utama.
 
 Untuk menguji waktu, kecilkan gambar menjadi 540 × 960 dan ambil bidang huruf yang sama. Bandingkan piksel di atas 170 dengan pola frame tengah. Bagi jumlah piksel yang berubah dengan jumlah piksel terang pola. Pada sebelas sumber, skor terbesar di dalam rentang 0,0323. Skor terkecil tepat di luar rentang 0,5893. Pemeriksaan ini menguji pergantian gambar teks. Ejaan dan makna tetap memerlukan pembacaan.
 
@@ -90,11 +90,11 @@ M adalah setengah jumlah kanal kiri dan kanan. S adalah setengah selisih kedua k
 
 [Pengulangan bunyi](data/ulang.csv) berisi 30 pasangan dari pencarian cuplikan yang sejajar pada kanal S atau H. Ambil `panjang_sampel` mulai dari `sampel_a` dan `sampel_b`, normalkan masing-masing dengan panjang Euclidean, lalu hitung hasil kali titik. Beberapa baris menguji sisi berbeda dari kejadian yang sama. Angka mendekati 1 mendukung kemiripan bunyi. Pasangan lemah atau saling tumpang tindih tidak cukup untuk mengenali aset.
 
-FFmpeg `loudnorm` memberi nilai masukan LUFS, puncak sejati dan rentang kenyaringan. Persentase frame dengan S di atas −65 dBFS membantu memilih bagian untuk didengar ulang. Musik dan efek di tengah dapat hilang pada S. Volume jalur asli dan otomasi penurunan musik tidak dapat ditentukan dari campuran akhir.
+FFmpeg `loudnorm` memberi nilai masukan LUFS, puncak sejati, dan rentang kenyaringan. Persentase frame dengan S di atas −65 dBFS membantu memilih bagian untuk didengar ulang. Musik dan efek di tengah dapat hilang pada S. Volume jalur asli dan otomasi penurunan musik tidak dapat ditentukan dari campuran akhir.
 
 ### Pemeriksaan ulang
 
-Jalankan [skrip pemeriksaan](../../.agents/skills/geoverum/scripts/cek_referensi.py) dari akar repositori dengan Python 3.11 atau lebih baru. Perintah pertama memeriksa hubungan antartabel dan menghitung ulang median hasil uji huruf tanpa media. Perintah kedua memerlukan NumPy, SciPy, FFmpeg dan FFprobe. Gunakan `--media` untuk menentukan folder yang memuat sebelas MP4 asli. Nama berkas boleh berbeda karena skrip memeriksa ukuran dan SHA-256.
+Jalankan [skrip pemeriksaan](../../.agents/skills/geoverum/scripts/cek_referensi.py) dari akar repositori dengan Python 3.11 atau lebih baru. Perintah pertama memeriksa hubungan antartabel dan menghitung ulang median hasil uji huruf tanpa media. Perintah kedua memerlukan NumPy, SciPy, FFmpeg, dan FFprobe. Gunakan `--media` untuk menentukan folder yang memuat sebelas MP4 asli. Nama berkas boleh berbeda karena skrip memeriksa ukuran dan SHA-256.
 
 ```sh
 python3 .agents/skills/geoverum/scripts/cek_referensi.py
@@ -107,7 +107,7 @@ Pemeriksaan media membaca ulang waktu tayang, kenyaringan, semua batas frasa, pu
 
 Pemutar lokal `bedah-geoverum.html` mencakup Kasir, Talenan, Permen, dan Nasgor. Pemutar dan subtitel SRT tersimpan terpisah dari repositori.
 
-**Mulai dari Nasgor F794.** Pilih "Pop koloni 1", perbesar timeline, lalu dengarkan tiga aksen pada F794, F804 dan F815. Bandingkan dengan "Plup celah" Talenan F221. Untuk mendengar bunyi yang lebih panjang, pilih "Hembusan berat" Nasgor dan bandingkan dengan kemunculannya lagi 355 frame kemudian. Pilih "Selisih L−R" untuk mengurangi suara tengah. Dengarkan kembali campuran asli untuk menilai keseimbangan suara.
+**Mulai dari Nasgor F794.** Pilih "Pop koloni 1", perbesar timeline, lalu dengarkan tiga aksen pada F794, F804, dan F815. Bandingkan dengan "Plup celah" Talenan F221. Untuk mendengar bunyi yang lebih panjang, pilih "Hembusan berat" Nasgor dan bandingkan dengan kemunculannya lagi 355 frame kemudian. Pilih "Selisih L−R" untuk mengurangi suara tengah. Dengarkan kembali campuran asli untuk menilai keseimbangan suara.
 
 ### Temuan utama
 
@@ -125,13 +125,13 @@ Setiap laporan mencantumkan judul, ID video, dan SHA-256 berkas sumber.
 
 ### Cara memeriksa
 
-Pemutar menyimpan empat pratinjau H.264 720 × 1280 dan audio AAC di dalam HTML. Buka secara lokal di peramban modern yang mendukung H.264 dan AAC. Tidak diperlukan server atau koneksi internet. Gunakan tombol putar, spasi, panah kanan dan kiri, atau Shift + panah untuk 10 frame. Pilih blok atau baris daftar, gunakan + untuk memperbesar dan aktifkan Ulang pilihan. Pemutaran ulang memberi ruang 5 frame pada kedua sisi jika tersedia. Klik pada gelombang untuk berpindah. Pada kecepatan tinggi peramban dapat melewatkan tampilan sesaat. Majukan satu frame setiap kali memeriksa gerakan cepat.
+Pemutar menyimpan empat pratinjau H.264 720 × 1280 dan audio AAC di dalam HTML. Buka secara lokal di peramban modern yang mendukung H.264 dan AAC. Tidak diperlukan server atau koneksi internet. Gunakan tombol putar, spasi, panah kanan dan kiri, atau Shift + panah untuk 10 frame. Pilih blok atau baris daftar, gunakan + untuk memperbesar dan aktifkan Ulang pilihan. Pemutaran ulang menambahkan 5 frame pada kedua sisi jika tersedia. Klik pada gelombang untuk berpindah. Pada kecepatan tinggi peramban dapat melewatkan tampilan sesaat. Majukan satu frame setiap kali memeriksa gerakan cepat.
 
 - **Garis oranye** menandai posisi pemutar. Garis putus-putus menunjukkan interpretasi pulsa. Titik emas adalah puncak nada lokal dari selisih stereo. Posisi vertikalnya mewakili frekuensi.
 - **Kontrol B/C** menampilkan atau menyembunyikan efek dengan bukti lebih lemah. Semua frasa musik tetap terlihat karena pembagiannya interpretatif.
 - **A, 76 anotasi.** Bunyi dapat didengar cukup jelas, mempunyai pola berulang, atau mempunyai bukti audio yang menonjol. Identitas aset asli tetap tidak diketahui.
-- **B, 68 anotasi.** Perkiraan berdasarkan pendengaran, konteks aksi dan energi suara yang tertutup sumber lain. Sebagian dapat berasal dari musik atau suara narator.
-- **C, 5 anotasi.** Hipotesis lemah. Verifikasi dengan materi lain sebelum menjadikannya keputusan produksi.
+- **B, 68 anotasi.** Perkiraan berdasarkan pendengaran, konteks aksi, dan energi suara yang tertutup sumber lain. Sebagian dapat berasal dari musik atau suara narator.
+- **C, 5 anotasi.** Dugaan lemah. Jangan dipakai sebagai dasar aturan.
 
 Dari 149 anotasi, satu mencatat sisipan suara. Beberapa anotasi memisahkan frekuensi rendah dan tinggi dari transisi yang sama. Satu anotasi juga dapat mencakup serangkaian bunyi berulang. Jumlah anotasi tidak menunjukkan jumlah rekaman, jalur audio, atau efek yang dipakai saat menyunting.
 
@@ -139,7 +139,7 @@ Dari 149 anotasi, satu mencatat sisipan suara. Beberapa anotasi memisahkan freku
 
 Metadata dari Video Understanding mencantumkan durasi 76,467, 77,133, 74,933 dan 64,867 detik. Pada berkas ini durasi tersebut dua kali isi gambar. FFprobe membaca waktu tayang setiap frame sumber. Semua 4.401 frame mengikuti urutan F/30 dari F0 dengan galat pembulatan di bawah satu mikrodetik. Audio 44.100 Hz stereo memiliki 1.470 sampel per kanal per frame. Selisih ujung audio dan gambar di setiap video kurang dari 9 ms. Campuran diukur dari sumber asli. Analisis per frame berhenti di akhir gambar.
 
-Setiap frame didekode tanpa interpolasi, dihitung metriknya dan diperiksa berurutan pada lembar kontak. Perubahan teks ditinjau melalui potongan beresolusi asli, termasuk dua bagian dengan posisi caption rendah. Beberapa frame penting diperiksa pada skala lebih besar. Angka di layar pemutar memakai menit, detik dan frame. Dalam CSV rentang mencakup frame awal dan mengecualikan frame akhir. Dalam laporan naratif rentang frame mencakup kedua ujung. SRT membulatkan waktu ke milidetik. Subtitel mempertahankan teks dan ejaan yang tampil di layar.
+Setiap frame didekode tanpa interpolasi, dihitung metriknya, dan diperiksa berurutan pada lembar kontak. Perubahan teks ditinjau melalui potongan beresolusi asli, termasuk dua bagian dengan posisi caption rendah. Beberapa frame penting diperiksa pada skala lebih besar. Angka di layar pemutar memakai menit, detik, dan frame. Dalam CSV rentang mencakup frame awal dan mengecualikan frame akhir. Dalam laporan naratif rentang frame mencakup kedua ujung. SRT membulatkan waktu ke milidetik. Subtitel mempertahankan teks dan ejaan yang tampil di layar.
 
 ### Kamus pengukuran
 
@@ -147,19 +147,23 @@ Untuk setiap video, [folder data](data/) memuat lima tabel CSV. Satu tabel tamba
 
 | Akhiran | Isi dan batas pembacaan |
 | --- | --- |
-| -frame.csv | Satu baris setiap frame berikut posisi waktu, gerak, caption, warna, pita audio dan ID kejadian aktif. MAD mengukur rata-rata beda absolut RGB dengan frame sebelumnya. Nilai besar dapat muncul saat zoom atau lampu berkedip. |
+| -frame.csv | Satu baris setiap frame berikut posisi waktu, gerak, caption, warna, pita audio, dan ID kejadian aktif. MAD mengukur rata-rata beda absolut RGB dengan frame sebelumnya. Nilai besar dapat muncul saat zoom atau lampu berkedip. |
 | -aksi.csv | Pembagian aksi secara editorial. Satu bagian dapat berisi beberapa pose atau satu fase transisi. |
-| -caption.csv dan .srt | Interval teks, perkiraan kotak inti huruf putih di sumber 1080 × 1920, warna inti dan subtitel siap baca. Posisi x dan y adalah sudut kiri atas, berbeda dari baseline tipografi. |
-| -audio.csv | Awal dan akhir perkiraan, durasi, frame acuan, selisih, caption, fungsi, saran pencarian, level, frekuensi, envelope dan stereo. Nilai acuan adalah aksi atau penanda sinkronisasi yang dipilih. Nilai negatif berarti bunyi mulai lebih dulu. |
+| -caption.csv dan .srt | Interval teks, perkiraan kotak inti huruf putih di sumber 1080 × 1920, warna inti, dan subtitel siap baca. Posisi x dan y adalah sudut kiri atas, berbeda dari garis dasar huruf. |
+| -audio.csv | Awal dan akhir perkiraan, durasi, frame acuan, selisih, caption, fungsi, saran pencarian, level, frekuensi, envelope, dan stereo. Nilai acuan adalah aksi atau penanda sinkronisasi yang dipilih. Nilai negatif berarti bunyi mulai lebih dulu. |
 | -nada.csv | Puncak lokal kanal samping 150 sampai 950 Hz per jendela 100 ms. Resolusi 10 Hz, ambang sekitar −50 dBFS. 275 kandidat, beberapa adalah harmonik atau efek. |
 | [kecocokan.csv](data/kecocokan.csv) | 32 perbandingan gelombang dalam rentang yang disejajarkan, termasuk beberapa kecocokan lemah untuk menunjukkan batas pembacaan. |
 
-**Gambar.** Ukuran dan warna caption diukur pada potongan gambar selebar 1080 piksel. Pengukuran mengikuti inti huruf yang terang di dekat garis tepi gelap. Bagian yang tumpang tindih dengan objek putih dikoreksi secara visual. Warna label diambil dari median piksel merah dalam wilayah label pada frame contoh. Sumber BT.709 terkompresi dapat menggeser warna beberapa nilai. Metrik global memakai versi 180 × 320. Y05, Y50 dan Y95 adalah persentil luma berbobot 0,2126 R + 0,7152 G + 0,0722 B. S adalah saturasi HSV. Kroma90 adalah persentase piksel dengan rentang antarkanal minimal 90. Warna dominan adalah median kelompok RGB terpadat setelah kuantisasi 3 bit per kanal pada sampel spasial. Detail mengukur respons Laplacian kasar. Angka luma dan warna menggambarkan hasil komposit, termasuk objek dan teks.
+**Gambar.** Ukuran dan warna caption diukur pada potongan gambar selebar 1080 piksel. Pengukuran mengikuti inti huruf yang terang di dekat garis tepi gelap. Bagian yang tumpang tindih dengan objek putih dikoreksi secara visual. Warna label diambil dari median piksel merah dalam wilayah label pada frame contoh. Sumber BT.709 terkompresi dapat menggeser warna beberapa nilai. Metrik global memakai versi 180 × 320. Y05, Y50, dan Y95 adalah persentil luma berbobot 0,2126 R + 0,7152 G + 0,0722 B. S adalah saturasi HSV. Kroma90 adalah persentase piksel dengan rentang antarkanal minimal 90. Warna dominan adalah median kelompok RGB terpadat setelah kuantisasi 3 bit per kanal pada sampel spasial. Detail mengukur respons Laplacian kasar. Angka luma dan warna menggambarkan hasil komposit, termasuk objek dan teks.
 
-**Gerak.** Estimasi perpindahan antargambar menggunakan 28 bidang bertekstur pada 90 × 160, korelasi silang dan penyesuaian transformasi keserupaan. dx dan dy menunjukkan pergeseran pusat pada skala 1080 × 1920, positif ke kanan dan bawah. Rasio skala 1 berarti tetap. Rotasi positif searah jarum jam. Inlier adalah jumlah blok yang konsisten. Kolom kosong berarti dukungan tidak cukup. Perpindahan ini kasar dan bisa mengikuti objek besar atau caption. Jangan menyalinnya langsung sebagai keyframe kamera. Kurva benda di profil diukur secara terpisah memakai lebar siluet dan posisi garis.
+**Gerak.** Estimasi perpindahan antargambar menggunakan 28 bidang bertekstur pada 90 × 160, korelasi silang, dan penyesuaian transformasi keserupaan. dx dan dy menunjukkan pergeseran pusat pada skala 1080 × 1920, positif ke kanan dan bawah. Rasio skala 1 berarti tetap. Rotasi positif searah jarum jam. Inlier adalah jumlah blok yang konsisten. Kolom kosong berarti dukungan tidak cukup. Perpindahan ini kasar dan bisa mengikuti objek besar atau caption. Angka ini tidak dapat langsung dipakai sebagai keyframe kamera. Kurva benda di profil diukur secara terpisah memakai lebar siluet dan posisi garis.
 
 **Audio.** M = (L+R)/2 dan S = (L−R)/2. Dalam tabel audio pita 0 adalah M penuh, 1 adalah S penuh, 2 adalah S 12 sampai 105 Hz, 3 adalah S 145 sampai 950 Hz, 4 adalah S 1,6 sampai 12,5 kHz, 5 adalah M 2,3 sampai 13,5 kHz, 6 adalah M 45 sampai 1.100 Hz dan 7 adalah M 160 sampai 6.100 Hz. Batas nominal mempunyai lereng halus. Garis gelombang adalah puncak absolut per 147 sampel pada skala logaritmik sekitar −72 sampai 0 dBFS. Filter dengar berlaku untuk seluruh video. Selisih stereo diperkuat dan dikompresi hanya untuk pemantauan. Mode bas dan atas memakai filter 120 Hz dan 2 kHz pada stereo. Ketiganya berbeda dari pita analisis numerik.
 
-Puncak pita memakai RMS maksimum jendela 3,33 ms. Frekuensi dominan dan centroid berasal dari spektrum daya berjendela Hann sampai 100 ms di sekitar puncak, dengan jarak bin interpolasi 5 Hz. Centroid adalah pusat energi spektrum. Tiga nilai RMS merangkum bagian awal, tengah dan akhir. t05 dan t95 dalam milidetik absolut membatasi 90% energi pita. Waktu angka lebih presisi daripada batas identifikasi sumber bunyi. Parameter ADSR, reverb, pitch shift, otomasi gain atau pan dan loudness tiap stem tidak dapat ditentukan dengan andal. Kolom kanal kanan dikurangi kiri, rasio S terhadap M dan korelasi L/R menggambarkan campuran pada rentang itu. LUFS, true peak dan LRA diperoleh dari pengukuran input loudnorm FFmpeg.
+Puncak pita memakai RMS maksimum jendela 3,33 ms. Frekuensi dominan dan centroid berasal dari spektrum daya berjendela Hann sampai 100 ms di sekitar puncak, dengan jarak bin interpolasi 5 Hz. Centroid adalah pusat energi spektrum. Tiga nilai RMS merangkum bagian awal, tengah, dan akhir. t05 dan t95 dalam milidetik absolut membatasi 90% energi pita. Waktu angka lebih presisi daripada batas identifikasi sumber bunyi. Bentuk selubung bunyi, gema, pergeseran nada, otomasi volume atau posisi stereo, dan kenyaringan tiap jalur tidak dapat ditentukan dengan andal. Kolom kanal kanan dikurangi kiri, rasio S terhadap M dan korelasi L/R menggambarkan campuran pada rentang itu. LUFS, puncak sejati, dan LRA diperoleh dari pengukuran input loudnorm FFmpeg.
 
 **Perbandingan.** Di tabel kecocokan, S adalah selisih stereo, H adalah S dengan frekuensi rendah dilemahkan di bawah 1,6 kHz dan M adalah tengah dengan frekuensi rendah dilemahkan di bawah 2,6 kHz. Kemiripan kosinus membandingkan bentuk sampel audio sejajar terlepas dari level. Nilai mendekati 1 menguatkan kemiripan. Nilai rendah tidak mengonfirmasi sumber yang sama. Rentang uji dipilih setelah mencari pengulangan dan dapat lebih pendek daripada keseluruhan kejadian. Indeks waktu pada tabel ini menandai awal potongan pembanding. Tidak ada identifikasi judul lagu atau pustaka efek berdasarkan skor ini.
+
+## Catatan campuran Torani
+
+Proyek produksi Torani memakai −26 LUFS untuk musik dan −28,5 LUFS untuk kumpulan efek. Nilai ini berlaku untuk Torani saja.
