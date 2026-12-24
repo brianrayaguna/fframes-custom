@@ -16,6 +16,7 @@ Profil ini mengatur video pendek bernarasi yang menjelaskan kejadian dan hubunga
 | Kebutuhan | Berkas |
 |---|---|
 | Membuat atau merevisi video | [Panduan produksi](references/panduan.md) |
+| Memakai model 3D, bahan, awan, dan alat bunyi | [Pustaka Geografi](../../../scripts/geografi-assets/pustaka/README.md) |
 | Menganalisis video atau mengubah profil | [Aturan analisis](references/analisis.md) |
 | Memeriksa bukti sebuah aturan | [Laporan tiga video](../../../research/geografi/README.md) |
 | Memakai API, merender, dan memeriksa hasil | [fframes-video](../../../skills/fframes-video/SKILL.md) |
@@ -27,7 +28,7 @@ Profil ini mengatur video pendek bernarasi yang menjelaskan kejadian dan hubunga
 2. Periksa nama, tahun, satuan, dan status wilayah dengan sumber.
 3. Bagi cerita menjadi [dunia visual](references/panduan.md#pilih-dunia-visual).
 4. Tulis satu kejadian untuk setiap frasa dengan [tabel gambar](references/panduan.md#pilih-gambar-dari-narasi).
-5. Pilih aset dan periksa izinnya.
+5. Pilih model dari pustaka dan aset dari koleksi. Periksa izinnya.
 6. Buat bagian tersulit lebih dahulu. Bandingkan dengan adegan sejenis dari video standar.
 7. Susun seluruh video, lalu jalankan [pemeriksaan akhir](references/panduan.md#periksa-hasil).
 8. Laporkan masalah beserta waktunya, perbaikannya, dan hal yang belum diperiksa.

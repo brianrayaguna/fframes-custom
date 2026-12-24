@@ -22,6 +22,10 @@ scripts/geografi-assets/restore.sh projects/geografi-uji projects/geografi-asset
 
 Tujuan harus kosong saat pertama kali dipakai. Bila proses terhenti, ulangi perintah yang sama. Penanda `.geografi-incomplete` mengizinkan proses melanjutkan pemulihan di folder itu. Koleksi yang sudah selesai tetap utuh bila perintah dijalankan kembali.
 
+## Pustaka model
+
+[Pustaka Geografi](pustaka/README.md) berisi model 3D, bahan, awan, dan alat bunyi dalam kode Rust. Pustaka dapat dipakai tanpa memulihkan koleksi, kecuali alat teksturnya.
+
 ## Pemeriksaan
 
 [Manifest](sources.json) mengunci alamat, ukuran dan SHA-256 untuk 79 unduhan termasuk teks lisensi. [Metadata regional](metadata/) mengidentifikasi citra dan batas yang dipilih. Untuk menguji sumber yang ada tanpa membangun ulang koleksi, jalankan dari akar repositori.

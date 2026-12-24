@@ -73,6 +73,7 @@ Semua aturan di bagian ini berdasar T.
 - Bedakan klaim, kendali, tanggal penandatanganan, dan tanggal berlaku.
 - Cocokkan data batas dengan tahun ceritanya. Data provinsi Natural Earth di koleksi lokal masih menggabungkan Kalimantan Utara dengan Kalimantan Timur.
 - Pertahankan kata seperti "hampir" dan "diperkirakan" di dekat angkanya.
+- Jika tinggi, jarak, atau ukuran benda diubah agar terbaca, tulis keterangan seperti "Tinggi dilebihkan" atau "Tidak sesuai skala" di bawah caption.
 - Beri label "rute perkiraan", "rekonstruksi", atau "dramatisasi" jika gambar dapat dikira data atau kutipan asli.
 
 ## Pilih dunia visual
@@ -84,6 +85,8 @@ Semua aturan di bagian ini berdasar T.
 | Citra kota atau lahan | Bukti dan kejadian di satu tempat | D H |
 | Lokasi di darat | Dialog dan konflik tokoh | F |
 | Latar polos bergaris | Penjelasan satu benda atau hewan | D |
+| Bola Bumi | Gejala seukuran samudra atau seluruh Bumi | T |
+| Irisan laut, tanah, atau isi Bumi | Sebab yang berada di bawah permukaan | T |
 
 Pertahankan letak dan bentuk wilayah saat dunia berganti agar penonton tetap mengenali tempatnya.
 
@@ -168,6 +171,33 @@ Semua aturan di bagian ini berdasar T.
 - Samakan tingkat detail, arah cahaya, dan bayangan semua benda dalam satu adegan. (T)
 - Render satu frame ukuran penuh saat benda paling dekat sebelum menyusun gerak akhir. (T)
 
+### Pakai pustaka model
+
+[Pustaka Geografi](../../../../scripts/geografi-assets/pustaka/README.md) berisi model, bahan, awan, dan alat bunyi untuk fframes. Semua aturan di bagian ini berdasar T.
+
+1. Cari model di pustaka sebelum membuat model baru.
+2. Sesuaikan warna, ukuran, dan bagian model dengan cerita episode.
+3. Jika model baru dapat dipakai di episode lain, usulkan penambahannya ke pustaka.
+
+### Lengkapi detail
+
+Semua aturan di bagian ini berdasar P. Pakai baris yang cocok dengan isi adegan.
+
+| Unsur | Detail yang harus terlihat pada jarak kamera terdekat |
+|---|---|
+| Benda utama | Bagian kecil yang menjelaskan fungsinya, misalnya jendela, pagar, tangga, sambungan, dan antena |
+| Permukaan | Tekstur warna dan peta normal. Tekstur tidak melar di bidang miring. |
+| Laut | Riak, buih, dan warna yang berubah mengikuti gelombang. Benda di air menimbulkan riak atau cipratan. |
+| Bawah laut | Batu, karang, tumbuhan, gelembung, dan ikan yang berenang |
+| Batuan panas | Kerak gelap, celah menyala, dan butir pijar yang naik |
+| Udara | Awan bergumpal dengan sisi terang dan sisi teduh, serta kabut tipis pada jarak yang berbeda |
+
+- Gerakkan detail latar lebih pelan daripada benda utama.
+- Kurangi kabut jika warna atau tepi benda utama memudar.
+- Hapus unsur yang hanya mengulang ucapan narator tanpa menambah bukti.
+
+### Lelucon
+
 Lelucon boleh muncul lewat wajah pada wilayah, mata besar, atau pencarian yang gagal. Pastikan lelucon itu menjelaskan sikap, hubungan, atau masalah. (F D)
 
 ## Tulis teks
@@ -176,17 +206,18 @@ Lelucon boleh muncul lewat wajah pada wilayah, mata besar, atau pencarian yang g
 
 | Pengaturan | Nilai awal | Dasar |
 |---|---|---|
-| Isi | Satu sampai lima kata dalam satu baris | F D H |
+| Isi | Satu atau dua kata dalam satu baris | P |
 | Font | Inter SemiBold 53 px, putih, bayangan lembut, tanpa kotak | T |
 | Hasil render | Tinggi huruf tegak sekitar 39 px | F D H |
 | Posisi | Pusat x = 540, garis dasar y = 1385 | F D |
 | Masuk | Opasitas naik selama 4 frame | F D H |
 | Sorotan | Boleh memberi warna `#EBD24F` pada kata yang sedang diucapkan | H |
 
-- Ganti caption saat narator berganti frasa. Hilangkan frasa lama saat frasa baru masuk. (F D H)
+- Ganti caption saat narator mengucapkan pasangan kata berikutnya. Hilangkan caption lama saat caption baru masuk. (F D H)
+- Pasangkan kata yang membentuk satu arti, misalnya "Sri Lanka" atau "85 meter". Jangan gabungkan akhir kalimat dengan awal kalimat berikutnya. (T)
 - Kunci garis dasar, bukan pusat teks. (T)
 - Satukan angka dengan satuannya dan kata sangkal dengan kata kerjanya. (T)
-- Jika frasa lebih lebar dari 860 px, pecah di jeda ucapan. Jangan kecilkan hurufnya. (T)
+- Jika dua kata lebih lebar dari 860 px, tampilkan satu per satu. Jangan kecilkan hurufnya. (T)
 - Ambil waktu kata dari rekaman narasi. Jangan pakai durasi caption video standar karena narasinya berbahasa Inggris. (T)
 
 ### Teks lain
@@ -218,9 +249,13 @@ Suara video standar baru diukur, belum dinilai lewat pendengaran. Karena itu, se
 | Seluruh video | Pakai target −14,3 LUFS terintegrasi. | F D H |
 | Hasil ekspor | Jaga puncak sejati di bawah −1 dBTP. Video standar mencapai +0,1 dBTP, tetapi jangan ditiru. | T |
 | Benda menyentuh sasaran | Letakkan aksen bunyi pada frame kontak. | T |
+| Angka di layar berjalan | Beri ketukan yang mengikuti perubahan angkanya. Naikkan nada saat angka naik dan turunkan saat menuju nilai negatif. Tutup dengan satu bunyi pada nilai akhir. | P |
+| Beberapa benda muncul berurutan | Beri satu bunyi pelan untuk tiap benda. Geser arah suaranya mengikuti letak benda. | P |
+| Adegan berada di laut, udara, atau bawah tanah | Pasang suasana tempatnya selama adegan, lalu pudarkan di kedua ujung. | P |
+| Benda memiliki bunyi khas | Pakai bunyinya sekali saat benda itu muncul, misalnya klakson kapal. | P |
 | Kejadian besar | Boleh menurunkan suara beberapa frame sebelum kejadian. | H |
 | Satu tindakan melintasi beberapa sudut | Teruskan bunyi yang sama. | T |
-| Narator menyebut korban | Jangan beri efek pada tiap angka. | T |
+| Narator menyebut korban | Jangan beri ketukan atau efek pada angkanya. | T |
 | Narator diam | Pertahankan jeda rekaman. | T |
 
 ### Tempatkan bunyi di fframes
@@ -228,14 +263,17 @@ Suara video standar baru diukur, belum dinilai lewat pendengaran. Karena itu, se
 1. Tandai narasi dengan `AudioTrack::voice()`. Pakai `duck_under_voice()` pada musik jika ucapan tertutup.
 2. Potong klip narasi yang memuat jeda panjang. `duck_under_voice()` mengikuti rentang klip, sehingga jeda di dalam klip tetap menurunkan musik.
 3. Kurangi waktu kontak dengan jarak aksen dari awal berkas. Contoh: kontak pada F150 jatuh di detik 5. Jika aksen berada 0,08 detik dari awal berkas, mulai trek pada detik 4,92.
-4. Jika berkas memakai `offset` atau `rate`, ikuti [rumus waktu aksen](../../../../skills/fframes-video/references/audio.md#timing-an-accent).
+4. Pakai `suara::count` dari pustaka untuk angka yang digerakkan `ease`. Beri rentang frame yang sama agar ketukan mengikuti angka di layar.
+5. Mulai suasana tempat sekitar 13 dB di bawah narasi dan efek kecil di bawah puncak narasi. Turunkan bunyi yang menutupi ucapan.
+6. Jika berkas memakai `offset` atau `rate`, ikuti [rumus waktu aksen](../../../../skills/fframes-video/references/audio.md#timing-an-accent).
 
 ## Periksa hasil
 
 1. Bandingkan setiap adegan utama dengan adegan sejenis dari video standar pada ukuran yang sama. Periksa kepadatan, detail benda, warna, dan keterbacaan.
 2. Putar tanpa suara dan tanpa caption. Tunjuk tempat, pelaku, tindakan, dan akibatnya. Jika salah satunya tidak terlihat, perbaiki gambar.
-3. Periksa frame sebelum, saat, dan sesudah gerak tercepat. Cari lompatan posisi, tepi citra, dan teks bertumpuk.
-4. Dengarkan tanpa gambar, lalu dalam mono. Periksa nama, angka, dan akhir kata.
-5. Putar hasil ekspor di layar ponsel pada kecepatan normal.
-6. Cocokkan lokasi, tahun, satuan, dan status wilayah dengan sumber.
-7. Jalankan `inspect` dan `audio analyze`. Bandingkan durasi gambar dan audio sampai akhir.
+3. Periksa frame tepat sebelum dan sesudah setiap potongan. Kedua adegan tidak boleh tercampur.
+4. Periksa frame sebelum, saat, dan sesudah gerak tercepat. Cari lompatan posisi, tepi citra, dan teks bertumpuk.
+5. Dengarkan tanpa gambar, lalu dalam mono. Periksa nama, angka, dan akhir kata.
+6. Putar hasil ekspor di layar ponsel pada kecepatan normal.
+7. Cocokkan lokasi, tahun, satuan, dan status wilayah dengan sumber.
+8. Jalankan `inspect` dan `audio analyze`. Bandingkan durasi gambar dan audio sampai akhir.

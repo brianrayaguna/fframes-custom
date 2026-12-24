@@ -55,7 +55,7 @@ Gabungkan hasil `potongan`, `gerak`, dan `caption` ke berkas bernama sama di `re
 | Aturan diperlukan untuk ketepatan data, keterbacaan, izin, atau fframes | Aturan dengan dasar T |
 | Tidak ada bukti dan bukan kebutuhan teknis | Jangan masukkan |
 
-Jika pengguna meminta aturan tertentu, tulis aturan itu dengan dasar P. Arahan pengguna mengalahkan temuan.
+Jika pengguna meminta aturan tertentu, tulis aturan itu dengan dasar P. Arahan pengguna mengalahkan temuan. Teknik dari hasil render yang disetujui pengguna juga berdasar P, tetapi angkanya hanya menjadi nilai awal.
 
 ### Jika temuan bertentangan
 
@@ -79,6 +79,7 @@ Jika pengguna meminta aturan tertentu, tulis aturan itu dengan dasar P. Arahan p
 | Cara menganalisis dan memperbarui profil | `references/analisis.md` |
 | Temuan, perbandingan, dan batas analisis | `research/geografi/README.md` |
 | Data | `research/geografi/data/*.csv` |
+| Model, bahan, dan alat bunyi yang dipakai ulang | `scripts/geografi-assets/pustaka/` |
 
 Tulis setiap angka referensi beserta caranya diukur di laporan. Panduan hanya memuat nilai yang dipakai saat produksi. Ubah berkas yang ada. Jangan membuat profil bernomor atau salinan arsip.
 
