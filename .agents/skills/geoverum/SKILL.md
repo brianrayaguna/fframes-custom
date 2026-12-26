@@ -4,7 +4,7 @@ description: >-
   Digunakan untuk membuat atau merevisi video edukasi pendek bernarasi bahasa
   Indonesia di fframes, serta untuk menganalisis video referensi Geoverum dan
   memperbarui panduannya. Tidak digunakan jika pengguna memilih profil
-  Geografi.
+  Geografi atau Hypoverum.
 ---
 
 # Geoverum

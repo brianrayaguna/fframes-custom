@@ -1,0 +1,16 @@
+uniform shader uBackdrop;
+uniform float3 iResolution;
+uniform int iFrame;
+half4 main(float2 p) {
+    float3 c = uBackdrop.eval(p).rgb;
+    // Soft shoulder and toe, a little more color.
+    c = mix(c, c * c * (3.0 - 2.0 * c), 0.28);
+    float l = dot(c, float3(0.2126, 0.7152, 0.0722));
+    c = mix(float3(l), c, 1.10);
+    c *= mix(float3(0.97, 0.99, 1.04), float3(1.02, 1.0, 0.97), smoothstep(0.1, 0.8, l));
+    float2 q = (p / iResolution.xy - 0.5) * float2(1.0, 0.92);
+    c *= 1.0 - 0.20 * smoothstep(0.32, 0.82, length(q));
+    float2 g = floor(p / 1.5) + float(iFrame) * float2(17.0, 31.0);
+    c += (fract(sin(dot(mod(g, 1024.0), float2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.018;
+    return half4(half3(clamp(c, 0.0, 1.0)), 1.0);
+}

@@ -28,6 +28,8 @@ Tujuan harus kosong saat pertama kali dipakai. Bila proses terhenti, ulangi peri
 
 Skrip pemulihan tidak mengunduh `models/`, `langit/`, `textures/polyhaven/`, `audio/tambahan/`, dan musik Selat. Cadangkan folder `projects/aset-bersama/` agar bahan itu tidak hilang.
 
+[Pustaka Hypoverum](hypoverum/README.md) berisi tokoh utama 3D, tempat, benda, kamera, dan caption untuk profil Hypoverum. Pustaka ini juga memerlukan koleksi.
+
 ## Pemeriksaan
 
 [Manifest](sources.json) mengunci alamat, ukuran dan SHA-256 untuk 79 unduhan termasuk teks lisensi. [Metadata regional](metadata/) mengidentifikasi citra dan batas yang dipilih. Untuk menguji sumber yang ada tanpa membangun ulang koleksi, jalankan dari akar repositori.

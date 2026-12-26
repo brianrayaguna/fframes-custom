@@ -1,0 +1,25 @@
+// Smears the picture under this layer along a turn (uPutar, radians) or a slide (uGeser,
+// parts of the width). Outside the frame the picture is mirrored.
+uniform shader uBackdrop;
+uniform float3 iResolution;
+uniform float2 uPutar;
+uniform float2 uGeser;
+const float N = 72.0;
+float cermin(float v, float n) {
+    float m = mod(v, 2.0 * n);
+    return clamp(m > n ? 2.0 * n - m : m, 0.5, n - 0.5);
+}
+half4 main(float2 p) {
+    float2 c = iResolution.xy * 0.5;
+    float4 jumlah = float4(0.0);
+    float acak = fract(sin(dot(p, float2(12.9898, 78.233))) * 43758.5453);
+    for (float i = 0.0; i < N; i += 1.0) {
+        float k = (i + acak) / N;
+        float a = mix(uPutar.x, uPutar.y, k);
+        float2 q = p - c;
+        q = float2(cos(a) * q.x + sin(a) * q.y, cos(a) * q.y - sin(a) * q.x) + c;
+        q.x -= mix(uGeser.x, uGeser.y, k) * iResolution.x;
+        jumlah += float4(uBackdrop.eval(float2(cermin(q.x, iResolution.x), cermin(q.y, iResolution.y))));
+    }
+    return half4(jumlah / N);
+}

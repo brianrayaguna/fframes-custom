@@ -9,12 +9,13 @@ Choose one profile before planning scenes:
 | Request | Profile |
 | --- | --- |
 | The user names the Geografi profile or asks for its moving-map style | [geografi](.agents/skills/geografi/SKILL.md) |
+| The user names the Hypoverum profile or asks for the round-headed 3D character | [hypoverum](.agents/skills/hypoverum/SKILL.md) |
 | Any other Indonesian educational short with narration | [geoverum](.agents/skills/geoverum/SKILL.md) |
 
 - A geography topic alone does not select Geografi.
 - Read the [shared production rules](.agents/bersama/produksi.md) and the guide of the chosen
-  profile. Do not apply the other profile's guide.
-- Both profiles share the asset collection in `projects/aset-bersama/` and the
+  profile. Do not apply the guides of the other profiles.
+- All profiles share the asset collection in `projects/aset-bersama/` and the
   [3D library](scripts/aset-bersama/pustaka/README.md). Follow the
   [asset rules](.agents/bersama/produksi.md#aset).
 - The user's chosen style has priority. Follow `fframes-video` for technical guidance.

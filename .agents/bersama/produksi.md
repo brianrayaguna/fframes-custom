@@ -1,6 +1,6 @@
 # Aturan produksi bersama
 
-Aturan ini berlaku untuk profil [Geoverum](../skills/geoverum/SKILL.md) dan [Geografi](../skills/geografi/SKILL.md). Panduan tiap profil hanya memuat aturan khasnya. Jika keduanya berbeda, ikuti panduan profil.
+Aturan ini berlaku untuk profil [Geoverum](../skills/geoverum/SKILL.md), [Geografi](../skills/geografi/SKILL.md), dan [Hypoverum](../skills/hypoverum/SKILL.md). Panduan tiap profil hanya memuat aturan khasnya. Jika aturan ini berbeda dari panduan profil, ikuti panduan profil.
 
 ## Urutan prioritas
 
@@ -39,6 +39,7 @@ Koleksi aset dan pustaka 3D berlaku untuk semua profil. Pilih aset yang cocok de
 |---|---|
 | Musik, efek suara, gambar, ikon, font, peta, dan model | `projects/aset-bersama/katalog.html`. Jika koleksi belum ada, ikuti [petunjuk pemulihan](../../scripts/aset-bersama/README.md). |
 | Model 3D, tokoh dan gerakannya, bahan, cahaya, cuaca, dan alat bunyi | [Pustaka bersama](../../scripts/aset-bersama/pustaka/README.md) |
+| Tokoh utama, tempat, dan kamera Hypoverum | [Pustaka Hypoverum](../../scripts/aset-bersama/hypoverum/README.md) |
 | Lisensi dan kredit | [Daftar sumber](../../scripts/aset-bersama/credits.md) dan `projects/aset-bersama/licenses/` |
 
 1. Cari di koleksi dan pustaka sebelum membuat atau mengunduh aset baru.
@@ -77,7 +78,7 @@ Koleksi aset dan pustaka 3D berlaku untuk semua profil. Pilih aset yang cocok de
 ## Pemeliharaan profil
 
 - Tulis aturan di panduan. Tulis angka referensi, metode ukur, dan asal aturan di `research/<profil>/`.
-- Tulis aturan yang berlaku untuk kedua profil hanya di berkas ini.
+- Tulis aturan yang berlaku untuk semua profil hanya di berkas ini.
 - Ubah berkas di tempat. Jangan membuat salinan bernomor atau arsip. Git menyimpan riwayatnya.
 - Uji perubahan profil di direktori sementara dengan bahan uji, bukan proyek produksi.
 - Simpan video sumber di luar Git.

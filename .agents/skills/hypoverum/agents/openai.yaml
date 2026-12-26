@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hypoverum"
+  short_description: "Video edukasi pendek 2,5D dengan tokoh utama 3D berkepala bulat."
+  default_prompt: "Gunakan $hypoverum untuk menyusun dan merender video di fframes dari rekaman narasi."

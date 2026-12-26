@@ -1,0 +1,21 @@
+[package]
+name = "hypoverum"
+version = "0.2.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+fframes = { path = "../../../fframes", features = ["3d", "compile-time-svgtree", "captions"] }
+pustaka_bersama = { path = "../pustaka" }
+
+[dev-dependencies]
+fframes = { path = "../../../fframes", features = ["cli", "wgpu", "h264", "libav-agree-gpl"] }
+fframes_skia_renderer = { path = "../../../fframes-skia-renderer", features = ["metal", "cli"] }
+
+[workspace]
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
