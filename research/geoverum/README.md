@@ -1,6 +1,6 @@
 # Geoverum dalam 15 video
 
-[Panduan produksi](../../.agents/skills/geoverum/references/panduan.md) dan [catatan pengukuran](../../.agents/skills/geoverum/references/pengukuran.md) menggabungkan dua kelompok referensi. Seluruh laporan membahas penyuntingan. Kutipan caption dan angka di layar membantu mengenali adegan. Pemeriksaan kebenaran klaim narasi berada di luar cakupan analisis.
+[Panduan produksi](../../.agents/skills/geoverum/references/panduan.md) dan [catatan pengukuran](pengukuran.md) menggabungkan dua kelompok referensi. Seluruh laporan membahas penyuntingan. Kutipan caption dan angka di layar membantu mengenali adegan. Pemeriksaan kebenaran klaim narasi berada di luar cakupan analisis.
 
 ## Sebelas video dengan caption berkotak
 
@@ -80,7 +80,7 @@ Render tiap frasa dengan fframes pada kanvas hitam 1080 × 200. Gunakan Arial Bo
 
 Ambang inti huruf adalah Y ≥ 171 untuk luma sumber dalam rentang video dan nilai di atas 180 untuk hasil render dalam rentang penuh. Gunakan area sumber dengan tambahan enam piksel pada setiap sisi. Sejajarkan titik tengah horizontal dan tepi atas kedua bidang huruf. Uji pergeseran horizontal dan vertikal dari −2 sampai +2 piksel. Kolom `dx` dan `dy` mencatat pergeseran dengan skor tertinggi. Nilai positif berarti ke kanan atau ke bawah.
 
-Skor IoU membagi jumlah piksel terang yang sama pada kedua gambar dengan jumlah piksel yang terang pada salah satu atau kedua gambar. Hitung median per kombinasi font dan ukuran dengan bobot yang sama untuk tiap frasa. Skor ini hanya mengukur bentuk huruf setelah penyelarasan. Lihat [hasil uji](../../.agents/skills/geoverum/references/pengukuran.md#uji-bentuk-huruf).
+Skor IoU membagi jumlah piksel terang yang sama pada kedua gambar dengan jumlah piksel yang terang pada salah satu atau kedua gambar. Hitung median per kombinasi font dan ukuran dengan bobot yang sama untuk tiap frasa. Skor ini hanya mengukur bentuk huruf setelah penyelarasan. Lihat [hasil uji](pengukuran.md#uji-bentuk-huruf).
 
 ### Audio
 
@@ -163,7 +163,3 @@ Untuk setiap video, [folder data](data/) memuat lima tabel CSV. Satu tabel tamba
 Puncak pita memakai RMS maksimum jendela 3,33 ms. Frekuensi dominan dan centroid berasal dari spektrum daya berjendela Hann sampai 100 ms di sekitar puncak, dengan jarak bin interpolasi 5 Hz. Centroid adalah pusat energi spektrum. Tiga nilai RMS merangkum bagian awal, tengah, dan akhir. t05 dan t95 dalam milidetik absolut membatasi 90% energi pita. Waktu angka lebih presisi daripada batas identifikasi sumber bunyi. Bentuk selubung bunyi, gema, pergeseran nada, otomasi volume atau posisi stereo, dan kenyaringan tiap jalur tidak dapat ditentukan dengan andal. Kolom kanal kanan dikurangi kiri, rasio S terhadap M dan korelasi L/R menggambarkan campuran pada rentang itu. LUFS, puncak sejati, dan LRA diperoleh dari pengukuran input loudnorm FFmpeg.
 
 **Perbandingan.** Di tabel kecocokan, S adalah selisih stereo, H adalah S dengan frekuensi rendah dilemahkan di bawah 1,6 kHz dan M adalah tengah dengan frekuensi rendah dilemahkan di bawah 2,6 kHz. Kemiripan kosinus membandingkan bentuk sampel audio sejajar terlepas dari level. Nilai mendekati 1 menguatkan kemiripan. Nilai rendah tidak mengonfirmasi sumber yang sama. Rentang uji dipilih setelah mencari pengulangan dan dapat lebih pendek daripada keseluruhan kejadian. Indeks waktu pada tabel ini menandai awal potongan pembanding. Tidak ada identifikasi judul lagu atau pustaka efek berdasarkan skor ini.
-
-## Catatan campuran Torani
-
-Proyek produksi Torani memakai −26 LUFS untuk musik dan −28,5 LUFS untuk kumpulan efek. Nilai ini berlaku untuk Torani saja.

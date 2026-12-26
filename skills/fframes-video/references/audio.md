@@ -13,8 +13,7 @@ timing and leave judgments about clarity and balance open.
 ## Files
 
 When available, search `projects/geografi-assets/katalog.html` by action or location.
-Check `licenses/audio.md` in that collection for attribution. The shared CC0 collection
-at `projects/sfx/katalog.html` lists sources in `katalog.csv`. Audition candidates under
+Check `licenses/audio.md` in that collection for attribution. Audition candidates under
 the actual narration. Copy only the selected files and retain their credits.
 
 - Short SFX and music can live in `media/` (embedded, decoded at compile time; mp3, wav, flac,

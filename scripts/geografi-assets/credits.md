@@ -27,6 +27,20 @@ Nama berkas di bawah mengacu pada folder `licenses/` di koleksi lokal.
 
 GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid – a continuous terrain model for oceans and land at 15 arc-second intervals. [doi.org/10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa](https://doi.org/10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa)
 
+## Model, tekstur, dan suara tambahan
+
+Bahan ini hanya ada di koleksi lokal. [Skrip pemulihan](README.md) tidak mengunduhnya.
+
+| Bahan | Sumber dan lisensi |
+| --- | --- |
+| Tokoh dan gerakan | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), MIT. Tulis “Tokoh dan gerakan: Microsoft Rocketbox (MIT)” dan sebutkan perubahan warna atau pakaian. |
+| Batu, tumbuhan, benda, tekstur, dan langit | [Poly Haven](https://polyhaven.com/license), CC0. |
+| Ikan | Khronos glTF Sample Assets, BarramundiFish, CC0. |
+| Karang | Smithsonian 3D Digitization, CC0. |
+| Pesawat Sikorsky S-38 dan jemuran kain | Dibuat sendiri. |
+| Rekaman MP3 di `audio/tambahan` | Freesound, CC0. Nomor berkas ada di `licenses/tambahan.md`. WAV di folder yang sama adalah sintesis lokal. |
+| Elevasi dan citra dari `alat/medan.py` | Tulis “Terrain Tiles, Mapzen/AWS Open Data” dan “Sentinel-2 cloudless 2016 oleh EOX IT Services GmbH, CC BY 4.0, s2maps.eu (berisi data Copernicus Sentinel 2016 yang dimodifikasi)”. |
+
 ## Pelacakan
 
 Sumber dan checksum unduhan (`sources.json`) · Ukuran dan SHA-256 (`inventory.csv`). Inventaris memuat berkas asli, hasil olahan, dan salinan dalam folder media. Jumlah barisnya mencakup beberapa versi objek yang sama.

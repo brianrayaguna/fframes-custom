@@ -1,24 +1,6 @@
 # Panduan produksi Geoverum
 
-## Cara membaca panduan
-
-Jika dua arahan bertentangan, ikuti urutan ini:
-
-1. Arahan pengguna dan catatan proyek.
-2. Isi rekaman narasi, termasuk durasi, jeda, napas, dan tawa.
-3. Kejelasan bukti di layar.
-4. Keterbacaan caption.
-5. Nilai awal dalam panduan ini.
-
-Istilah dan satuan:
-
-- **Nilai awal** adalah angka untuk percobaan pertama. Ubah jika hasil render menunjukkan masalah.
-- **Bukti** adalah gambar atau bunyi yang mendukung ucapan narator.
-- **Kontak** adalah frame saat dua benda bersentuhan.
-- **Caption** adalah teks ucapan narator. **Label** adalah nama atau angka pada objek.
-- Ukuran memakai kanvas 1080 × 1920 piksel. Untuk kanvas 720 × 1280, kalikan ukuran dan koordinat dengan dua pertiga.
-- Nomor frame adalah frame proyek pada 30 fps dan dimulai dari F0. Jika proyek memakai laju lain, ubah durasi ke detik lebih dahulu.
-- Nama seperti Kasir atau Laut merujuk pada [video referensi](pengukuran.md). Nomor frame video itu hanya ada di catatan pengukuran.
+Baca [aturan produksi bersama](../../../bersama/produksi.md) lebih dahulu. Berkas itu memuat urutan prioritas, istilah, satuan, waktu bunyi, dan pemeriksaan umum. Panduan ini hanya memuat aturan khas Geoverum.
 
 ## Susun adegan mengikuti narasi
 
@@ -70,11 +52,7 @@ Jika satu aksi melintasi potongan, lanjutkan fase geraknya di sudut kedua. Ulang
 
 Pakai satu gaya sepanjang video.
 
-| Kondisi | Gaya |
-| --- | --- |
-| Proyek mengacu pada Tempe, Tahu, Torani, Kasir, Talenan, Permen, atau Nasgor | Teks bergaris tepi |
-| Proyek mengacu pada COVID, Dinosaurus, Korea Utara, Operasi, Pulau, Lebah, Amazon, Bakteri, Granat, Puasa, atau Laut | Teks berkotak |
-| Proyek tidak punya acuan | Teks bergaris tepi |
+Jika pengguna tidak memilih, pakai teks bergaris tepi. Pakai teks berkotak jika pengguna memintanya atau jika episode melanjutkan seri yang memakainya.
 
 | Pengaturan | Teks bergaris tepi | Teks berkotak |
 | --- | --- | --- |
@@ -94,12 +72,10 @@ Pakai satu gaya sepanjang video.
 
 - Ganti caption saat narator berganti frasa. Pergantian gambar tidak mengatur pergantian caption.
 - Mulai dengan dua atau tiga kata dalam satu baris.
-- Satukan angka dengan satuannya, dan kata pembatas seperti "hampir" dengan angkanya.
 - Pakai huruf kecil kecuali untuk nama dan singkatan.
-- Pertahankan kata pembatas seperti "hanya" atau "belum".
 - Jika gambar berganti sebelum frasa selesai, tahan caption sampai kata terakhir.
 - Jika balon ucapan atau label sudah memuat seluruh frasa, sembunyikan caption utama.
-- Jika frasa lebih lebar dari 860 px, pecah di batas frasa. Jangan kecilkan hurufnya.
+- Jika frasa lebih lebar dari 860 px, pecah di batas frasa.
 - Jika belum ada penanda waktu, pakai nilai awal 0,5 detik untuk satu kata, 0,8 detik untuk dua kata, 1,1 detik untuk tiga kata, 1,4 detik untuk empat kata, dan 1,6 detik untuk lima kata.
 
 ### Label dan angka
@@ -148,19 +124,19 @@ Pisahkan latar, tubuh, lengan, mata, benda, bayangan, penunjuk, dan caption seba
 ## Pilih musik
 
 1. Dengarkan narasi dan bunyi tindakan sebelum memilih musik.
-2. Pilih tempo menurut ritme ucapan. Tabel di bawah berisi perkiraan dari video referensi.
+2. Pilih tempo menurut ritme ucapan. Tabel di bawah berisi pilihan awal.
 3. Pakai bagian lagu yang mereda saat penonton perlu mendengar kontak atau reaksi.
 4. Jika akhir video menyambung ke awal, hindari aksen penutup yang keras.
 
-| Contoh | Tempo (ketukan per menit) | Susunan |
-| --- | ---: | --- |
-| Kasir | 85 | Nada pendek seperti tuts atau bilah kayu |
-| Talenan dan Nasgor | 107 | Petikan jarang, lalu ketukan bernada tinggi pada paruh kedua |
-| Permen | 120 | Dua frasa melodi bergantian, bas lebih kuat di pertengahan |
+| Tempo (ketukan per menit) | Susunan |
+| ---: | --- |
+| 85 | Nada pendek seperti tuts atau bilah kayu |
+| 107 | Petikan jarang, lalu ketukan bernada tinggi pada paruh kedua |
+| 120 | Dua frasa melodi bergantian, bas lebih kuat di pertengahan |
 
 ## Sinkronkan efek suara
 
-Letakkan aksen bunyi pada kontak, bukan awal berkasnya. Contoh: kontak terjadi pada detik 2,400 dan aksen berada 0,085 detik dari awal berkas. Mulai trek pada detik 2,315. Jika berkas memakai `offset` atau `rate`, ikuti [rumus waktu aksen](../../../../skills/fframes-video/references/audio.md#timing-an-accent).
+Hitung awal trek dengan [aturan suara bersama](../../../bersama/produksi.md#suara).
 
 | Aksi | Bunyi |
 | --- | --- |
@@ -172,17 +148,14 @@ Letakkan aksen bunyi pada kontak, bukan awal berkasnya. Contoh: kontak terjadi p
 | Label | Jangan beri klik sebagai bawaan. Tambahkan klik jika nama perlu penekanan. |
 | Beberapa objek muncul | Beri bunyi mengikuti kemunculan tiap kelompok, bukan ketukan musik. |
 
-- Jika satu gerak melintasi beberapa sudut, pakai satu bunyi.
 - Ulangi bunyi untuk gerak yang fungsinya sama. Jangan ulangi jika pendengar akan mengira ada tindakan kedua.
 - Jika bunyi membuktikan perbedaan bahan, samakan kenyaringan kedua contoh dan dengarkan tanpa musik. Jika kenyaringannya sendiri yang menjadi bukti, pertahankan selisih asli rekaman.
 
 ## Periksa hasil
 
-1. Putar tanpa suara. Periksa urutan aksi, caption terpanjang, dan frame sebelum serta sesudah setiap kontak cepat.
-2. Dengarkan tanpa gambar pada volume rendah, lalu dalam mono. Periksa setiap kata yang mengubah makna kalimat.
-3. Putar hasil ekspor pada kecepatan normal di layar ponsel. Pastikan tombol aplikasi tidak menutupi caption.
-4. Jika akhir menyambung ke awal, periksa satu putaran penuh.
-5. Jalankan `audio at` untuk trek aktif dan `audio analyze` untuk campuran.
-6. Ikuti target kenyaringan proyek atau platform. Jika tidak ada target, pakai −14 LUFS terintegrasi sesuai [panduan audio](../../../../skills/fframes-video/references/audio.md#check-the-mix). Kenyaringan video referensi bukan target.
-7. Ukur ulang puncak sejati setelah enkode AAC. Jaga nilainya di bawah −1 dBTP.
-8. Cocokkan durasi audio, durasi gambar, dan jumlah frame. Pastikan semua aset muncul.
+Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir), lalu periksa hal berikut:
+
+1. Periksa caption terpanjang dan setiap kata yang mengubah makna kalimat.
+2. Jika akhir menyambung ke awal, periksa satu putaran penuh.
+3. Jika proyek dan platform tidak menentukan kenyaringan, pakai −14 LUFS terintegrasi sesuai [panduan audio](../../../../skills/fframes-video/references/audio.md#check-the-mix).
+4. Pastikan semua aset muncul.

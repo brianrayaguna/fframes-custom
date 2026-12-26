@@ -9,6 +9,7 @@ fframes = { path = "../../../fframes", features = ["3d", "compile-time-svgtree"]
 
 [dev-dependencies]
 fframes = { path = "../../../fframes", features = ["cli", "wgpu"] }
+fframes_skia_renderer = { path = "../../../fframes-skia-renderer", features = ["metal"] }
 
 [workspace]
 

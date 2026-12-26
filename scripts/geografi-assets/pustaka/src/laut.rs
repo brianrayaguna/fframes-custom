@@ -1,5 +1,8 @@
 //! Kapal, satwa, tumbuhan laut, dan ombak. Ukuran model tidak berskala.
-use crate::bentuk::*;
+use crate::{
+    bentuk::*,
+    muat::{isi, skala_uv},
+};
 use fframes::three_d::*;
 use std::{
     f32::consts::{PI, TAU},
@@ -519,4 +522,126 @@ pub fn weed(seed: usize) -> Geometry {
             })
             .collect::<Vec<_>>(),
     )
+}
+
+/// Kawanan dengan sepuluh fase kibasan ekor, kepala ke +X, panjang 1.
+pub struct Kawanan {
+    pub fase: Vec<Arc<Geometry>>,
+    pub kulit: Material,
+}
+impl Kawanan {
+    /// `m` adalah `models/alam/ikan.glb`.
+    pub fn new(m: &Model) -> Self {
+        let (g, mut kulit) = isi(m).remove(0);
+        let b = g.bounds();
+        let (c, p) = ((b.min + b.max) * 0.5, b.max.z - b.min.z);
+        let g = g
+            .translate(-c.x, -c.y, -c.z)
+            .scale(1. / p, 1. / p, 1. / p)
+            .rotate_y(-std::f32::consts::FRAC_PI_2);
+        kulit.roughness = 0.38;
+        kulit.metalness = 0.15;
+        kulit.env_intensity = 1.2;
+        let fase = (0..10)
+            .map(|k| {
+                let w = k as f32 / 10. * std::f32::consts::TAU;
+                let mut q = g.clone();
+                for v in &mut q.positions {
+                    let e = (0.5 - v.x).max(0.);
+                    v.z += 0.17 * e * e * (w - e * 3.4).sin();
+                }
+                q.compute_vertex_normals();
+                q.update_bounds();
+                Arc::new(q)
+            })
+            .collect();
+        Self { fase, kulit }
+    }
+    /// Pasang kawanan. Tiap ikan `(matriks, fase, rona)`.
+    pub fn pasang(&self, s: &mut Scene, semua: &[(Mat4, f32, Rgb)]) {
+        for k in 0..10 {
+            let sini: Vec<_> = semua
+                .iter()
+                .filter(|q| ((q.1.rem_euclid(1.) * 10.) as usize).min(9) == k)
+                .collect();
+            if !sini.is_empty() {
+                let i = Instances::new(sini.iter().map(|q| q.0)).colors(sini.iter().map(|q| q.2));
+                s.add(Node::instanced(self.fase[k].clone(), self.kulit.clone(), i));
+            }
+        }
+    }
+}
+
+/// Perahu kayu bercadik ganda, haluan ke +X, panjang 7 m, garis air di y = 0.
+pub fn outrigger(kayu: Material, dalam: Material) -> Vec<Part> {
+    let (l, b) = (7.0_f32, 0.62_f32);
+    let badan = |tebal: f32| {
+        grid(60, 24, |u, v| {
+            let e = (2. * u - 1.).abs();
+            let x = (u - 0.5) * l;
+            let lebar = (b - tebal) * (1. - e.powf(2.6)).max(0.).powf(0.75) + 0.02;
+            let bibir = 0.52 + 0.55 * e.powi(3);
+            let lunas = -0.28 + 0.62 * e.powi(4) + tebal;
+            let k = 2. * v - 1.;
+            let y = lunas + (bibir - lunas) * k.abs().powf(2.1);
+            (
+                vec3(x, y, lebar * k.signum() * k.abs().powf(0.62)),
+                vec2(x * 0.45, (y + k) * 0.5),
+            )
+        })
+    };
+    let bibir = |z: f32| {
+        let p: Vec<Vec3> = (0..=40)
+            .map(|i| {
+                let u = i as f32 / 40.;
+                let e = (2. * u - 1.).abs();
+                vec3(
+                    (u - 0.5) * l,
+                    0.53 + 0.55 * e.powi(3),
+                    z * (b * (1. - e.powf(2.6)).max(0.).powf(0.75) + 0.02),
+                )
+            })
+            .collect();
+        Geometry::tube(&p, 0.035, 8)
+    };
+    let mut rangka = vec![];
+    for x in [-1.5_f32, -0.2, 1.2] {
+        rangka.push(skala_uv(Geometry::cuboid(0.28, 0.04, 1.12), 0.4, 1.).translate(x, 0.36, 0.));
+    }
+    let mut bambu = vec![];
+    for x in [-1.4_f32, 1.5] {
+        let p: Vec<Vec3> = (0..=20)
+            .map(|i| {
+                let z = (i as f32 / 10. - 1.) * 2.1;
+                vec3(
+                    x,
+                    0.62 + 0.10 * (1. - (z / 2.1).powi(2)) - 0.52 * (z.abs() / 2.1).powi(5),
+                    z,
+                )
+            })
+            .collect();
+        bambu.push(Geometry::tube(&p, 0.036, 8));
+    }
+    for z in [-2.1_f32, 2.1] {
+        let p: Vec<Vec3> = (0..=24)
+            .map(|i| {
+                let u = i as f32 / 12. - 1.;
+                vec3(u * 2.7, 0.06 + 0.16 * u.abs().powi(4), z)
+            })
+            .collect();
+        bambu.push(Geometry::tube(&p, 0.062, 10));
+    }
+    vec![
+        (badan(0.), kayu.clone().double_sided()),
+        (badan(0.03), dalam.clone().double_sided()),
+        (
+            Geometry::merge([bibir(1.), bibir(-1.)]),
+            Material::standard(0xe9e3d2).roughness(0.6),
+        ),
+        (Geometry::merge(rangka), dalam),
+        (
+            Geometry::merge(bambu),
+            Material::standard(0xcaa765).roughness(0.55),
+        ),
+    ]
 }

@@ -4,20 +4,20 @@ This file provides guidelines for AI coding agents working on the fframes codeba
 
 ## Indonesian narrated shorts
 
-When the user chooses the Geografi profile, read [geografi](.agents/skills/geografi/SKILL.md)
-and its [production guide](.agents/skills/geografi/references/panduan.md) before planning scenes.
-A geography topic alone does not select this profile.
+Choose one profile before planning scenes:
 
-For both profiles, files in `research/` are evidence. Production rules are in the skill folders.
+| Request | Profile |
+| --- | --- |
+| The user names the Geografi profile or asks for its moving-map style | [geografi](.agents/skills/geografi/SKILL.md) |
+| Any other Indonesian educational short with narration | [geoverum](.agents/skills/geoverum/SKILL.md) |
 
-By default, for Indonesian educational shorts with narration, read [geoverum](.agents/skills/geoverum/SKILL.md)
-and the [production guide](.agents/skills/geoverum/references/panduan.md) before planning scenes.
-Use the same guide for requests that
-refer to the editing style of Tempe, Tahu or Torani. If the user chooses Geografi, do not
-apply the Geoverum guide. Follow the technical guidance in
-`fframes-video`. Give the user's chosen style priority. When the user asks to keep a
-change for future videos, update the guide and its measurements in place. Git
-keeps the history. Do not create numbered profiles or archive copies.
+- A geography topic alone does not select Geografi.
+- Read the [shared production rules](.agents/bersama/produksi.md) and the guide of the chosen
+  profile. Do not apply the other profile's guide.
+- The user's chosen style has priority. Follow `fframes-video` for technical guidance.
+- Files in `research/` are evidence, not production rules.
+- When the user asks to keep a change for future videos, update the guide and its measurements
+  in place. Do not create numbered profiles or archive copies.
 
 ## Project Overview
 

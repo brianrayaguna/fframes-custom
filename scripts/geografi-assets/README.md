@@ -24,7 +24,9 @@ Tujuan harus kosong saat pertama kali dipakai. Bila proses terhenti, ulangi peri
 
 ## Pustaka model
 
-[Pustaka Geografi](pustaka/README.md) berisi model 3D, bahan, awan, dan alat bunyi dalam kode Rust. Pustaka dapat dipakai tanpa memulihkan koleksi, kecuali alat teksturnya.
+[Pustaka Geografi](pustaka/README.md) berisi model 3D, bahan, awan, dan alat bunyi dalam kode Rust. Alat tekstur, tokoh, dan model dari berkas memerlukan koleksi.
+
+Skrip pemulihan tidak mengunduh `models/`, `langit/`, `textures/polyhaven/`, `audio/tambahan/`, dan musik Selat. Cadangkan folder `projects/geografi-assets/` agar bahan itu tidak hilang.
 
 ## Pemeriksaan
 

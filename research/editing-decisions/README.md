@@ -172,7 +172,7 @@ Kendaraan melintasi jembatan saat warna daratan berubah pada F36. Posisi horizon
 
 ### Bunyi stempel
 
-Stempel mulai turun pada F96 dan menyentuh kertas pada F102, tepat 3,400 detik. Bekas merah muncul saat kontak. Tulisan “1 cap” muncul pada F110. [Panduan Geoverum](../../.agents/skills/geoverum/references/pengukuran.md) memisahkan waktu gerak, kontak dan kemunculan teks.
+Stempel mulai turun pada F96 dan menyentuh kertas pada F102, tepat 3,400 detik. Bekas merah muncul saat kontak. Tulisan “1 cap” muncul pada F110. [Panduan Geoverum](../geoverum/pengukuran.md) memisahkan waktu gerak, kontak dan kemunculan teks.
 
 Puncak ketukan dalam berkas sumber berada pada 0,210 detik. Pemutaran dimulai dari posisi 0,040 detik dengan kecepatan dua kali. Jarak dari awal pemutaran ke puncak menjadi (0,210 − 0,040) ÷ 2 = 0,085 detik. Agar ketukan terdengar saat kontak, [mulai trek](../../skills/fframes-video/references/audio.md#timing-an-accent) pada 3,315 detik.
 

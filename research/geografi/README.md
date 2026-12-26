@@ -1,6 +1,6 @@
 # Analisis tiga video standar Geografi
 
-Laporan ini memuat temuan dari tiga video yang dipilih pengguna sebagai standar kualitas. Aturan produksi ada di [panduan](../../.agents/skills/geografi/references/panduan.md). Cara menambah temuan ada di [aturan analisis](../../.agents/skills/geografi/references/analisis.md).
+Laporan ini memuat temuan dari tiga video yang menjadi standar kualitas profil Geografi. Aturan produksi ada di [panduan](../../.agents/skills/geografi/references/panduan.md). Asal setiap aturan ada di [daftar asal aturan](dasar-aturan.md). Cara menambah temuan ada di [aturan analisis](../../.agents/skills/geografi/references/analisis.md).
 
 | Kode | Video | Durasi | Cerita |
 |---|---|---|---|

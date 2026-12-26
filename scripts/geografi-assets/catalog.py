@@ -11,7 +11,13 @@ assets = {
     ],
     "Karakter": ["characters/**/*.svg"],
     "Ilustrasi": ["illustrations/*.svg"],
-    "Tekstur": ["textures/*.svg", "textures/paper/*Color.jpg"],
+    "Tekstur": [
+        "textures/*.svg",
+        "textures/paper/*Color.jpg",
+        "textures/polyhaven/*.jpg",
+        "langit/*.jpg",
+        "langit/hdri/*.hdr",
+    ],
     "Peta": [
         "maps/**/*.zip",
         "maps/**/*.tif",
@@ -21,7 +27,7 @@ assets = {
     ],
     "Font": ["fonts/*.ttf"],
     "Musik": ["audio/music/*.mp3", "audio/music/*.wav"],
-    "Efek": ["audio/sfx/*.mp3", "audio/sfx/*.wav"],
+    "Efek": ["audio/sfx/*.mp3", "audio/sfx/*.wav", "audio/tambahan/*"],
     "Suasana": ["audio/ambience/*.mp3", "audio/ambience/*.wav"],
     "Bendera": ["flags/**/*.svg"],
     "Ikon": ["icons/**/*.svg"],
@@ -32,6 +38,9 @@ data = {
     for k, pats in assets.items()
 }
 assert all(data.values()) and len(data["Pilihan"]) == 5
+models = sorted(str(f) for f in Path("models").glob("**/*.glb"))
+if models:
+    data["Model"] = models
 demo = Path("output/geografi-assets-v02.mp4")
 if demo.exists():
     data["Pilihan"].insert(0, str(demo))
@@ -66,6 +75,48 @@ synth = {
 for path in data["Efek"] + data["Suasana"]:
     if path.endswith(".wav") and path not in audio:
         audio[path] = {"usage": synth.get(Path(path).stem, "Efek lokal")}
+
+tambahan = {
+    "api": "Suasana · Api unggun",
+    "bawah-air": "Suasana · Bawah air",
+    "bendera": "Benda · Bendera berkibar",
+    "cangkang": "Benda · Cangkang udang beradu",
+    "dentum": "Penekanan · Tumbukan rendah",
+    "derit": "Benda · Kayu berderit",
+    "dingin": "Penanda · Suhu turun",
+    "garam": "Benda · Butiran garam",
+    "gemertak": "Benda · Gemertak",
+    "gemuruh": "Alam · Gemuruh",
+    "guntur": "Cuaca · Guntur",
+    "hujan-atap": "Cuaca · Hujan di atap",
+    "isi-air": "Benda · Air dituang",
+    "kabin": "Penerbangan · Dalam kabin pesawat",
+    "kain": "Benda · Kain bergerak",
+    "kapur": "Benda · Kapur di papan tulis",
+    "kayu": "Benda · Ketukan kayu",
+    "kembang-api": "Benda · Kembang api",
+    "ketik": "Dokumen · Tombol mesin tik",
+    "lintas": "Penerbangan · Pesawat melintas dekat",
+    "lintas-jauh": "Penerbangan · Pesawat melintas jauh",
+    "lumpur": "Benda · Langkah di lumpur",
+    "malam": "Suasana · Malam di desa",
+    "mesin": "Penerbangan · Mesin pesawat baling-baling",
+    "nyala": "Benda · Lampu menyala",
+    "padam": "Benda · Lampu padam",
+    "padi": "Alam · Gesekan padi",
+    "payung": "Benda · Payung dibuka",
+    "ping": "Penanda · Sonar",
+    "tetes": "Alam · Tetes air",
+    "tonggeret": "Suasana · Tonggeret",
+}
+for path in data["Efek"]:
+    if path.startswith("audio/tambahan/"):
+        audio[path] = {"usage": tambahan.get(Path(path).stem, "Efek tambahan")}
+        if path.endswith(".mp3"):
+            audio[path] |= {
+                "license": "CC0 1.0",
+                "page": "licenses/tambahan.md",
+            }
 
 credits = [
     "# Audio Geografi",

@@ -1,0 +1,69 @@
+// Langit berawan, hujan, bidikan basah atau terik, pembagi dua musim, dan rona film.
+uniform float3 iResolution;
+uniform shader uImg; uniform float2 uImgSize;
+uniform float4 uTop; uniform float4 uHor; uniform float4 uSun;   // xy posisi, z kuat, w tutupan awan
+uniform float uHorizon; uniform float uT; uniform float uSky;
+uniform float4 uCuaca;   // hujan, fatamorgana, tetes di lensa, bawah air
+uniform float4 uGrade;   // paparan, kontras, jenuh, vinyet
+uniform float4 uTint;    // rona bayangan rgb, kuat hangat
+uniform float4 uPisah;   // x garis, nyala, kilat, aberasi
+uniform float4 uDingin;  // muka air dingin: y, kuat, kelembutan
+float h1(float2 p){ p=fract(p*float2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+float n2(float2 p){ float2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+float2(1,0)),f.x),mix(h1(i+float2(0,1)),h1(i+float2(1,1)),f.x),f.y); }
+float fb(float2 p){ float a=0.; float w=.5; for(int i=0;i<5;i++){ a+=w*n2(p); p=float2(p.x*1.6-p.y*1.2,p.x*1.2+p.y*1.6)+float2(17.,9.); w*=.5; } return a; }
+half3 sky(float2 c){
+  float y=c.y/1920.; float t=clamp((uHorizon-y)/max(uHorizon,.01),0.,1.);
+  float3 s=mix(uHor.rgb,uTop.rgb,pow(t,.6));
+  float2 q=float2(c.x/1080.*1.3,(uHorizon-y)*3.4)+float2(uT*.02,0.); q+=(float2(n2(q*5.),n2(q*5.+7.))-.5)*.16;
+  float cl=fb(q*2.4); float cl2=fb(q*2.4+float2(-.12,.18)); float m=smoothstep(.66-uSun.w*.42,.92-uSun.w*.30,cl);
+  m*=smoothstep(.0,.16,uHorizon-y); float lit=clamp(.5+(cl-cl2)*3.4,0.,1.);
+  s=mix(s,mix(uTop.rgb*.55+uHor.rgb*.10,uHor.rgb*1.15+uSun.z*.12,lit),m*(.72+.2*uSun.w));
+  float d=length((c-uSun.xy)/1080.); s+=float3(1.,.80,.52)*uSun.z*(exp(-d*7.)*1.1+exp(-d*1.9)*.26);
+  return half3(s);
+}
+half3 base(float2 c){
+  half4 p=uImg.eval(clamp(c/iResolution.xy,0.001,.999)*uImgSize);
+  if(uSky<.5) return p.rgb;
+  return p.rgb+sky(c/iResolution.xy*float2(1080.,1920.))*(1.-p.a);
+}
+float streak(float2 v,float sc,float sp,float seed){
+  float2 q=v/1080.*sc; q.x+=q.y*.05; float col=floor(q.x*9.); float r=h1(float2(col,seed));
+  float y=q.y*(.55+.35*r)-uT*sp*(.8+.5*r)+r*37.; float id=floor(y); float r2=h1(float2(col,id+seed*7.)); float f=fract(y); float x=fract(q.x*9.)-.15-.7*r2;
+  return step(.45,r2)*smoothstep(.030,.0,abs(x))*smoothstep(0.,.10,f)*smoothstep(.34,.12,f);
+}
+// Tetes diam di kaca lensa: menggeser gambar di belakangnya.
+float2 kaca(float2 v,float sc,float seed){
+  float2 q=v/1080.*sc; float2 i=floor(q); float2 f=fract(q)-.5; float r=h1(i+seed); float2 o=(float2(h1(i+seed+3.),h1(i+seed+9.))-.5)*.6;
+  float R=.07+.13*h1(i+seed+5.); float2 d=(f-o)/R; float l=length(d); float ad=step(.72,r)*smoothstep(0.,.08,fract(uT*.21+r*5.));
+  return l<1. ? -d*l*ad : float2(0.);
+}
+half4 main(float2 c){
+  float2 s=iResolution.xy/float2(1080.,1920.); float2 v=c/s; float2 g0=c;
+  if(uCuaca.y>0.){ float b=smoothstep(.30,.62,v.y/1920.)*smoothstep(.98,.7,v.y/1920.); c.x+=(n2(float2(v.x*.012,v.y*.035-uT*3.2))-.5)*uCuaca.y*b*s.x; c.y+=(n2(float2(v.x*.02+9.,v.y*.05-uT*4.))-.5)*uCuaca.y*.7*b*s.y; }
+  float2 k=float2(0.); if(uCuaca.z>0.){ k=kaca(v,6.,1.)+kaca(v,11.,4.); c+=k*float2(74.,74.)*s*uCuaca.z; }
+  if(uCuaca.w>0.){ c+=float2(sin(v.y*.012+uT*2.),cos(v.x*.014+uT*1.7))*7.*uCuaca.w*s; }
+  // Muka air dingin: bias halus di batasnya, warna es di bawahnya.
+  float fy=0.; float dk=0.; if(uDingin.y>0.){ fy=uDingin.x+(fb(float2(v.x*.0035+uT*.25,uT*.7))-.5)*420.+sin(v.x*.011+uT*3.)*16.; dk=smoothstep(-uDingin.z,uDingin.z,v.y-fy)*uDingin.y; float b=exp(-abs(v.y-fy)/120.)+dk*.22;
+    c+=(float2(n2(float2(v.x*.030,v.y*.055-uT*5.)),n2(float2(v.x*.034+7.,v.y*.05-uT*4.)))-.5)*float2(34.,46.)*b*uDingin.y*s; }
+  half3 col=base(c);
+  if(uPisah.w>0.){ float2 o=(v-float2(540.,960.))/1100.; o*=dot(o,o)*uPisah.w*s.x; col.r=base(c+o).r; col.b=base(c-o).b; }
+  // Halasi: cahaya terang merembes hangat.
+  half3 hl=half3(0.); for(int i=0;i<6;i++){ float a=float(i)*1.047; half3 q=base(c+float2(cos(a),sin(a))*15.*s); hl+=max(q-half3(.72),half3(0.)); } col+=hl*half3(.10,.050,.022);
+  if(uCuaca.x>0.){ float w=streak(v,1.,3.6,1.)*.55+streak(v,2.1,3.1,2.)*.42+streak(v,4.,2.6,3.)*.26; col+=half3(.68,.82,.92)*half(w*uCuaca.x*.45); col+=half3(length(k)*.05); }
+  if(uCuaca.w>0.){ float a=atan(v.x-uSun.x,v.y+260.); float ry=n2(float2(a*17.,uT*.5))*n2(float2(a*31.+4.,uT*.33)); col+=half3(.30,.66,.72)*half(ry*exp(-v.y/900.)*.9*uCuaca.w); }
+  if(uDingin.y>0.){ half ld=dot(col,half3(.3,.55,.15)); half3 es=half3(.30,.72,1.10)*ld*1.25+col*half3(.10,.22,.30)+half3(.015,.055,.10); col=mix(col,es,half(.88*dk));
+    float ad=v.y-fy; float w=fb(float2(v.x*.010,v.y*.013-uT*1.6)); col+=half3(.62,.90,1.)*half((exp(-abs(ad)/30.)*.13+exp(-max(ad,0.)/170.)*step(0.,ad)*w*.50)*uDingin.y); }
+  col*=half(uGrade.x); col=max(col,half3(0.)); half l=dot(col,half3(.2126,.7152,.0722)); col=mix(half3(l),col,half(uGrade.z));
+  half3 m=min(col,half3(1.)); half3 sc=m*m*(3.-2.*m); col=mix(col,sc,half(uGrade.y));
+  l=clamp(dot(col,half3(.2126,.7152,.0722)),0.,1.);
+  col+=half3(uTint.rgb)*(1.-l)*(1.-l)*.15; col*=mix(half3(1.),half3(1.08,1.0,.88),half(uTint.a)*l);
+  float2 g=(v-float2(540.,930.))/float2(980.,1450.); col*=half(1.-uGrade.w*smoothstep(.35,1.15,length(g)*1.25));
+  float gr=h1(floor(v)+fract(uT)*float2(71.,113.))-.5; col+=half(gr*.032*(1.-.5*l));
+  col=mix(col,half3(.90,.96,1.),half(uPisah.z));
+  col=clamp(col,0.,1.);
+  if(uPisah.y>.5){
+    float e=uPisah.x+(n2(float2(v.y*.006,uT*.9))-.5)*54.+(n2(float2(v.y*.03,uT*2.))-.5)*14.; float a=smoothstep(-1.5,1.5,v.x-e); float w=smoothstep(12.,0.,abs(v.x-e-4.));
+    col+=half3(.75,.92,1.)*half(w*.55*step(0.,v.x-e+6.)); a=max(a,w*.8); return half4(clamp(col,0.,1.)*half(a),half(a));
+  }
+  return half4(col,1.);
+}

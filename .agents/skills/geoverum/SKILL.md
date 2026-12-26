@@ -2,9 +2,9 @@
 name: geoverum
 description: >-
   Gunakan untuk membuat atau merevisi video edukasi pendek bernarasi bahasa
-  Indonesia di fframes, termasuk video bergaya Tempe, Tahu, atau Torani.
-  Gunakan juga untuk menganalisis video referensi Geoverum dan memperbarui
-  panduannya. Jangan gunakan jika pengguna memilih profil Geografi.
+  Indonesia di fframes. Gunakan juga untuk menganalisis video referensi
+  Geoverum dan memperbarui panduannya. Jangan gunakan jika pengguna memilih
+  profil Geografi.
 ---
 
 # Geoverum
@@ -15,10 +15,11 @@ Profil ini mengatur video edukasi pendek yang menjelaskan proses, perbandingan, 
 
 | Kebutuhan | Berkas |
 | --- | --- |
-| Aturan produksi. Baca sebelum menyusun adegan. | [Panduan produksi](references/panduan.md) |
+| Aturan umum. Baca lebih dahulu. | [Aturan produksi bersama](../../bersama/produksi.md) |
+| Aturan khas Geoverum. Baca sebelum menyusun adegan. | [Panduan produksi](references/panduan.md) |
 | API, render, dan pemeriksaan hasil | [fframes-video](../../../skills/fframes-video/SKILL.md) |
 | Susunan cerita dan penilaian potongan | [editing-decisions](../../../skills/editing-decisions/SKILL.md) |
-| Angka referensi dan metode ukur | [Catatan pengukuran](references/pengukuran.md) |
+| Angka referensi dan metode ukur | [Catatan pengukuran](../../../research/geoverum/pengukuran.md) |
 | Laporan tiap video referensi | [Riset Geoverum](../../../research/geoverum/README.md) |
 
 ## Urutan kerja
@@ -29,18 +30,13 @@ Profil ini mengatur video edukasi pendek yang menjelaskan proses, perbandingan, 
 4. [Hitung mundur dari aksi](references/panduan.md#hitung-mundur-dari-aksi) agar kontak jatuh pada kata yang ditekankan.
 5. Tambahkan musik dan efek suara. Pastikan ucapan dan reaksi tetap terdengar.
 6. Render, lalu jalankan [pemeriksaan akhir](references/panduan.md#periksa-hasil).
-7. Laporkan masalah beserta waktunya, perbaikannya, dan hal yang belum diperiksa.
+7. Laporkan hasil pemeriksaan.
 
 Pakai video referensi untuk mempelajari teknik. Periksa izin sebelum memakai rekaman atau asetnya.
 
-## Cakupan revisi
+## Cakupan permintaan
 
-| Permintaan | Tindakan |
-| --- | --- |
-| Analisis | Laporkan perbedaan dengan panduan. Jangan ubah panduan. |
-| Revisi satu episode | Ubah proyek episode itu saja. |
-| Revisi satu unsur, misalnya efek suara | Ubah unsur itu saja. |
-| Perubahan untuk semua video berikutnya | Ubah panduan. Jika angka referensi berubah, ubah juga catatan pengukuran. |
+Ikuti [cakupan permintaan bersama](../../bersama/produksi.md#cakupan-permintaan).
 
 ## Analisis referensi
 
@@ -51,8 +47,4 @@ Pakai video referensi untuk mempelajari teknik. Periksa izin sebelum memakai rek
 
 ## Pemeliharaan profil
 
-- Tulis aturan di panduan. Tulis angka dan metode di catatan pengukuran. Tulis temuan per video di `research/geoverum/`.
-- Ubah berkas di tempat. Git menyimpan riwayatnya. Jangan membuat salinan bernomor atau arsip ZIP.
-- Uji perubahan profil di direktori sementara dengan gambar dan suara sintetis. Jangan pakai proyek produksi terdahulu.
-- Untuk membandingkan dua penyuntingan, pakai rekaman narasi yang sama.
-- Simpan media sumber di luar Git.
+Ikuti [aturan pemeliharaan bersama](../../bersama/produksi.md#pemeliharaan-profil). Untuk membandingkan dua penyuntingan, pakai rekaman narasi yang sama.

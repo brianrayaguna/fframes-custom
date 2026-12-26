@@ -7,7 +7,7 @@ Baca berkas ini saat menambah video standar, memeriksa ulang temuan, atau mengub
 1. **Video standar** menentukan kualitas dan menjadi sumber angka. Hanya pengguna yang menambah atau mengeluarkan video standar.
 2. **Laporan** di `research/geografi/` mencatat apa yang terlihat dan terukur.
 3. **Panduan** memuat aturan yang diambil dari laporan.
-4. **Hasil render sendiri** membuktikan bahwa suatu teknik dapat dibuat di fframes. Hasil itu tidak menjadi sumber angka atau target kualitas, juga setelah pengguna menyukainya.
+4. **Hasil render sendiri** membuktikan bahwa suatu teknik dapat dibuat di fframes. Hasil itu tidak menjadi sumber angka atau target kualitas, meskipun pengguna menyetujuinya.
 
 Video standar saat ini adalah Florida (F), Dingo Fence (D), dan Halifax (H).
 
@@ -46,16 +46,18 @@ Gabungkan hasil `potongan`, `gerak`, dan `caption` ke berkas bernama sama di `re
 
 ## Kapan temuan menjadi aturan
 
+Panduan hanya memuat aturan. Asalnya dicatat di [daftar asal aturan](../../../../research/geografi/dasar-aturan.md) dengan kode F, D, H, T, atau P.
+
 | Bukti | Tulis di panduan sebagai |
 |---|---|
-| Teknik terlihat di sedikitnya dua video standar | Aturan, dengan kode video di kolom Dasar |
+| Teknik terlihat di sedikitnya dua video standar | Aturan. Catat kode videonya di daftar asal aturan. |
 | Teknik terlihat di satu video standar | Pilihan, dengan kata "boleh" dan kondisi pemakaiannya |
 | Angka diukur pada sedikitnya tiga kejadian dari dua video | Rentang dan nilai awal. Pakai median sebagai nilai awal. |
-| Angka diukur pada kejadian yang lebih sedikit | Contoh, dengan nama videonya |
-| Aturan diperlukan untuk ketepatan data, keterbacaan, izin, atau fframes | Aturan dengan dasar T |
+| Angka diukur pada kejadian yang lebih sedikit | Nilai awal. Catat jumlah contohnya di daftar asal aturan. |
+| Aturan diperlukan untuk ketepatan data, keterbacaan, izin, atau fframes | Aturan. Catat dasar T. |
 | Tidak ada bukti dan bukan kebutuhan teknis | Jangan masukkan |
 
-Jika pengguna meminta aturan tertentu, tulis aturan itu dengan dasar P. Arahan pengguna mengalahkan temuan. Teknik dari hasil render yang disetujui pengguna juga berdasar P, tetapi angkanya hanya menjadi nilai awal.
+Jika pengguna meminta aturan tertentu, tulis aturannya dan catat dasar P. Arahan pengguna mengalahkan temuan. Teknik dari hasil render yang disetujui pengguna juga berdasar P, tetapi angkanya hanya menjadi nilai awal.
 
 ### Jika temuan bertentangan
 
@@ -77,11 +79,13 @@ Jika pengguna meminta aturan tertentu, tulis aturan itu dengan dasar P. Arahan p
 | Kapan profil dipakai dan urutan produksi | `SKILL.md` |
 | Aturan dan nilai awal | `references/panduan.md` |
 | Cara menganalisis dan memperbarui profil | `references/analisis.md` |
+| Aturan yang berlaku untuk kedua profil | `.agents/bersama/produksi.md` |
+| Asal setiap aturan | `research/geografi/dasar-aturan.md` |
 | Temuan, perbandingan, dan batas analisis | `research/geografi/README.md` |
 | Data | `research/geografi/data/*.csv` |
 | Model, bahan, dan alat bunyi yang dipakai ulang | `scripts/geografi-assets/pustaka/` |
 
-Tulis setiap angka referensi beserta caranya diukur di laporan. Panduan hanya memuat nilai yang dipakai saat produksi. Ubah berkas yang ada. Jangan membuat profil bernomor atau salinan arsip.
+Tulis setiap angka referensi beserta caranya diukur di laporan. Panduan hanya memuat nilai yang dipakai saat produksi. Ikuti juga [aturan pemeliharaan bersama](../../../bersama/produksi.md#pemeliharaan-profil).
 
 ### Kolom data
 
@@ -103,6 +107,7 @@ Mulai nomor frame dari 0. Tulis selang sebagai awal sampai akhir, dengan frame a
 - Tulis hasil yang dapat diperiksa di layar. Ganti "buat lebih dinamis" dengan perubahan yang harus terlihat.
 - Tulis angka bersama satuannya. Tulis lama gerak dalam frame pada 30 fps.
 - Pakai satu istilah untuk satu hal. Daftar istilah ada di awal panduan.
+- Jangan sebut nama video atau orang yang meminta aturan.
 - Sebut nama teknik, bukan nama episodenya: "wilayah menyala", bukan "efek Alaska".
 
 ### Laporan
@@ -121,14 +126,14 @@ Mulai nomor frame dari 0. Tulis selang sebagai awal sampai akhir, dengan frame a
 | Jangan tulis | Tulis |
 |---|---|
 | "Transisi dibuat sinematik dan menarik." | "Kecilkan gambar lama sampai kabur, potong, lalu kecilkan gambar baru." |
-| "Biasanya sekitar 18 frame." | "Nilai awal 18 frame. Rentang lima contoh: 16 sampai 26 frame." |
+| "Biasanya sekitar 18 frame." | "Nilai awal 18 frame. Rentang 16 sampai 26 frame." |
 | "Video ini memakai efek suara yang bagus." | "Suara naik pada H800, dua frame setelah ledakan terlihat." |
 
 ## Periksa sebelum selesai
 
-1. Setiap baris berdasar F, D, atau H dapat ditunjuk di laporan atau data.
+1. Setiap aturan berdasar F, D, atau H di daftar asal aturan dapat ditunjuk di laporan atau data.
 2. Setiap nilai awal di panduan sama dengan median di laporan, atau diberi dasar T atau P.
 3. Tidak ada nama, angka, atau tautan dari video yang sudah dikeluarkan.
 4. Semua tautan relatif membuka berkas yang ada.
 5. Aturan baru tidak bertentangan dengan aturan lama. Gabungkan aturan yang isinya sama.
-6. Perubahan tidak menyentuh profil Geoverum.
+6. Perubahan tidak mengubah profil Geoverum. Jika aturan bersama berubah, periksa kedua profil.

@@ -28,6 +28,8 @@ files = sorted(
         "illustrations",
         "ready",
         "media",
+        "models",
+        "langit",
     ]
     for p in Path(root).rglob("*")
     if p.is_file()
@@ -50,7 +52,9 @@ for f in files:
             assert "fvar" not in ft
     if suffix == ".wav":
         with wave.open(str(f)) as src:
-            width, channels = (2, 2) if f.parent.name == "music" else (3, 1)
+            width, channels = (
+                (2, 2) if f.parent.name in ("music", "tambahan") else (3, 1)
+            )
             assert (src.getframerate(), src.getsampwidth(), src.getnchannels()) == (
                 48000,
                 width,
@@ -58,7 +62,8 @@ for f in files:
             )
             assert (
                 src.getnframes() > 0
-                and len(src.readframes(src.getnframes())) == width * channels * src.getnframes()
+                and len(src.readframes(src.getnframes()))
+                == width * channels * src.getnframes()
             )
     if suffix == ".mp3":
         subprocess.run(

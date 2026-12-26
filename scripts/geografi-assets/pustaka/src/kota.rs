@@ -1,5 +1,5 @@
 //! Monas, bangunan, pohon, dan bekas cabutan. Satuan Monas: tinggi total sekitar 6.
-use crate::bentuk::*;
+use crate::{bentuk::*, muat::skala_uv};
 use fframes::three_d::*;
 use std::f32::consts::{PI, TAU};
 
@@ -613,5 +613,33 @@ pub fn tree(i: usize) -> Vec<Part> {
                 .translate(top.x, 0., top.z)
         }));
         vec![(trunk, bark), (fronds, leaf)]
+    }
+}
+
+/// Rumah beratap pelana: dinding, atap, dan lisplang.
+pub fn rumah(
+    s: &mut Scene,
+    p: Vec3,
+    (w, d, h): (f32, f32, f32),
+    dinding: &Material,
+    atap: &Material,
+) {
+    s.add(Node::mesh(
+        Geometry::cuboid(w, h, d).translate(p.x, p.y + h / 2., p.z),
+        dinding.clone(),
+    ));
+    let (a, t) = (0.42_f32, 0.35);
+    let l = (d / 2. + t) / a.cos();
+    for k in [1., -1.] {
+        let g = skala_uv(Geometry::cuboid(w + 0.7, 0.05, l), (w + 0.7) / 2.4, l / 2.4)
+            .translate(0., 0., l / 2.)
+            .rotate_x(a);
+        let g = if k < 0. {
+            g.rotate_y(std::f32::consts::PI)
+        } else {
+            g
+        };
+        let y = p.y + h + (d / 2.) * a.tan();
+        s.add(Node::mesh(g.translate(p.x, y, p.z), atap.clone()));
     }
 }

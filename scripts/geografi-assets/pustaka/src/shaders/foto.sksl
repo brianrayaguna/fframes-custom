@@ -1,0 +1,30 @@
+// Langit foto (panorama Poly Haven), kabut ufuk, halasi, rona film, butir.
+uniform float3 iResolution;
+uniform shader uImg; uniform float2 uImgSize; uniform shader uLangit; uniform float2 uLangitUkur;
+uniform float3 uMaju; uniform float3 uKanan; uniform float3 uAtas; uniform float uTan;
+uniform float4 uUfuk;    // warna kabut ufuk, tebal
+uniform float4 uAtur;    // putar langit, terang langit, waktu, aberasi
+uniform float4 uGrade;   // paparan, kontras, jenuh, vinyet
+uniform float4 uBayang;  // rona bayangan, kuat
+uniform float4 uTerang;  // rona terang, kuat
+uniform float4 uSinar;   // matahari x,y layar, kuat sinar, warna hangat
+float h1(float2 p){ p=fract(p*float2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+float n2(float2 p){ float2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+float2(1,0)),f.x),mix(h1(i+float2(0,1)),h1(i+float2(1,1)),f.x),f.y); }
+half3 langit(float2 v){
+  float2 q=(v-float2(540.,960.))/960.*uTan; float3 d=normalize(uMaju+uKanan*q.x-uAtas*q.y);
+  float a=fract(atan(d.x,-d.z)/6.28318+uAtur.x); float e=asin(clamp(d.y,-1.,1.))/1.5708;
+  half3 s=uLangit.eval(float2(a*uLangitUkur.x,clamp((1.-e)*uLangitUkur.x*.25,1.,uLangitUkur.y-6.))).rgb; s=s*s*half(uAtur.y);
+  return mix(s,half3(uUfuk.rgb),half(clamp(exp(-max(d.y,0.)/max(uUfuk.a,.001)),0.,1.)));
+}
+half3 dasar(float2 c){ half4 p=uImg.eval(clamp(c/iResolution.xy,.001,.999)*uImgSize); if(p.a>.995) return p.rgb; return p.rgb+langit(c/iResolution.xy*float2(1080.,1920.))*(1.-p.a); }
+half4 main(float2 c){
+  float2 s=iResolution.xy/float2(1080.,1920.); float2 v=c/s; half3 col=dasar(c);
+  if(uAtur.w>0.){ float2 o=(v-float2(540.,960.))/1100.; o*=dot(o,o)*uAtur.w*s.x; col.r=dasar(c+o).r; col.b=dasar(c-o).b; }
+  half3 hl=half3(0.); for(int i=0;i<6;i++){ float a=float(i)*1.047; hl+=max(dasar(c+float2(cos(a),sin(a))*17.*s)-half3(.74),half3(0.)); } col+=hl*half3(.11,.055,.022);
+  if(uSinar.z>0.){ float2 d=(v-uSinar.xy)/1080.; float r=length(d); float a=atan(d.y,d.x); float ry=.7+.5*n2(float2(a*9.,uAtur.z*.10))*n2(float2(a*23.,3.)); col+=half3(1.,.74,.42)*half(uSinar.z*(exp(-r*3.2)*.60*ry+exp(-r*1.1)*.17)); }
+  col*=half(uGrade.x); col=max(col,half3(0.)); half l=dot(col,half3(.2126,.7152,.0722)); col=mix(half3(l),col,half(uGrade.z));
+  col=col/(col*.22+half3(.86)); half3 m=clamp(col,0.,1.); half3 sc=m*m*(3.-2.*m); col=mix(m,sc,half(uGrade.y));
+  l=dot(col,half3(.2126,.7152,.0722)); col+=half3(uBayang.rgb)*half(uBayang.a)*(1.-l)*(1.-l); col*=mix(half3(1.),half3(uTerang.rgb),half(uTerang.a)*l);
+  float2 g=(v-float2(540.,930.))/float2(980.,1450.); col*=half(1.-uGrade.w*smoothstep(.35,1.15,length(g)*1.25));
+  col+=half((h1(floor(v)+fract(uAtur.z)*float2(71.,113.))-.5)*.030*(1.-.5*l)); return half4(clamp(col,0.,1.),1.);
+}

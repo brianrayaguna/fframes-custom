@@ -1,0 +1,208 @@
+# Asal aturan Geografi
+
+Daftar ini mencatat dasar setiap aturan di [panduan produksi](../../.agents/skills/geografi/references/panduan.md). Baca saat memeriksa bukti atau mengubah aturan. Produksi video tidak memerlukannya.
+
+| Kode | Arti |
+|---|---|
+| F, D, H | Terlihat di video standar Florida, Dingo Fence, atau Halifax |
+| T | Kebutuhan ketepatan data, keterbacaan, izin, atau fframes |
+| P | Arahan produksi dari pemilik profil |
+
+Aturan dengan satu kode F, D, atau H adalah pilihan. Pakai jika cocok dengan narasi.
+
+Beberapa aturan umum dalam daftar ini, misalnya waktu aksen dan puncak sejati, ditulis di [aturan produksi bersama](../../.agents/bersama/produksi.md).
+
+## Daftar
+
+### Susun cerita
+
+| Aturan | Dasar |
+|---|---|
+| Pembuka | F D H |
+| Masa lampau | F D H |
+| Tengah | F D H |
+| Penutup | F D H |
+
+### Susun cerita › Jaga kepadatan
+
+| Aturan | Dasar |
+|---|---|
+| Beri setiap frasa satu kejadian. | F D H |
+| Jika tidak ada kejadian selama 3 detik, periksa alasannya. | F D H |
+| Mulai kejadian sekitar 7 frame sebelum kata terkait. | F D H |
+| Jika jawabannya mengejutkan, tahan gambarnya sampai narator mengucapkan kata penentunya. | T |
+
+### Pilih gambar dari narasi
+
+| Aturan | Dasar |
+|---|---|
+| Nama wilayah | F D H |
+| Daftar wilayah | F D |
+| Harga atau utang | F |
+| Jarak atau panjang | D |
+| Dua ukuran | D H |
+| Ukuran atau kecepatan benda | D |
+| Pengiriman atau perjalanan | H |
+| Konflik dua pihak | F |
+| Kejadian besar di satu kota | H |
+| Korban | H |
+| Tahun yang berulang | H |
+
+### Pilih gambar dari narasi › Jaga ketepatan data
+
+| Aturan | Dasar |
+|---|---|
+| Semua aturan | T |
+
+### Pilih dunia visual
+
+| Aturan | Dasar |
+|---|---|
+| Citra satelit luas | F D H |
+| Peta kertas atau peta berwarna redup | F D H |
+| Citra kota atau lahan | D H |
+| Lokasi di darat | F |
+| Latar polos bergaris | D |
+| Bola Bumi | T |
+| Irisan laut, tanah, atau isi Bumi | T |
+
+### Gerakkan kamera
+
+| Aturan | Dasar |
+|---|---|
+| Penonton membandingkan luas, batas, atau angka | T |
+| Tokoh berdialog | F |
+| Narator menyebut tempat baru | F D H |
+| Bukti terlalu kecil | D H |
+| Akibatnya meluas atau tempat kedua muncul | F D H |
+| Tidak ada kondisi di atas | T |
+| Gerak biasa antartempat | F D H |
+| Turun dari wilayah ke kota | H |
+| Mundur dari lahan ke benua | D |
+| Percepat di awal dan perlambat menjelang tujuan. | F D H |
+| Siapkan citra yang lebih rinci untuk kamera dekat. | D H |
+| Pertahankan satu patokan di layar. | T |
+| Untuk medan 3D, ikuti [kamera dan medan](../../skills/fframes-video/references/3d.md#camera-paths-and-terrain) serta [cahaya dan bahan](../../skills/fframes-video/references/3d.md#lighting-and-tone-mapping). | T |
+
+### Bangun peta › Wilayah menyala
+
+| Aturan | Dasar |
+|---|---|
+| Naik ke putih | F H |
+| Memudar ke warna pihak | F H |
+| Hasil | F D H |
+
+### Bangun peta › Warna
+
+| Aturan | Dasar |
+|---|---|
+| Laut dalam | H |
+| Laut dangkal | H |
+| Pihak biru | F |
+| Pihak oranye | F |
+| Pihak hijau | F |
+| Pihak merah | H |
+| Pakai satu warna untuk satu pihak sepanjang episode. | F H T |
+| Beri garis pantai dan batas wilayah tepi terang yang tipis. | F D H |
+
+### Bangun peta › Lapisan di fframes
+
+| Aturan | Dasar |
+|---|---|
+| Semua aturan | T |
+
+### Buat benda dan tokoh
+
+| Aturan | Dasar |
+|---|---|
+| Pilih satu benda utama yang mewakili cerita. | D H |
+| Beri gerak tiga tahap: ancang-ancang, tindakan, lalu akibat. | H |
+| Tinggalkan akibatnya di peta, misalnya garis, bekas, atau warna baru. | F D H |
+| Buat benda cukup besar untuk dikenali tanpa label. | F D H |
+| Jangan pakai bentuk dasar berwarna polos sebagai hasil akhir. | P |
+| Cocokkan proporsi bangunan nyata dengan foto rujukan. | T |
+| Samakan tingkat detail, arah cahaya, dan bayangan semua benda dalam satu adegan. | T |
+| Render satu frame ukuran penuh saat benda paling dekat sebelum menyusun gerak akhir. | T |
+
+### Buat benda dan tokoh › Pakai pustaka model
+
+| Aturan | Dasar |
+|---|---|
+| Semua aturan | T |
+
+### Buat benda dan tokoh › Lengkapi detail
+
+| Aturan | Dasar |
+|---|---|
+| Semua aturan | P |
+
+### Buat benda dan tokoh › Lelucon
+
+| Aturan | Dasar |
+|---|---|
+| Lelucon boleh muncul lewat wajah pada wilayah, mata besar, atau pencarian yang gagal. | F D |
+
+### Tulis teks › Caption
+
+| Aturan | Dasar |
+|---|---|
+| Isi | P |
+| Font | T |
+| Hasil render | F D H |
+| Posisi | F D |
+| Masuk | F D H |
+| Sorotan | H |
+| Ganti caption saat narator mengucapkan pasangan kata berikutnya. | F D H |
+| Pasangkan kata yang membentuk satu arti, misalnya "Sri Lanka" atau "85 meter". | T |
+| Kunci garis dasar, bukan pusat teks. | T |
+| Satukan angka dengan satuannya dan kata sangkal dengan kata kerjanya. | T |
+| Jika dua kata lebih lebar dari 860 px, tampilkan satu per satu. | T |
+| Ambil waktu kata dari rekaman narasi. | T |
+
+### Tulis teks › Teks lain
+
+| Aturan | Dasar |
+|---|---|
+| Judul wilayah | F D H |
+| Angka utama | D H |
+| Label tempat | D H |
+| Tahun atau masa | F H |
+| Dialog | F |
+| Periksa bahwa label, judul, dan caption tidak bertumpuk. | T |
+
+### Tulis teks › Naskah yang masih bisa diubah
+
+| Aturan | Dasar |
+|---|---|
+| Semua aturan | T |
+
+### Atur suara
+
+| Aturan | Dasar |
+|---|---|
+| Seluruh video | F D H |
+| Hasil ekspor | T |
+| Benda menyentuh sasaran | T |
+| Angka di layar berjalan | P |
+| Beberapa benda muncul berurutan | P |
+| Adegan berada di laut, udara, atau bawah tanah | P |
+| Benda memiliki bunyi khas | P |
+| Kejadian besar | H |
+| Satu tindakan melintasi beberapa sudut | T |
+| Narator menyebut korban | T |
+| Narator diam | T |
+
+### Buat sampul
+
+| Aturan | Dasar |
+|---|---|
+| Semua aturan | P |
+
+## Catatan nilai
+
+- Nilai gerak dari wilayah ke kota (92 frame) dan dari lahan ke benua (91 frame) masing-masing berasal dari satu contoh.
+- Nilai ancang-ancang 8 frame dan jeda 16 frame berasal dari kapak dan pohon di Halifax.
+- Lama wilayah memudar berasal dari lima contoh. Setengah dari gerak kamera yang diukur berlangsung 20 sampai 44 frame.
+- Suara video standar diukur, tetapi tidak didengarkan. Karena itu, sebagian besar aturan suara berdasar T.
+- Puncak sejati video standar mencapai +0,1 dBTP. Panduan memakai batas −1 dBTP.
+- Halifax menumpuk tanggal dengan caption pada H858 sampai H927. Panduan melarang teks bertumpuk.

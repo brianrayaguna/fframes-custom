@@ -218,3 +218,15 @@ pub fn shell(
         (dir(lon, lat) * (r + height(lon, lat)), uv)
     })
 }
+
+/// Kain bendera berkibar, pojok kiri atas di titik asal, lebar 1 tinggi 0.7.
+pub fn kain(t: f32, seed: f32) -> Geometry {
+    grid(18, 10, |u, v| {
+        let w = (u * 7. - t * 6. + seed + v * 1.2).sin() * 0.07 * u
+            + (u * 13. - t * 9.5).sin() * 0.022 * u;
+        (
+            vec3(u - 0.03 * u * u, -v * 0.7 - u * u * 0.05, w),
+            vec2(u, v),
+        )
+    })
+}
