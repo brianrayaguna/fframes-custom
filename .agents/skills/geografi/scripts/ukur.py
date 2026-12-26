@@ -36,6 +36,8 @@ def probe(video):
     s = json.loads(data)["streams"][0]
     if (s["width"], s["height"], s["avg_frame_rate"]) != (1080, 1920, "30/1"):
         raise SystemExit(f"Butuh 1080 x 1920 pada 30 fps, dapat {s}")
+    if not s.get("nb_frames", "").isdigit():
+        raise SystemExit("Jumlah frame tidak tersedia. Gunakan MP4 dengan jumlah frame yang diketahui.")
     return int(s["nb_frames"])
 
 
@@ -164,8 +166,10 @@ def main(code, video, folder):
     write(out / f"{code}-caption.csv", ["awal", "akhir_eksklusif", "frame", "piksel_kuning"], caps)
 
     loud = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", video, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"],
-                          capture_output=True, text=True).stderr
+                          capture_output=True, text=True, check=True).stderr
     tail = loud[loud.rindex("Summary") :]
+    peak = re.search(r"Peak:\s+(-inf|-?[\d.]+)", tail)[1]
+    speech_duration = spoken[-1][1] - spoken[0][0] if spoken else 0
     shots = np.diff([0, *cuts, count]) / 30
     gaps = [b[0] - a[1] for a, b in zip(spoken, spoken[1:])]
     summary = {
@@ -178,11 +182,11 @@ def main(code, video, folder):
         "porsi_kamera_bergerak": round(float(moving.sum() / max(known.sum(), 1)), 2),
         "caption_median_frame": float(np.median([c[2] for c in caps])) if caps else None,
         "kata": len(spoken),
-        "kata_per_menit": round(len(spoken) / (spoken[-1][1] - spoken[0][0]) * 60),
+        "kata_per_menit": round(len(spoken) * 60 / speech_duration) if speech_duration > 0 else None,
         "jeda_ucapan_di_atas_0,4_detik": int(sum(g > 0.4 for g in gaps)),
         "lufs": float(re.search(r"I:\s+(-?[\d.]+)", tail)[1]),
         "rentang_kenyaringan_lu": float(re.search(r"LRA:\s+(-?[\d.]+)", tail)[1]),
-        "puncak_sejati_dbtp": float(re.search(r"Peak:\s+(-?[\d.]+)", tail)[1]),
+        "puncak_sejati_dbtp": None if peak == "-inf" else float(peak),
     }
     (out / f"{code}-ringkasan.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n")
     print(code, json.dumps(summary, ensure_ascii=False))

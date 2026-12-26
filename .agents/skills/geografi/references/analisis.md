@@ -13,9 +13,9 @@ Video standar saat ini adalah Florida (F), Dingo Fence (D), dan Halifax (H).
 
 ## Urutan analisis
 
-Kerjakan berurutan. Selesaikan satu video sebelum membandingkannya dengan video lain.
+Pengukuran otomatis beberapa video dapat berjalan bersamaan di direktori terpisah. Tinjau hasil setiap video secara utuh sebelum membandingkan temuan antarvideo.
 
-1. **Tulis pertanyaannya.** Contoh: "Berapa lama wilayah menyala sebelum warnanya tetap?"
+1. **Tulis pertanyaannya.** Misalnya, berapa lama sorotan wilayah berlangsung hingga warnanya stabil?
 2. **Catat sumber.** Isi kode, ID, dan SHA-256 di `sumber.csv`. Simpan video di luar Git.
 3. **Ukur seluruh video** dengan `scripts/ukur.py`.
 4. **Lihat seluruh video** pada dua gambar per detik dengan `scripts/lembar.py`. Jangan menilai dari pembukanya saja.
@@ -26,13 +26,23 @@ Kerjakan berurutan. Selesaikan satu video sebelum membandingkannya dengan video 
 9. **Tulis temuan dan batasnya** di `research/geografi/README.md`.
 10. **Tentukan perubahan aturan** dengan tabel di bawah.
 11. **Uji aturan baru** pada adegan pendek di fframes. Bandingkan dengan adegan sejenis dari video standar pada ukuran yang sama.
-12. **Minta persetujuan pengguna**, lalu ubah panduan.
+12. **Terapkan perubahan yang disetujui.** Jika usulan baru belum disetujui, minta persetujuan sebelum mengubah panduan.
 
-Jika pengguna hanya meminta analisis, berhenti setelah langkah 9 dan usulkan perubahan aturannya.
+Untuk analisis saja, laporkan temuan dan usulan perubahan setelah langkah 8. Simpan laporan ke repositori hanya jika diminta.
 
 ### Perintah
 
-`ukur.py` memerlukan FFmpeg, `opencv-python-headless`, `numpy`, dan `faster-whisper` dengan model `small`. Jalankan video yang berbeda secara bersamaan.
+`ukur.py` memerlukan FFmpeg, `opencv-python-headless`, `numpy`, dan `faster-whisper` dengan model `small`. Gunakan video vertikal 1080 × 1920 piksel dengan laju tetap 30 fps, jumlah frame yang tercatat, dan trek audio.
+
+Jika format sumber berbeda, simpan berkas asli beserta SHA-256 dan laju frame aslinya. Buat salinan kerja dengan rasio gambar yang sama tanpa meregangkan peta. Untuk sumber 9:16, gunakan perintah berikut.
+
+```bash
+ffmpeg -i VIDEO -vf "fps=30,scale=1080:1920" -c:v libx264 -c:a aac SALINAN.mp4
+```
+
+Catat bahwa nomor frame hasil pengukuran mengacu pada salinan kerja. Cocokkan kejadian dengan sumber asli berdasarkan waktu dalam detik. Ukur kenyaringan dan puncak sejati pada audio asli karena enkode ulang dapat mengubah keduanya.
+
+Jika transkripsi kosong atau durasi ucapan nol, `kata_per_menit` bernilai `null`. Periksa rekaman sebelum menafsirkan hasilnya. Untuk trek yang sepenuhnya senyap, `puncak_sejati_dbtp` juga bernilai `null`.
 
 ```bash
 python .agents/skills/geografi/scripts/ukur.py KODE VIDEO DIREKTORI_HASIL
@@ -79,7 +89,7 @@ Jika pengguna meminta aturan tertentu, tulis aturannya dan catat dasar P. Arahan
 | Kapan profil dipakai dan urutan produksi | `SKILL.md` |
 | Aturan dan nilai awal | `references/panduan.md` |
 | Cara menganalisis dan memperbarui profil | `references/analisis.md` |
-| Aturan yang berlaku untuk kedua profil | `.agents/bersama/produksi.md` |
+| Aturan yang berlaku untuk semua profil | `.agents/bersama/produksi.md` |
 | Asal setiap aturan | `research/geografi/dasar-aturan.md` |
 | Temuan, perbandingan, dan batas analisis | `research/geografi/README.md` |
 | Data | `research/geografi/data/*.csv` |
@@ -107,8 +117,8 @@ Mulai nomor frame dari 0. Tulis selang sebagai awal sampai akhir, dengan frame a
 - Tulis hasil yang dapat diperiksa di layar. Ganti "buat lebih dinamis" dengan perubahan yang harus terlihat.
 - Tulis angka bersama satuannya. Tulis lama gerak dalam frame pada 30 fps.
 - Pakai satu istilah untuk satu hal. Daftar istilah ada di awal panduan.
-- Jangan sebut nama video atau orang yang meminta aturan.
-- Sebut nama teknik, bukan nama episodenya: "wilayah menyala", bukan "efek Alaska".
+- Tulis panduan agar dapat dipahami secara mandiri. Simpan nama video dan asal aturan dalam laporan riset.
+- Gunakan nama teknik seperti "sorotan wilayah".
 
 ### Laporan
 
@@ -136,4 +146,4 @@ Mulai nomor frame dari 0. Tulis selang sebagai awal sampai akhir, dengan frame a
 3. Tidak ada nama, angka, atau tautan dari video yang sudah dikeluarkan.
 4. Semua tautan relatif membuka berkas yang ada.
 5. Aturan baru tidak bertentangan dengan aturan lama. Gabungkan aturan yang isinya sama.
-6. Perubahan tidak mengubah profil Geoverum. Jika aturan bersama berubah, periksa kedua profil.
+6. Batasi perubahan khusus Geografi pada profil ini. Jika aturan bersama berubah, periksa dampaknya pada Geografi, Geoverum, dan Hypoverum.

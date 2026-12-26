@@ -1,7 +1,7 @@
 ---
 name: geoverum
 description: >-
-  Digunakan untuk membuat atau merevisi video edukasi pendek bernarasi bahasa
+  Digunakan untuk membuat atau merevisi video edukasi pendek dengan narasi berbahasa
   Indonesia di fframes, serta untuk menganalisis video referensi Geoverum dan
   memperbarui panduannya. Tidak digunakan jika pengguna memilih profil
   Geografi atau Hypoverum.
@@ -9,13 +9,14 @@ description: >-
 
 # Geoverum
 
-Profil ini mengatur video edukasi pendek yang menjelaskan proses, perbandingan, atau kejadian lewat ilustrasi dan narasi bahasa Indonesia. Dalam dokumen ini, **penyunting** adalah orang atau agen yang mengerjakan video.
+Geoverum menjelaskan proses, perbandingan, atau kejadian melalui ilustrasi dan narasi berbahasa Indonesia. Profil ini menjadi pilihan awal untuk video edukasi pendek jika tidak ada permintaan khusus untuk gaya peta bergerak Geografi atau tokoh berkepala bulat Hypoverum.
+
+[Aturan produksi bersama](../../bersama/produksi.md) menentukan prioritas dan [cakupan pekerjaan](../../bersama/produksi.md#cakupan-permintaan). Analisis referensi dan pemeliharaan profil memiliki prosedur tersendiri di bawah ini.
 
 ## Berkas yang dibaca
 
 | Kebutuhan | Berkas |
 | --- | --- |
-| Aturan umum, dibaca lebih dahulu | [Aturan produksi bersama](../../bersama/produksi.md) |
 | Aturan khas Geoverum, dibaca sebelum adegan disusun | [Panduan produksi](references/panduan.md) |
 | Aset, model 3D, tokoh, musik, dan efek suara | [Aset bersama](../../bersama/produksi.md#aset) |
 | API, render, dan pemeriksaan hasil | [fframes-video](../../../skills/fframes-video/SKILL.md) |
@@ -23,34 +24,39 @@ Profil ini mengatur video edukasi pendek yang menjelaskan proses, perbandingan, 
 | Angka referensi dan metode ukur | [Catatan pengukuran](../../../research/geoverum/pengukuran.md) |
 | Laporan video referensi | [Riset Geoverum](../../../research/geoverum/README.md) |
 
-## Urutan kerja
+## Urutan produksi video baru
 
-1. Penyunting mendengarkan seluruh rekaman, lalu menandai pembuka, jawaban, penutup, jeda, dan perubahan nada.
-2. Penyunting membagi narasi menjadi adegan dan memilih [bentuk gambar](references/panduan.md#pilihan-bentuk-gambar) untuk tiap adegan.
-3. Penyunting memilih satu [gaya caption](references/panduan.md#gaya-caption) untuk seluruh video.
-4. Penyunting mengambil gambar, model, dan bunyi dari [aset bersama](../../bersama/produksi.md#aset).
-5. Penyunting menyusun versi kasar sampai kalimat terakhir. Waktu aksi dan waktu caption dicatat terpisah.
-6. Penyunting [menghitung mundur dari kontak](references/panduan.md#waktu-aksi) agar aksi jatuh pada kata yang ditekankan.
-7. Penyunting menambahkan musik dan efek suara tanpa menutupi ucapan.
-8. Penyunting merender, menjalankan [pemeriksaan hasil](references/panduan.md#pemeriksaan-hasil), dan melaporkan temuannya.
-
-Video referensi dipakai untuk mempelajari teknik. Izin diperiksa sebelum rekaman atau asetnya dipakai.
-
-## Cakupan permintaan
-
-Pekerjaan mengikuti [cakupan permintaan bersama](../../bersama/produksi.md#cakupan-permintaan).
+1. Jika rekaman belum tersedia, penyunting meminta rekaman narasi. Setelah mendengarkan seluruh rekaman, penyunting menandai pembuka, jawaban, penutup, jeda, dan perubahan nada.
+2. Pergantian gagasan menentukan batas adegan. Setiap adegan memiliki [bentuk gambar](references/panduan.md#pilihan-bentuk-gambar) yang sesuai dengan tujuan penjelasan.
+3. Satu [gaya caption](references/panduan.md#gaya-caption) berlaku sepanjang video. Waktu setiap kata mengacu pada rekaman.
+4. Penyunting memilih gambar, model, dan suara dari [aset bersama](../../bersama/produksi.md#aset) serta memeriksa lisensinya.
+5. Versi kasar mencakup seluruh narasi hingga kalimat terakhir. Catatan waktu aksi terpisah dari catatan waktu caption.
+6. Untuk aksi yang melibatkan kontak, penyunting [menghitung waktu mulai gerakan](references/panduan.md#waktu-aksi) dari kata yang ditekankan.
+7. Musik dan efek suara mengikuti gerakan di layar. Ucapan narator tetap terdengar jelas.
+8. Setelah merender video, penyunting menjalankan [pemeriksaan hasil](references/panduan.md#pemeriksaan-hasil) dan melaporkan temuannya.
 
 ## Analisis referensi
 
-1. Penyunting mencocokkan SHA-256 berkas dengan [daftar sumber](../../../research/geoverum/README.md) agar video yang sama tidak dihitung dua kali.
-2. Penyunting mencatat resolusi, durasi, dan laju frame, lalu membandingkan video dalam detik.
-3. Penyunting memeriksa frame berurutan di sekitar potongan, transisi, pergantian caption, dan gerak cepat.
-4. Penyunting mendengarkan audio sampai akhir dan mencatat awal bunyi. Awal yang tertutup bunyi lain ditandai "perkiraan". Jika audio hanya diukur, laporan menyebutkannya.
-5. Laporan memuat sumber dan waktu setiap contoh, serta membedakan pola berulang dari kejadian tunggal.
+1. Penyunting mencocokkan SHA-256 setiap berkas dengan [daftar sumber](../../../research/geoverum/README.md) agar satu video tidak dihitung dua kali.
+2. Catatan sumber memuat resolusi, durasi, dan laju frame. Perbandingan antarvideo menggunakan waktu dalam detik.
+3. Pemeriksaan gambar mencakup rangkaian frame di sekitar potongan, transisi, pergantian caption, dan gerak cepat.
+4. Penyunting mendengarkan seluruh audio dan mencatat waktu mulai setiap bunyi. Jika bunyi lain menutupi awalnya, catatan waktu diberi tanda "perkiraan".
+5. Laporan mencantumkan sumber dan waktu setiap contoh. Laporan membedakan pola berulang dari kejadian tunggal dan menyebutkan bagian audio yang hanya diukur tanpa didengarkan.
+
+Video referensi digunakan untuk mempelajari teknik penyuntingan. Penggunaan rekaman atau asetnya dalam produksi memerlukan izin yang sesuai.
 
 ## Pemeliharaan profil
 
-Perubahan mengikuti [aturan pemeliharaan bersama](../../bersama/produksi.md#pemeliharaan-profil), dengan dua ketentuan khusus:
+[Aturan pemeliharaan bersama](../../bersama/produksi.md#pemeliharaan-profil) berlaku dengan ketentuan khusus berikut.
 
-- Berkas ini dan panduan Geoverum memakai sudut pandang orang ketiga. Pelakunya adalah penyunting, narator, penonton, atau pengguna. Kalimatnya berupa pernyataan, bukan perintah.
-- Dua penyuntingan dibandingkan dengan rekaman narasi yang sama.
+- Panduan Geoverum menggunakan kalimat pernyataan dengan sudut pandang orang ketiga. Pelaku disebutkan jika tindakannya perlu diperjelas.
+- Perbandingan dua hasil penyuntingan menggunakan rekaman narasi yang sama.
+- [Pemeriksa referensi](scripts/cek_referensi.py) memeriksa tabel utama dan ringkas. Setiap video memiliki kode dan SHA-256 yang unik di kedua daftar. Jumlah video mengikuti isi daftar sumber.
+
+Dari direktori utama repositori, perintah berikut memeriksa konsistensi tabel tanpa membaca video.
+
+```bash
+python3 .agents/skills/geoverum/scripts/cek_referensi.py
+```
+
+Opsi `--media DIREKTORI` menambahkan pemeriksaan berkas MP4. Untuk sumber utama, skrip juga memeriksa waktu frame, kenyaringan, caption, dan bunyi. Untuk sumber ringkas, pemeriksaan berkas terbatas pada SHA-256.

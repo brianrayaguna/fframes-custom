@@ -30,7 +30,7 @@ Beberapa aturan umum dalam daftar ini, misalnya waktu aksen dan puncak sejati, d
 | Beri setiap frasa satu kejadian. | F D H |
 | Jika tidak ada kejadian selama 3 detik, periksa alasannya. | F D H |
 | Mulai kejadian sekitar 7 frame sebelum kata terkait. | F D H |
-| Jika jawabannya mengejutkan, tahan gambarnya sampai narator mengucapkan kata penentunya. | T |
+| Jika gambar mengungkap jawaban, tampilkan gambar itu saat narator menyebut jawabannya. | T |
 
 ### Pilih gambar dari narasi
 
@@ -54,7 +54,7 @@ Beberapa aturan umum dalam daftar ini, misalnya waktu aksen dan puncak sejati, d
 |---|---|
 | Semua aturan | T |
 
-### Pilih dunia visual
+### Pilih latar
 
 | Aturan | Dasar |
 |---|---|
@@ -77,18 +77,18 @@ Beberapa aturan umum dalam daftar ini, misalnya waktu aksen dan puncak sejati, d
 | Akibatnya meluas atau tempat kedua muncul | F D H |
 | Tidak ada kondisi di atas | T |
 | Gerak biasa antartempat | F D H |
-| Turun dari wilayah ke kota | H |
-| Mundur dari lahan ke benua | D |
+| Perbesar peta dari wilayah ke kota | H |
+| Perkecil peta dari lahan ke benua | D |
 | Percepat di awal dan perlambat menjelang tujuan. | F D H |
 | Siapkan citra yang lebih rinci untuk kamera dekat. | D H |
 | Pertahankan satu patokan di layar. | T |
 | Untuk medan 3D, ikuti [kamera dan medan](../../skills/fframes-video/references/3d.md#camera-paths-and-terrain) serta [cahaya dan bahan](../../skills/fframes-video/references/3d.md#lighting-and-tone-mapping). | T |
 
-### Bangun peta › Wilayah menyala
+### Bangun peta › Sorotan wilayah
 
 | Aturan | Dasar |
 |---|---|
-| Naik ke putih | F H |
+| Ubah warna wilayah menjadi putih | F H |
 | Memudar ke warna pihak | F H |
 | Hasil | F D H |
 
@@ -103,7 +103,7 @@ Beberapa aturan umum dalam daftar ini, misalnya waktu aksen dan puncak sejati, d
 | Pihak hijau | F |
 | Pihak merah | H |
 | Pakai satu warna untuk satu pihak sepanjang episode. | F H T |
-| Beri garis pantai dan batas wilayah tepi terang yang tipis. | F D H |
+| Tandai garis pantai dan batas wilayah dengan garis tipis berwarna terang. | F D H |
 
 ### Bangun peta › Lapisan di fframes
 
@@ -116,7 +116,7 @@ Beberapa aturan umum dalam daftar ini, misalnya waktu aksen dan puncak sejati, d
 | Aturan | Dasar |
 |---|---|
 | Pilih satu benda utama yang mewakili cerita. | D H |
-| Beri gerak tiga tahap: ancang-ancang, tindakan, lalu akibat. | H |
+| Untuk aksi dengan kontak, mulai ancang-ancang 8 frame sebelum kontak. | H |
 | Tinggalkan akibatnya di peta, misalnya garis, bekas, atau warna baru. | F D H |
 | Buat benda cukup besar untuk dikenali tanpa label. | F D H |
 | Jangan pakai bentuk dasar berwarna polos sebagai hasil akhir. | P |
@@ -154,9 +154,9 @@ Beberapa aturan umum dalam daftar ini, misalnya waktu aksen dan puncak sejati, d
 | Sorotan | H |
 | Ganti caption saat narator mengucapkan pasangan kata berikutnya. | F D H |
 | Pasangkan kata yang membentuk satu arti, misalnya "Sri Lanka" atau "85 meter". | T |
-| Kunci garis dasar, bukan pusat teks. | T |
+| Pertahankan posisi garis dasar saat caption berganti. | T |
 | Satukan angka dengan satuannya dan kata sangkal dengan kata kerjanya. | T |
-| Jika dua kata lebih lebar dari 860 px, tampilkan satu per satu. | T |
+| Jika lebar caption melebihi 860 px, pecah di batas makna. | T |
 | Ambil waktu kata dari rekaman narasi. | T |
 
 ### Tulis teks › Teks lain
@@ -180,7 +180,7 @@ Beberapa aturan umum dalam daftar ini, misalnya waktu aksen dan puncak sejati, d
 
 | Aturan | Dasar |
 |---|---|
-| Seluruh video | F D H |
+| Proyek dan platform tidak menetapkan target | F D H |
 | Hasil ekspor | T |
 | Benda menyentuh sasaran | T |
 | Angka di layar berjalan | P |

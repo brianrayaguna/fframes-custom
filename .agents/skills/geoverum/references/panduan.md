@@ -1,6 +1,6 @@
 # Panduan produksi Geoverum
 
-[Aturan produksi bersama](../../../bersama/produksi.md) dibaca lebih dahulu. Berkas itu memuat prioritas, istilah, satuan, waktu bunyi, dan pemeriksaan umum. Panduan ini hanya memuat aturan khas Geoverum. Asal setiap angka tercatat di [catatan pengukuran](../../../../research/geoverum/pengukuran.md).
+[Aturan produksi bersama](../../../bersama/produksi.md) dibaca lebih dahulu. Berkas itu memuat prioritas, istilah, satuan, waktu bunyi, dan pemeriksaan umum. Panduan ini hanya memuat aturan khas Geoverum. Dasar nilai awal dijelaskan dalam [catatan pengukuran](../../../../research/geoverum/pengukuran.md).
 
 ## Cerita
 
@@ -11,25 +11,25 @@
 | Penonton belum mengenal prosesnya | Membuka dengan kesulitan yang terlihat atau pertanyaan narator. |
 | Penonton sudah mengenal prosesnya | Membuka langsung dengan bagian yang berubah. |
 | Hubungan beberapa tokoh perlu dipahami | Membuka dengan seluruh kelompok. |
-| Video dibuka dengan wajah narator | Memotong ke gambar pertama pada detik 0,7, paling lambat detik 1,4. Ucapan berlanjut di atas gambar. |
-| Jawaban terlihat sebelum narator menyebutnya | Menunda gambar yang membocorkannya. Caption tetap sesuai ucapan. |
+| Video dibuka dengan wajah narator | Beralih ke ilustrasi setelah 0,7 detik, paling lambat setelah 1,4 detik. Narasi tetap berlanjut. |
+| Jawaban terlihat sebelum narator menyebutnya | Menampilkan gambar jawaban saat narator mengucapkan kata penentu. Caption tetap sesuai ucapan. |
 | Narator sudah menyebut jawabannya | Menunjukkan cara kerjanya. |
 | Narator menolak sebuah dugaan | Menampilkan dugaan itu dahulu, lalu [mencoretnya](#label-angka-dan-penunjuk). |
-| Kalimat terakhir menyambung ke pembuka | Memutar akhir dan awal secara berurutan. Setiap kata tetap utuh. |
+| Kalimat terakhir menyambung ke pembuka | Memutar bagian akhir langsung diikuti bagian awal untuk memeriksa keutuhan setiap kata. |
 | Kalimat terakhir selesai di dalam video | Menahan gambar sampai kalimat dan reaksinya selesai. |
 
 ### Kemunculan narator
 
 - Wajah narator tampil saat ia bertanya, membatasi klaim, menyimpulkan, atau menutup cerita.
 - Gambar beralih ke bukti saat penonton perlu melihat objeknya.
-- Wajah penutup tampil sekitar 2 detik dan memuat pertanyaan, ajakan, atau lelucon dari narator.
-- Jika wajah dan bukti perlu terlihat bersama, wajah ditempatkan di sepertiga bawah tanpa latar. Caption pindah ke atas kepala pada y = 1095.
+- Jika narator menutup cerita dengan pertanyaan, ajakan, atau lelucon, wajahnya dapat tampil selama sekitar 2 detik.
+- Jika wajah dan bukti perlu terlihat bersama, wajah ditempatkan di sepertiga bawah tanpa latar. Garis dasar caption berpindah ke atas kepala pada y = 1095 px.
 - Jika wajah kembali di tengah kalimat, penyunting mencocokkan [gerak bibir dengan ucapan](../../../../skills/fframes-video/references/captions.md#speech-across-cuts).
 - Jika rekaman wajah tidak ada, objek yang sedang dibahas tetap di layar.
 
 ### Durasi adegan
 
-- Nilai awal satu adegan adalah 2 detik, dengan rentang 1,5 sampai 3,2 detik.
+- Durasi awal satu adegan adalah 2 detik. Rentang umumnya 1,5–3,2 detik.
 - Adegan yang lebih lama memuat perubahan yang terlihat, misalnya retakan melebar, lapisan terurai, atau jumlah bertambah.
 - Batas adegan mengikuti pergantian gagasan dalam narasi, bukan ketukan musik.
 
@@ -52,7 +52,7 @@
 | Mengulang kejadian | Latar, arah gerak, dan bunyi diulang. Hanya informasi baru yang berubah. |
 | Menyampaikan lelucon | Informasi pertama tampil, diikuti jeda, lalu pembanding dan reaksi tokoh. |
 
-- Dalam satu video, penyunting memakai sedikitnya tiga sudut pandang, misalnya sejajar mata, dari atas, dan sudut pandang tokoh.
+- Jika materi memungkinkan, penyunting menggunakan sedikitnya tiga sudut pandang sepanjang video, misalnya sejajar mata, dari atas, dan dari posisi tokoh. Saat penonton perlu membandingkan perubahan pada objek yang sama, sudut kamera tetap sampai perbandingan selesai.
 - Mata kartun hanya dipasang pada tokoh ilustrasi yang perlu bereaksi, tidak pada foto bukti atau korban.
 - Jika narator tetap serius, lelucon disampaikan lewat tatapan atau reaksi tokoh. Jika narator tertawa, caption dikosongkan selama tawa.
 
@@ -66,7 +66,7 @@
 
 ### Kolase dan dokumen
 
-- Satu contoh yang menjawab ucapan narator dipilih. Beberapa contoh tampil sekaligus hanya untuk menunjukkan keragaman.
+- Penyunting memilih satu contoh yang mendukung penjelasan narator. Beberapa contoh tampil sekaligus hanya untuk menunjukkan keragaman.
 - Contoh yang angkanya perlu dibaca ditampilkan terpisah.
 - Jika beberapa bukti berasal dari kejadian berbeda, keterangan di layar menyebutkannya.
 - Rasio gambar dan tepi dokumen asli dipertahankan.
@@ -77,16 +77,16 @@
 
 ### Waktu aksi
 
-1. Penyunting menentukan kata yang ditekankan. Contohnya, kata itu diucapkan pada F90.
-2. Kontak diletakkan pada frame itu.
-3. Durasi gerak dikurangkan. Gerak sepanjang enam interval frame dimulai pada F84.
-4. Gambar ditahan setelah F90 sampai akibatnya terbaca.
+1. Penyunting menandai awal kata yang ditekankan, misalnya F90.
+2. Kontak terjadi pada frame tersebut.
+3. Waktu mulai gerakan sama dengan waktu kontak dikurangi durasi gerakan. Jika kontak terjadi pada F90 dan gerakan berlangsung 6 interval frame, gerakan dimulai pada F84.
+4. Setelah kontak, akibat gerakan tetap terlihat hingga penonton dapat mengenalinya.
 
-Jika satu aksi melintasi potongan, fase geraknya berlanjut di sudut kedua. Ancang-ancang diulang hanya jika ada percobaan kedua. Proses yang durasinya sedang dijelaskan tidak dibekukan.
+Jika sudut kamera berganti di tengah aksi, gerakan berlanjut dari posisi terakhir sebelum potongan. Ancang-ancang diulang hanya jika ada percobaan kedua. Proses yang durasinya sedang dijelaskan tidak dibekukan.
 
 ### Transisi dan kamera
 
-Potongan langsung adalah pilihan bawaan. Transisi lain dipakai menurut kondisi berikut.
+Penyunting biasanya menggunakan potongan langsung. Transisi lain dipakai menurut kondisi berikut.
 
 | Kondisi | Gerak |
 | --- | --- |
@@ -110,7 +110,7 @@ Potongan langsung adalah pilihan bawaan. Transisi lain dipakai menurut kondisi b
 
 ### Gaya caption
 
-Satu gaya dipakai sepanjang video. Teks bergaris tepi adalah bawaan. Teks berkotak dipakai jika pengguna memintanya atau jika episode melanjutkan seri yang memakainya.
+Satu gaya dipakai sepanjang video. Pilihan utama adalah teks bergaris tepi. Teks berkotak dipakai jika pengguna memintanya atau jika episode melanjutkan seri yang memakainya.
 
 | Pengaturan | Teks bergaris tepi | Teks berkotak |
 | --- | --- | --- |
@@ -124,7 +124,7 @@ Satu gaya dipakai sepanjang video. Teks bergaris tepi adalah bawaan. Teks berkot
 | Bayangan | Hanya jika teks sulit dibaca: salinan hitam 6 px lebih rendah, garis tepi 15 px, opasitas 40% | Tidak ada |
 | Posisi saat menutupi aksi | y = 1565 | y = 1467 atau y = 1550 |
 
-"24pt" adalah bagian dari nama font Inter, bukan ukuran huruf. Caption berpindah untuk satu kelompok frasa, lalu kembali ke posisi utama saat segmen berganti.
+"24pt" adalah bagian dari nama font Inter, bukan ukuran huruf. Jika wajah narator dan bukti tampil bersama, posisi di atas kepala berlaku untuk kedua gaya. Jika wajah tidak tampil bersama bukti dan caption menutupi aksi, penyunting memilih posisi alternatif pada tabel. Posisi itu bertahan selama satu kelompok frasa dan kembali ke posisi utama saat segmen berganti.
 
 ### Pergantian caption
 
@@ -133,8 +133,8 @@ Satu gaya dipakai sepanjang video. Teks bergaris tepi adalah bawaan. Teks berkot
 - Huruf kecil dipakai kecuali untuk nama dan singkatan.
 - Jika gambar berganti sebelum frasa selesai, caption bertahan sampai kata terakhir.
 - Jika balon ucapan atau label sudah memuat seluruh frasa, caption utama disembunyikan.
-- Frasa yang lebih lebar dari 860 px dipecah di batas frasa.
-- Jika penanda waktu belum ada, durasi mengikuti tabel berikut.
+- Jika lebar caption melebihi 860 px, penyunting membaginya pada batas makna. Angka dan satuannya tetap bersama.
+- Jika penanda waktu belum tersedia, tabel berikut hanya memberi perkiraan untuk versi kasar. Sebelum ekspor akhir, penyunting menyesuaikan waktu setiap caption dengan ucapan dalam rekaman.
 
 | Jumlah kata | 1 | 2 | 3 | 4 | 5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -182,7 +182,7 @@ Awal trek dihitung dengan [aturan suara bersama](../../../bersama/produksi.md#su
 | Pergantian waktu | Bunyi putar balik dipakai hanya jika arah waktu belum jelas dari gambar. |
 | Gesekan | Bunyi berlangsung selama alat menyentuh permukaan. Karakternya berganti saat bahan berubah. |
 | Cairan | Satu bunyi tuangan dipakai meski sudut berubah. Ekornya dipendekkan jika menutupi ucapan. |
-| Label | Klik bukan bawaan. Klik ditambahkan jika nama perlu penekanan. |
+| Label | Bunyi klik hanya menyertai nama yang perlu ditekankan. |
 | Beberapa objek muncul | Bunyi mengikuti kemunculan tiap kelompok, bukan ketukan musik. |
 
 - Bunyi diulang untuk gerak yang fungsinya sama, kecuali jika pendengar akan mengira ada tindakan kedua.
@@ -190,10 +190,13 @@ Awal trek dihitung dengan [aturan suara bersama](../../../bersama/produksi.md#su
 
 ## Pemeriksaan hasil
 
-Penyunting menjalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir), lalu memeriksa hal berikut:
+Setelah [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir), penyunting memeriksa hasil berdasarkan kriteria berikut.
 
 1. Caption terpanjang dan setiap kata yang mengubah makna kalimat terbaca benar.
 2. Adegan yang lebih lama dari 3,2 detik memuat perubahan yang terlihat.
 3. Jika akhir menyambung ke awal, satu putaran penuh terdengar utuh.
 4. Jika proyek dan platform tidak menentukan kenyaringan, hasilnya −14 LUFS terintegrasi sesuai [panduan audio](../../../../skills/fframes-video/references/audio.md#check-the-mix).
-5. Semua aset muncul.
+5. Gambar, model, dan efek suara muncul pada waktu yang direncanakan.
+6. Waktu caption sesuai dengan rekaman, termasuk saat satu frasa melintasi potongan. Caption tidak menutupi wajah, titik kontak, atau angka penting.
+7. Kontak dan aksen bunyi yang menyertainya bertepatan dengan kata yang ditekankan. Jika sudut kamera berganti di tengah aksi, gerakan dan bunyi berlanjut tanpa pengulangan.
+8. Saat dua hasil dibandingkan, skala, sudut kamera, dan pencahayaan tetap sama. Jawaban tidak terlihat sebelum narator mengungkapkannya.
