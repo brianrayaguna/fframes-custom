@@ -17,7 +17,7 @@ Profil ini mengatur video pendek bernarasi yang menjelaskan kejadian dan hubunga
 |---|---|
 | Aturan umum. Baca lebih dahulu. | [Aturan produksi bersama](../../bersama/produksi.md) |
 | Membuat atau merevisi video | [Panduan produksi](references/panduan.md) |
-| Memakai model 3D, tokoh, tumbuhan, bahan, cuaca, dan alat bunyi | [Pustaka Geografi](../../../scripts/geografi-assets/pustaka/README.md) |
+| Mencari aset, model 3D, tokoh, musik, dan efek suara | [Aset bersama](../../bersama/produksi.md#aset) |
 | Menganalisis video atau mengubah profil | [Aturan analisis](references/analisis.md) |
 | Memeriksa bukti sebuah aturan | [Laporan tiga video](../../../research/geografi/README.md) dan [asal aturan](../../../research/geografi/dasar-aturan.md) |
 | Memakai API, merender, dan memeriksa hasil | [fframes-video](../../../skills/fframes-video/SKILL.md) |
@@ -36,10 +36,7 @@ Profil ini mengatur video pendek bernarasi yang menjelaskan kejadian dan hubunga
 
 ## Aset
 
-1. Cari musik, efek, gambar, dan model di `projects/geografi-assets/katalog.html`. Jika koleksi belum ada, ikuti [petunjuk pemulihan](../../../scripts/geografi-assets/README.md).
-2. Periksa [lisensi aset](../../../scripts/geografi-assets/credits.md), tahun data batas, dan resolusi citra pada jarak kamera terdekat.
-3. Salin kredit lagu dari `projects/geografi-assets/licenses/audio.md` ke proyek.
-4. Jika kamera mengitari objek, periksa sisi samping dan belakang objek sebelum memilihnya.
+Ikuti [aturan aset bersama](../../bersama/produksi.md#aset). Untuk peta, periksa juga tahun data batas dan resolusi citra pada jarak kamera terdekat.
 
 ## Cakupan permintaan
 

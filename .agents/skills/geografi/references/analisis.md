@@ -83,7 +83,7 @@ Jika pengguna meminta aturan tertentu, tulis aturannya dan catat dasar P. Arahan
 | Asal setiap aturan | `research/geografi/dasar-aturan.md` |
 | Temuan, perbandingan, dan batas analisis | `research/geografi/README.md` |
 | Data | `research/geografi/data/*.csv` |
-| Model, bahan, dan alat bunyi yang dipakai ulang | `scripts/geografi-assets/pustaka/` |
+| Model, bahan, dan alat bunyi yang dipakai ulang | `scripts/aset-bersama/pustaka/` |
 
 Tulis setiap angka referensi beserta caranya diukur di laporan. Panduan hanya memuat nilai yang dipakai saat produksi. Ikuti juga [aturan pemeliharaan bersama](../../../bersama/produksi.md#pemeliharaan-profil).
 

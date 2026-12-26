@@ -1,31 +1,31 @@
-# Pustaka Geografi
+# Pustaka bersama
 
-Pustaka Rust ini berisi model 3D, bahan, gerak, dan penempatan bunyi untuk [profil Geografi](../../../.agents/skills/geografi/SKILL.md). Model di modul `kota`, `laut`, `udara`, dan `tumbuhan` dibuat dari kode dan tidak memerlukan kredit. Model dari berkas memerlukan [koleksi lokal](#model-dari-berkas).
+Pustaka Rust ini berisi model 3D, bahan, gerak, dan penempatan bunyi untuk semua profil video. Cara memilih aset ada di [aturan produksi bersama](../../../.agents/bersama/produksi.md#aset). Model di modul `kota`, `laut`, `udara`, dan `tumbuhan` dibuat dari kode dan tidak memerlukan kredit. Model dari berkas memerlukan [koleksi lokal](#model-dari-berkas).
 
 ## Pakai di proyek
 
 1. Tambahkan pustaka ke `projects/<nama>/Cargo.toml`:
 
    ```toml
-   geografi_pustaka = { path = "../../scripts/geografi-assets/pustaka" }
+   pustaka_bersama = { path = "../../scripts/aset-bersama/pustaka" }
    ```
 
-2. Buat tekstur yang diperlukan dari folder `projects/geografi-assets`. Lingkungan Python tersedia setelah [koleksi dipulihkan](../README.md).
+2. Buat tekstur yang diperlukan dari folder `projects/aset-bersama`. Lingkungan Python tersedia setelah [koleksi dipulihkan](../README.md).
 
    ```sh
-   .venv/bin/python ../../scripts/geografi-assets/pustaka/alat/tekstur.py ../<nama>/tekstur air riak
+   .venv/bin/python ../../scripts/aset-bersama/pustaka/alat/tekstur.py ../<nama>/tekstur air riak
    ```
 
 3. Buat bunyi radar dan gemuruh dari akar repositori jika diperlukan:
 
    ```sh
-   bash scripts/geografi-assets/pustaka/alat/bunyi.sh projects/<nama>/media
+   bash scripts/aset-bersama/pustaka/alat/bunyi.sh projects/<nama>/media
    ```
 
 4. Bangun model sekali di konstruktor, lalu ubah posisinya di setiap frame.
 
 ```rust
-use geografi_pustaka::{bahan, laut, suara};
+use pustaka_bersama::{bahan, laut, suara};
 
 let hull = bahan::color(include_bytes!("../tekstur/lambung.jpg"));
 let ship = scene.add(Node::group());
@@ -59,7 +59,7 @@ tracks.extend(suara::count("tick.wav", (72., 98.), 11, (0.9, 1.45), -13.));
 
 ## Model dari berkas
 
-Folder `projects/geografi-assets/models/` berisi 59 model dan 60 klip gerak dalam format GLB:
+Folder `projects/aset-bersama/models/` berisi 59 model dan 60 klip gerak dalam format GLB:
 
 | Folder | Isi |
 |---|---|
@@ -72,7 +72,7 @@ Folder `projects/geografi-assets/models/` berisi 59 model dan 60 klip gerak dala
 Ada 24 bahan di `textures/polyhaven/`: kayu, atap, tanah, pasir, rumput, batu, aspal, beton, logam, dan kain. Tiap bahan terdiri atas `-warna`, `-normal`, dan `-arm` (bayangan celah di merah, kekasaran di hijau). `muat::kulit` membaca ketiganya. Panorama langit ada di `langit/`, dan enam cahaya HDRI ada di `langit/hdri/`. Kredit dan lisensinya ada di `licenses/tambahan.md` dalam koleksi dan di [daftar sumber](../credits.md#model-tekstur-dan-suara-tambahan). Skrip pemulihan tidak mengunduh bahan ini.
 
 ```rust
-use geografi_pustaka::{muat, tokoh};
+use pustaka_bersama::{muat, tokoh};
 
 let koleksi = format!("{}/{}", env!("CARGO_MANIFEST_DIR"), muat::KOLEKSI);
 let tani = tokoh::Orang { m: muat::glb(format!("{koleksi}/models/tokoh/tani.glb")) };

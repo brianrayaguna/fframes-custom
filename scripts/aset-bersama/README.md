@@ -1,6 +1,6 @@
-# Pulihkan koleksi Geografi
+# Pulihkan koleksi aset bersama
 
-[Profil Geografi](../../.agents/skills/geografi/SKILL.md) dan [analisis tiga video standar](../../research/geografi/README.md) dapat dibaca langsung setelah clone. Jalankan pemulihan bila memerlukan peta, font, bendera, ikon, karakter, ilustrasi, tekstur, musik, atau efek suara.
+Koleksi ini dipakai oleh semua profil video. Cara memakainya ada di [aturan produksi bersama](../../.agents/bersama/produksi.md#aset). Jalankan pemulihan bila memerlukan peta, font, bendera, ikon, karakter, ilustrasi, tekstur, musik, atau efek suara.
 
 ## Instalasi
 
@@ -9,32 +9,32 @@ Siapkan Bash, curl, uv, Rust (rustc), Cairo, FFmpeg dan ImageMagick 7. Skrip mem
 Jalankan dari akar repositori.
 
 ```sh
-scripts/geografi-assets/restore.sh
+scripts/aset-bersama/restore.sh
 ```
 
-Skrip membangun koleksi di `projects/geografi-assets/`. Buka `katalog.html` di folder tersebut untuk mencari aset. Salin PNG dari `ready/`, TTF statis dari `fonts/`, dan suara dari `audio/` sesuai kebutuhan episode. Cari audio menurut kegunaan seperti "sejarah", "pesisir" atau "data". Buka `licenses/audio.md` untuk menyalin kredit lagu. Tinjau `licenses/README.md` sebelum publikasi. Folder lokal ini juga berisi `licenses/inventory.csv` dengan ukuran dan SHA-256 setiap berkas hasil audit.
+Skrip membangun koleksi di `projects/aset-bersama/`. Buka `katalog.html` di folder tersebut untuk mencari aset. Salin PNG dari `ready/`, TTF statis dari `fonts/`, dan suara dari `audio/` sesuai kebutuhan episode. Cari audio menurut kegunaan seperti "sejarah", "pesisir" atau "data". Buka `licenses/audio.md` untuk menyalin kredit lagu. Tinjau `licenses/README.md` sebelum publikasi. Folder lokal ini juga berisi `licenses/inventory.csv` dengan ukuran dan SHA-256 setiap berkas hasil audit.
 
 Untuk memakai salinan cache lengkap tanpa mengambil ulang aset, berikan folder keluaran baru lalu lokasi koleksi lama. Pertahankan folder tersembunyi `.cache/` di dalam koleksi sumber. uv tetap memerlukan akses ke Python dan pustaka, baik dari cache uv maupun dari jaringan.
 
 ```sh
-scripts/geografi-assets/restore.sh projects/geografi-uji projects/geografi-assets
+scripts/aset-bersama/restore.sh projects/aset-uji projects/aset-bersama
 ```
 
-Tujuan harus kosong saat pertama kali dipakai. Bila proses terhenti, ulangi perintah yang sama. Penanda `.geografi-incomplete` mengizinkan proses melanjutkan pemulihan di folder itu. Koleksi yang sudah selesai tetap utuh bila perintah dijalankan kembali.
+Tujuan harus kosong saat pertama kali dipakai. Bila proses terhenti, ulangi perintah yang sama. Penanda `.aset-incomplete` mengizinkan proses melanjutkan pemulihan di folder itu. Koleksi yang sudah selesai tetap utuh bila perintah dijalankan kembali.
 
 ## Pustaka model
 
-[Pustaka Geografi](pustaka/README.md) berisi model 3D, bahan, awan, dan alat bunyi dalam kode Rust. Alat tekstur, tokoh, dan model dari berkas memerlukan koleksi.
+[Pustaka bersama](pustaka/README.md) berisi model 3D, bahan, awan, dan alat bunyi dalam kode Rust. Alat tekstur, tokoh, dan model dari berkas memerlukan koleksi.
 
-Skrip pemulihan tidak mengunduh `models/`, `langit/`, `textures/polyhaven/`, `audio/tambahan/`, dan musik Selat. Cadangkan folder `projects/geografi-assets/` agar bahan itu tidak hilang.
+Skrip pemulihan tidak mengunduh `models/`, `langit/`, `textures/polyhaven/`, `audio/tambahan/`, dan musik Selat. Cadangkan folder `projects/aset-bersama/` agar bahan itu tidak hilang.
 
 ## Pemeriksaan
 
 [Manifest](sources.json) mengunci alamat, ukuran dan SHA-256 untuk 79 unduhan termasuk teks lisensi. [Metadata regional](metadata/) mengidentifikasi citra dan batas yang dipilih. Untuk menguji sumber yang ada tanpa membangun ulang koleksi, jalankan dari akar repositori.
 
 ```sh
-cd projects/geografi-assets
-.venv/bin/python ../../scripts/geografi-assets/fetch.py --check
+cd projects/aset-bersama
+.venv/bin/python ../../scripts/aset-bersama/fetch.py --check
 ```
 
 Jika unduhan berubah, skrip berhenti sebelum mengekstrak berkas. Gunakan salinan sumber yang cocok atau periksa perubahan dan lisensi penerbit sebelum memperbarui manifest. Jika berkas yang sudah ada rusak, pindahkan berkas itu dari folder pemulihan yang belum selesai lalu jalankan pemulihan lagi.

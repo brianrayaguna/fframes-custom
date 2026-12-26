@@ -14,6 +14,9 @@ Choose one profile before planning scenes:
 - A geography topic alone does not select Geografi.
 - Read the [shared production rules](.agents/bersama/produksi.md) and the guide of the chosen
   profile. Do not apply the other profile's guide.
+- Both profiles share the asset collection in `projects/aset-bersama/` and the
+  [3D library](scripts/aset-bersama/pustaka/README.md). Follow the
+  [asset rules](.agents/bersama/produksi.md#aset).
 - The user's chosen style has priority. Follow `fframes-video` for technical guidance.
 - Files in `research/` are evidence, not production rules.
 - When the user asks to keep a change for future videos, update the guide and its measurements

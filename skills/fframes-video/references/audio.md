@@ -12,7 +12,7 @@ timing and leave judgments about clarity and balance open.
 
 ## Files
 
-When available, search `projects/geografi-assets/katalog.html` by action or location.
+When available, search `projects/aset-bersama/katalog.html` by action or location.
 Check `licenses/audio.md` in that collection for attribution. Audition candidates under
 the actual narration. Copy only the selected files and retain their credits.
 

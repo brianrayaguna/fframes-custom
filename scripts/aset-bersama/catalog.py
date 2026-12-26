@@ -41,7 +41,7 @@ assert all(data.values()) and len(data["Pilihan"]) == 5
 models = sorted(str(f) for f in Path("models").glob("**/*.glb"))
 if models:
     data["Model"] = models
-demo = Path("output/geografi-assets-v02.mp4")
+demo = Path("output/aset-bersama-v02.mp4")
 if demo.exists():
     data["Pilihan"].insert(0, str(demo))
 
@@ -119,7 +119,7 @@ for path in data["Efek"]:
             }
 
 credits = [
-    "# Audio Geografi",
+    "# Audio koleksi bersama",
     "",
     "Salin kredit musik ke deskripsi video. Sertakan tautan sumber dan lisensi.",
     "Jelaskan perubahan seperti pemotongan, pengaturan volume dan pencampuran.",

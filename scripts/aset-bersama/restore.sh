@@ -2,7 +2,7 @@
 set -euo pipefail
 
 tools=$(cd "$(dirname "$0")" && pwd)
-dest=${1:-"$tools/../../projects/geografi-assets"}
+dest=${1:-"$tools/../../projects/aset-bersama"}
 case $# in
     0|1) set -- ;;
     2) cache=$(cd "$2" && pwd); set -- --cache "$cache" ;;
@@ -19,11 +19,11 @@ for tool in uv rustc magick ffmpeg curl; do
 done
 mkdir -p "$dest"
 cd "$dest"
-if [[ ! -f .geografi-incomplete && -n "$(ls -A)" ]]; then
+if [[ ! -f .aset-incomplete && -n "$(ls -A)" ]]; then
     echo "Choose an empty destination. Existing collection preserved at $PWD" >&2
     exit 1
 fi
-touch .geografi-incomplete
+touch .aset-incomplete
 mkdir -p .cache media licenses audio/{sfx,ambience} output
 if [[ ! -x .venv/bin/python ]]; then
     uv venv --python 3.12 .venv
@@ -52,5 +52,5 @@ magick montage ready/flags-*.png ready/characters-presenter.png ready/illustrati
     -tile 6x -geometry '176x176+6+6' -background '#bdd9e3' output/karakter.png
 "$python" "$tools/audit.py"
 "$python" "$tools/catalog.py"
-mv .geografi-incomplete .geografi-complete
+mv .aset-incomplete .aset-complete
 echo "$PWD/katalog.html"

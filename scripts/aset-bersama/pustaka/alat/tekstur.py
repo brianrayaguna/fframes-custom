@@ -1,5 +1,5 @@
-"""Bangun tekstur untuk pustaka Geografi. Jalankan dari projects/geografi-assets:
-.venv/bin/python ../../scripts/geografi-assets/pustaka/alat/tekstur.py FOLDER_HASIL [nama ...]
+"""Bangun tekstur untuk pustaka bersama. Jalankan dari projects/aset-bersama:
+.venv/bin/python ../../scripts/aset-bersama/pustaka/alat/tekstur.py FOLDER_HASIL [nama ...]
 Tanpa nama, semua tekstur dibuat. `bumi` dan `dekat` memakai NASA Blue Marble dan Natural Earth;
 tekstur lain dibuat dari derau."""
 import os, sys, numpy as np, shapefile, rasterio as rio

@@ -31,6 +31,23 @@ Jika dua arahan bertentangan, ikuti urutan ini:
 | Revisi satu unsur, misalnya efek suara | Ubah unsur itu saja. |
 | Perubahan untuk semua video berikutnya | Ubah panduan. Jika angka referensi berubah, ubah juga laporan risetnya. |
 
+## Aset
+
+Koleksi aset dan pustaka 3D berlaku untuk semua profil. Pilih aset yang cocok dengan gaya visual profil.
+
+| Kebutuhan | Tempat |
+|---|---|
+| Musik, efek suara, gambar, ikon, font, peta, dan model | `projects/aset-bersama/katalog.html`. Jika koleksi belum ada, ikuti [petunjuk pemulihan](../../scripts/aset-bersama/README.md). |
+| Model 3D, tokoh dan gerakannya, bahan, cahaya, cuaca, dan alat bunyi | [Pustaka bersama](../../scripts/aset-bersama/pustaka/README.md) |
+| Lisensi dan kredit | [Daftar sumber](../../scripts/aset-bersama/credits.md) dan `projects/aset-bersama/licenses/` |
+
+1. Cari di koleksi dan pustaka sebelum membuat atau mengunduh aset baru.
+2. Periksa lisensi setiap aset sebelum memakainya.
+3. Salin hanya berkas yang dipakai ke folder proyek. Salin kredit lagu dari `projects/aset-bersama/licenses/audio.md`.
+4. Sesuaikan warna, ukuran, dan bagian model dengan cerita episode.
+5. Jika kamera mengitari objek, periksa sisi samping dan belakangnya sebelum memilih model.
+6. Jika aset baru dapat dipakai di episode lain, usulkan penambahannya ke koleksi atau pustaka.
+
 ## Caption
 
 - Ambil waktu kata dari rekaman narasi.

@@ -5,7 +5,7 @@ use fframes::three_d::*;
 use std::{path::Path, sync::Arc};
 
 /// Folder koleksi lokal dari folder proyek di `projects/<nama>`.
-pub const KOLEKSI: &str = "../geografi-assets";
+pub const KOLEKSI: &str = "../aset-bersama";
 
 pub fn berkas(p: impl AsRef<Path>) -> Vec<u8> {
     let p = p.as_ref();

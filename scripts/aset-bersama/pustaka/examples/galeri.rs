@@ -1,10 +1,10 @@
 //! Satu model per detik, untuk memeriksa pustaka setelah kodenya berubah.
-//! Model dari berkas dibaca dari `projects/geografi-assets`.
+//! Model dari berkas dibaca dari `projects/aset-bersama`.
 //! `cargo run --example galeri -- strip all -n 32 -o output/galeri.png`
 use fframes::{
     Color, Duration, FFramesContext, Frame, RenderOptions, Svgr, Video, cli, svgr, three_d::*,
 };
-use geografi_pustaka::{bahan, bentuk::*, cuaca, kota, laut, medan, muat, tokoh, tumbuhan, udara};
+use pustaka_bersama::{bahan, bentuk::*, cuaca, kota, laut, medan, muat, tokoh, tumbuhan, udara};
 
 #[derive(Debug)]
 struct Galeri {
@@ -31,7 +31,7 @@ fn scene(parts: Vec<Part>) -> Scene {
 }
 fn koleksi(name: &str) -> String {
     format!(
-        "{}/../../../projects/geografi-assets/{name}",
+        "{}/../../../projects/aset-bersama/{name}",
         env!("CARGO_MANIFEST_DIR")
     )
 }

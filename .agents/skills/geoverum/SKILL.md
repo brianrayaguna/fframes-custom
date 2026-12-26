@@ -17,6 +17,7 @@ Profil ini mengatur video edukasi pendek yang menjelaskan proses, perbandingan, 
 | --- | --- |
 | Aturan umum. Baca lebih dahulu. | [Aturan produksi bersama](../../bersama/produksi.md) |
 | Aturan khas Geoverum. Baca sebelum menyusun adegan. | [Panduan produksi](references/panduan.md) |
+| Aset, model 3D, tokoh, musik, dan efek suara | [Aset bersama](../../bersama/produksi.md#aset) |
 | API, render, dan pemeriksaan hasil | [fframes-video](../../../skills/fframes-video/SKILL.md) |
 | Susunan cerita dan penilaian potongan | [editing-decisions](../../../skills/editing-decisions/SKILL.md) |
 | Angka referensi dan metode ukur | [Catatan pengukuran](../../../research/geoverum/pengukuran.md) |
@@ -26,11 +27,12 @@ Profil ini mengatur video edukasi pendek yang menjelaskan proses, perbandingan, 
 
 1. Dengarkan seluruh rekaman. Tandai pembuka, jawabannya, kalimat penutup, jeda, dan perubahan nada.
 2. Pilih satu [gaya caption](references/panduan.md#pilih-gaya-caption) untuk seluruh video.
-3. Susun versi kasar sampai kalimat terakhir. Catat waktu aksi dan waktu caption secara terpisah.
-4. [Hitung mundur dari aksi](references/panduan.md#hitung-mundur-dari-aksi) agar kontak jatuh pada kata yang ditekankan.
-5. Tambahkan musik dan efek suara. Pastikan ucapan dan reaksi tetap terdengar.
-6. Render, lalu jalankan [pemeriksaan akhir](references/panduan.md#periksa-hasil).
-7. Laporkan hasil pemeriksaan.
+3. Pilih gambar, model, dan bunyi dari [aset bersama](../../bersama/produksi.md#aset).
+4. Susun versi kasar sampai kalimat terakhir. Catat waktu aksi dan waktu caption secara terpisah.
+5. [Hitung mundur dari aksi](references/panduan.md#hitung-mundur-dari-aksi) agar kontak jatuh pada kata yang ditekankan.
+6. Tambahkan musik dan efek suara. Pastikan ucapan dan reaksi tetap terdengar.
+7. Render, lalu jalankan [pemeriksaan akhir](references/panduan.md#periksa-hasil).
+8. Laporkan hasil pemeriksaan.
 
 Pakai video referensi untuk mempelajari teknik. Periksa izin sebelum memakai rekaman atau asetnya.
 

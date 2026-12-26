@@ -145,14 +145,6 @@ Pakai baris pertama yang cocok:
 - Samakan tingkat detail, arah cahaya, dan bayangan semua benda dalam satu adegan.
 - Render satu frame ukuran penuh saat benda paling dekat sebelum menyusun gerak akhir.
 
-### Pakai pustaka model
-
-[Pustaka Geografi](../../../../scripts/geografi-assets/pustaka/README.md) berisi model, bahan, awan, dan alat bunyi untuk fframes.
-
-1. Cari model di pustaka sebelum membuat model baru.
-2. Sesuaikan warna, ukuran, dan bagian model dengan cerita episode.
-3. Jika model baru dapat dipakai di episode lain, usulkan penambahannya ke pustaka.
-
 ### Lengkapi detail
 
 Pakai baris yang cocok dengan isi adegan.
@@ -229,7 +221,7 @@ Ikuti juga [aturan suara bersama](../../../bersama/produksi.md#suara).
 
 1. Tandai narasi dengan `AudioTrack::voice()`. Pakai `duck_under_voice()` pada musik jika ucapan tertutup.
 2. Potong klip narasi yang memuat jeda panjang. `duck_under_voice()` mengikuti rentang klip, sehingga jeda di dalam klip tetap menurunkan musik.
-3. Pakai `suara::count` dari pustaka untuk angka yang digerakkan `ease`. Beri rentang frame yang sama agar ketukan mengikuti angka di layar.
+3. Pakai `suara::count` dari [pustaka bersama](../../../../scripts/aset-bersama/pustaka/README.md) untuk angka yang digerakkan `ease`. Beri rentang frame yang sama agar ketukan mengikuti angka di layar.
 4. Mulai suasana tempat sekitar 13 dB di bawah narasi dan efek kecil di bawah puncak narasi. Turunkan bunyi yang menutupi ucapan.
 
 ## Buat sampul
