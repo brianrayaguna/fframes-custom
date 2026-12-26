@@ -1,53 +1,65 @@
 # Panduan produksi Hypoverum
 
-Baca [aturan produksi bersama](../../../bersama/produksi.md) lebih dahulu. Berkas itu memuat urutan prioritas, istilah, satuan, waktu bunyi, dan pemeriksaan umum. Panduan ini hanya memuat aturan khas Hypoverum. Asal angkanya ada di [catatan pengukuran](../../../../research/hypoverum/pengukuran.md).
-
-Istilah tambahan:
-
-- **Kata penentu** adalah kata yang membawa jawaban atau kejutan.
-- **Perubahan** adalah gambar baru di dalam adegan: benda masuk, ekspresi berganti, atau kamera pindah sasaran.
+Baca [aturan produksi bersama](../../../bersama/produksi.md) terlebih dahulu. Gunakan [catatan pengukuran](../../../../research/hypoverum/pengukuran.md) untuk menelusuri asal nilai awal.
 
 ## Susun cerita
 
-| Bagian | Isi | Gambar |
+Pilih susunan berdasarkan pertanyaan yang dijawab narasi.
+
+| Jenis cerita | Urutan | Unsur yang dipertahankan |
 |---|---|---|
-| 1. Dugaan | Hal yang sudah dikenal penonton | Tokoh membayangkannya, atau bendanya langsung terlihat |
-| 2. Bantahan | "Salah!" atau penyangkalan lain, paling lambat pada detik ke-5 | Ekspresi berubah dalam satu kata, judul 3D menghantam |
-| 3. Pembanding | Satu angka yang mudah diingat | Grafik, penggaris, atau benda yang dikenal |
-| 4. Peningkatan | Kasus yang lebih besar, lalu "Tapi…" | Pembanding yang sama muncul lagi di samping kasus baru |
-| 5. Jawaban | Kasus atau angka terbesar | Kamera mundur sampai seluruh ukurannya terlihat |
+| Sejarah | Keadaan awal, keputusan tokoh, tindakan, akibat | Tokoh, lokasi, dan penanda waktu |
+| Hubungan antarkelompok | Pertanyaan, posisi tiap pihak, perbedaan kepentingan, hasil | Warna, simbol, dan letak tiap pihak |
+| Perubahan aturan | Aturan awal, alasan perubahan, penerapan, dampak | Dokumen atau objek yang berubah fungsi |
+| Mekanisme | Pertanyaan, bagian yang bergerak, kontak, hasil | Objek dan titik kontak |
+| Perbandingan | Pembanding awal, contoh berikutnya, hasil | Satuan, skala, dan angka pembanding |
 
-- Ikuti urutan rekaman. Jika salah satu bagian tidak ada, jangan membuat ucapannya.
-- Jika gambar dapat membocorkan jawaban, tahan gambar itu sampai kata penentunya.
-- Pakai angka pembanding yang sama dari awal sampai akhir. Tampilkan lagi setiap kali kasus baru muncul.
-- Akhiri dengan angka terbesar dan reaksi tokoh. Jangan menambahkan ajakan yang tidak diucapkan narator.
+Gunakan pola lima bagian berikut untuk perbandingan yang diawali dugaan keliru. Jika narasi sudah direkam, ikuti urutan dan waktu dalam rekaman. Lewati bagian yang tidak ada. Jangan menambah ucapan atau menggeser narasi agar sesuai dengan pola ini.
 
-### Pertahankan perhatian penonton
+| Bagian | Narasi | Gambar |
+|---|---|---|
+| 1. Dugaan | Buka dengan dugaan yang umum di kalangan penonton. | Tampilkan objek yang dimaksud atau gambarkan dugaan tokoh dalam awan pikiran. |
+| 2. Bantahan | Usahakan bantahan muncul paling lambat pada detik ke-5. | Saat narator mengucapkan "Salah!" atau bantahan lain, ubah ekspresi tokoh dan munculkan judul 3D dengan efek hentakan. |
+| 3. Pembanding | Sebutkan satu angka yang mudah diingat. | Tunjukkan nilainya dengan grafik, penggaris, atau benda yang dikenal penonton. |
+| 4. Peningkatan | Perkenalkan contoh yang lebih besar. Gunakan "Tapi…" untuk mengantar kejutan. | Letakkan pembanding yang sama di samping setiap contoh baru. |
+| 5. Jawaban | Ungkapkan jawaban utama. Untuk perbandingan ukuran, sebutkan nilai terbesar. | Tarik kamera hingga seluruh objek terlihat. Tampilkan reaksi tokoh. |
 
-- Beri setiap adegan 3–6 detik. Jika lebih lama, tambahkan perubahan di tengahnya.
-- Beri satu perubahan setiap 2–3 detik. Letakkan pada kata yang menyebutnya.
-- Pakai perumpamaan yang terlihat untuk hal abstrak. Contoh: balok air untuk kedalaman laut.
-- Tunjukkan humor lewat wajah dan gerak tokoh. Biarkan narator tetap berbicara wajar.
-- Jika cerita memuat korban, hentikan humor pada bagian itu. Pakai ekspresi sedih atau diam.
+**Kata penentu** adalah kata atau frasa yang mengungkap jawaban. Jika narasi membangun kejutan, tampilkan gambar, label, dan angka penentu saat kata tersebut diucapkan. Periksa juga latar dan gambar selama peralihan agar jawaban tidak terlihat lebih awal.
+
+Jika narasi membandingkan beberapa objek, pertahankan nilai dan satuan pembanding sepanjang video. Jika narator tidak menyampaikan ajakan di akhir, jangan menambahkannya.
+
+### Buka dengan kejadian
+
+Jika rekaman langsung menyebut kejadian, tampilkan akibatnya sejak frame pertama. Gunakan tokoh yang bergerak ke arah kamera atau objek yang sedang berubah. Potong ke sudut lain paling lambat pada detik ke-2. Hindari pembuka berupa judul di atas latar diam.
+
+### Atur tempo dan humor
+
+- Rencanakan adegan sepanjang 3–6 detik. Jika ucapan berlangsung lebih lama, pertahankan keutuhan ucapan dan variasikan gambar di tengah adegan.
+- Setiap 2–3 detik, tampilkan perubahan yang sesuai dengan ucapan. Misalnya, hadirkan benda baru, ubah ekspresi tokoh, atau alihkan sasaran kamera.
+- Untuk menjelaskan konsep abstrak, gunakan contoh visual. Balok air dapat menunjukkan kedalaman laut.
+- Sampaikan humor lewat ekspresi dan gerakan tokoh. Pertahankan gaya bicara narator yang wajar.
+- Saat membahas korban, hentikan humor. Gunakan ekspresi sedih atau biarkan tokoh diam.
 
 ## Buat daftar adegan
 
-Catat enam hal untuk setiap adegan:
+Catat waktu dalam detik sejak awal video. Contoh berikut menunjukkan satu adegan sepanjang 5 detik.
 
 | Kolom | Contoh |
 |---|---|
-| Waktu awal dan kata pertama | 9,50 "Tapi" |
-| Kata penentu dan waktunya | 12,80 "10.000 meter" |
+| Awal, akhir, dan kata pertama | 9,50–14,50. Adegan dimulai pada kata "Tapi". |
+| Kata penentu dan waktu mulai | "10.000 meter" pada detik 12,80 |
 | Tempat | Studio dengan dua model gunung |
-| Gerakan tokoh | Menjelaskan, lalu menunjuk ke samping pada 16,62 |
-| Gerak kamera | Turun menyusuri lereng, lalu mundur |
+| Gerakan tokoh | Tokoh menjelaskan, lalu mulai menunjuk ke samping pada detik 12,80. |
+| Gerak kamera | Kamera mulai mundur pada detik 12,80 hingga kedua gunung terlihat utuh. |
 | Peralihan ke adegan berikutnya | Geser |
 
-Mulai adegan pada kata pertamanya. Pindahkan potongan paling banyak 3 frame jika kata itu terpotong bunyi lain.
+Tempatkan potongan gambar pada awal kata pertama. Jika bunyi lain mengaburkan batas kata, geser potongan gambar paling banyak 3 frame. Pertahankan waktu narasi dan caption.
+
+Gunakan waktu video untuk caption dan waktu adegan untuk `Naskah`. Pada contoh di atas, gerakan menunjuk dimulai 3,30 detik setelah awal adegan, yaitu 12,80 dikurangi 9,50. Untuk gerak mulut, gunakan posisi pemutaran dalam berkas narasi.
 
 ## Pilih kostum dan tempat
 
-Kepala bulat, kulit putih, dan bentuk badan tokoh selalu sama. Ganti pakaian, tutup kepala, dan benda di tangannya sesuai topik.
+Pertahankan bentuk tubuh, warna putih, dan kepala bulat tokoh. Pilih pakaian, penutup kepala, dan benda yang dipegang sesuai dengan topik.
 
 | Topik | Kostum | Tempat |
 |---|---|---|
@@ -59,17 +71,25 @@ Kepala bulat, kulit putih, dan bentuk badan tokoh selalu sama. Ganti pakaian, tu
 | Misteri | `detektif` | `museum`, `jalan` malam |
 | Angka dan perbandingan | Kostum episode | `studio` |
 
-- Pakai satu kostum utama untuk satu video. Ganti hanya jika tokoh berperan sebagai orang lain.
+- Gunakan satu kostum utama sepanjang video. Ganti hanya jika tokoh berperan sebagai orang lain.
 - Bedakan warna atasan dari warna latar.
-- Ubah warna, tutup kepala, atau aksesori pada kostum siap pakai agar tiap episode berbeda.
+- Ubah warna, penutup kepala, atau aksesori pada kostum siap pakai agar tiap episode berbeda.
 - Jika tokoh memerankan orang nyata, beri label namanya. Jangan memberinya kutipan yang tidak ada sumbernya.
-- Pakai paling banyak dua adegan `studio` berurutan. Selingi dengan tempat nyata.
+- Setelah dua adegan `studio` berturut-turut, pindahkan tokoh ke lingkungan yang sesuai dengan topik.
+
+## Arahkan perhatian penonton
+
+- Untuk menunjukkan lokasi, mulai dengan gambar lebar. Sisakan ruang di depan arah gerak tokoh dan pertahankan satu patokan saat kamera mendekat.
+- Untuk memperlihatkan tindakan, gunakan gambar sedang yang memuat wajah, tangan, dan objek. Arahkan mata ke sasaran sebelum tangan bergerak. Saat tangan melepas benda, pertahankan posisi benda di tempat kontak.
+- Untuk menampilkan reaksi, dekatkan kamera atau ganti pose. Ubah arah alis, bukaan mata, atau bentuk mulut sesuai dengan makna ucapan. Tahan reaksi sampai terbaca.
+- Saat dua tokoh berbicara, tetapkan posisi kiri dan kanan. Pertahankan kamera di satu sisi garis yang menghubungkan mereka. Jika sisi perlu berganti, tunjukkan kembali posisi keduanya dalam gambar lebar.
+- Saat menampilkan peta atau grafik, pindahkan perhatian dari tokoh ke data. Posisikan tangan, penanda, dan label berdasarkan titik yang sama. Pertahankan konteks saat tokoh keluar dari layar.
 
 ## Gerakkan tokoh
 
-- Ganti gerakan pada kata yang memicunya, bukan pada awal kalimat.
-- Tahan satu gerakan paling sedikit 0,8 detik. Perpindahannya berlangsung 0,34 detik.
-- Pilih gerakan dari makna ucapan.
+- Mulai gerakan saat narator mengucapkan kata yang memicunya.
+- Pertahankan setiap gerakan setidaknya 0,8 detik. Peralihan antargerakan berlangsung selama 0,34 detik.
+- Pilih gerakan sesuai dengan makna ucapan.
 
 | Ucapan | Gerakan |
 |---|---|
@@ -82,77 +102,160 @@ Kepala bulat, kulit putih, dan bentuk badan tokoh selalu sama. Ganti pakaian, tu
 | Menyetujui atau menutup | `Jempol`, `Senang` |
 | Bahaya | `Takut`, `Lari` |
 
-- Beri `wajah` waktu rekaman agar mulut mengikuti suara. Jika tokoh hanya bereaksi, isi dengan `None`.
-- Jika tokoh berjalan atau berlari, pindahkan dengan kecepatan `laju`. Kaki yang meluncur menandakan kecepatannya salah.
-- Letakkan tokoh di depan benda utama dan agak ke samping agar benda itu tetap terlihat.
-- Arahkan badan 10–20 derajat ke benda yang dibahas.
+- Saat tokoh berbicara, pilih bentuk mulut sesuai dengan `suara.mulut(waktu_rekaman)`. Saat tokoh hanya bereaksi, gunakan ekspresi tanpa gerak bicara.
+- Saat tokoh berjalan atau berlari, sesuaikan perpindahan tubuh dengan kecepatan klip. Gunakan `tokoh.laju("m_walk_neutral_01")` untuk `Jalan` dan `tokoh.laju("m_run_neutral")` untuk `Lari`.
+- Tempatkan tokoh sedikit ke samping di depan objek utama agar objek tetap terlihat.
+- Putar tubuh tokoh 10–20 derajat ke arah objek yang dibahas.
+
+### Pegang benda
+
+Tangan harus tampak menahan benda, bukan menempel padanya. Gunakan [`Pegang`](../../../../scripts/aset-bersama/hypoverum/README.md#genggaman) untuk benda yang punya letak sendiri dan `genggam` untuk benda yang mengikuti gerakan tangan.
+
+1. Tentukan titik tengah gagang. Gunakan titik yang sama untuk benda dan tangan.
+2. Pilih arah jari dan telapak sesuai dengan cara orang memegang benda itu.
+3. Atur tekukan jari sampai menyentuh permukaan. Gagang tipis memerlukan kepalan, sedangkan benda pipih ditahan jempol dari depan dan jari dari belakang.
+4. Arahkan benda agar mata dan mulut tokoh tetap terlihat.
+5. Saat benda masuk ke saku atau tas, putar telapak ke arah bukaannya. Sembunyikan bagian yang sudah masuk sebelum tangan terangkat.
+6. Periksa potongan gambar tangan dengan `frame WAKTU --crop x,y,w,h` dari sudut kamera adegan.
+
+| Benda | Arah jari sebelum menekuk | Arah telapak |
+|---|---|---|
+| Koper dan tas jinjing | Ke bawah | Ke belakang tubuh |
+| Pengeras suara dan kaca pembesar | Ke depan | Ke sisi gagang |
+| Ponsel dan paspor yang diperlihatkan | Ke atas | Ke kamera |
+| Papan catatan | Melintang di bawah papan | Ke atas |
+| Pena | Serong ke bawah | Ke papan |
 
 ## Gerakkan kamera
 
-Pakai satu gerak utama untuk setiap adegan.
+Tahan kamera saat penonton membandingkan angka, mengikuti kontak, atau membaca reaksi yang sudah jelas. Jika perubahan sudut memperlihatkan informasi baru, pilih satu gerak utama. Gunakan detik untuk parameter waktu di pustaka. Pada 30 fps, gerakan sepanjang 12 frame berlangsung selama 0,4 detik.
 
-| Tujuan | Gerak | Nilai awal |
+| Tujuan | Gerak utama | Nilai awal |
 |---|---|---|
-| Mengikuti penjelasan | `dorong` | 0,06–0,10 per detik |
-| Menampilkan grafik atau angka | `dorong` negatif | −0,04 per detik |
-| Membuka ukuran atau kejutan | `buka` dari detail ke seluruh benda | 30–40 frame |
-| Menunjuk satu titik | `sergap` | 12 frame |
-| Menekankan kata "salah" | `sergap`, lalu `guncang` | 5 frame, kekuatan 1 |
-| Menunjukkan bentuk 3D | `kitar` | 1–2 derajat per detik |
-| Menyusuri benda panjang | `ikuti` | 40–50 frame, lalu berhenti 15 frame |
+| Mengikuti penjelasan | Dekati objek dengan `dorong`. | Laju 0,06–0,10 per detik |
+| Menampilkan grafik atau angka | Mundur perlahan dengan `dorong`. | Laju −0,04 per detik |
+| Memperlihatkan ukuran objek | Gunakan `buka` untuk beralih dari detail ke tampilan utuh. | 30–40 frame |
+| Menyoroti satu titik | Dekati sasaran dengan `sergap`. | 12 frame |
+| Menekankan kata "Salah!" | Gunakan `sergap`, lalu tambahkan `guncang` saat judul menghantam layar. | 5 frame untuk `sergap`, kekuatan 1 untuk `guncang` |
+| Memperlihatkan bentuk 3D | Kelilingi objek dengan `kitar`. | 1–2 derajat per detik |
+| Menyusuri objek panjang | Tentukan posisi kamera di sepanjang objek dengan `ikuti`. | Bergerak selama 40–50 frame, lalu tahan posisi akhir selama 15 frame. |
 
-- Jangan biarkan kamera diam. Tambahkan `pegang` pada semua adegan.
-- Jalankan `buka` pada kata yang menyebut ukuran, bukan sebelumnya.
-- Pakai `guncang` paling banyak dua kali dalam satu video.
-- Jika label atau penggaris ditampilkan, atur `kabur` ke 0.
+- Gunakan `pegang` hanya jika ayunan membantu menunjukkan keadaan tempat, misalnya geladak kapal. Matikan ayunan saat membaca peta atau grafik.
+- Mulai `buka` saat narator menyebut ukuran objek. Hitung waktu gerak sejak awal kata penentu.
+- Batasi penggunaan `guncang` hingga dua kali per video.
+- Saat menampilkan label atau penggaris, tetapkan nilai `kabur` pada `Kamera` ke 0 agar tulisan tetap tajam.
 
 ### Peralihan
 
-- Pakai `geser` untuk pindah tempat atau topik.
-- Pakai `putar` satu kali untuk titik balik cerita, misalnya pada kata "Tapi".
-- Pakai potongan langsung untuk adegan yang sejenis.
-- Pusatkan bagian paling kabur pada frame potongan. Lama peralihan sekitar 5 frame.
+- Gunakan potongan langsung sebagai pilihan awal, juga saat berpindah tempat. Ubah jarak atau sudut kamera dengan jelas di kedua sisi potongan.
+- Gunakan `geser` hanya jika arah geraknya menghubungkan dua tempat atau topik.
+- Jika cerita memiliki titik balik, gunakan `putar` sekali pada bagian itu.
+- Jika tindakan berlanjut, cocokkan posisi tangan dan benda di kedua sisi potongan.
+- Untuk memindahkan perhatian ke reaksi tokoh di depan, kurangi ketajaman latar setelah tindakan pemicu. Pertahankan ketajaman caption.
+- Jika bentuk yang sama muncul dalam dua adegan, sejajarkan pusat dan ukurannya saat memotong gambar.
+- Untuk `geser` dan `putar`, gunakan `u = waktu_video - waktu_potongan` dalam detik. Nilai `u` negatif sebelum potongan dan nol tepat saat gambar berganti.
+- Pusatkan bagian yang paling kabur di sekitar potongan. Bagian ini tampak selama sekitar 5 frame. Biarkan pustaka menjalankan seluruh efek dari 0,18 detik sebelum potongan hingga 0,20 detik sesudahnya.
+
+## Pilih jalur render
+
+Gunakan [ilustrasi berlapis](../../../../scripts/aset-bersama/hypoverum/README.md#ilustrasi-berlapis) untuk tubuh, kostum, rambut, dan lingkungan utama. Pertahankan tekstur dan kontur gambar saat mengubah skala.
+
+| Kebutuhan | Teknik |
+|---|---|
+| Latar dan tokoh | Muat PNG transparan sebagai `Lapisan`. Pisahkan bagian yang bergerak dengan `Lapisan::potong`. |
+| Ekspresi | Pasang tekstur wajah PNG atau gunakan `Naskah::wajah` dan `papan::svg` pada kepala. Jika tokoh berbicara, hubungkan bukaan mulut ke `Suara::mulut`. |
+| Tangan dan benda | Atur titik bahu serta genggaman melalui `Boneka`, `Pose`, dan `Sendi`. Gunakan satu `Jangkau` untuk tangan dan benda sampai saat pelepasan. |
+| Bangunan, kapal, dan kendaraan | Gunakan geometri 3D atau glTF jika kamera memperlihatkan sisi baru. Sesuaikan warna dan arah bayangan dengan ilustrasi. |
+| Perpindahan fokus | Untuk latar lukisan opak, gunakan `Fokus` agar wajah tetap tajam. Gunakan kedalaman fokus kamera untuk objek 3D opak. |
+| Air, api, asap | Gunakan `Suasana` untuk kilau air, nyala, dan asap. Untuk permukaan air yang memengaruhi posisi kapal, gunakan `Laut::tinggi` dan `Laut::pasang`. |
+| Caption, grafik, panah, dan komposisi | Gunakan SVG untuk teks dan petunjuk yang perlu tetap tajam. Susun hasil render 3D di bawah lapisan informasi. |
+
+Untuk permintaan khusus tanpa SVG pada seluruh proses, periksa [batas jalur piksel](../../../../research/hypoverum/README.md#pilihan-teknis-untuk-fframes) sebelum produksi.
 
 ## Atur gambar
 
-- Bangun setiap adegan dalam tiga lapis: benda depan, tokoh dan bukti, lalu latar.
-- Pakai model dan tekstur realistis untuk latar. Pertahankan bentuk kartun pada tokoh.
-- Pakai `perender` agar pencahayaan semua adegan sama. Terapkan `film` sebelum menggambar caption.
-- Jika bayangan pada kepala putih hilang, kurangi cahaya matahari di adegan itu.
-- Pakai skala yang sama untuk semua benda yang dibandingkan. Jika lebar atau jaraknya tidak sesuai skala, tulis keterangannya.
-- Beri label pada angka dan nama yang tidak dapat dikenali dari gambar.
-- Letakkan judul dan bukti di y 120–1200. Sediakan y 1290–1440 untuk caption.
-- Beri jarak paling sedikit 60 px antara teks 3D dan tepi layar.
+- Tempatkan benda di latar depan, tokoh dan bukti di tengah, serta lingkungan di latar belakang.
+- Gunakan kontur gelap, warna dasar yang jelas, dan bayangan berwarna pada tokoh. Kurangi kontras dan detail di belakang wajah. Sisakan tekstur pada kain, dinding, atau tanah agar bahan mudah dibedakan.
+- Saat kamera bergeser, biarkan benda dekat melintas lebih jauh daripada latar. Periksa bagian latar yang semula tertutup tokoh.
+- Pada latar terang, pertahankan garis tepi kepala dan bayangan di bawah dagu. Pada latar gelap, pisahkan siluet pakaian dari dinding. Periksa bayangan kontak pada kaki dan benda.
+- Untuk ilustrasi dengan bayangan yang sudah dilukis, gunakan bahan `unlit` dan `ToneMapping::Linear`. Untuk lingkungan 3D dengan pencahayaan studio, gunakan `perender`. Jika bayangan pada kepala tokoh hilang, kurangi intensitas cahaya matahari.
+- Gunakan skala yang sama untuk objek yang dibandingkan. Jika lebar atau jarak hanya berupa ilustrasi, beri keterangan pada dimensi tersebut.
+- Beri label jika penonton tidak dapat mengenali nama atau nilai dari gambar saja.
+- Tempatkan judul dan bukti pada rentang vertikal y = 120–1200 px. Sisakan jarak minimal 60 px antara teks 3D dan tepi layar.
+- Jika memakai efek shader, gunakan Skia. Terapkan efek warna sebelum menggambar caption di lapisan teratas.
+
+## Tulis judul dan angka
+
+Tulis judul, nama tempat, dan angka sebagai huruf 3D di dalam adegan dengan [`Judul`](../../../../scripts/aset-bersama/hypoverum/README.md#judul-3d). Jangan memakai kartu judul, garis hias, atau subjudul berhuruf renggang.
+
+| Unsur | Nilai awal |
+|---|---|
+| Fon | Montserrat Black untuk angka dan pernyataan. Source Serif 4 Bold untuk tempat, tanggal, dan lembaga. |
+| Isi | Paling banyak dua baris pendek, misalnya "208 dari 419" |
+| Kemunculan | Satu huruf tiap frame, mulai saat kata terkait diucapkan |
+| Kemiringan | 8–16 derajat ke dalam ruang (`yaw`) dan 2–5 derajat pada bidang gambar (`roll`) |
+| Warna | Putih. Kuning untuk angka penentu, merah untuk bahaya atau batas. |
+| Ukuran | Angka penentu 1,2–1,8 kali teks di sebelahnya |
+
+- Pada adegan terang, gunakan `Letak::siang` agar tepi huruf tetap jelas.
+- Periksa judul pada awal dan akhir gerak kamera. Kepala tokoh dan benda tidak boleh menutupinya.
+- Saat membahas korban, gunakan fon serif putih tanpa warna penekanan.
 
 ## Tulis caption
 
-- Pakai `Kata` dengan Montserrat Black 58 px, huruf kapital, dan garis tepi hitam.
-- Tampilkan 1–4 kata per kelompok. Setiap kata muncul saat diucapkan dan bertahan sampai kelompoknya selesai.
-- Beri `merah` hanya pada angka, nama, atau kata penentu. Pakai paling banyak satu gagasan merah per kelompok.
-- Beri `besar` hanya pada seruan yang berdiri sendiri.
-- Jika judul 3D memuat kata yang sama, hapus caption kata itu.
+- Tampilkan paling banyak dua kata sekaligus. Kedua kata muncul bersama saat kata pertama diucapkan dan membesar dalam tiga frame.
+- Gunakan Montserrat Black 54 px, putih dengan garis tepi hitam, tanpa kotak. Tulis dengan huruf besar dan kecil seperti kalimat biasa.
+- Tempatkan caption dalam satu baris pada area x = 110–970 px dan y = 1290–1440 px.
+- Bagi kata menurut makna. Biarkan satu kata tampil sendiri jika pasangannya termasuk frasa berikutnya.
+- Untuk menonjolkan satu kata penentu, tambahkan `{"merah": true}` pada `metadata` kata itu. Untuk seruan yang berdiri sendiri, buat kelompok tersendiri dan gunakan `{"besar": true}`.
+- Jika judul sudah menampilkan kata yang sama saat diucapkan, hilangkan kata itu dari caption. Pertahankan waktu kata lainnya.
 
 ## Susun suara
 
-1. Ratakan narasi ke −15 LUFS dan tandai dengan `voice`.
-2. Pilih musik dokumenter yang cocok dengan suasana. Ratakan ke −24 LUFS dan pakai `duck_under_voice`.
-3. Turunkan atau hentikan musik sesaat sebelum jawaban terbesar jika rekaman memberi jeda.
-4. Pakai suara lingkungan pelan untuk tempat nyata, misalnya laut atau jalan.
-5. Beri efek pada peralihan, angka yang muncul, dan kontak. Jangan beri efek pada setiap kata.
-6. Pakai efek kartun hanya pada momen lucu.
-7. Jaga kenyaringan akhir sekitar −15 LUFS dan puncak sejati di bawah −1 dBTP.
+1. Normalkan kenyaringan narasi ke −15 LUFS. Tandai treknya dengan `voice`.
+2. Pilih musik dokumenter yang menegangkan dan memiliki denyut tetap untuk cerita kecelakaan, konflik, atau penyelidikan. Untuk topik lain, sesuaikan dengan suasana. Normalkan musik ke −24 LUFS dan aktifkan `duck_under_voice`.
+3. Ukur tingkat bunyi lagu sebelum memotongnya. Mulai dari bagian yang sudah berdenyut dengan `offset`, bukan dari intro yang pelan. Tepatkan ketukan kuat pada kejadian pembuka.
+4. Kecilkan musik saat narator membahas korban, lalu naikkan kembali pada adegan berikutnya.
+5. Jika ada jeda sebelum jawaban utama, kecilkan atau hentikan musik selama jeda itu.
+6. Untuk latar seperti laut atau jalan, tambahkan suara lingkungan dengan volume rendah.
+7. Selaraskan efek suara dengan peralihan, kemunculan angka, dan kontak antarobjek. Hindari pemberian efek pada setiap kata.
+8. Sesuaikan bunyi langkah dengan permukaan. Saat objek berpindah tangan, letakkan aksen pada kontak dan lanjutkan bunyi yang sama jika sudut kamera berganti.
+9. Gunakan efek suara kartun hanya pada bagian lucu. Saat narator menyebut korban, hindari aksen komedi dan ketukan pada angka.
+10. Jika proyek atau platform tidak menetapkan target, usahakan kenyaringan akhir sekitar −15 LUFS. Periksa kembali puncak sejati setelah enkode AAC sesuai dengan [aturan suara bersama](../../../bersama/produksi.md#suara).
+
+## Buat sampul
+
+Jika sampul diperlukan, pilih satu pose yang memperlihatkan hubungan tokoh dengan objek utama. Sisakan ruang untuk judul pendek. Periksa siluet pada ukuran kecil dan hindari gambar yang membocorkan jawaban.
+
+## Buat dokumen deskripsi
+
+Tulis `output/deskripsi-youtube.md` untuk setiap video. Isinya siap disalin ke YouTube.
+
+1. Judul dan ringkasan pendek.
+2. Keterangan rekonstruksi jika gambar bukan rekaman kejadian.
+3. Tautan sumber fakta.
+4. Kredit musik, model, tekstur, dan bunyi sesuai dengan lisensinya.
+5. Tagar.
+
+Kredit berada di dokumen ini. Jangan menambahkan layar kredit di akhir video.
 
 ## Periksa hasil
 
-Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir), lalu periksa:
+Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir). Periksa juga butir berikut sesuai dengan isi rekaman.
 
-- [ ] Dugaan awal dibantah paling lambat pada detik ke-5.
-- [ ] Jawaban terbesar tidak terlihat sebelum kata penentunya.
-- [ ] Setiap adegan mempunyai gerak kamera dan sedikitnya satu perubahan.
-- [ ] Mulut tokoh bergerak hanya saat narator berbicara.
-- [ ] Tangan, benda, dan pakaian tidak saling menembus pada frame yang ditahan.
-- [ ] Kaki menapak pada lantai.
-- [ ] Label, angka, dan penggaris utuh pada awal dan akhir gerak kamera.
-- [ ] Perbandingan memakai skala yang sama.
-- [ ] Caption tidak menutupi wajah tokoh.
-- [ ] Kostum dan tempat sesuai topik serta berbeda dari episode sebelumnya.
+- [ ] Jika pembuka memuat bantahan, reaksi tokoh mengikuti waktu bantahan dalam rekaman.
+- [ ] Jika narasi menunda jawaban, gambar dan label tidak membocorkannya.
+- [ ] Gerak kamera memperjelas informasi. Saat kamera diam, perubahan ekspresi, objek, atau data tetap terbaca.
+- [ ] Gerak mulut sesuai dengan ucapan dan berhenti saat jeda atau saat tokoh hanya bereaksi.
+- [ ] Tangan, benda, dan pakaian tidak saling menembus saat tokoh bergerak maupun diam.
+- [ ] Jari mengelilingi gagang atau menahan tepi benda. Benda di tangan tidak menutupi mata dan mulut.
+- [ ] Saat kaki menapak, telapak kaki tidak meluncur atau menembus permukaan.
+- [ ] Label, angka, dan penggaris terlihat utuh sepanjang gerak kamera.
+- [ ] Objek yang dibandingkan memakai skala yang sama. Dimensi ilustratif diberi keterangan.
+- [ ] Caption tidak menutupi wajah tokoh atau mengulang judul 3D. Setiap kelompok memuat paling banyak dua kata.
+- [ ] Judul 3D terbaca pada adegan terang dan gelap serta tidak tertutup tokoh.
+- [ ] Dokumen deskripsi memuat sumber dan semua kredit yang diwajibkan.
+- [ ] Kostum dan tempat sesuai dengan topik. Warna pakaian tokoh mudah dibedakan dari latar.
+- [ ] Tatapan mengarah ke sasaran. Posisi tangan dan benda berlanjut saat sudut kamera berganti.
+- [ ] Kontur kepala, lipatan pakaian, dan bayangan kontak terbaca tanpa tepi putih pada lapisan transparan.
+- [ ] Periksa titik penting dengan `Bingkai::terlihat`. Tinjau juga frame hasil render untuk mendeteksi benda yang tertutup atau berimpit dengan teks.

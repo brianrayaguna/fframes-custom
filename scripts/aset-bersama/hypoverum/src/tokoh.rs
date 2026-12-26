@@ -1,6 +1,6 @@
 //! The main character: a round white head on a smooth 3D body that moves with recorded
 //! human motion.
-use crate::gerak::{Naskah, Sasaran, Sikap, Titik};
+use crate::gerak::{Jari, Naskah, Sasaran, Sikap, Titik};
 use crate::kostum::{Atasan, Kostum, pakaian_kepala};
 use crate::kulit::{Bagian, Padat};
 use crate::rangka::{Rangka, putar_dunia, raih, setel_dunia};
@@ -32,6 +32,36 @@ pub struct Terpasang {
     /// Middle of the head and both wrists, for the camera and for things held.
     pub kepala: Vec3,
     pub tangan: [NodeId; 2],
+}
+/// A hand that holds a thing at a point of the world. The thumb lies towards
+/// `jari x telapak` on the right hand and the other way on the left.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Pegang {
+    /// Middle of the handle.
+    pub p: Vec3,
+    /// Direction of the straight fingers and of the palm.
+    pub jari: Vec3,
+    pub telapak: Vec3,
+    /// Bend of the thumb and the three fingers in radians.
+    pub tekuk: Jari,
+    /// From the wrist to the handle: along the fingers and out of the palm, in meters.
+    pub geser: (f32, f32),
+}
+impl Pegang {
+    pub fn di(p: Vec3, jari: Vec3, telapak: Vec3, tekuk: Jari) -> Self {
+        Self {
+            p,
+            jari,
+            telapak,
+            tekuk,
+            geser: (0.072, 0.040),
+        }
+    }
+    /// Suitcase or bag that hangs from the hand of a figure facing `yaw`.
+    pub fn jinjing(p: Vec3, yaw: f32) -> Self {
+        let belakang = Quat::from_rotation_y(yaw) * Vec3::NEG_Z;
+        Self::di(p, Vec3::NEG_Y, belakang, [0.70, 1.05, 1.05, 1.05])
+    }
 }
 impl Tokoh {
     /// `koleksi` is `projects/aset-bersama`. Takes about a second; call it in the constructor.
@@ -274,6 +304,19 @@ impl Tokoh {
         for (a, m) in isi {
             s.add_to(g, Node::mesh(a.clone(), m.clone()));
         }
+    }
+    /// Moves a hand to a thing that stands in the scene, after [`Tokoh::pasang`]. The thing
+    /// keeps its own place; use the same point for both. Start from a movement with open
+    /// or relaxed hands, because the bend is added to it.
+    pub fn pegang(&self, s: &mut Scene, o: &Terpasang, kiri: bool, g: Pegang) {
+        let sisi = SISI[usize::from(!kiri)];
+        let lengan = self.ids(&o.i, sisi, ["UpperArm", "Forearm", "Hand"]);
+        let r = telapak(g.jari, g.telapak);
+        let x = if kiri { 0.8 } else { -0.8 };
+        let siku = s[o.i.root].rotation * vec3(x, -0.6, -0.2);
+        raih(s, lengan, g.p - r * vec3(g.geser.0, g.geser.1, 0.), siku);
+        setel_dunia(s, lengan[2], r);
+        self.jari(s, &o.i, sisi, g.tekuk, 1.);
     }
     /// Lets a thing hang straight down from a hand, for example a suitcase or a lantern. Its
     /// handle is the origin.

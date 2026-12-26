@@ -1,17 +1,21 @@
-//! Word captions: every word pops in when it is spoken and stays until its group ends.
+//! Captions: a cue holds one or two words that appear together when the first is spoken.
 //!
 //! Word times come from the transcript of the recording, in a caption JSON file with
 //! `cues` and `words`. Word metadata: `{"merah": true}` for the word that carries the
 //! point, `{"besar": true}` for a shout; give a shout a cue of its own.
-use crate::gerak::kunci;
+use crate::gerak::keluar;
 use crate::warna::MERAH;
 use fframes::captions::{CaptionClock, CaptionMode, CaptionRect, CaptionTrack, Captions};
 use fframes::{FFramesContext, Frame, Svgr, svgr};
 
 pub const FON: &str = "Montserrat";
-pub const UKURAN: usize = 58;
+pub const UKURAN: usize = 54;
 
-pub struct Kata(Captions);
+pub struct Kata {
+    isi: Captions,
+    /// Start of every cue.
+    mulai: Vec<f64>,
+}
 impl std::fmt::Debug for Kata {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str("Kata")
@@ -36,22 +40,14 @@ impl Kata {
         c.font(FON, UKURAN)
             .font_weight(900)
             .line_height(1.18)
-            .mode(CaptionMode::Reveal)
+            .mode(CaptionMode::Highlight)
             .clock(CaptionClock::Global)
     }
-    /// The words are measured in capitals, as they are drawn.
     pub fn dari(track: &CaptionTrack) -> Self {
-        let cues = track.cues().iter().cloned().map(|mut c| {
-            c.text = c.text.to_uppercase();
-            for w in &mut c.words {
-                w.text = w.text.to_uppercase();
-            }
-            c
-        });
-        Self(Self::gaya(Captions::new(
-            CaptionTrack::new(cues).unwrap_or_else(|_| track.clone()),
-            Self::BIDANG,
-        )))
+        Self {
+            mulai: track.cues().iter().map(|c| c.start).collect(),
+            isi: Self::gaya(Captions::new(track.clone(), Self::BIDANG)),
+        }
     }
     /// Draw it last, over every transition.
     pub fn gambar<'a, 'ctx, 'media: 'a>(
@@ -59,17 +55,20 @@ impl Kata {
         frame: &mut Frame,
         ctx: &'ctx FFramesContext<'media, '_>,
     ) -> Svgr<'a> {
-        self.0.render_with(frame, ctx, |s, _| {
+        self.isi.render_with(frame, ctx, |s, _| {
             let ada = |k: &str| s.word.metadata.get(k).and_then(|v| v.as_bool()).unwrap_or(false);
-            let u = s.elapsed().unwrap_or(1.) as f32;
-            let k = kunci(u, &[(0., 0.5), (0.034, 1.22), (0.05, 1.18), (0.085, 1.)]) * 0.95 * if ada("besar") { 1.6 } else { 1. };
+            // The whole cue grows around its centre within three frames.
+            let u = self.mulai.get(s.word.cue_index).map_or(1., |m| (s.time - m) / 0.10);
+            let k = 0.90 + 0.10 * keluar(u.clamp(0., 1.) as f32);
+            let b = Self::BIDANG;
+            let (px, py) = (b.x + b.width / 2. - s.composition_rect.x, b.y + b.height / 2. - s.composition_rect.y);
+            let besar = if ada("besar") { 1.6 } else { 1. };
             let isi = if ada("merah") { MERAH } else { "#ffffff" };
-            let t = format!("translate({:.2} {:.2}) scale({k:.4})", s.width() / 2., s.height() * 0.5);
+            let t = format!("translate({px:.2} {py:.2}) scale({k:.4}) translate({:.2} {:.2}) scale({besar})", s.width() / 2. - px, s.height() * 0.5 - py);
             let teks = s.word.text;
             let y = UKURAN as f32 * 0.35;
             svgr!(
                 <g transform={t} font-family={FON} font-weight="900" font-size={UKURAN} text-anchor="middle">
-                    <text x="4" y={y + 5.} fill="#000000" stroke="#000000" stroke-width="13" stroke-linejoin="round" opacity="0.5">{teks}</text>
                     <text x="0" y={y} fill="#000000" stroke="#000000" stroke-width="12" stroke-linejoin="round">{teks}</text>
                     <text x="0" y={y} fill={isi}>{teks}</text>
                 </g>

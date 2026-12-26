@@ -1,6 +1,30 @@
 # Catatan pengukuran Hypoverum
 
-Sumber: satu video 720 × 1280, 60 fps, 4.133 frame, 68,9 detik. Ukuran caption di panduan sudah diubah ke kanvas 1080 × 1920.
+## Empat video sejarah
+
+Keempat berkas berukuran 1080 × 1920 piksel pada 60 fps. Jumlahnya 17.888 frame. Durasi gambar dihitung dari jumlah frame dibagi laju frame. Durasi kontainer dapat sedikit lebih panjang karena audio.
+
+| Video | Frame | Detik | Y10 / Y50 / Y90 | Perubahan terbesar | Hasil pemeriksaan |
+|---|---:|---:|---|---|---|
+| 01 Paraguay | 5.017 | 83,617 | 41 / 114 / 211 | F4560, 76,000 detik | Gelap ke tebing dan langit |
+| 02 Bencana laut | 4.133 | 68,883 | 37 / 92 / 221 | F2083, 34,717 detik | Gelap ke ruang pamer |
+| 03 Balkan | 4.368 | 72,800 | 28 / 94 / 208 | F1875, 31,250 detik | Bendera ke petak peta |
+| 04 Gereja | 4.370 | 72,833 | 30 / 88 / 205 | F2118, 35,300 detik | Ruang gelap ke langit |
+
+[Skrip ukur](../../.agents/skills/hypoverum/scripts/ukur.py) memerlukan Python 3.11 atau lebih baru, NumPy, FFmpeg, dan FFprobe. Jalankan dari akar repositori dengan video 9:16 berlaju tetap dan nama keluaran yang belum ada.
+
+```bash
+python3 .agents/skills/hypoverum/scripts/ukur.py 1.mp4 2.mp4 3.mp4 4.mp4 -o hasil.csv
+```
+
+- Skrip menghitung SHA-256 dan membaca setiap frame dalam skala abu-abu 144 × 256 piksel. Y10, Y50, dan Y90 adalah persentil ke-10, ke-50, dan ke-90 dari seluruh piksel pada skala 0–255, termasuk caption. Nilai ini menggambarkan sebaran terang seluruh video. Untuk memeriksa kepala putih, ukur bagian kepala secara terpisah.
+- Untuk setiap pasangan frame berurutan, skrip menghitung rata-rata selisih absolut piksel. Kolom `beda_median` memuat median hasil tersebut. Kolom `puncak_frame` menunjuk frame kedua dari pasangan dengan selisih terbesar. Gerak kamera, perubahan objek, dan kilatan juga dapat menghasilkan nilai tinggi. Angka ini tidak menghitung potongan.
+- Pemeriksaan visual menggunakan sampel sepanjang masing-masing video dengan jarak sekitar tiga detik, lima frame di sekitar setiap puncak, dan sampel berjarak 0,4 detik pada empat bagian terpilih. Pemeriksaan dengar terbatas pada 3,5 detik mulai dari detik 30, 55, 32, dan 12 untuk video 01–04 secara berurutan.
+- [Data CSV](referensi.csv) menyimpan sidik berkas. [Laporan visual](README.md) memisahkan pengamatan dari usulan teknik. Aturan kamera diam, pemilihan pose, dan penggunaan ilustrasi raster merupakan keputusan produksi berdasarkan contoh tersebut.
+
+## Pengukuran rinci bencana laut
+
+Pengukuran rinci berikut menggunakan salinan 720 × 1280 pada 60 fps dengan 4.133 frame. Alur, durasi, dan potongan F2083 sesuai dengan video 02. Keduanya dihitung sebagai satu cerita. Kesamaan biner kedua salinan tidak diasumsikan. Ukuran caption di panduan mengacu pada kanvas 1080 × 1920.
 
 ## Adegan
 
@@ -34,7 +58,7 @@ Awal 16 adegan dalam frame sumber: 0, 285, 345, 557, 937, 1140, 1401, 1722, 2083
 | Kenyaringan | −16,1 LUFS |
 | Puncak sejati | −1,1 dBTP |
 
-Target −15 LUFS di panduan adalah pilihan profil untuk pemutaran di ponsel.
+Target −15 LUFS di panduan adalah pilihan profil untuk pemutaran di ponsel. Caption 54 px yang memuat paling banyak dua kata, judul 3D tanpa kartu, dan musik yang berdenyut juga merupakan pilihan profil. Ketiganya tidak berasal dari pengukuran ini.
 
 ## Metode
 
