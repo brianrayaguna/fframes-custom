@@ -1,58 +1,116 @@
 # Panduan produksi Geoverum
 
-Baca [aturan produksi bersama](../../../bersama/produksi.md) lebih dahulu. Berkas itu memuat urutan prioritas, istilah, satuan, waktu bunyi, dan pemeriksaan umum. Panduan ini hanya memuat aturan khas Geoverum.
+[Aturan produksi bersama](../../../bersama/produksi.md) dibaca lebih dahulu. Berkas itu memuat prioritas, istilah, satuan, waktu bunyi, dan pemeriksaan umum. Panduan ini hanya memuat aturan khas Geoverum. Asal setiap angka tercatat di [catatan pengukuran](../../../../research/geoverum/pengukuran.md).
 
-## Susun adegan mengikuti narasi
+## Cerita
 
-### Buka, isi, dan tutup
+### Pembuka, isi, dan penutup
 
-| Kondisi | Tindakan |
+| Kondisi | Tindakan penyunting |
 | --- | --- |
-| Penonton belum mengenal prosesnya | Buka dengan kesulitan yang terlihat atau pertanyaan narator. |
-| Penonton sudah mengenal prosesnya | Buka langsung dengan bagian yang berubah. |
-| Hubungan beberapa tokoh perlu dipahami | Buka dengan seluruh kelompok. |
-| Jawaban terlihat sebelum narator menyebutnya | Tunda gambar yang membocorkannya. Pertahankan caption sesuai ucapan. |
-| Narator sudah menyebut jawabannya | Tunjukkan cara kerjanya. |
-| Kalimat terakhir menyambung ke pembuka | Putar akhir dan awal secara berurutan. Jaga setiap kata tetap utuh. |
-| Kalimat terakhir selesai di dalam video | Tahan gambar sampai kalimat dan reaksinya selesai. |
+| Penonton belum mengenal prosesnya | Membuka dengan kesulitan yang terlihat atau pertanyaan narator. |
+| Penonton sudah mengenal prosesnya | Membuka langsung dengan bagian yang berubah. |
+| Hubungan beberapa tokoh perlu dipahami | Membuka dengan seluruh kelompok. |
+| Video dibuka dengan wajah narator | Memotong ke gambar pertama pada detik 0,7, paling lambat detik 1,4. Ucapan berlanjut di atas gambar. |
+| Jawaban terlihat sebelum narator menyebutnya | Menunda gambar yang membocorkannya. Caption tetap sesuai ucapan. |
+| Narator sudah menyebut jawabannya | Menunjukkan cara kerjanya. |
+| Narator menolak sebuah dugaan | Menampilkan dugaan itu dahulu, lalu [mencoretnya](#label-angka-dan-penunjuk). |
+| Kalimat terakhir menyambung ke pembuka | Memutar akhir dan awal secara berurutan. Setiap kata tetap utuh. |
+| Kalimat terakhir selesai di dalam video | Menahan gambar sampai kalimat dan reaksinya selesai. |
 
-### Tampilkan wajah narator
+### Kemunculan narator
 
-- Tampilkan wajah saat narator bertanya, membatasi klaim, menyimpulkan, atau menutup cerita.
-- Beralih ke bukti saat penonton perlu melihat objeknya. Ucapan boleh berlanjut di atas gambar bukti.
-- Jika wajah kembali di tengah kalimat, cocokkan [gerak bibir dengan ucapan](../../../../skills/fframes-video/references/captions.md#speech-across-cuts).
-- Jika rekaman wajah tidak ada, tahan objek yang sedang dibahas.
+- Wajah narator tampil saat ia bertanya, membatasi klaim, menyimpulkan, atau menutup cerita.
+- Gambar beralih ke bukti saat penonton perlu melihat objeknya.
+- Wajah penutup tampil sekitar 2 detik dan memuat pertanyaan, ajakan, atau lelucon dari narator.
+- Jika wajah dan bukti perlu terlihat bersama, wajah ditempatkan di sepertiga bawah tanpa latar. Caption pindah ke atas kepala pada y = 1095.
+- Jika wajah kembali di tengah kalimat, penyunting mencocokkan [gerak bibir dengan ucapan](../../../../skills/fframes-video/references/captions.md#speech-across-cuts).
+- Jika rekaman wajah tidak ada, objek yang sedang dibahas tetap di layar.
 
-### Pilih gambar menurut tujuan
+### Durasi adegan
 
-| Tujuan | Tindakan |
+- Nilai awal satu adegan adalah 2 detik, dengan rentang 1,5 sampai 3,2 detik.
+- Adegan yang lebih lama memuat perubahan yang terlihat, misalnya retakan melebar, lapisan terurai, atau jumlah bertambah.
+- Batas adegan mengikuti pergantian gagasan dalam narasi, bukan ketukan musik.
+
+## Gambar
+
+### Pilihan bentuk gambar
+
+| Tujuan | Bentuk gambar |
 | --- | --- |
-| Membandingkan hasil | Ulangi gerak yang sama pada dua permukaan. Samakan skala, sudut, dan cahaya. |
-| Menjelaskan proses | Pertahankan titik kontak di tengah saat memperbesar. Tahan gambar sampai akibatnya terlihat. |
-| Membandingkan jumlah | Tahan angka pertama saat angka kedua muncul. |
-| Menunjukkan bukti foto | Tampilkan foto utuh, arahkan mata ke satu detail, lalu perbesar detail itu. |
-| Menunjukkan lokasi | Pilih satu bentuk yang mudah dikenali. Tandai tujuan sebelum mendekat. |
-| Mengulang kejadian | Ulangi latar, arah gerak, dan bunyi. Ubah hanya bagian yang memberi informasi baru. |
-| Mengatur lelucon | Tampilkan informasi pertama, beri jeda, lalu tampilkan pembanding dan reaksi tokoh. |
+| Membandingkan hasil | Gerak yang sama diulang pada dua benda. Skala, sudut, dan cahaya disamakan. |
+| Menjelaskan susunan atau gaya | Benda dipisahkan dari latar, lalu diurai di atas kisi tipis berlatar hitam. |
+| Menjelaskan proses | Titik kontak tetap di tengah saat gambar membesar. Gambar bertahan sampai akibatnya terlihat. |
+| Menunjukkan perubahan bertahap | Sudut kamera tetap. Hanya keadaan benda yang berubah. |
+| Memperlihatkan benda yang terlalu kecil | Kamera masuk ke titik asal, lalu detailnya tampil dalam bingkai lingkaran. |
+| Mengajak penonton melakukan sesuatu | Tangan masuk dari tepi bawah atau samping, dengan sudut pandang tokoh. |
+| Menunjukkan jarak, jalur, atau tata letak | Kamera melihat tegak lurus dari atas. |
+| Membandingkan jumlah | Angka pertama tetap terlihat saat angka kedua muncul. |
+| Menunjukkan bukti foto atau artikel | Bukti tampil utuh di atas kisi hitam, lalu satu detail diperbesar. |
+| Menunjukkan lokasi | Satu bentuk yang mudah dikenali dipilih. Tujuan ditandai sebelum kamera mendekat. |
+| Mengulang kejadian | Latar, arah gerak, dan bunyi diulang. Hanya informasi baru yang berubah. |
+| Menyampaikan lelucon | Informasi pertama tampil, diikuti jeda, lalu pembanding dan reaksi tokoh. |
 
-Jika narator tetap serius, sampaikan lelucon lewat tatapan atau reaksi tokoh. Jika narator tertawa, kosongkan caption selama tawa.
+- Dalam satu video, penyunting memakai sedikitnya tiga sudut pandang, misalnya sejajar mata, dari atas, dan sudut pandang tokoh.
+- Mata kartun hanya dipasang pada tokoh ilustrasi yang perlu bereaksi, tidak pada foto bukti atau korban.
+- Jika narator tetap serius, lelucon disampaikan lewat tatapan atau reaksi tokoh. Jika narator tertawa, caption dikosongkan selama tawa.
 
-### Hitung mundur dari aksi
+### Cahaya dan warna
 
-1. Tentukan kata yang ditekankan. Contohnya, kata itu diucapkan pada F90.
-2. Letakkan kontak pada frame itu.
-3. Kurangi durasi gerak. Gerak sepanjang enam interval frame dimulai pada F84.
-4. Tahan gambar setelah F90 sampai akibatnya terbaca.
+- Subjek dibuat lebih terang daripada latarnya. Untuk adegan gelap, nilai awal median luma seluruh gambar adalah 33 sampai 45 pada skala 0 sampai 255.
+- Tempat yang memang terang, seperti toko, boleh lebih terang. Latar tetap diredupkan di sekitar subjek.
+- Latar yang mengalihkan perhatian diredupkan atau dikaburkan.
+- Merah murni dikhususkan untuk label, coretan, dan tanda bahaya.
+- Setelah koreksi warna, penyunting memeriksa apakah noda, serat, dan goresan masih terlihat.
 
-Jika satu aksi melintasi potongan, lanjutkan fase geraknya di sudut kedua. Ulangi ancang-ancang hanya jika ada percobaan kedua. Jangan membekukan proses yang durasinya sedang dijelaskan.
+### Kolase dan dokumen
 
-## Atur caption dan label
+- Satu contoh yang menjawab ucapan narator dipilih. Beberapa contoh tampil sekaligus hanya untuk menunjukkan keragaman.
+- Contoh yang angkanya perlu dibaca ditampilkan terpisah.
+- Jika beberapa bukti berasal dari kejadian berbeda, keterangan di layar menyebutkannya.
+- Rasio gambar dan tepi dokumen asli dipertahankan.
+- Adegan yang dapat dikira rekaman kejadian diberi label "reka ulang".
+- Potongan kertas mengikuti [gerak bertahap](../../../../skills/fframes-video/references/design.md#mixed-media). Geraknya dikurangi jika tulisan sulit dibaca.
 
-### Pilih gaya caption
+## Gerak
 
-Pakai satu gaya sepanjang video.
+### Waktu aksi
 
-Jika pengguna tidak memilih, pakai teks bergaris tepi. Pakai teks berkotak jika pengguna memintanya atau jika episode melanjutkan seri yang memakainya.
+1. Penyunting menentukan kata yang ditekankan. Contohnya, kata itu diucapkan pada F90.
+2. Kontak diletakkan pada frame itu.
+3. Durasi gerak dikurangkan. Gerak sepanjang enam interval frame dimulai pada F84.
+4. Gambar ditahan setelah F90 sampai akibatnya terbaca.
+
+Jika satu aksi melintasi potongan, fase geraknya berlanjut di sudut kedua. Ancang-ancang diulang hanya jika ada percobaan kedua. Proses yang durasinya sedang dijelaskan tidak dibekukan.
+
+### Transisi dan kamera
+
+Potongan langsung adalah pilihan bawaan. Transisi lain dipakai menurut kondisi berikut.
+
+| Kondisi | Gerak |
+| --- | --- |
+| Bukti baru perlu segera terlihat | Potongan langsung. |
+| Pertanyaan masih sama | Sudut dipertahankan. |
+| Detail perlu dilihat dan letaknya jelas | Potongan langsung ke detail. |
+| Detail perlu dilihat dan letaknya belum jelas | Kamera mengikuti tangan atau penunjuk, lalu memperbesar dalam 6 sampai 10 frame. |
+| Cerita masuk ke skala mikroskopis | Kamera menembus benda dengan kabur radial selama sekitar 15 frame. Label ikut membesar bersama bendanya. |
+| Dua tempat berdekatan dibandingkan | Kamera bergeser dari tempat pertama ke tempat kedua dengan kabur searah gerak. |
+| Dua benda berbentuk serupa | Pusat dan ukurannya disejajarkan, lalu dipotong langsung. |
+| Objek masuk | Objek membesar cepat, lalu melambat sampai berhenti. Pantulan kecil hanya untuk bahan lentur. |
+| Waktu cerita berubah | Posisi objek dipertahankan. Latar berganti di tengah gangguan garis digital selama 1 detik. Ikon maju atau mundur ditambahkan jika arah waktunya belum jelas. |
+| Dua tampilan tempat yang sama dibandingkan | Patokannya disejajarkan. Garis putih bergeser ke tengah, bertahan 0,7 detik, lalu keluar. |
+| Bentuk berubah dalam dua tahap | Bentuk lama tertutup siluet putih, bentuknya berganti, lalu tekstur pulih. |
+
+- Latar, tubuh, lengan, mata, benda, bayangan, penunjuk, dan caption dipisahkan sebagai lapisan dengan perspektif dan arah cahaya yang sama.
+- Pupil tokoh mengarah ke benda berikutnya sebelum tangannya bergerak.
+- Efek kabur berhenti sebelum bukti perlu dibaca. Caption tetap tajam.
+
+## Caption dan label
+
+### Gaya caption
+
+Satu gaya dipakai sepanjang video. Teks bergaris tepi adalah bawaan. Teks berkotak dipakai jika pengguna memintanya atau jika episode melanjutkan seri yang memakainya.
 
 | Pengaturan | Teks bergaris tepi | Teks berkotak |
 | --- | --- | --- |
@@ -64,69 +122,50 @@ Jika pengguna tidak memilih, pakai teks bergaris tepi. Pakai teks berkotak jika 
 | Garis tepi | Hitam, 10 px, sudut membulat, digambar di belakang huruf | Tidak ada |
 | Kotak | Tidak ada | Hitam, tinggi 84 px, ruang kiri dan kanan 18 px, sudut membulat |
 | Bayangan | Hanya jika teks sulit dibaca: salinan hitam 6 px lebih rendah, garis tepi 15 px, opasitas 40% | Tidak ada |
-| Posisi saat menutupi aksi | y = 1565 | y = 1424 atau y = 1467 |
+| Posisi saat menutupi aksi | y = 1565 | y = 1467 atau y = 1550 |
 
-"24pt" adalah bagian dari nama font Inter, bukan ukuran huruf. Pindahkan caption untuk satu kelompok frasa, lalu kembalikan ke posisi utama saat segmen berganti.
+"24pt" adalah bagian dari nama font Inter, bukan ukuran huruf. Caption berpindah untuk satu kelompok frasa, lalu kembali ke posisi utama saat segmen berganti.
 
-### Ganti caption
+### Pergantian caption
 
-- Ganti caption saat narator berganti frasa. Pergantian gambar tidak mengatur pergantian caption.
-- Mulai dengan dua atau tiga kata dalam satu baris.
-- Pakai huruf kecil kecuali untuk nama dan singkatan.
-- Jika gambar berganti sebelum frasa selesai, tahan caption sampai kata terakhir.
-- Jika balon ucapan atau label sudah memuat seluruh frasa, sembunyikan caption utama.
-- Jika frasa lebih lebar dari 860 px, pecah di batas frasa.
-- Jika belum ada penanda waktu, pakai nilai awal 0,5 detik untuk satu kata, 0,8 detik untuk dua kata, 1,1 detik untuk tiga kata, 1,4 detik untuk empat kata, dan 1,6 detik untuk lima kata.
+- Caption berganti saat narator berganti frasa. Pergantian gambar tidak mengatur pergantian caption.
+- Satu caption memuat dua atau tiga kata dalam satu baris sebagai nilai awal.
+- Huruf kecil dipakai kecuali untuk nama dan singkatan.
+- Jika gambar berganti sebelum frasa selesai, caption bertahan sampai kata terakhir.
+- Jika balon ucapan atau label sudah memuat seluruh frasa, caption utama disembunyikan.
+- Frasa yang lebih lebar dari 860 px dipecah di batas frasa.
+- Jika penanda waktu belum ada, durasi mengikuti tabel berikut.
 
-### Label dan angka
+| Jumlah kata | 1 | 2 | 3 | 4 | 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Nilai awal dalam detik | 0,5 | 0,8 | 1,1 | 1,4 | 1,6 |
 
-- Pakai Inter 18pt ExtraBold, bobot 800, huruf kapital putih, kotak merah `#FC0000`, dan jarak antarhuruf −1 px.
-- Atur ukuran huruf sampai tinggi kapital mencapai 40% sampai 46% tinggi kotak satu baris.
-- Letakkan label dekat objeknya. Samakan tinggi kotak untuk dua pilihan yang berdampingan.
-- Jika objek menjauh, kecilkan label bersama objek.
-- Tahan nilai akhir dan satuannya selama 1 detik sejak keduanya lengkap. Jangan biarkan objek lain menutupinya.
+### Label, angka, dan penunjuk
+
+- Label memakai Inter 18pt ExtraBold, bobot 800, huruf kapital putih, kotak merah `#FC0000`, dan jarak antarhuruf −1 px.
+- Tinggi huruf kapital mencapai 40% sampai 46% tinggi kotak satu baris.
+- Label berada dekat objeknya. Dua pilihan yang berdampingan memakai tinggi kotak yang sama.
+- Jika objek menjauh, label mengecil bersama objek.
+- Angka yang menyatakan besaran boleh berjalan naik. Nilai akhir dan satuannya bertahan 1 detik sejak keduanya lengkap, tanpa tertutup objek lain.
 
 | Hubungan | Penunjuk |
 | --- | --- |
-| Satu detail | Panah putih melengkung |
-| Lintasan | Garis putus-putus |
+| Satu detail | Panah melengkung, putih di latar gelap dan hitam di latar terang |
+| Lintasan atau jarak | Garis putus-putus, dengan nilai jarak di sampingnya |
+| Arah gaya atau gerak | Panah lurus merah yang searah gerak |
 | Beberapa objek ke satu penjelasan | Garis tipis berujung lingkaran |
+| Dugaan yang ditolak | Silang merah yang tergambar dalam 10 sampai 18 frame dan selesai pada kata penolakan. Gambar di belakangnya boleh menjadi kelabu. |
 
-## Atur gerak dan warna
+## Suara
 
-Pisahkan latar, tubuh, lengan, mata, benda, bayangan, penunjuk, dan caption sebagai lapisan. Samakan perspektif dan arah cahayanya. Arahkan pupil ke benda berikutnya sebelum tangan bergerak.
+Awal trek dihitung dengan [aturan suara bersama](../../../bersama/produksi.md#suara).
 
-| Kondisi | Gerak |
-| --- | --- |
-| Bukti baru perlu segera terlihat | Potong langsung. |
-| Pertanyaan masih sama | Pertahankan sudut. |
-| Detail perlu dilihat dan letaknya jelas | Potong langsung ke detail. |
-| Detail perlu dilihat dan letaknya belum jelas | Ikuti tangan atau penunjuk, lalu perbesar dalam 6 sampai 10 frame. |
-| Dua benda berbentuk serupa | Sejajarkan pusat dan ukurannya, lalu potong langsung. |
-| Objek masuk | Perbesar cepat, lalu perlambat sampai berhenti. Tambahkan pantulan kecil hanya untuk bahan lentur. |
-| Waktu cerita berubah | Pertahankan posisi objek. Ganti latar di tengah gangguan garis digital selama 1 detik. Tambahkan ikon maju atau mundur jika arah waktunya belum jelas. |
-| Dua tampilan tempat yang sama dibandingkan | Sejajarkan patokannya. Geser garis putih ke tengah, tahan 0,7 detik, lalu keluarkan. |
-| Bentuk berubah dalam dua tahap | Tutup bentuk lama dengan siluet putih, ganti bentuknya, lalu pulihkan tekstur. |
+### Musik
 
-- Hentikan efek kabur sebelum bukti perlu dibaca. Jaga caption tetap tajam.
-- Redupkan atau kaburkan latar yang mengalihkan perhatian dari objek.
-- Setelah koreksi warna, periksa apakah noda, serat, dan goresan masih terlihat.
-
-### Susun kolase dan dokumen
-
-- Pilih satu contoh yang menjawab ucapan narator. Tampilkan beberapa contoh sekaligus hanya untuk menunjukkan keragaman.
-- Pisahkan contoh yang angkanya perlu dibaca.
-- Jika beberapa bukti berasal dari kejadian berbeda, tulis keterangan bahwa contohnya terpisah.
-- Pertahankan rasio gambar dan tepi dokumen asli.
-- Beri label "reka ulang" pada adegan yang dapat dikira rekaman kejadian.
-- Untuk potongan kertas, ikuti [gerak bertahap](../../../../skills/fframes-video/references/design.md#mixed-media). Kurangi geraknya jika tulisan sulit dibaca.
-
-## Pilih musik
-
-1. Dengarkan narasi dan bunyi tindakan sebelum memilih musik.
-2. Pilih tempo menurut ritme ucapan. Tabel di bawah berisi pilihan awal.
-3. Pakai bagian lagu yang mereda saat penonton perlu mendengar kontak atau reaksi.
-4. Jika akhir video menyambung ke awal, hindari aksen penutup yang keras.
+1. Penyunting mendengarkan narasi dan bunyi tindakan sebelum memilih musik.
+2. Tempo dipilih menurut ritme ucapan. Tabel di bawah berisi pilihan awal.
+3. Bagian lagu yang mereda ditempatkan saat penonton perlu mendengar kontak atau reaksi.
+4. Jika akhir video menyambung ke awal, aksen penutup yang keras dihindari.
 
 | Tempo (ketukan per menit) | Susunan |
 | ---: | --- |
@@ -134,28 +173,27 @@ Pisahkan latar, tubuh, lengan, mata, benda, bayangan, penunjuk, dan caption seba
 | 107 | Petikan jarang, lalu ketukan bernada tinggi pada paruh kedua |
 | 120 | Dua frasa melodi bergantian, bas lebih kuat di pertengahan |
 
-## Sinkronkan efek suara
-
-Hitung awal trek dengan [aturan suara bersama](../../../bersama/produksi.md#suara).
+### Efek suara
 
 | Aksi | Bunyi |
 | --- | --- |
-| Sapuan pendek | Letakkan aksen pada gerak tercepat. Cari "short airy bass whoosh". |
-| Perubahan skala besar | Mulai embusan rendah sebelum gambar berganti. Cari "deep transition rumble". |
-| Pergantian waktu | Pakai bunyi putar balik hanya jika arah waktu belum jelas dari gambar. |
-| Gesekan | Teruskan bunyi selama alat menyentuh permukaan. Ganti karakternya saat bahan berubah. |
-| Cairan | Pakai satu bunyi tuangan meski sudut berubah. Pendekkan ekornya jika menutupi ucapan. |
-| Label | Jangan beri klik sebagai bawaan. Tambahkan klik jika nama perlu penekanan. |
-| Beberapa objek muncul | Beri bunyi mengikuti kemunculan tiap kelompok, bukan ketukan musik. |
+| Sapuan pendek | Aksen jatuh pada gerak tercepat. Kata pencarian: "short airy bass whoosh". |
+| Perubahan skala besar | Embusan rendah mulai sebelum gambar berganti. Kata pencarian: "deep transition rumble". |
+| Pergantian waktu | Bunyi putar balik dipakai hanya jika arah waktu belum jelas dari gambar. |
+| Gesekan | Bunyi berlangsung selama alat menyentuh permukaan. Karakternya berganti saat bahan berubah. |
+| Cairan | Satu bunyi tuangan dipakai meski sudut berubah. Ekornya dipendekkan jika menutupi ucapan. |
+| Label | Klik bukan bawaan. Klik ditambahkan jika nama perlu penekanan. |
+| Beberapa objek muncul | Bunyi mengikuti kemunculan tiap kelompok, bukan ketukan musik. |
 
-- Ulangi bunyi untuk gerak yang fungsinya sama. Jangan ulangi jika pendengar akan mengira ada tindakan kedua.
-- Jika bunyi membuktikan perbedaan bahan, samakan kenyaringan kedua contoh dan dengarkan tanpa musik. Jika kenyaringannya sendiri yang menjadi bukti, pertahankan selisih asli rekaman.
+- Bunyi diulang untuk gerak yang fungsinya sama, kecuali jika pendengar akan mengira ada tindakan kedua.
+- Jika bunyi membuktikan perbedaan bahan, kenyaringan kedua contoh disamakan dan diperiksa tanpa musik. Jika kenyaringan itu sendiri yang menjadi bukti, selisih asli rekaman dipertahankan.
 
-## Periksa hasil
+## Pemeriksaan hasil
 
-Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir), lalu periksa hal berikut:
+Penyunting menjalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir), lalu memeriksa hal berikut:
 
-1. Periksa caption terpanjang dan setiap kata yang mengubah makna kalimat.
-2. Jika akhir menyambung ke awal, periksa satu putaran penuh.
-3. Jika proyek dan platform tidak menentukan kenyaringan, pakai −14 LUFS terintegrasi sesuai [panduan audio](../../../../skills/fframes-video/references/audio.md#check-the-mix).
-4. Pastikan semua aset muncul.
+1. Caption terpanjang dan setiap kata yang mengubah makna kalimat terbaca benar.
+2. Adegan yang lebih lama dari 3,2 detik memuat perubahan yang terlihat.
+3. Jika akhir menyambung ke awal, satu putaran penuh terdengar utuh.
+4. Jika proyek dan platform tidak menentukan kenyaringan, hasilnya −14 LUFS terintegrasi sesuai [panduan audio](../../../../skills/fframes-video/references/audio.md#check-the-mix).
+5. Semua aset muncul.

@@ -1,0 +1,337 @@
+video,id,mulai_s,hingga_s,kata,teks,bawah_teks_px,lebar_px
+kaca,1,0.0,0.5,2,tahu nggak,1386,291
+kaca,2,0.5,1.6,3,benda sekecil ini,1504,426
+kaca,3,1.6,3.1,4,bisa pecahin kaca mobil,1384,612
+kaca,4,3.1,4.5,4,kalau kita pecahin busi,1384,582
+kaca,5,4.5,5.6,3,bakal dapat keramik,1384,510
+kaca,6,5.6,6.8,4,yang luar biasa keras,1386,543
+kaca,7,6.8,7.6,3,sedikit di bawah,1548,410
+kaca,8,7.6,8.6,2,material terkuat,1548,394
+kaca,9,8.6,9.2,1,berlian,1549,184
+kaca,10,9.2,9.6,1,palu,1382,113
+kaca,11,9.6,10.3,3,kalau dipukul ke,1384,412
+kaca,12,10.3,11.1,2,kaca samping,1385,351
+kaca,13,11.1,12.4,4,tekanan itu bakal tersebar,1374,660
+kaca,14,12.4,13.5,3,ke area kepalanya,1385,453
+kaca,15,13.5,14.7,3,sedangkan keramik ini,1385,572
+kaca,16,14.7,15.4,2,cukup tajam,1382,308
+kaca,17,15.4,16.6,4,di mana semua tekanan,1374,598
+kaca,18,16.6,17.5,4,fokus di satu titik,1376,440
+kaca,19,17.5,18.1,1,kecil,1374,118
+kaca,20,18.1,18.9,3,ini berguna untuk,1384,450
+kaca,21,18.9,20.5,4,selamatin orang yang terjebak,1384,774
+kaca,22,20.5,20.9,1,makanya,1388,231
+kaca,23,20.9,22.2,3,banyak transportasi Umum,1385,683
+kaca,24,22.2,22.5,1,punya,1385,163
+kaca,25,22.5,23.2,2,palu ini,1384,198
+kaca,26,23.2,24.5,4,yang pakai mekanisme mirip,1384,724
+kaca,27,24.5,25.3,2,untuk pecahin,1386,359
+kaca,28,25.3,25.7,1,jendela,1389,191
+kaca,29,25.7,26.3,3,tapi ada loh,1382,296
+kaca,30,26.3,27.2,3,yang cukup kuat,1387,427
+kaca,31,27.2,28.1,3,untuk nggak pecah,1384,484
+kaca,32,28.1,29.3,3,kaca depan mobil,1382,446
+kaca,33,29.3,30.5,4,soalnya mereka dibuat pakai,1386,724
+kaca,34,30.5,31.7,3,dua lapisan kaca,1391,424
+kaca,35,31.7,32.8,4,dan satu lapisan PVB,1568,538
+kaca,36,32.8,33.4,2,di tengah,1567,235
+kaca,37,33.4,33.7,1,jadinya,1566,191
+kaca,38,33.7,35.0,4,kalau bagian depan pecah,1566,660
+kaca,39,35.0,36.0,3,bakal langsung ditahan,1566,588
+kaca,40,36.0,36.5,2,di tengah,1567,235
+kaca,41,36.5,37.4,2,bikin pengemudi,1385,422
+kaca,42,37.4,38.2,2,lebih aman,1374,280
+kaca,43,38.2,39.4,4,untuk yang penasaran coba,1385,700
+kaca,44,39.4,40.4,3,tetap penasaran aja,1382,496
+purba,1,0.0,0.7,2,zaman dulu,1372,294
+purba,2,0.7,1.6,3,manusia purba tuh,1383,473
+purba,3,1.6,2.3,3,makan apa ya?,1382,378
+purba,4,2.3,2.6,1,jadi,1381,103
+purba,5,2.6,3.7,3,2.000.000 tahun lalu,1379,502
+purba,6,3.7,4.7,2,nenek-moyang kita,1382,480
+purba,7,4.7,5.6,3,nggak cuman memburu,1384,597
+purba,8,5.6,6.3,2,kebanyakan malah,1382,470
+purba,9,6.3,7.0,1,memulung,1379,267
+purba,10,7.0,7.5,2,jadi cuman,1376,283
+purba,11,7.5,8.6,2,diam-diam nungguin,1382,520
+purba,12,8.6,10.0,3,singa berburu kijang,1382,524
+purba,13,10.0,10.4,2,dan makan,1372,276
+purba,14,10.4,11.1,3,bagian yang enak,1382,446
+purba,15,11.1,11.8,2,terus sisanya,1384,344
+purba,16,11.8,13.1,3,dihabisin sama hyena,1382,553
+purba,17,13.1,13.5,1,baru,1373,115
+purba,18,13.5,14.0,1,tulang-tulangan,1382,400
+purba,19,14.0,15.0,3,yang susah digigit,1382,472
+purba,20,15.0,16.2,3,diambil manusia purba,1380,580
+purba,21,16.2,17.8,4,untungnya manusia punya tangan,1382,860
+purba,22,17.8,18.8,3,untuk ambil batu,1378,428
+purba,23,18.8,19.7,3,dan pecahin tulangnya,1383,576
+purba,24,19.7,20.8,4,di dalamnya itu ada,1383,492
+purba,25,20.8,21.7,3,sumsum yang enak,1389,497
+purba,26,21.7,22.3,2,dan bergizi,1384,283
+purba,27,22.3,23.5,3,baru makan sumsumnya,1383,621
+purba,28,23.5,24.2,1,mentah,1374,193
+purba,29,24.2,24.6,1,sebenarnya,1380,299
+purba,30,24.6,25.6,4,apa aja juga dimakan,1383,535
+purba,31,25.6,27.1,4,kayak sisa otak binatang,1382,622
+purba,32,27.1,28.2,2,ataupun organ-organ,1387,535
+purba,33,28.2,29.6,4,semua nutrisi ini dipercaya,1383,687
+purba,34,29.6,30.0,1,penting,1382,192
+purba,35,30.0,31.3,3,untuk pertumbuhan otak,1380,622
+purba,36,31.3,32.6,3,bikin keturunan mereka,1372,596
+purba,37,32.6,33.6,2,semakin pintar,1384,379
+purba,38,33.6,34.6,4,akhirnya sampai ke kita,1382,596
+purba,39,34.6,35.3,3,yang tinggal ke,1384,391
+purba,40,35.3,36.0,1,supermarket,858,327
+purba,41,36.0,36.9,3,untuk beli makanan,852,494
+purba,42,36.9,37.5,2,nenek-moyang kita,1382,480
+purba,43,37.5,38.3,2,bakal kecewa,1372,342
+purba,44,38.3,39.3,4,coba klarifikasi di komen,1379,634
+titanic,1,0.0,1.2,2,secanggihnya teknologi,1384,608
+titanic,2,1.2,2.4,5,belum ada yang bisa angkat,1386,712
+titanic,3,2.4,3.8,2,bangkai titanic,1382,372
+titanic,4,3.8,4.7,3,pernah ada ide,1383,377
+titanic,5,4.7,5.6,3,untuk isi jutaan,1386,389
+titanic,6,5.6,6.4,2,bola pingpong,1382,366
+titanic,7,6.4,7.6,2,sampai naik,1384,310
+titanic,8,7.6,8.4,2,tekanan air,1374,288
+titanic,9,8.4,9.9,4,bakal bikin bolanya hancur,1384,686
+titanic,10,9.9,11.0,2,waktu diturunin,1374,394
+titanic,11,11.0,11.6,3,ya udah deh,1379,313
+titanic,12,11.6,12.2,2,ide lain,1376,189
+titanic,13,12.2,13.9,4,mompa ratusan ribut ton,1385,621
+titanic,14,13.9,15.1,2,nitrogen cair,1383,324
+titanic,15,15.1,16.0,3,untuk bungkus kapal,1384,534
+titanic,16,16.0,17.1,4,di dalam balok es,1374,442
+titanic,17,17.1,17.9,1,raksasa,1375,198
+titanic,18,17.9,18.3,1,jelas,1382,124
+titanic,19,18.3,19.5,3,proses ini kemahalan,1382,541
+titanic,20,19.5,20.7,4,dan nggak worth it,1384,478
+titanic,21,20.7,21.5,4,semua pada bingung nih,1382,626
+titanic,22,21.5,22.7,2,gimana angkatnya,1387,468
+titanic,23,22.7,23.7,3,tapi peneliti sadar,1382,454
+titanic,24,23.7,24.8,3,ada bongkahan titanic,1382,562
+titanic,25,24.8,26.0,2,15 ton,1374,171
+titanic,26,26.0,26.5,3,nah yang ini,1385,315
+titanic,27,26.5,27.5,2,bisa diambil,1376,310
+titanic,28,27.5,27.9,1,meskipun,1381,247
+titanic,29,27.9,29.3,3,prosesnya 4 tahun,1389,470
+titanic,30,29.3,30.3,3,dan berhasil dipajang,1385,547
+titanic,31,30.3,31.3,2,di museum,1380,281
+titanic,32,31.3,32.3,3,intinya kita sadar,1382,438
+titanic,33,32.3,32.7,2,kapal ini,1384,215
+titanic,34,32.7,33.4,2,terlalu susah,1374,328
+titanic,35,33.4,34.7,3,untuk diangkat utuh,1384,506
+titanic,36,34.7,34.9,1,cuman,1374,182
+titanic,37,34.9,36.1,3,di tahun 2010,1382,343
+titanic,38,36.1,36.8,2,ilmuwan ketemu,1374,416
+titanic,39,36.8,38.5,3,spesies bakteri baru,1383,513
+titanic,40,38.5,39.7,3,mereka di kegelapan,1384,518
+titanic,41,39.7,40.3,2,tanda kutip,1378,287
+titanic,42,40.3,41.6,2,gerogotin besinya,1382,460
+titanic,43,41.6,42.4,3,yang bantu percepat,1382,526
+titanic,44,42.4,43.4,2,korosi kapal,1380,310
+titanic,45,43.4,44.5,3,ditambah faktor lain,1374,502
+titanic,46,44.5,45.7,4,kayak arus air laut,1382,464
+titanic,47,45.7,46.4,2,kapal titanic,1383,309
+titanic,48,46.4,48.0,3,bakal hilang sendiri,1383,496
+titanic,49,48.0,48.5,3,ada cara lain,1374,322
+titanic,50,48.5,49.0,2,nggak ya?,1384,265
+pesawat,1,0.0,0.8,2,misalnya kalian,1382,389
+pesawat,2,0.8,1.6,3,baru bangun tidur,1380,460
+pesawat,3,1.6,2.5,2,di pesawat,1380,274
+pesawat,4,2.5,2.9,1,ternyata,1380,208
+pesawat,5,2.9,3.5,2,ke-2 pilotnya,1381,325
+pesawat,6,3.5,4.5,2,lagi pingsan,1380,312
+pesawat,7,4.5,5.0,2,semua orang,1380,332
+pesawat,8,5.0,6.0,3,di dalam panik,1381,370
+pesawat,9,6.0,6.3,1,hmm,1370,124
+pesawat,10,6.3,7.5,3,gimana cara selamatin,1380,569
+pesawat,11,7.5,8.6,2,satu pesawat,1380,338
+pesawat,12,8.6,10.0,3,dan mendapatkan aura,1380,578
+pesawat,13,10.0,10.7,1,pertama,1379,209
+pesawat,14,10.7,11.8,2,tenangin diri,1381,322
+pesawat,15,11.8,13.3,4,terus langsung ke kokpit,1380,632
+pesawat,16,13.3,14.2,3,jangan buang waktu,1387,522
+pesawat,17,14.2,15.3,3,baca semua manual,1372,504
+pesawat,18,15.3,16.0,2,cari tombol,1370,288
+pesawat,19,16.0,16.8,3,push to talk,1376,305
+pesawat,20,16.8,17.4,3,biasa ada di,1370,304
+pesawat,21,17.4,18.3,2,stik kemudi,1373,297
+pesawat,22,18.3,18.7,1,pencet,1380,190
+pesawat,23,18.7,20.3,4,dan ngomong pakai Inggris,1380,692
+pesawat,24,20.3,20.9,1,mayday,1380,200
+pesawat,25,20.9,21.5,2,dua pilot,1380,226
+pesawat,26,21.5,22.4,3,gak sadarkan diri,1381,442
+pesawat,27,22.4,23.6,3,saya perlu bantuan,1385,486
+pesawat,28,23.6,24.2,2,ini biasanya,1376,309
+pesawat,29,24.2,24.9,2,udah terhubung,1381,404
+pesawat,30,24.9,25.9,3,ke petugas atc,1380,368
+pesawat,31,25.9,26.7,2,di darat,1372,197
+pesawat,32,26.7,27.1,1,pastikan,1376,216
+pesawat,33,27.1,28.0,2,lepas tombolnya,1380,422
+pesawat,34,28.0,28.7,2,supaya mereka,1383,385
+pesawat,35,28.7,29.3,2,bisa balas,1370,256
+pesawat,36,29.3,29.9,2,lewat speaker,1380,354
+pesawat,37,29.9,30.9,2,di kokpit,1382,223
+pesawat,38,30.9,31.7,3,kalian bakal disuruh,1370,510
+pesawat,39,31.7,33.5,3,jelasin model pesawatnya,1380,658
+pesawat,40,33.5,34.0,2,terus disuruh,1370,340
+pesawat,41,34.0,34.9,2,nyalain autopilot,1380,428
+pesawat,42,34.9,35.8,2,kalau belum,1372,308
+pesawat,43,35.8,36.4,2,dengan ini,1381,270
+pesawat,44,36.4,38.0,3,pesawat sekarang stabil,1380,610
+pesawat,45,38.0,38.8,4,dan kalian bakal terus,1372,554
+pesawat,46,38.8,39.3,1,dipandu,1381,207
+pesawat,47,39.3,40.7,4,untuk pencet ini itu,1378,484
+pesawat,48,40.7,41.1,1,akhirnya,1380,226
+pesawat,49,41.1,41.7,1,diarahin,1371,206
+pesawat,50,41.7,43.1,3,ke bandara terdekat,1372,504
+pesawat,51,43.1,43.8,2,untuk mendarat,1380,406
+pesawat,52,43.8,44.8,2,dengan selamat,1382,404
+pesawat,53,44.8,45.7,4,share ke teman kalian,1372,550
+pesawat,54,45.7,46.8,4,yang butuh video ini,1383,522
+tiket,1,0.0,1.4,3,kalau baling-baling pesawat,1108,716
+tiket,2,1.4,3.4,3,retak 1mm aja,1106,366
+tiket,3,3.4,5.1,4,pesawat bisa lepas kendali,1380,684
+tiket,4,5.1,5.8,2,dan nabrak,1372,286
+tiket,5,5.8,7.7,3,menghabisi semua penumpangnya,1380,886
+tiket,6,7.7,8.5,3,oke gini deh,1381,311
+tiket,7,8.5,9.8,2,setiap penerbangan,1383,504
+tiket,8,9.8,11.2,4,baling-baling itu tuh berputar,1540,744
+tiket,9,11.2,13.0,5,60 kali dalam satu detik,1530,598
+tiket,10,13.0,14.6,4,retakan ini juga membuat,1540,650
+tiket,11,14.6,15.9,2,getaran abnormal,1540,450
+tiket,12,15.9,17.4,4,dan dalam hitungan menit,1380,664
+tiket,13,17.4,18.3,2,bisa membesar,1376,395
+tiket,14,18.3,19.7,2,secara eksponensial,1380,526
+tiket,15,19.7,21.5,3,sampai akhirnya patah,1380,574
+tiket,16,21.5,22.2,1,pisaunya,1381,229
+tiket,17,22.2,23.8,5,bakal mental ke pisau lain,1380,656
+tiket,18,23.8,25.3,4,akhirnya turbin pun rusak,1380,658
+tiket,19,25.3,26.5,2,tapi untungnya,1383,385
+tiket,20,26.5,28.0,5,pesawat tuh punya 2 turbin,1382,690
+tiket,21,28.0,29.9,5,jadi kalau yang kiri hancur,1380,680
+tiket,22,29.9,30.5,3,yang kanan tuh,1385,396
+tiket,23,30.5,31.6,3,masih bisa dipakai,1380,474
+tiket,24,31.6,32.8,4,karena satu turbin itu,1379,550
+tiket,25,32.8,33.4,2,udah cukup,1383,312
+tiket,26,33.4,34.9,3,untuk menambah dorongan,1381,701
+tiket,27,34.9,36.9,3,atau mempertahankan ketinggian,1380,848
+tiket,28,36.9,38.0,3,sedangkan sayap lah,1380,538
+tiket,29,38.0,39.1,4,yang bikin pesawat itu,1384,571
+tiket,30,39.1,40.0,2,bisa melayang,1385,369
+tiket,31,40.0,41.3,4,karena perbedaan tekanan udara,1381,832
+tiket,32,41.3,42.3,2,dari bawah,1372,278
+tiket,33,42.3,44.5,5,tapi kalau semua turbin hancur,1380,796
+tiket,34,44.5,45.6,4,pesawat tuh bakal mirip,1380,604
+tiket,35,45.6,46.7,2,kayak paralayang,1382,444
+tiket,36,46.7,47.5,3,yang bakal turun,1384,432
+tiket,37,47.5,48.3,2,secara perlahan,1387,410
+tiket,38,48.3,49.8,4,kalau menurut kalian wajar,1378,686
+tiket,39,49.8,50.8,3,tiket pesawat mahal,1380,506
+burung,1,0.0,0.7,2,sadar nggak,1381,318
+burung,2,0.7,2.0,3,burung di jalanan,1478,444
+burung,3,2.0,3.8,3,sengaja hindarin perempuan,1478,722
+burung,4,3.8,4.9,2,ada penelitian,1378,354
+burung,5,4.9,5.6,1,buktiin,1372,185
+burung,6,5.6,6.4,3,kalau burung Kota,1381,466
+burung,7,6.4,7.6,4,lebih takut ke cewek,1373,516
+burung,8,7.6,8.5,2,dibanding cowok,1381,438
+burung,9,8.5,9.7,2,jadi eksperimennya,1381,498
+burung,10,9.7,11.2,4,pakai dua jenis kelamin,1380,591
+burung,11,11.2,12.1,3,yang punya tinggi,1380,462
+burung,12,12.1,12.5,1,wig,1384,97
+burung,13,12.5,13.0,1,baju,1378,108
+burung,14,13.0,13.9,2,semuanya samaan,1381,472
+burung,15,13.9,14.4,1,pokoknya,1380,249
+burung,16,14.4,14.9,1,dikirim,1373,173
+burung,17,14.9,16.3,4,ke seluruh benua Eropa,1381,603
+burung,18,16.3,17.2,3,dan coba deketin,1370,434
+burung,19,17.2,19.1,3,37 spesies burung,1383,467
+burung,20,19.1,19.8,1,hasilnya,1387,221
+burung,21,19.8,20.6,1,konsisten,1373,250
+burung,22,20.6,21.3,1,laki-laki,1492,203
+burung,23,21.3,22.7,4,bisa deketin 1m lebih,1488,536
+burung,24,22.7,24.0,2,dibanding perempuan,1507,557
+burung,25,24.0,24.6,2,apa mungkin,1384,329
+burung,26,24.6,25.6,3,cewek punya aroma,1385,505
+burung,27,25.6,26.6,2,yang menyengat,1388,427
+burung,28,26.6,27.3,2,kemungkinan besar,1381,500
+burung,29,27.3,28.0,1,enggak,1382,195
+burung,30,28.0,28.4,1,soalnya,1520,199
+burung,31,28.4,29.5,4,banyak burung udah tahu,1522,648
+burung,32,29.5,30.3,2,ada ancaman,1518,337
+burung,33,30.3,31.6,3,dari jarak 5m,1524,325
+burung,34,31.6,31.9,1,jadi,1377,104
+burung,35,31.9,32.7,4,nggak ada yang tahu,1383,524
+burung,36,32.7,33.3,1,kenapa,1379,192
+burung,37,33.3,34.0,1,dugaannya,1383,283
+burung,38,34.0,34.9,3,burung bisa deteksi,1381,502
+burung,39,34.9,35.9,2,hormon testosteron,1370,500
+burung,40,35.9,36.6,2,dari keringat,1381,322
+burung,41,36.6,37.0,2,di mana,1371,200
+burung,42,37.0,38.1,4,di cewek lebih sedikit,1372,546
+burung,43,38.1,39.5,3,jadi semakin terdeteksi,1380,593
+burung,44,39.5,40.6,3,artinya semakin aman,1381,554
+burung,45,40.6,40.9,1,sedangkan,1381,280
+burung,46,40.9,42.0,2,yang samar-samar,1380,474
+burung,47,42.0,43.5,4,mereka merasa ini ancaman,1378,711
+burung,48,43.5,44.0,3,tapi kalau yang,1380,384
+burung,49,44.0,44.9,1,setengah-setengah,1380,484
+burung,50,44.9,46.1,4,yang ada mereka trauma,1382,625
+burung,51,46.1,46.6,2,menurut kalian,1370,376
+burung,52,46.6,47.3,2,valid nggak,1383,295
+supermarket,1,0.0,1.2,3,kenapa air minum,1401,572
+supermarket,2,1.2,1.7,2,selalu ditaruh,1395,444
+supermarket,3,1.7,2.5,3,di paling belakang,1403,586
+supermarket,4,2.5,3.3,1,supermarket?,1399,452
+supermarket,5,3.3,4.0,2,dengan ini,1405,344
+supermarket,6,4.0,5.1,3,kalian dipaksa lewatin,1401,704
+supermarket,7,5.1,5.8,2,puluhan lorong,1404,491
+supermarket,8,5.8,6.6,2,berisi produk,1405,434
+supermarket,9,6.6,7.0,1,tadinya,1406,249
+supermarket,10,7.0,7.3,1,haus,1397,168
+supermarket,11,7.3,8.3,4,cuman mau beli minum,1394,768
+supermarket,12,8.3,9.1,2,malah berakhir,1391,484
+supermarket,13,9.1,10.2,4,belanja barang lain juga,1407,778
+supermarket,14,10.2,10.6,1,begitupun,1403,330
+supermarket,15,10.6,11.4,2,barang pokok,1405,443
+supermarket,16,11.4,11.9,2,kayak susu,1401,358
+supermarket,17,11.9,12.7,2,atau telur,1395,309
+supermarket,18,12.7,13.2,2,dan mereka,1394,381
+supermarket,19,13.2,13.6,1,sengaja,1401,257
+supermarket,20,13.6,14.7,3,nggak pasang jam,1405,586
+supermarket,21,14.7,15.4,2,semakin kehilangan,1403,643
+supermarket,22,15.4,16.4,2,orientasi waktu,1391,490
+supermarket,23,16.4,16.9,2,semakin lama,1394,446
+supermarket,24,16.9,17.8,3,kalian di dalam,1391,488
+supermarket,25,17.8,18.4,2,yang artinya,1405,412
+supermarket,26,18.4,18.5,2,peluang untuk,1406,470
+supermarket,27,18.8,19.6,3,beli barang lain,1403,502
+supermarket,28,19.6,20.2,1,naik,1381,133
+supermarket,29,20.2,20.4,1,tapi,1403,132
+supermarket,30,20.4,20.5,2,kadang orang,1403,190
+supermarket,31,21.0,21.4,1,buru-buru,1395,329
+supermarket,32,21.4,22.1,2,ke kasir,1393,264
+supermarket,33,22.1,22.6,2,di sinilah,1394,300
+supermarket,34,22.6,23.4,3,satu trik supermarket,1405,692
+supermarket,35,23.4,23.9,1,dipakai,1403,240
+supermarket,36,23.9,24.2,2,di garis,1404,246
+supermarket,37,24.2,25.4,3,sejajar sama mata,1403,602
+supermarket,38,25.4,26.2,2,biasanya ditaruh,1401,534
+supermarket,39,26.2,26.9,3,produk yang lebih,1403,584
+supermarket,40,26.9,28.0,2,menarik perhatian,1407,584
+supermarket,41,28.0,28.3,1,sedangkan,1400,354
+supermarket,42,28.3,29.4,3,di bagian bawah,1401,524
+supermarket,43,29.4,29.8,1,palingan,1401,277
+supermarket,44,29.8,30.8,2,brand-brand kecil,1389,564
+supermarket,45,30.8,31.2,1,akhirnya,1400,282
+supermarket,46,31.2,31.9,2,sampai kasir,1403,418
+supermarket,47,31.9,33.2,3,sambil ngantri panjang,1405,742
+supermarket,48,33.7,34.3,2,ambil permen,1403,443
+supermarket,49,34.3,35.2,3,atau coklat murah,1389,576
+supermarket,50,35.2,35.8,1,jadilah,1401,226
+supermarket,51,35.8,36.4,2,penjualan ekstra,1408,556
+supermarket,52,36.4,37.4,2,sebelum doomscrolling,1399,773
+supermarket,53,37.4,38.5,3,udah ada doomshopping,1403,802

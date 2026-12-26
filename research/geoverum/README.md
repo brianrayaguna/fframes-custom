@@ -1,6 +1,6 @@
-# Geoverum dalam 15 video
+# Geoverum dalam 22 video
 
-[Panduan produksi](../../.agents/skills/geoverum/references/panduan.md) dan [catatan pengukuran](pengukuran.md) menggabungkan dua kelompok referensi. Seluruh laporan membahas penyuntingan. Kutipan caption dan angka di layar membantu mengenali adegan. Pemeriksaan kebenaran klaim narasi berada di luar cakupan analisis.
+[Panduan produksi](../../.agents/skills/geoverum/references/panduan.md) dan [catatan pengukuran](pengukuran.md) menggabungkan tiga kelompok referensi: sebelas video dengan caption berkotak, empat video dengan caption bergaris tepi, dan [tujuh video tambahan](tujuh-video.md) yang diukur secara ringkas. Seluruh laporan membahas penyuntingan. Kutipan caption dan angka di layar membantu mengenali adegan. Pemeriksaan kebenaran klaim narasi berada di luar cakupan analisis.
 
 ## Sebelas video dengan caption berkotak
 
@@ -94,7 +94,9 @@ FFmpeg `loudnorm` memberi nilai masukan LUFS, puncak sejati, dan rentang kenyari
 
 ### Pemeriksaan ulang
 
-Jalankan [skrip pemeriksaan](../../.agents/skills/geoverum/scripts/cek_referensi.py) dari akar repositori dengan Python 3.11 atau lebih baru. Perintah pertama memeriksa hubungan antartabel dan menghitung ulang median hasil uji huruf tanpa media. Perintah kedua memerlukan NumPy, SciPy, FFmpeg, dan FFprobe. Gunakan `--media` untuk menentukan folder yang memuat sebelas MP4 asli. Nama berkas boleh berbeda karena skrip memeriksa ukuran dan SHA-256.
+Skrip juga memeriksa tiga tabel `ringkas-*.csv` dari [tujuh video tambahan](tujuh-video.md). Dengan `--media`, folder perlu memuat ketujuh MP4 tersebut.
+
+Jalankan [skrip pemeriksaan](../../.agents/skills/geoverum/scripts/cek_referensi.py) dari akar repositori dengan Python 3.11 atau lebih baru. Perintah pertama memeriksa hubungan antartabel dan menghitung ulang median hasil uji huruf tanpa media. Perintah kedua memerlukan NumPy, SciPy, FFmpeg, dan FFprobe. Gunakan `--media` untuk menentukan folder yang memuat sebelas MP4 asli beserta tujuh MP4 tambahan. Nama berkas boleh berbeda karena skrip memeriksa ukuran dan SHA-256.
 
 ```sh
 python3 .agents/skills/geoverum/scripts/cek_referensi.py

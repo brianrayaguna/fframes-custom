@@ -198,9 +198,50 @@ def periksa_sumber(folder, sumber, data):
     periksa_bunyi({s["video"]: berkas[s["sha256"]] for s in sumber}, data["bunyi"])
 
 
+def periksa_ringkas(folder):
+    sumber = tabel("ringkas-sumber")
+    adegan, caption = tabel("ringkas-adegan"), tabel("ringkas-caption")
+    video = {s["video"] for s in sumber}
+    cek(len(video) == len(sumber) == 7, "Periksa daftar sumber ringkas")
+    cek({r["video"] for r in adegan} == {r["video"] for r in caption} == video, "Kode video ringkas")
+    lama = {s["sha256"] for s in tabel("sumber")}
+    cek(lama.isdisjoint(s["sha256"] for s in sumber), "Video ringkas sudah ada di daftar lama")
+    durasi, teks = [], []
+    for s in sumber:
+        n, fps = int(s["frame"]), int(s["fps"])
+        batas = 0
+        for nomor, r in enumerate((r for r in adegan if r["video"] == s["video"]), 1):
+            a, b = int(r["awal"]), int(r["akhir_eksklusif"])
+            cek(int(r["id"]) == nomor and a == batas < b <= n, r)
+            cek(abs(float(r["mulai_s"]) - a / fps) < 6e-4 and abs(float(r["hingga_s"]) - b / fps) < 6e-4, r)
+            durasi.append((b - a) / fps)
+            batas = b
+        cek(batas == n, s["video"])
+        akhir = 0
+        for nomor, r in enumerate((r for r in caption if r["video"] == s["video"]), 1):
+            a, b = float(r["mulai_s"]), float(r["hingga_s"])
+            cek(int(r["id"]) == nomor and akhir <= a < b <= n / fps + 0.1, r)
+            cek(len(r["teks"].split()) == int(r["kata"]), r)
+            akhir = b
+            if s["gaya_caption"] == "kotak":
+                teks.append(b - a)
+    print("Ringkas", len(adegan), "adegan, median", round(statistics.median(durasi), 2), "detik,",
+          len(teks), "caption berkotak, median", round(statistics.median(teks), 2), "detik")
+    if folder:
+        ukuran = {int(s["byte"]) for s in sumber}
+        sidik = set()
+        for p in folder.glob("*.mp4"):
+            if p.stat().st_size in ukuran:
+                with p.open("rb") as f:
+                    sidik.add(hashlib.file_digest(f, "sha256").hexdigest())
+        for s in sumber:
+            cek(s["sha256"] in sidik, f"MP4 tidak ditemukan untuk {s['video']}")
+        print("SHA-256 tujuh MP4 ringkas cocok")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--media", type=Path, help="Folder berisi sebelas berkas MP4 asli")
+    parser.add_argument("--media", type=Path, help="Folder berisi sebelas MP4 asli dan tujuh MP4 ringkas")
     args = parser.parse_args()
     sumber = tabel("sumber")
     data = {k: tabel(k) for k in ["frame", "frasa", "adegan", "bunyi", "label"]}
@@ -210,6 +251,7 @@ def main():
         cek(all(r["video"] in video for r in rows), k)
     periksa_tabel(sumber, data)
     periksa_huruf(data["frasa"])
+    periksa_ringkas(args.media)
     if args.media:
         periksa_sumber(args.media, sumber, data)
 

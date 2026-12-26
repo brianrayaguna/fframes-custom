@@ -1,0 +1,8 @@
+video,nama,judul,sha256,byte,fps,frame,gambar_s,gaya_caption,LUFS,dBTP,LRA_LU,Y50,S_persen
+kaca,Kaca mobil,Kenapa benda kecil ini bisa pecahin kaca mobil?,8f5a474c6f5d97615e0a8766de9898c38d7bf46727cffea44b954bb39a0dc259,11362680,30,1212,40.400000,kotak,-17.78,-4.68,1.7,39.6,20.6
+purba,Manusia purba,Dulu manusia purba makan ini...,cda70d96fdc271e5a875be3b47f5bb38c3d3547051b5f82b8671ca20d9695ad4,10792601,30,1178,39.266667,kotak,-17.25,-5.04,2.7,38.1,33.3
+titanic,Titanic,Kenapa bangkai Titanic mustahil untuk diambil?,a0bf5d7de0609e7f616765b38ef4ab48aa5fa1fb6f4fb8609353579c6d865494,16849085,30,1470,49.000000,kotak,-17.62,0.14,2.4,38.8,59.0
+pesawat,Menyetir pesawat,Inilah cara menyetir pesawat!,52b0d4159edeeb4a8f05748e1d2e0648c7a06401add236fd379001f47b37c017,12313682,30,1404,46.800000,kotak,-17.62,0.05,2.9,33.0,27.2
+tiket,Tiket pesawat,Apakah ini alasan tiket pesawat mahal?,d1267724378ebdd9f1e0c8ad01a4d0b51a8cdedbd41ec96ba6fa311155167403,23139909,60,3088,51.466667,kotak,-18.72,-4.7,2.0,44.6,44.9
+burung,Burung,Kenapa burung takut wanita?,7d307c642ed5e805933cabea5e0b29cfdcccafb48c90594cba0a3f1956c87767,12804484,30,1419,47.300000,kotak,-17.56,-5.1,1.7,37.2,27.7
+supermarket,Supermarket,Trik supermarket yang bikin kalian belanja...,40a1f1c3437b080932353cf46d30f92098ac6947198427aed320d1e68e61e433,9893313,30,1154,38.466667,tepi,-16.18,-1.8,1.7,75.1,25.3

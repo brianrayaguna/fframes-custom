@@ -1,6 +1,6 @@
 # Pengukuran Geoverum
 
-Berkas ini memuat angka dan metode dari 15 video referensi. Aturan produksi ada di [panduan](../../.agents/skills/geoverum/references/panduan.md). Angka di sini menggambarkan video yang diukur dan bukan target. [Laporan tiap video](README.md) memuat urutan gambar, cara ukur, dan batas tafsiran.
+Berkas ini memuat angka dan metode dari 22 video referensi. Aturan produksi ada di [panduan](../../.agents/skills/geoverum/references/panduan.md). Angka di sini menggambarkan video yang diukur dan bukan target. [Laporan tiap video](README.md) memuat urutan gambar, cara ukur, dan batas tafsiran.
 
 ## Konvensi
 
@@ -23,6 +23,27 @@ Berkas ini memuat angka dan metode dari 15 video referensi. Aturan produksi ada 
 Median durasi seluruh 711 caption adalah 0,933 detik. Pilih ukuran huruf sesuai gaya caption yang menjadi acuan proyek.
 
 Untuk mengubah waktu ke proyek 30 fps, hitung detik tiap batas dahulu. Contoh Lebah F1052 berada pada detik 17,551. Frame proyek terdekat adalah F527. Pembagian dua menghasilkan F526 karena sumber sebenarnya memakai 60000/1001 fps. Pakai waktu asli dalam detik untuk pemicu audio.
+
+## Tempo dan bentuk gambar pada sepuluh video
+
+Bagian ini menggabungkan [tujuh video tambahan](tujuh-video.md) dengan Pulau, Lebah, dan Operasi. Angkanya menjadi dasar nilai awal di panduan.
+
+| Ukuran | Hasil | Nilai awal di panduan |
+| --- | --- | --- |
+| Potongan pertama setelah wajah satu layar, sembilan video | Median 0,73 detik, rentang 0,27 sampai 1,40 detik | 0,7 detik, paling lambat 1,4 detik |
+| Durasi 124 adegan pada tujuh video | Median 2,13 detik, persentil ke-25 sampai ke-75 sebesar 1,56 sampai 3,21 detik | 2 detik, rentang 1,5 sampai 3,2 detik |
+| Durasi wajah penutup pada tujuh video | Median 2,07 detik | Sekitar 2 detik |
+| Median luma pada enam video selain Supermarket | 33,0 sampai 44,6 | 33 sampai 45 |
+| Silang merah, dua contoh | Sekitar 10 dan 18 frame | 10 sampai 18 frame |
+| Kabur radial ke skala mikroskopis, satu contoh | Sekitar 15 frame | Sekitar 15 frame |
+
+Median bagian aksi pada Pulau, Lebah, dan Operasi adalah 2,30, 2,68, dan 1,80 detik. Ketiganya berada di dalam rentang panduan.
+
+Pada 283 caption berkotak dari enam video tambahan, median durasinya 0,50 detik untuk satu kata, 0,80 untuk dua kata, 1,00 untuk tiga kata, 1,25 untuk empat kata, dan 1,70 untuk lima kata. Selisihnya dari nilai awal panduan paling besar 0,15 detik, sehingga nilai awal tidak diubah.
+
+Posisi utama caption berkotak sama dengan kelompok lama. Saat menutupi aksi, tepi bawah teks turun ke 1478 sampai 1568. Dikurangi 13 piksel, garis dasarnya 1465 sampai 1555. Panduan memakai y = 1467 dan y = 1550. Saat wajah narator berada di bawah pada Tiket pesawat, tepi bawah teks naik ke 1107, sehingga panduan memakai y = 1095.
+
+Puncak Titanic, Menyetir pesawat, Pulau, dan Operasi melewati 0 dBTP. Median kenyaringan sepuluh video adalah −17,70 LUFS. Panduan tetap memakai −14 LUFS dan puncak di bawah −1 dBTP.
 
 ## Kemunculan narator dan cara mengakhiri cerita
 

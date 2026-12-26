@@ -1,0 +1,125 @@
+video,id,awal,akhir_eksklusif,mulai_s,hingga_s,jenis,aksi
+kaca,1,0,8,0.000,0.267,narator,Narator bertanya
+kaca,2,8,49,0.267,1.633,ilustrasi,"Tangan memegang pecahan keramik, panah putih"
+kaca,3,49,90,1.633,3.000,ilustrasi,Kaca mobil pecah
+kaca,4,90,197,3.000,6.567,ilustrasi,Busi dipukul palu dari atas
+kaca,5,197,276,6.567,9.200,diagram,"Skala Mohs di kisi hitam, label merah"
+kaca,6,276,406,9.200,13.533,ilustrasi,"Palu memukul kaca, gelombang tekanan menyebar"
+kaca,7,406,546,13.533,18.200,ilustrasi,Tangan melempar keramik ke kaca yang sama
+kaca,8,546,612,18.200,20.400,ilustrasi,"Orang terjebak di mobil, mata kartun"
+kaca,9,612,695,20.400,23.167,ilustrasi,Palu darurat di bus
+kaca,10,695,768,23.167,25.600,klip,Klip kaca bus dipecahkan
+kaca,11,768,787,25.600,26.233,narator,Narator membatasi klaim
+kaca,12,787,844,26.233,28.133,ilustrasi,Keramik gagal menembus kaca tebal
+kaca,13,844,899,28.133,29.967,ilustrasi,Mobil tampak depan
+kaca,14,899,1105,29.967,36.833,diagram,Lapisan kaca terurai di kisi hitam
+kaca,15,1105,1146,36.833,38.200,ilustrasi,Pengemudi aman di balik kaca
+kaca,16,1146,1212,38.200,40.400,narator,Narator menutup
+purba,1,0,22,0.000,0.733,narator,Narator membuka
+purba,2,22,70,0.733,2.333,ilustrasi,"Manusia purba makan ayam goreng, mata kartun"
+purba,3,70,119,2.333,3.967,ilustrasi,Angka tahun berjalan di langit
+purba,4,119,211,3.967,7.033,ilustrasi,Nenek moyang di padang
+purba,5,211,272,7.033,9.067,ilustrasi,"Tangan membuka semak, sudut pandang tokoh"
+purba,6,272,424,9.067,14.133,ilustrasi,"Singa, lalu hyena, pada bangkai yang sama"
+purba,7,424,483,14.133,16.100,ilustrasi,Tangan mengambil tulang
+purba,8,483,675,16.100,22.500,ilustrasi,Batu memecah tulang dari atas
+purba,9,675,723,22.500,24.100,ilustrasi,Tokoh makan sumsum
+purba,10,723,761,24.100,25.367,narator,Narator di tengah
+purba,11,761,857,25.367,28.567,ilustrasi,Otak di tongkat dan organ
+purba,12,857,897,28.567,29.900,ilustrasi,Otak dengan rumus
+purba,13,897,942,29.900,31.400,ilustrasi,Tokoh berpikir
+purba,14,942,1003,31.400,33.433,ilustrasi,Keturunan berlari
+purba,15,1003,1051,33.433,35.033,ilustrasi,Pembeli modern di supermarket
+purba,16,1051,1105,35.033,36.833,ilustrasi,"Keranjang, sudut pandang tokoh"
+purba,17,1105,1178,36.833,39.267,narator,Narator menutup
+titanic,1,0,39,0.000,1.300,narator,Narator membuka
+titanic,2,39,112,1.300,3.733,ilustrasi,Derek mengangkat bangkai kapal
+titanic,3,112,129,3.733,4.300,transisi waktu,Ikon mundur dan garis digital
+titanic,4,129,215,4.300,7.167,ilustrasi,Penampang kapal berisi bola pingpong
+titanic,5,215,330,7.167,11.000,ilustrasi,Bola turun lalu hancur
+titanic,6,330,366,11.000,12.200,narator,Narator di tengah
+titanic,7,366,460,12.200,15.333,ilustrasi,Pipa nitrogen di kapal
+titanic,8,460,561,15.333,18.700,ilustrasi,Kapal terbungkus es lalu naik
+titanic,9,561,620,18.700,20.667,ilustrasi,"Biaya berjalan sampai satu miliar, silang merah"
+titanic,10,620,673,20.667,22.433,narator,Narator di tengah
+titanic,11,673,778,22.433,25.933,ilustrasi,"Bongkahan kapal, label 1994"
+titanic,12,778,875,25.933,29.167,ilustrasi,Bongkahan diangkat
+titanic,13,875,943,29.167,31.433,diagram,"Foto bukti di kisi hitam, label Las Vegas"
+titanic,14,943,1012,31.433,33.733,ilustrasi,Kapal dari atas
+titanic,15,1012,1045,33.733,34.833,transisi waktu,Ikon maju dan garis digital
+titanic,16,1045,1084,34.833,36.133,klip,Peneliti memegang cawan
+titanic,17,1084,1160,36.133,38.667,ilustrasi,"Cawan dari dekat, label dan panah"
+titanic,18,1160,1164,38.667,38.800,transisi waktu,Zoom kabur ke dalam cawan
+titanic,19,1164,1247,38.800,41.567,diagram,Bakteri memakan besi di bingkai lingkaran
+titanic,20,1247,1397,41.567,46.567,ilustrasi,Haluan kapal berkarat bertahap
+titanic,21,1397,1440,46.567,48.000,ilustrasi,Kapal pecah menjadi piksel
+titanic,22,1440,1470,48.000,49.000,narator,Narator menutup
+pesawat,1,0,20,0.000,0.667,narator,Narator membuka
+pesawat,2,20,73,0.667,2.433,ilustrasi,"Tokoh terbangun, mata kartun"
+pesawat,3,73,142,2.433,4.733,ilustrasi,Dua pilot pingsan
+pesawat,4,142,197,4.733,6.567,ilustrasi,Penumpang panik
+pesawat,5,197,260,6.567,8.667,ilustrasi,"Tokoh berpikir, rumus"
+pesawat,6,260,303,8.667,10.100,ilustrasi,"Tokoh percaya diri, cahaya emas"
+pesawat,7,303,404,10.100,13.467,ilustrasi,Tokoh berjalan ke kokpit
+pesawat,8,404,540,13.467,18.000,ilustrasi,"Tangan mencari tombol, sudut pandang tokoh"
+pesawat,9,540,607,18.000,20.233,ilustrasi,Tangan menekan tombol di kemudi
+pesawat,10,607,706,20.233,23.533,ilustrasi,"Panggilan darurat, gelombang suara"
+pesawat,11,706,803,23.533,26.767,ilustrasi,Petugas menara
+pesawat,12,803,855,26.767,28.500,ilustrasi,Tangan melepas tombol
+pesawat,13,855,923,28.500,30.767,ilustrasi,Tokoh mendengar pengeras suara
+pesawat,14,923,1008,30.767,33.600,ilustrasi,Balon pikiran berisi model pesawat
+pesawat,15,1008,1083,33.600,36.100,ilustrasi,Tangan menyalakan autopilot
+pesawat,16,1083,1146,36.100,38.200,ilustrasi,Pesawat stabil dari samping
+pesawat,17,1146,1221,38.200,40.700,ilustrasi,Tokoh dipandu di kokpit
+pesawat,18,1221,1285,40.700,42.833,ilustrasi,Pesawat mendekati landasan dari atas
+pesawat,19,1285,1346,42.833,44.867,ilustrasi,Roda menyentuh landasan
+pesawat,20,1346,1404,44.867,46.800,narator,Narator menutup
+tiket,1,0,205,0.000,3.417,klip,"Klip turbin, wajah narator kecil di bawah"
+tiket,2,205,457,3.417,7.617,ilustrasi,Pesawat menabrak gunung
+tiket,3,457,508,7.617,8.467,narator,Narator di tengah
+tiket,4,508,588,8.467,9.800,ilustrasi,Pesawat tampak depan
+tiket,5,588,953,9.800,15.883,ilustrasi,"Turbin berputar, label 60X / DETIK"
+tiket,6,953,1517,15.883,25.283,ilustrasi,Retakan turbin dari dekat sampai ledakan
+tiket,7,1517,1893,25.283,31.550,ilustrasi,"Dua turbin, label dan panah merah"
+tiket,8,1893,2212,31.550,36.867,diagram,"Pesawat di kisi hitam, panah gaya"
+tiket,9,2212,2401,36.867,40.017,klip,Sayap dari jendela
+tiket,10,2401,2551,40.017,42.517,ilustrasi,Tekanan udara di bawah sayap
+tiket,11,2551,2672,42.517,44.533,ilustrasi,Dua turbin terbakar
+tiket,12,2672,2772,44.533,46.200,ilustrasi,Pesawat turun di atas laut
+tiket,13,2772,2900,46.200,48.333,ilustrasi,Pesawat berubah menjadi paralayang
+tiket,14,2900,3088,48.333,51.467,narator,Narator menutup
+burung,1,0,15,0.000,0.500,narator,Narator bertanya
+burung,2,15,113,0.500,3.767,ilustrasi,Merpati menghindari pejalan
+burung,3,113,169,3.767,5.633,diagram,Artikel penelitian di kisi hitam
+burung,4,169,255,5.633,8.500,ilustrasi,Gagak di bangku di antara dua orang
+burung,5,255,293,8.500,9.767,narator,Narator di tengah
+burung,6,293,435,9.767,14.500,ilustrasi,Dua peneliti disamakan pakaiannya
+burung,7,435,572,14.500,19.067,ilustrasi,"Peta Eropa, burung muncul bertahap"
+burung,8,572,615,19.067,20.500,narator,Narator di tengah
+burung,9,615,725,20.500,24.167,ilustrasi,Jarak dua orang ke merpati dari atas
+burung,10,725,836,24.167,27.867,ilustrasi,"Dugaan aroma, lalu silang merah"
+burung,11,836,949,27.867,31.633,ilustrasi,"Kucing dan merpati dari atas, garis 5 meter"
+burung,12,949,995,31.633,33.167,narator,Narator di tengah
+burung,13,995,1142,33.167,38.067,ilustrasi,Dugaan hormon di bangku
+burung,14,1142,1346,38.067,44.867,ilustrasi,"Penglihatan merpati, latar biru"
+burung,15,1346,1383,44.867,46.100,ilustrasi,Kejutan tokoh gabungan
+burung,16,1383,1419,46.100,47.300,narator,Narator menutup
+supermarket,1,0,17,0.000,0.567,narator,Narator bertanya
+supermarket,2,17,54,0.567,1.800,ilustrasi,Botol air terang di rak redup
+supermarket,3,54,103,1.800,3.433,ilustrasi,Pembeli mencari
+supermarket,4,103,197,3.433,6.567,ilustrasi,"Denah dari atas, jalur merah"
+supermarket,5,197,257,6.567,8.567,ilustrasi,"Pembeli minum, mata kartun"
+supermarket,6,257,311,8.567,10.367,ilustrasi,Troli penuh
+supermarket,7,311,378,10.367,12.600,ilustrasi,Rak barang pokok
+supermarket,8,378,408,12.600,13.600,narator,Narator di tengah
+supermarket,9,408,442,13.600,14.733,ilustrasi,Jam dicabut dari dinding
+supermarket,10,442,504,14.733,16.800,ilustrasi,Pembeli bingung
+supermarket,11,504,603,16.800,20.100,ilustrasi,Barang di pelukan bertambah
+supermarket,12,603,661,20.100,22.033,ilustrasi,"Troli, sudut pandang tokoh"
+supermarket,13,661,720,22.033,24.000,narator,Narator di tengah
+supermarket,14,720,767,24.000,25.567,ilustrasi,Rak setinggi mata menyala
+supermarket,15,767,844,25.567,28.133,ilustrasi,Rak produk mahal
+supermarket,16,844,929,28.133,30.967,ilustrasi,Kamera turun ke rak bawah
+supermarket,17,929,994,30.967,33.133,ilustrasi,Antre di kasir
+supermarket,18,994,1092,33.133,36.400,ilustrasi,Tangan mengambil cokelat
+supermarket,19,1092,1154,36.400,38.467,narator,Narator menutup
