@@ -43,9 +43,12 @@ Keep clip ranges, playback rates, animation, grading and the mix in Rust.
 Store original assets in `media/`. Load timed captions and per-word metadata from VTT
 or JSON through the same media provider.
 
-- Do not write Python, shell or ffmpeg scripts that cut, join, retime or grade media, that
-  generate Rust code or data tables, or that change the file after `F render` (remux, retag,
-  replace the audio). Reading files to measure them (`ffprobe`, a sync offset) is fine.
+- Keep all creative edits in the fframes project so `F render` reproduces the video.
+  Make changes to text, overlays, cuts, timing, grading and the audio mix in the project.
+  Do not use custom scripts or FFmpeg to compose the video or generate Rust code or data tables.
+- You can inspect files with `ffprobe` and measure sync offsets. For additional deliverables,
+  you may use FFmpeg to copy any selection of whole streams from the render into a new file
+  without filtering, retiming or re-encoding. Keep the original render intact.
 - Group footage by action. Keep a continuous take together across phrases. `Clip::new("IMG_0926.mov", 19.2..24.7)`
   plays seconds 19.2 to 24.7 of the file. The scene's `fn audio` places the voice recorded
   with it, so picture and voice move together when an earlier scene changes. Inserts and
@@ -217,6 +220,9 @@ impl Video for MyVideo<'_> {
 - Inside a scene `frame.seconds()` counts from the scene start.
 - Follow the [animation guide](references/api.md#animation) for inline and stored timelines.
   Use a shared clock when a movement continues across scenes.
+- For motion on a whole-pixel grid, use integer endpoints such as `animate 0_i64 => 1000`.
+  The spring can finish once no future swing can change the pixel index. Use floats or
+  `Transform` when you want subpixel motion or when one SVG unit spans several pixels.
 - Markup without `{}` is cached across frames. Keep decoration literal and put an animated
   opacity on a wrapping `<g opacity={..}>`. Everything under a `transform={..}` is drawn again
   in every frame. Write a transform that never changes as a literal to keep the cache.
