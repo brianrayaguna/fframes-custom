@@ -21,8 +21,7 @@ Gunakan pola ini saat menyusun naskah. Jika rekaman sudah final, ikuti urutan na
 
 - Beri setiap frasa satu kejadian. Nilai awal jarak antarkejadian adalah 1,5 detik.
 - Jika tidak ada kejadian selama 3 detik, periksa alasannya. Tahan gambar hanya jika penonton sedang membaca, membandingkan, atau menyimak dialog.
-- Untuk gambar yang tidak membocorkan jawaban, mulai kejadian sekitar 7 frame sebelum kata terkait.
-- Jika gambar mengungkap jawaban, tampilkan gambar itu saat narator menyebut jawabannya.
+- Mulai kejadian sekitar 7 frame sebelum kata terkait. Untuk gambar yang mengungkap jawaban, ikuti [waktu jawaban](../../../bersama/produksi.md#gambar-dan-jawaban).
 
 ## Pilih gambar dari narasi
 
@@ -42,16 +41,16 @@ Untuk setiap frasa, catat kata pemicu, kejadian, dan akibat yang harus tetap ter
 | Korban | Tampilkan angka satu per satu pada kartu gelap. Jangan pakai lelucon. |
 | Tahun yang berulang | Gerakkan kalender atau angka tahun. |
 
-Pilih gambar sesuai dengan narasi. Jika dialog merupakan rekaan, beri label "dramatisasi".
+Pilih gambar sesuai dengan narasi. Untuk dialog dan adegan rekaan, ikuti [aturan label bersama](../../../bersama/produksi.md#label-rekaan).
 
 ### Jaga ketepatan data
 
 - Samakan skala kedua peta saat membandingkan jarak. Pakai proyeksi setara luas saat membandingkan luas. Jangan hitung luas dari piksel peta biasa.
 - Bedakan klaim, kendali, tanggal penandatanganan, dan tanggal berlaku.
 - Cocokkan data batas dengan tahun ceritanya. Sebelum memakai data provinsi Natural Earth untuk Indonesia, periksa apakah batas Kalimantan Utara dan Kalimantan Timur sesuai dengan tahun tersebut.
-- Pertahankan kata seperti "hampir" dan "diperkirakan" di dekat angkanya.
+- Pada label dan angka di peta, sertakan kata seperti "hampir" dan "diperkirakan" di dekat angkanya.
 - Jika tinggi, jarak, atau ukuran benda diubah agar terbaca, tulis keterangan seperti "Tinggi dilebihkan" atau "Tidak sesuai skala" di bawah caption.
-- Beri label "rute perkiraan", "rekonstruksi", atau "dramatisasi" jika gambar dapat dikira data atau kutipan asli.
+- Beri label "rute perkiraan" jika rute tidak berasal dari data.
 
 ## Pilih latar
 
@@ -179,10 +178,9 @@ Lelucon boleh muncul lewat wajah pada wilayah, mata besar, atau pencarian yang g
 | Sorotan | Boleh memberi warna `#EBD24F` pada kata yang sedang diucapkan |
 
 - Ganti caption saat narator mengucapkan pasangan kata berikutnya. Hilangkan caption lama saat caption baru masuk.
-- Pasangkan kata yang membentuk satu arti, misalnya "Sri Lanka" atau "85 meter". Jangan gabungkan akhir kalimat dengan awal kalimat berikutnya.
+- Pasangkan kata yang membentuk satu arti, misalnya "Sri Lanka". Jangan gabungkan akhir kalimat dengan awal kalimat berikutnya.
 - Pertahankan posisi garis dasar saat caption berganti.
 - Satukan kata sangkal dengan kata kerjanya.
-- Jika lebar caption melebihi 860 px, pecah di batas makna. Pertahankan pasangan angka dan satuan serta kata sangkal dan kata kerjanya.
 
 ### Teks lain
 
@@ -236,7 +234,7 @@ Ikuti juga [aturan suara bersama](../../../bersama/produksi.md#suara).
 Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir). Lanjutkan dengan pemeriksaan khusus peta.
 
 1. Bandingkan setiap adegan utama dengan adegan sejenis dari [video standar](../../../../research/geografi/README.md) pada ukuran yang sama. Periksa kepadatan, detail benda, warna, dan keterbacaan.
-2. Putar tanpa suara dan tanpa caption. Tunjuk tempat, pelaku, tindakan, dan akibatnya. Jika salah satunya tidak terlihat, perbaiki gambar.
+2. Ulangi pemutaran tanpa suara dengan caption disembunyikan. Tunjuk tempat, pelaku, tindakan, dan akibatnya. Jika salah satunya tidak terlihat, perbaiki gambar.
 3. Periksa tepi citra pada gerak kamera tercepat.
 4. Cocokkan lokasi, tahun, satuan, dan status wilayah dengan sumber.
 5. Pastikan batas, rute, dan label tetap sejajar dengan peta saat kamera bergerak atau citra berganti.

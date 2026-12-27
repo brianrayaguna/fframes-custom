@@ -58,7 +58,7 @@ Awal 16 adegan dalam frame sumber: 0, 285, 345, 557, 937, 1140, 1401, 1722, 2083
 | Kenyaringan | −16,1 LUFS |
 | Puncak sejati | −1,1 dBTP |
 
-Target −15 LUFS di panduan adalah pilihan profil untuk pemutaran di ponsel. Caption 54 px yang memuat paling banyak dua kata, judul 3D tanpa kartu, dan musik yang berdenyut juga merupakan pilihan profil. Ketiganya tidak berasal dari pengukuran ini.
+Target −15 LUFS di panduan adalah pilihan profil untuk pemutaran di ponsel. Caption 54 px dengan huruf besar dan kecil yang memuat paling banyak dua kata, judul 3D tanpa kartu, dan musik yang berdenyut juga merupakan pilihan profil. Semuanya tidak berasal dari pengukuran ini.
 
 ## Metode
 

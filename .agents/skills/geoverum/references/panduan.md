@@ -12,7 +12,6 @@
 | Penonton sudah mengenal prosesnya | Membuka langsung dengan bagian yang berubah. |
 | Hubungan beberapa tokoh perlu dipahami | Membuka dengan seluruh kelompok. |
 | Video dibuka dengan wajah narator | Beralih ke ilustrasi setelah 0,7 detik, paling lambat setelah 1,4 detik. Narasi tetap berlanjut. |
-| Jawaban terlihat sebelum narator menyebutnya | Menampilkan gambar jawaban saat narator mengucapkan kata penentu. Caption tetap sesuai ucapan. |
 | Narator sudah menyebut jawabannya | Menunjukkan cara kerjanya. |
 | Narator menolak sebuah dugaan | Menampilkan dugaan itu dahulu, lalu [mencoretnya](#label-angka-dan-penunjuk). |
 | Kalimat terakhir menyambung ke pembuka | Memutar bagian akhir langsung diikuti bagian awal untuk memeriksa keutuhan setiap kata. |
@@ -61,7 +60,7 @@
 - Subjek dibuat lebih terang daripada latarnya. Untuk adegan gelap, nilai awal median luma seluruh gambar adalah 33 sampai 45 pada skala 0 sampai 255.
 - Tempat yang memang terang, seperti toko, boleh lebih terang. Latar tetap diredupkan di sekitar subjek.
 - Latar yang mengalihkan perhatian diredupkan atau dikaburkan.
-- Merah murni dikhususkan untuk label, coretan, dan tanda bahaya.
+- Merah murni dikhususkan untuk label, coretan, panah arah, dan tanda bahaya.
 - Setelah koreksi warna, penyunting memeriksa apakah noda, serat, dan goresan masih terlihat.
 
 ### Kolase dan dokumen
@@ -70,7 +69,6 @@
 - Contoh yang angkanya perlu dibaca ditampilkan terpisah.
 - Jika beberapa bukti berasal dari kejadian berbeda, keterangan di layar menyebutkannya.
 - Rasio gambar dan tepi dokumen asli dipertahankan.
-- Adegan yang dapat dikira rekaman kejadian diberi label "reka ulang".
 - Potongan kertas mengikuti [gerak bertahap](../../../../skills/fframes-video/references/design.md#mixed-media). Geraknya dikurangi jika tulisan sulit dibaca.
 
 ## Gerak
@@ -102,7 +100,7 @@ Penyunting biasanya menggunakan potongan langsung. Transisi lain dipakai menurut
 | Dua tampilan tempat yang sama dibandingkan | Patokannya disejajarkan. Garis putih bergeser ke tengah, bertahan 0,7 detik, lalu keluar. |
 | Bentuk berubah dalam dua tahap | Bentuk lama tertutup siluet putih, bentuknya berganti, lalu tekstur pulih. |
 
-- Latar, tubuh, lengan, mata, benda, bayangan, penunjuk, dan caption dipisahkan sebagai lapisan dengan perspektif dan arah cahaya yang sama.
+- Latar, tubuh, lengan, mata, benda, bayangan, dan penunjuk dipisahkan sebagai lapisan dengan perspektif dan arah cahaya yang sama. Caption berada di lapisan teratas dan tidak mengikuti gerak kamera.
 - Pupil tokoh mengarah ke benda berikutnya sebelum tangannya bergerak.
 - Efek kabur berhenti sebelum bukti perlu dibaca. Caption tetap tajam.
 
@@ -133,7 +131,6 @@ Satu gaya dipakai sepanjang video. Pilihan utama adalah teks bergaris tepi. Teks
 - Huruf kecil dipakai kecuali untuk nama dan singkatan.
 - Jika gambar berganti sebelum frasa selesai, caption bertahan sampai kata terakhir.
 - Jika balon ucapan atau label sudah memuat seluruh frasa, caption utama disembunyikan.
-- Jika lebar caption melebihi 860 px, penyunting membaginya pada batas makna. Angka dan satuannya tetap bersama.
 - Jika penanda waktu belum tersedia, tabel berikut hanya memberi perkiraan untuk versi kasar. Sebelum ekspor akhir, penyunting menyesuaikan waktu setiap caption dengan ucapan dalam rekaman.
 
 | Jumlah kata | 1 | 2 | 3 | 4 | 5 |
@@ -181,7 +178,7 @@ Awal trek dihitung dengan [aturan suara bersama](../../../bersama/produksi.md#su
 | Perubahan skala besar | Embusan rendah mulai sebelum gambar berganti. Kata pencarian: "deep transition rumble". |
 | Pergantian waktu | Bunyi putar balik dipakai hanya jika arah waktu belum jelas dari gambar. |
 | Gesekan | Bunyi berlangsung selama alat menyentuh permukaan. Karakternya berganti saat bahan berubah. |
-| Cairan | Satu bunyi tuangan dipakai meski sudut berubah. Ekornya dipendekkan jika menutupi ucapan. |
+| Cairan | Bunyi tuangan berlangsung sampai alirannya berhenti. Ekornya dipendekkan jika menutupi ucapan. |
 | Label | Bunyi klik hanya menyertai nama yang perlu ditekankan. |
 | Beberapa objek muncul | Bunyi mengikuti kemunculan tiap kelompok, bukan ketukan musik. |
 
@@ -198,5 +195,5 @@ Setelah [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akh
 4. Jika proyek dan platform tidak menentukan kenyaringan, hasilnya −14 LUFS terintegrasi sesuai [panduan audio](../../../../skills/fframes-video/references/audio.md#check-the-mix).
 5. Gambar, model, dan efek suara muncul pada waktu yang direncanakan.
 6. Waktu caption sesuai dengan rekaman, termasuk saat satu frasa melintasi potongan. Caption tidak menutupi wajah, titik kontak, atau angka penting.
-7. Kontak dan aksen bunyi yang menyertainya bertepatan dengan kata yang ditekankan. Jika sudut kamera berganti di tengah aksi, gerakan dan bunyi berlanjut tanpa pengulangan.
-8. Saat dua hasil dibandingkan, skala, sudut kamera, dan pencahayaan tetap sama. Jawaban tidak terlihat sebelum narator mengungkapkannya.
+7. Kontak dan aksen bunyi yang menyertainya bertepatan dengan kata yang ditekankan. Jika sudut kamera berganti di tengah aksi, gerakan berlanjut tanpa pengulangan.
+8. Saat dua hasil dibandingkan, skala, sudut kamera, dan pencahayaan tetap sama.

@@ -1,6 +1,6 @@
 # Aturan produksi bersama
 
-Aturan ini berlaku untuk profil [Geoverum](../skills/geoverum/SKILL.md), [Geografi](../skills/geografi/SKILL.md), dan [Hypoverum](../skills/hypoverum/SKILL.md). Panduan tiap profil hanya memuat aturan khasnya. Jika aturan ini berbeda dari panduan profil, ikuti panduan profil.
+Aturan ini berlaku untuk profil [Geoverum](../skills/geoverum/SKILL.md), [Geografi](../skills/geografi/SKILL.md), dan [Hypoverum](../skills/hypoverum/SKILL.md). Panduan tiap profil menambahkan aturan khasnya tanpa mengubah aturan di berkas ini.
 
 ## Urutan prioritas
 
@@ -19,8 +19,8 @@ Jika dua arahan bertentangan, ikuti urutan ini:
 - **Bukti** adalah gambar atau bunyi yang mendukung ucapan narator.
 - **Kontak** adalah frame saat dua benda bersentuhan.
 - **Caption** adalah teks ucapan narator. **Label** adalah nama atau angka pada objek atau peta.
-- Ukuran memakai kanvas 1080 × 1920 piksel. Untuk kanvas lain, kalikan ukuran dan koordinat dengan perbandingan lebarnya.
-- Lama gerak memakai frame pada 30 fps, dimulai dari F0. Jika proyek memakai laju lain, ubah durasi ke detik lebih dahulu.
+- Ukuran memakai kanvas 1080 × 1920 piksel. Untuk kanvas lain, kalikan ukuran dan koordinat dengan perbandingan lebarnya. Ukuran file mengikuti bagian [Ekspor](#ekspor).
+- Angka dalam frame berlaku pada 30 fps, dimulai dari F0. Jika proyek memakai laju lain, ubah angka itu ke detik lebih dahulu. Angka dalam detik berlaku pada semua laju.
 
 ## Cakupan permintaan
 
@@ -44,43 +44,91 @@ Koleksi aset dan pustaka 3D berlaku untuk semua profil. Pilih aset yang cocok de
 
 1. Cari di koleksi dan pustaka sebelum membuat atau mengunduh aset baru.
 2. Periksa lisensi setiap aset sebelum memakainya.
-3. Salin hanya berkas yang dipakai ke folder proyek. Salin kredit lagu dari `projects/aset-bersama/licenses/audio.md`.
+3. Salin hanya berkas yang dipakai ke folder proyek. Model, tekstur, dan panorama yang dimuat lewat [pustaka bersama](../../scripts/aset-bersama/pustaka/README.md#model-dari-berkas) atau [pustaka Hypoverum](../../scripts/aset-bersama/hypoverum/README.md#pasang-di-proyek) dibaca langsung dari koleksi. Salin kredit lagu dari `projects/aset-bersama/licenses/audio.md`.
 4. Sesuaikan warna, ukuran, dan bagian model dengan cerita episode.
 5. Jika kamera mengitari objek, periksa sisi samping dan belakangnya sebelum memilih model.
 6. Jika aset baru dapat dipakai di episode lain, usulkan penambahannya ke koleksi atau pustaka.
 
+## Gambar dan jawaban
+
+Jika gambar, label, atau angka mengungkap jawaban, tampilkan saat narator menyebut jawabannya. Pastikan jawaban juga tidak terlihat lebih awal pada latar atau selama peralihan.
+
+## Label rekaan
+
+- Jika adegan dapat dikira rekaman kejadian, atau tokoh mewakili orang atau kelompok nyata, beri label "rekonstruksi".
+- Jika dialog merupakan rekaan, beri label "dramatisasi".
+
 ## Caption
 
 - Ambil waktu kata dari rekaman narasi.
-- Satukan angka dengan satuannya. Pertahankan kata pembatas seperti "hampir", "hanya", dan "belum".
-- Jika teks lebih lebar dari 860 px, pecah menjadi beberapa caption. Jangan kecilkan hurufnya.
+- Satukan angka dengan satuannya dalam satu caption. Hitung keduanya sebagai satu kata saat menerapkan batas jumlah kata profil. Contoh: "15 juta kilometer" dihitung satu kata.
+- Pertahankan kata pembatas seperti "hampir", "hanya", dan "belum".
+- Jika teks lebih lebar dari 860 px, pecah menjadi beberapa caption pada batas makna. Jangan kecilkan hurufnya.
 - Jangan biarkan caption, label, dan judul bertumpuk.
 
 ## Suara
 
-1. Letakkan aksen bunyi pada frame kontak, bukan awal berkasnya. Contoh: kontak terjadi pada detik 2,400 dan aksen berada 0,085 detik dari awal berkas. Mulai trek pada detik 2,315.
+1. Untuk aksi dengan kontak, letakkan aksen bunyi pada frame kontak, bukan awal berkasnya. Contoh: kontak terjadi pada detik 2,400 dan aksen berada 0,085 detik dari awal berkas. Mulai trek pada detik 2,315.
 2. Jika berkas memakai `offset` atau `rate`, ikuti [rumus waktu aksen](../../skills/fframes-video/references/audio.md#timing-an-accent).
 3. Jika satu gerak melintasi beberapa sudut, teruskan satu bunyi.
 4. Pertahankan jeda dalam rekaman narasi.
-5. Ikuti target kenyaringan proyek atau platform. Jika tidak ada, pakai target profil.
+5. Ikuti target kenyaringan proyek atau platform. Jika tidak ada, pakai target di panduan profil.
 6. Ukur ulang puncak sejati setelah enkode AAC. Jaga nilainya di bawah −1 dBTP.
+
+## Ekspor
+
+Setelan ini berlaku untuk YouTube Shorts dan semua profil.
+
+| Bagian | Setelan |
+|---|---|
+| Ukuran file | 1440 × 2560 piksel, 30 fps |
+| Video | MP4, H.264 High, `yuv420p`, CRF 18, preset `medium` |
+| Warna | BT.709 |
+| Keyframe | Paling jauh 15 frame, dengan 2 B-frame |
+| Audio | AAC-LC stereo, 48 kHz, 384 kbps |
+
+```rust
+video_encoder_options: EncoderOptions {
+    preferred_encoder: Some("libx264"),
+    color_matrix: YuvMatrix::Bt709,
+    gop_size: 15,
+    codec_params: Some(&[("crf", "18"), ("preset", "medium"), ("bf", "2")]),
+    ..Default::default()
+},
+audio_encoder_options: EncoderOptions {
+    sample_rate: 48000,
+    bitrate: Some(384_000),
+    ..Default::default()
+},
+```
+
+1. Isi `WIDTH` dengan 1440 dan `HEIGHT` dengan 2560. Pertahankan `viewBox="0 0 1080 1920"` agar ukuran dan koordinat tidak berubah.
+2. Buat `three_d::Renderer` atau `perender` dengan `WIDTH` dan `HEIGHT`. Jangan memperbesar gambar 1080p. Untuk `camera.project` dan `camera.pixel_size`, tetap pakai ukuran kanvas 1080 × 1920.
+3. Jika shader proyek membaca gambar 3D dengan `eval` pada koordinat kanvas, kalikan koordinatnya dengan `WIDTH / 1080`. Tanpa pengali ini, gambar terpotong dan membesar. Lewati langkah ini untuk shader yang sudah memakai ukuran gambar, misalnya `uImgSize`.
+4. Jangan memakai `--scale` untuk mencapai ukuran file. Opsi itu tidak menambah piksel render 3D.
+5. Jangan menurunkan CRF untuk menaikkan bitrate. YouTube mengompres ulang setiap unggahan.
+6. Jika pengguna atau platform meminta ukuran lain, ikuti permintaan itu.
+
+Dasar angka ini ada di [riset ekspor](../../research/ekspor/README.md).
 
 ## Pemeriksaan akhir
 
 1. Putar tanpa suara. Pastikan urutan aksi dapat dipahami.
-2. Periksa frame sebelum, saat, dan sesudah setiap potongan, kontak, dan gerak cepat. Cari adegan yang tercampur, lompatan posisi, dan teks bertumpuk.
+2. Periksa frame sebelum, saat, dan sesudah setiap potongan, kontak, dan gerak cepat. Cari adegan yang tercampur, lompatan posisi, teks bertumpuk, dan jawaban yang terlihat lebih awal.
 3. Dengarkan tanpa gambar pada volume rendah, lalu dalam mono. Periksa nama, angka, dan akhir kata.
 4. Putar hasil ekspor pada kecepatan normal di layar ponsel. Pastikan tombol aplikasi tidak menutupi caption.
 5. Jalankan `inspect` dan `audio analyze`. Pakai `audio at` untuk memeriksa trek yang aktif pada satu waktu.
-6. Cocokkan durasi gambar, durasi audio, dan jumlah frame.
+6. Cocokkan durasi gambar, durasi audio, dan jumlah frame. Periksa ukuran, warna, dan audio dengan `ffprobe`.
 7. Laporkan masalah beserta waktunya, perbaikannya, dan hal yang belum diperiksa.
 
 ## Pemeliharaan profil
 
 - Tulis aturan di panduan. Tulis angka referensi, metode ukur, dan asal aturan di `research/<profil>/`.
-- Tulis aturan yang berlaku untuk semua profil hanya di berkas ini.
+- Tulis aturan yang berlaku untuk semua profil hanya di berkas ini. Jangan mengulangnya di panduan profil.
+- Setiap kali aturan bersama atau panduan profil berubah, cocokkan aturan itu dengan ketiga profil. Selesaikan pertentangan sebelum pekerjaan dianggap selesai. Jika hanya sebagian profil memerlukan aturan itu, pindahkan ke panduan profil tersebut. Jangan menulis kalimat yang menyuruh pembaca memilih salah satu aturan.
 - Ubah berkas di tempat. Jangan membuat salinan bernomor atau arsip. Git menyimpan riwayatnya.
 - Uji perubahan profil di direktori sementara dengan bahan uji, bukan proyek produksi.
 - Simpan video sumber di luar Git.
-- Tulis dengan bahasa Indonesia baku. Pakai kalimat perintah dengan satu tindakan, dan sebut kondisinya lebih dahulu.
+- Tulis dengan bahasa Indonesia baku. Sebut kondisi sebelum tindakannya.
+- Di berkas ini, Geografi, dan Hypoverum, pakai kalimat perintah dengan satu tindakan. Di Geoverum, pakai kalimat pernyataan dengan sudut pandang orang ketiga.
 - Tulis panduan agar dapat dipahami tanpa mengetahui percakapan atau proyek asalnya. Jangan menyebut siapa yang meminta aturan, hasil uji lama, atau kesalahan video lain.

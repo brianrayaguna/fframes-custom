@@ -9,7 +9,7 @@ Choose one profile before planning scenes:
 | Request | Profile |
 | --- | --- |
 | The user names the Geografi profile or asks for its moving-map style | [geografi](.agents/skills/geografi/SKILL.md) |
-| The user names the Hypoverum profile or asks for the round-headed 3D character | [hypoverum](.agents/skills/hypoverum/SKILL.md) |
+| The user names the Hypoverum profile or asks for the white round-headed character | [hypoverum](.agents/skills/hypoverum/SKILL.md) |
 | Any other Indonesian educational short with narration | [geoverum](.agents/skills/geoverum/SKILL.md) |
 
 - A geography topic alone does not select Geografi.
@@ -693,7 +693,7 @@ AudioMap::from([
   peak, clipping, silent ranges, loudness per scene, `--waveform` PNG with scenes and cues)
   and `audio at 4.2s` (which files play, where in the file, at what level, ducked or not,
   rate and effects). Aim for about -14 LUFS integrated for web video and a true peak below
-  -1 dBTP.
+  -1 dBTP. Indonesian narrated shorts use the loudness target in their profile guide.
 
 Per-track effects master the takes inside `fn audio`, no ffmpeg pass before the mix:
 

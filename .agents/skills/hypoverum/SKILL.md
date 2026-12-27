@@ -8,7 +8,7 @@ description: >-
 
 # Hypoverum
 
-Hypoverum adalah profil video edukasi pendek berbahasa Indonesia. Gaya 2,5D memadukan ilustrasi raster berlapis dan kamera perspektif. Gunakan model 3D jika perubahan sudut atau kontak antarobjek perlu terlihat. Tokoh utama bertubuh putih dan berkepala bulat. Gunakan SVG secara selektif untuk ekspresi, caption, diagram, penunjuk, dan komposisi akhir.
+Hypoverum adalah profil video edukasi pendek berbahasa Indonesia. Tokoh utama bertubuh putih dan berkepala bulat. Adegannya memakai tokoh dan model 3D atau ilustrasi raster berlapis dengan kamera perspektif. Pilih [jalur render](references/panduan.md#pilih-jalur-render) menurut gerak tokoh dan sudut kamera. Gunakan SVG secara selektif untuk ekspresi, caption, diagram, penunjuk, dan komposisi akhir.
 
 Baca [aturan produksi bersama](../../bersama/produksi.md) terlebih dahulu. Ikuti [cakupan permintaan](../../bersama/produksi.md#cakupan-permintaan) untuk menentukan berkas yang perlu diubah. Untuk analisis atau revisi panduan, langsung gunakan rujukan yang sesuai.
 
@@ -30,9 +30,9 @@ Baca [aturan produksi bersama](../../bersama/produksi.md) terlebih dahulu. Ikuti
 2. Catat waktu mulai dan waktu selesai setiap kata. Jika perlu memakai layanan berbayar, pastikan pengguna sudah mengizinkannya.
 3. Petakan isi rekaman ke [bagian cerita](references/panduan.md#susun-cerita). Tandai kata yang mengungkap jawaban.
 4. Cocokkan nama, angka, dan satuan dengan sumber tepercaya.
-5. Pilih [kostum dan tempat](references/panduan.md#pilih-kostum-dan-tempat) sesuai dengan topik.
-6. Buat [daftar adegan](references/panduan.md#buat-daftar-adegan). Pilih kamera diam atau satu gerak utama sesuai dengan informasi yang perlu terlihat.
-7. Buat proyek dengan `just new <nama>`. Periksa [jalur render](references/panduan.md#pilih-jalur-render) sebelum mengikuti petunjuk [pemasangan pustaka Hypoverum](../../../scripts/aset-bersama/hypoverum/README.md#pasang-di-proyek).
+5. Buat [daftar adegan](references/panduan.md#buat-daftar-adegan). Pilih kamera diam atau satu gerak utama sesuai dengan informasi yang perlu terlihat.
+6. Tentukan [jalur render](references/panduan.md#pilih-jalur-render) tiap adegan, lalu pilih [kostum dan tempat](references/panduan.md#pilih-kostum-dan-tempat) sesuai dengan topik.
+7. Buat proyek dengan `just new <nama>`. Ikuti petunjuk [pemasangan pustaka Hypoverum](../../../scripts/aset-bersama/hypoverum/README.md#pasang-di-proyek).
 8. Kerjakan adegan yang paling menentukan pemahaman penonton terlebih dahulu. Jika perlu membuat kostum, latar, gerakan, atau benda baru, buat di proyek episode tersebut.
 9. Lengkapi adegan lain sesuai urutan rekaman. Tambahkan caption, musik, dan efek suara.
 10. Tulis [dokumen deskripsi YouTube](references/panduan.md#buat-dokumen-deskripsi) yang memuat sumber dan kredit.

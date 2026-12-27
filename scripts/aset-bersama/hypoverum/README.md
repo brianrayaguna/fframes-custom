@@ -11,8 +11,8 @@ Pustaka Rust ini berisi tokoh utama 3D, tempat, benda, papan data, kamera, peral
    hypoverum = { path = "../../scripts/aset-bersama/hypoverum" }
    ```
 
-2. Salin `Montserrat-Black.ttf` dari koleksi ke `media/`. Jangan mengandalkan fon sistem. Ketebalan lain dari Montserrat membuat jarak antarkata pada caption salah.
-3. Simpan rekaman dan `captions.json` di `media/`. Berkas caption memuat `cues`, dan setiap cue memuat `words` dengan `text`, `start`, `end`, serta `metadata`. Isi setiap cue dengan satu atau dua kata.
+2. Salin `Montserrat-Black.ttf` dari koleksi ke `media/`. Jangan mengandalkan fon sistem. Ketebalan lain dari Montserrat membuat jarak antarkata pada caption salah. Jika [judul 3D](#judul-3d) memuat tempat, tanggal, atau lembaga, salin juga `SourceSerif4-Bold.ttf`.
+3. Simpan rekaman dan `captions.json` di `media/`. Berkas caption memuat `cues`, dan setiap cue memuat `words` dengan `text`, `start`, `end`, serta `metadata`. Isi setiap cue dengan satu atau dua kata. Angka beserta satuannya [dihitung satu kata](../../../.agents/bersama/produksi.md#caption).
 4. Bangun tokoh dan tempat sekali di konstruktor. Salin tempat pada setiap frame, lalu pasang tokohnya.
 
 ```rust
@@ -32,10 +32,12 @@ let mut s = self.lab.clone();
 let naskah = Naskah::new([(0., Gerak::Menjelaskan), (1.8, Gerak::Menunjuk)]);
 let o = self.tokoh.pasang(&mut s, &naskah, t, Vec3::ZERO, 0.);
 self.tokoh.wajah(&mut s, &o, ctx, self.suara.mulut(waktu_rekaman));
-let kamera = Kamera::BADAN.dorong(t, 0.08).pegang(t).kamera();
-let gambar = perender(1080, 1920).render(&s, &kamera);
+let kamera = Kamera::BADAN.dorong(t, 0.08).kamera();
+let gambar = perender(Self::WIDTH, Self::HEIGHT).render(&s, &kamera); // 1440 × 2560
 svgr!(<image href={gambar.href()} x="0" y="0" width="1080" height="1920" />)
 ```
+
+`WIDTH` dan `HEIGHT` mengikuti [setelan ekspor bersama](../../../.agents/bersama/produksi.md#ekspor), sedangkan `viewBox` tetap 1080 × 1920.
 
 Satuan panjang adalah meter. Tokoh setinggi 1,24 m berdiri di titik nol dan menghadap +Z. Kamera melihat ke arah −Z.
 

@@ -144,7 +144,7 @@ Jalankan alat dari folder proyek. Baris pertama tiap skrip memuat cara pakainya.
 - Bentuk `bentuk::lump` memuat 20.000 segitiga. Untuk hutan, pakai `tumbuhan::Hutan`.
 - `tampil` memerlukan backend Skia. Backend CPU tidak menggambar shader.
 - Jika memakai kabur gerak, batasi waktu sampel dalam satu adegan agar dua adegan tidak tercampur di potongan.
-- Tokoh dan pakaiannya adalah model umum. Beri label "rekonstruksi" jika mewakili orang atau kelompok nyata.
+- Tokoh dan pakaiannya adalah model umum. Ikuti [aturan label rekaan](../../../.agents/bersama/produksi.md#label-rekaan).
 - Proporsi Monas mengikuti ukuran nyata, tetapi tugu dan apinya lebih tebal agar terbaca di layar ponsel.
 - Kapal, bebek, satelit, dan satwa tidak berskala. Tulis keterangannya jika ukurannya dapat disalahartikan.
 - `bahan::water` tidak bergerak sendiri. Bangun permukaannya di setiap frame dengan `laut::wave` atau `laut::swell`.

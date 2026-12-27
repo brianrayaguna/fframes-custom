@@ -24,7 +24,7 @@ Gunakan pola lima bagian berikut untuk perbandingan yang diawali dugaan keliru. 
 | 4. Peningkatan | Perkenalkan contoh yang lebih besar. Gunakan "Tapi…" untuk mengantar kejutan. | Letakkan pembanding yang sama di samping setiap contoh baru. |
 | 5. Jawaban | Ungkapkan jawaban utama. Untuk perbandingan ukuran, sebutkan nilai terbesar. | Tarik kamera hingga seluruh objek terlihat. Tampilkan reaksi tokoh. |
 
-**Kata penentu** adalah kata atau frasa yang mengungkap jawaban. Jika narasi membangun kejutan, tampilkan gambar, label, dan angka penentu saat kata tersebut diucapkan. Periksa juga latar dan gambar selama peralihan agar jawaban tidak terlihat lebih awal.
+**Kata penentu** adalah kata atau frasa yang mengungkap jawaban. Mulai [gambar yang mengungkap jawaban](../../../bersama/produksi.md#gambar-dan-jawaban) pada kata tersebut.
 
 Jika narasi membandingkan beberapa objek, pertahankan nilai dan satuan pembanding sepanjang video. Jika narator tidak menyampaikan ajakan di akhir, jangan menambahkannya.
 
@@ -61,6 +61,8 @@ Gunakan waktu video untuk caption dan waktu adegan untuk `Naskah`. Pada contoh d
 
 Pertahankan bentuk tubuh, warna putih, dan kepala bulat tokoh. Pilih pakaian, penutup kepala, dan benda yang dipegang sesuai dengan topik.
 
+Nama dalam tabel adalah kostum dan tempat siap pakai untuk [tokoh 3D](#pilih-jalur-render). Untuk ilustrasi berlapis, siapkan gambar dengan pakaian dan tempat yang sepadan.
+
 | Topik | Kostum | Tempat |
 |---|---|---|
 | Sejarah dan tokoh | `pemandu`, `raja`, `kapten` | `museum`, `Laut` |
@@ -89,7 +91,7 @@ Pertahankan bentuk tubuh, warna putih, dan kepala bulat tokoh. Pilih pakaian, pe
 
 - Mulai gerakan saat narator mengucapkan kata yang memicunya.
 - Pertahankan setiap gerakan setidaknya 0,8 detik. Peralihan antargerakan berlangsung selama 0,34 detik.
-- Pilih gerakan sesuai dengan makna ucapan.
+- Pilih gerakan sesuai dengan makna ucapan. Nama dalam tabel berlaku untuk tokoh 3D. Untuk ilustrasi berlapis, buat pose yang sepadan dengan `Boneka` dan `Pose`.
 
 | Ucapan | Gerakan |
 |---|---|
@@ -109,7 +111,7 @@ Pertahankan bentuk tubuh, warna putih, dan kepala bulat tokoh. Pilih pakaian, pe
 
 ### Pegang benda
 
-Tangan harus tampak menahan benda, bukan menempel padanya. Gunakan [`Pegang`](../../../../scripts/aset-bersama/hypoverum/README.md#genggaman) untuk benda yang punya letak sendiri dan `genggam` untuk benda yang mengikuti gerakan tangan.
+Tangan harus tampak menahan benda, bukan menempel padanya. Untuk tokoh 3D, gunakan [`Pegang`](../../../../scripts/aset-bersama/hypoverum/README.md#genggaman) untuk benda yang punya letak sendiri dan `genggam` untuk benda yang mengikuti gerakan tangan. Untuk ilustrasi berlapis, gunakan `Jangkau`.
 
 1. Tentukan titik tengah gagang. Gunakan titik yang sama untuk benda dan tangan.
 2. Pilih arah jari dan telapak sesuai dengan cara orang memegang benda itu.
@@ -133,7 +135,7 @@ Tahan kamera saat penonton membandingkan angka, mengikuti kontak, atau membaca r
 | Tujuan | Gerak utama | Nilai awal |
 |---|---|---|
 | Mengikuti penjelasan | Dekati objek dengan `dorong`. | Laju 0,06–0,10 per detik |
-| Menampilkan grafik atau angka | Mundur perlahan dengan `dorong`. | Laju −0,04 per detik |
+| Memunculkan grafik | Mundur perlahan dengan `dorong` sampai semua nilai muncul, lalu tahan kamera. | Laju −0,04 per detik |
 | Memperlihatkan ukuran objek | Gunakan `buka` untuk beralih dari detail ke tampilan utuh. | 30–40 frame |
 | Menyoroti satu titik | Dekati sasaran dengan `sergap`. | 12 frame |
 | Menekankan kata "Salah!" | Gunakan `sergap`, lalu tambahkan `guncang` saat judul menghantam layar. | 5 frame untuk `sergap`, kekuatan 1 untuk `guncang` |
@@ -158,13 +160,20 @@ Tahan kamera saat penonton membandingkan angka, mengikuti kontak, atau membaca r
 
 ## Pilih jalur render
 
-Gunakan [ilustrasi berlapis](../../../../scripts/aset-bersama/hypoverum/README.md#ilustrasi-berlapis) untuk tubuh, kostum, rambut, dan lingkungan utama. Pertahankan tekstur dan kontur gambar saat mengubah skala.
+Pilih jalur tokoh untuk setiap adegan sebelum memilih kostum dan gerakan.
+
+| Jalur | Pakai jika |
+|---|---|
+| [Tokoh 3D](../../../../scripts/aset-bersama/hypoverum/README.md#pasang-di-proyek) (`Tokoh`) | Tokoh berjalan, berlari, berputar, menekuk siku, atau terlihat dari beberapa sudut. |
+| [Ilustrasi berlapis](../../../../scripts/aset-bersama/hypoverum/README.md#ilustrasi-berlapis) (`Lapisan`, `Boneka`) | Hanya tubuh bagian atas yang bergerak, sudut kamera hampir tetap, dan gambar PNG-nya tersedia. |
+
+Tabel berikut memuat teknik tiap unsur. Untuk ilustrasi, pertahankan tekstur dan kontur gambar saat mengubah skala.
 
 | Kebutuhan | Teknik |
 |---|---|
-| Latar dan tokoh | Muat PNG transparan sebagai `Lapisan`. Pisahkan bagian yang bergerak dengan `Lapisan::potong`. |
-| Ekspresi | Pasang tekstur wajah PNG atau gunakan `Naskah::wajah` dan `papan::svg` pada kepala. Jika tokoh berbicara, hubungkan bukaan mulut ke `Suara::mulut`. |
-| Tangan dan benda | Atur titik bahu serta genggaman melalui `Boneka`, `Pose`, dan `Sendi`. Gunakan satu `Jangkau` untuk tangan dan benda sampai saat pelepasan. |
+| Latar dan tokoh ilustrasi | Muat PNG transparan sebagai `Lapisan`. Pisahkan bagian yang bergerak dengan `Lapisan::potong`. |
+| Ekspresi | Untuk tokoh 3D, gunakan `tokoh.wajah`. Untuk ilustrasi, pasang tekstur wajah PNG atau gunakan `Naskah::wajah` dan `papan::svg` pada kepala. Jika tokoh berbicara, hubungkan bukaan mulut ke `Suara::mulut`. |
+| Tangan dan benda pada ilustrasi | Atur titik bahu serta genggaman melalui `Boneka`, `Pose`, dan `Sendi`. Gunakan satu `Jangkau` untuk tangan dan benda sampai saat pelepasan. |
 | Bangunan, kapal, dan kendaraan | Gunakan geometri 3D atau glTF jika kamera memperlihatkan sisi baru. Sesuaikan warna dan arah bayangan dengan ilustrasi. |
 | Perpindahan fokus | Untuk latar lukisan opak, gunakan `Fokus` agar wajah tetap tajam. Gunakan kedalaman fokus kamera untuk objek 3D opak. |
 | Air, api, asap | Gunakan `Suasana` untuk kilau air, nyala, dan asap. Untuk permukaan air yang memengaruhi posisi kapal, gunakan `Laut::tinggi` dan `Laut::pasang`. |
@@ -212,6 +221,8 @@ Tulis judul, nama tempat, dan angka sebagai huruf 3D di dalam adegan dengan [`Ju
 
 ## Susun suara
 
+Ikuti juga [aturan suara bersama](../../../bersama/produksi.md#suara).
+
 1. Normalkan kenyaringan narasi ke −15 LUFS. Tandai treknya dengan `voice`.
 2. Pilih musik dokumenter yang menegangkan dan memiliki denyut tetap untuk cerita kecelakaan, konflik, atau penyelidikan. Untuk topik lain, sesuaikan dengan suasana. Normalkan musik ke −24 LUFS dan aktifkan `duck_under_voice`.
 3. Ukur tingkat bunyi lagu sebelum memotongnya. Mulai dari bagian yang sudah berdenyut dengan `offset`, bukan dari intro yang pelan. Tepatkan ketukan kuat pada kejadian pembuka.
@@ -219,9 +230,9 @@ Tulis judul, nama tempat, dan angka sebagai huruf 3D di dalam adegan dengan [`Ju
 5. Jika ada jeda sebelum jawaban utama, kecilkan atau hentikan musik selama jeda itu.
 6. Untuk latar seperti laut atau jalan, tambahkan suara lingkungan dengan volume rendah.
 7. Selaraskan efek suara dengan peralihan, kemunculan angka, dan kontak antarobjek. Hindari pemberian efek pada setiap kata.
-8. Sesuaikan bunyi langkah dengan permukaan. Saat objek berpindah tangan, letakkan aksen pada kontak dan lanjutkan bunyi yang sama jika sudut kamera berganti.
+8. Sesuaikan bunyi langkah dengan permukaan.
 9. Gunakan efek suara kartun hanya pada bagian lucu. Saat narator menyebut korban, hindari aksen komedi dan ketukan pada angka.
-10. Jika proyek atau platform tidak menetapkan target, usahakan kenyaringan akhir sekitar −15 LUFS. Periksa kembali puncak sejati setelah enkode AAC sesuai dengan [aturan suara bersama](../../../bersama/produksi.md#suara).
+10. Jika proyek atau platform tidak menetapkan target, usahakan kenyaringan akhir sekitar −15 LUFS.
 
 ## Buat sampul
 
@@ -244,7 +255,6 @@ Kredit berada di dokumen ini. Jangan menambahkan layar kredit di akhir video.
 Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir). Periksa juga butir berikut sesuai dengan isi rekaman.
 
 - [ ] Jika pembuka memuat bantahan, reaksi tokoh mengikuti waktu bantahan dalam rekaman.
-- [ ] Jika narasi menunda jawaban, gambar dan label tidak membocorkannya.
 - [ ] Gerak kamera memperjelas informasi. Saat kamera diam, perubahan ekspresi, objek, atau data tetap terbaca.
 - [ ] Gerak mulut sesuai dengan ucapan dan berhenti saat jeda atau saat tokoh hanya bereaksi.
 - [ ] Tangan, benda, dan pakaian tidak saling menembus saat tokoh bergerak maupun diam.

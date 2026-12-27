@@ -10,7 +10,7 @@ Daftar ini mencatat dasar setiap aturan di [panduan produksi](../../.agents/skil
 
 Aturan dengan satu kode F, D, atau H adalah pilihan. Pakai jika cocok dengan narasi.
 
-Beberapa aturan umum dalam daftar ini, misalnya waktu aksen dan puncak sejati, ditulis di [aturan produksi bersama](../../.agents/bersama/produksi.md).
+Daftar ini hanya memuat aturan khas Geografi. Aturan yang berlaku untuk semua profil, misalnya waktu aksen, puncak sejati, waktu gambar jawaban, dan lebar caption, ada di [aturan produksi bersama](../../.agents/bersama/produksi.md) dengan dasar T.
 
 ## Daftar
 
@@ -30,7 +30,6 @@ Beberapa aturan umum dalam daftar ini, misalnya waktu aksen dan puncak sejati, d
 | Beri setiap frasa satu kejadian. | F D H |
 | Jika tidak ada kejadian selama 3 detik, periksa alasannya. | F D H |
 | Mulai kejadian sekitar 7 frame sebelum kata terkait. | F D H |
-| Jika gambar mengungkap jawaban, tampilkan gambar itu saat narator menyebut jawabannya. | T |
 
 ### Pilih gambar dari narasi
 
@@ -65,6 +64,15 @@ Beberapa aturan umum dalam daftar ini, misalnya waktu aksen dan puncak sejati, d
 | Latar polos bergaris | D |
 | Bola Bumi | T |
 | Irisan laut, tanah, atau isi Bumi | T |
+
+### Pilih latar › Pergantian latar
+
+| Aturan | Dasar |
+|---|---|
+| Mulai gerak kamera pada gambar lama. | F D H |
+| Kecilkan atau geser gambar sampai kabur. | F D |
+| Potong ke latar baru di tengah gerak. | F D H |
+| Lanjutkan gerak ke arah yang sama selama sekitar 18 frame, lalu berhenti pada tujuan. | F D |
 
 ### Gerakkan kamera
 
@@ -124,12 +132,6 @@ Beberapa aturan umum dalam daftar ini, misalnya waktu aksen dan puncak sejati, d
 | Samakan tingkat detail, arah cahaya, dan bayangan semua benda dalam satu adegan. | T |
 | Render satu frame ukuran penuh saat benda paling dekat sebelum menyusun gerak akhir. | T |
 
-### Buat benda dan tokoh › Pakai pustaka model
-
-| Aturan | Dasar |
-|---|---|
-| Semua aturan | T |
-
 ### Buat benda dan tokoh › Lengkapi detail
 
 | Aturan | Dasar |
@@ -153,11 +155,9 @@ Beberapa aturan umum dalam daftar ini, misalnya waktu aksen dan puncak sejati, d
 | Masuk | F D H |
 | Sorotan | H |
 | Ganti caption saat narator mengucapkan pasangan kata berikutnya. | F D H |
-| Pasangkan kata yang membentuk satu arti, misalnya "Sri Lanka" atau "85 meter". | T |
+| Pasangkan kata yang membentuk satu arti, misalnya "Sri Lanka". | T |
 | Pertahankan posisi garis dasar saat caption berganti. | T |
-| Satukan angka dengan satuannya dan kata sangkal dengan kata kerjanya. | T |
-| Jika lebar caption melebihi 860 px, pecah di batas makna. | T |
-| Ambil waktu kata dari rekaman narasi. | T |
+| Satukan kata sangkal dengan kata kerjanya. | T |
 
 ### Tulis teks › Teks lain
 
@@ -168,7 +168,6 @@ Beberapa aturan umum dalam daftar ini, misalnya waktu aksen dan puncak sejati, d
 | Label tempat | D H |
 | Tahun atau masa | F H |
 | Dialog | F |
-| Periksa bahwa label, judul, dan caption tidak bertumpuk. | T |
 
 ### Tulis teks › Naskah yang masih bisa diubah
 
@@ -181,16 +180,24 @@ Beberapa aturan umum dalam daftar ini, misalnya waktu aksen dan puncak sejati, d
 | Aturan | Dasar |
 |---|---|
 | Proyek dan platform tidak menetapkan target | F D H |
-| Hasil ekspor | T |
-| Benda menyentuh sasaran | T |
 | Angka di layar berjalan | P |
 | Beberapa benda muncul berurutan | P |
 | Adegan berada di laut, udara, atau bawah tanah | P |
 | Benda memiliki bunyi khas | P |
 | Kejadian besar | H |
-| Satu tindakan melintasi beberapa sudut | T |
 | Narator menyebut korban | T |
-| Narator diam | T |
+
+### Atur suara › Tempatkan bunyi di fframes
+
+| Aturan | Dasar |
+|---|---|
+| Semua aturan | T |
+
+### Periksa hasil
+
+| Aturan | Dasar |
+|---|---|
+| Semua aturan | T |
 
 ### Buat sampul
 

@@ -2,7 +2,7 @@
 
 Empat video sejarah menggunakan ilustrasi kartun berlapis. Kontur gelap memisahkan siluet, sedangkan gradasi, bayangan berwarna, dan tekstur halus memberi kesan ruang. Pada jarak dekat, garis mata dan bentuk mulut lebih menonjol daripada anatomi hidung atau detail kulit. Latar bisa rumit, tetapi kontrasnya berkurang di belakang wajah.
 
-**Pilihan produksi untuk fframes adalah ilustrasi raster 2,5D dengan kamera perspektif.** Pakai model 3D untuk objek yang perlu berputar, disentuh, atau saling menutupi dari beberapa sudut. Video akhir tidak mengungkap perangkat lunak, format aset, maupun cara pembuat mengatur lapisan.
+**Gaya keempat video dapat ditiru di fframes dengan ilustrasi raster 2,5D dan kamera perspektif.** Pakai model 3D untuk tokoh dan objek yang perlu berputar, disentuh, atau saling menutupi dari beberapa sudut. [Panduan](../../.agents/skills/hypoverum/references/panduan.md#pilih-jalur-render) memuat syarat pemilihan jalurnya. Video akhir tidak mengungkap perangkat lunak, format aset, maupun cara pembuat mengatur lapisan.
 
 [Pengukuran](pengukuran.md) memuat metode dan batas interpretasi. [Data sumber](referensi.csv) memakai nomor yang sama dengan bagian berikut. [Panduan produksi](../../.agents/skills/hypoverum/references/panduan.md) memuat keputusan penyutradaraan.
 
@@ -45,7 +45,7 @@ Empat video sejarah menggunakan ilustrasi kartun berlapis. Kontur gelap memisahk
 | Teks | [Kata](../../scripts/aset-bersama/hypoverum/src/caption.rs) menyimpan contoh pengaturan waktu dan tampilan. | Penggambar caption saat ini memakai SVG. Untuk jalur piksel, rasterisasi glif dari fon dan susun di atas RGBA setelah efek kamera. |
 | Ekspor | [Renderer::render_pixels dan Pixels::to_straight_rgba](../../fframes-three-d/src/render/mod.rs) memberi akses langsung ke piksel. | Buat jalur ekspor RGBA ke encoder, lengkap dengan pengaturan waktu dan audio. API Video biasa mengembalikan Svgr. Efek film dan peralihan berbasis Svgr perlu diganti atau dilewati. |
 
-Jalur utama profil menggunakan PNG dan model 3D untuk ilustrasi utama. SVG tetap digunakan untuk ekspresi, grafik, penunjuk, caption, dan komposisi. [Contoh teluk](../../scripts/aset-bersama/hypoverum/examples/teluk.rs) memakai CLI biasa. Untuk produksi tanpa SVG sama sekali, gunakan jalur piksel. Jangan merasterisasi SVG lebih dahulu lalu menyebutnya bebas SVG.
+Profil menggunakan tokoh 3D, model 3D, dan PNG berlapis untuk gambar utama. SVG tetap digunakan untuk ekspresi, grafik, penunjuk, caption, dan komposisi. [Contoh teluk](../../scripts/aset-bersama/hypoverum/examples/teluk.rs) memakai CLI biasa. Untuk produksi tanpa SVG sama sekali, gunakan jalur piksel. Jangan merasterisasi SVG lebih dahulu lalu menyebutnya bebas SVG.
 
 ## Uji kelayakan sebelum produksi
 
