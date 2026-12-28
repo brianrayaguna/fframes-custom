@@ -17,38 +17,30 @@ init-repo:
   pnpm --version
 
   cargo build
-  pnpm install
-  cd fframes-editor && pnpm rescript:build && pnpm bundle:dev
+  pnpm install --frozen-lockfile
+  cd fframes-editor && pnpm build
 
 watch-editor:
   cd fframes-editor && pnpm dev
 
-watch-example-build example:
-  cd examples/{{example}}/editor/editor-bridge && \
-  cargo watch -i pkg -s "wasm-pack build  --target web --dev"
-
-start-example example:
-  cd examples/{{example}}/editor && pnpm dev
-
-run example:
-  #!/bin/bash
-  set -eou pipefail
-  trap 'echo "Killing background jobs..."; kill $(jobs -p) 2>/dev/null; exit 1' EXIT INT TERM
-  
-  just watch-example-build {{example}} &
-  just start-example {{example}} &
-  just watch-editor
-
 # Open the native preview window (extra arguments go to the preview CLI)
-preview example *ARGS:
-  cd {{ if path_exists("projects/" + example + "/Cargo.toml") == "true" { "projects" } else { "examples" } }}/{{quote(example)}} && cargo run --release -- preview {{ARGS}}
+[positional-arguments]
+preview project *ARGS:
+  cd "projects/$1" && shift && cargo run --release -- preview "$@"
 
-render example *ARGS:
-  cd {{ if path_exists("projects/" + example + "/Cargo.toml") == "true" { "projects" } else { "examples" } }}/{{quote(example)}} && cargo run --release {{ARGS}} && just play {{quote(example)}}
+# Play the default export only when no range or output options were supplied.
+[positional-arguments]
+render project *ARGS:
+  #!/usr/bin/env bash
+  set -eu
+  project=$1
+  shift
+  (cd "projects/$project" && cargo run --release -- render "$@")
+  if [[ $# == 0 ]]; then just play "$project"; fi
 
-play example:
+play project:
   #!/bin/bash
-  cd {{ if path_exists("projects/" + example + "/Cargo.toml") == "true" { "projects" } else { "examples" } }}/{{quote(example)}} || exit 1
+  cd projects/{{quote(project)}} || exit 1
   if command -v vlc >/dev/null 2>&1; then
     vlc out.mp4
   elif command -v iina >/dev/null 2>&1; then
@@ -62,56 +54,33 @@ play example:
     exit 1
   fi
 
-bench example *ARGS:
-  cd examples/{{example}} && cargo build --release {{ARGS}} && time cargo run --release {{ARGS}}
-
-# Per-stage and end-to-end CPU/GPU rendering benchmark over every example,
-# e.g. `just render-bench --json before.json` then `just render-bench --compare before.json`
-render-bench *ARGS:
-  DYLD_LIBRARY_PATH=/opt/homebrew/lib:${DYLD_LIBRARY_PATH:-} cargo run --release -p render-bench -- {{ARGS}}
-
-hyperfine example *ARGS:
-  #!/bin/bash
-  set -eou pipefail
-
-  cd examples/{{example}}
-  EXECUTABLE=$(
-    cargo build --release {{ARGS}} --message-format=json |
-    jq -r 'select(.executable != null) | .executable'
-  )
-  hyperfine $EXECUTABLE --warmup 2
-
 # Create a local video crate in projects/ (flags: --format portrait --fps 60 --backend skia-metal ...)
 new name *ARGS:
   cargo run -q -p cargo-fframes -- fframes new {{quote(name)}} --yes {{ARGS}}
 
-check-wasm example:
-  cd examples/{{example}}/editor/editor-bridge && cargo check --lib --target wasm32-unknown-unknown
-
-check-examples:
-  just check-wasm hello-world && just check-wasm podcast && just check-wasm tiktok && just check-wasm beta && just check-wasm low-poly-art && just check-wasm teej-podcast && just check-wasm shaders && just check-wasm neon-triangle
-  just check-wasm ripple
-
-install-ffmpeg version: 
-  git clone https://git.ffmpeg.org/ffmpeg.git ffmpeg
-  cd ffmpeg && git fetch --tags
-  cd ffmpeg && git checkout n{{version}}
-
-  cd ffmpeg && ./configure --enable-shared --disable-x86asm
-  cd ffmpeg && make 
-  cd ffmpeg && sudo make install
-test *ARGS: 
+test *ARGS:
   cargo test {{ARGS}}
   cargo test -p fframes_test_utils --no-default-features {{ARGS}}
-
-# Key frames of every example on one renderer against e2e/snapshots; --update accepts changes
-e2e renderer *ARGS:
-  node scripts/e2e.mjs {{renderer}} {{ARGS}}
 
 # Render a markdown file in the terminal (defaults to the agent guidelines)
 md file="AGENTS.md":
   bat {{file}}
 
-# Encode a rendered video into the landing page's AV1 + H.264 demo files
-landing-video input:
-  scripts/landing-video.sh {{input}}
+# Fetch origin/main and list incoming commits.
+upstream-status:
+  bash scripts/upstream.sh status
+
+# Review upstream changes since the common ancestor.
+upstream-diff:
+  bash scripts/upstream.sh diff
+
+# Merge into a clean local main after checking conflicts and excluded directories.
+upstream-sync:
+  bash scripts/upstream.sh sync
+
+# Check the engine and the production sync workflow without pushing.
+verify:
+  bash scripts/upstream-test.sh
+  cargo fmt --all -- --check
+  just clippy
+  just test

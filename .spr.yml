@@ -1,7 +1,7 @@
-githubRepoOwner: dmtrKovalenko
-githubRepoName: fframes
+githubRepoOwner: brianrayaguna
+githubRepoName: fframes-custom
 githubHost: github.com
-githubRemote: origin
+githubRemote: custom
 githubBranch: main
 requireChecks: true
 requireApproval: true

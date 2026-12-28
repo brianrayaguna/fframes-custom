@@ -1,4 +1,4 @@
-# AGENTS.md - AI Coding Agent Guidelines for fframes
+# AGENTS.md - fframes-custom
 
 This file provides guidelines for AI coding agents working on the fframes codebase.
 
@@ -36,27 +36,19 @@ fframes is a Rust-based video generation framework that renders videos from SVG-
 
 ## Build & Development Commands
 
-### Task Runner: Just (justfile)
+### Production commands from the repository root
 
-```bash
-# Full repository setup (run first after clone)
-just init-repo
-
-# Build everything (cargo + editor)
-just build
-
-# Watch editor during development
-just watch-editor
-
-# Run example with live reload (editor + WASM hot reload)
-just run <example-name>
-
-# Open an example in the native preview window
-just preview <example-name>
-
-# Render example to video file
-just render <example-name>
+```sh
+just new my-video --format portrait --fps 30 --backend skia-metal
+just preview my-video
+just render my-video
+just verify
 ```
+
+Use `just upstream-status` and `just upstream-diff` to review engine updates.
+Run `just upstream-sync` on a clean `main` only when authorized. Preserve custom
+production tools and keep upstream demo projects and marketing pages out of the
+checkout. Push approved changes to `custom/main` only. See [README.md](README.md).
 
 ### Rust Commands
 
@@ -82,10 +74,6 @@ cargo test -p <package> <test_name>
 # Run tests in specific package
 cargo test -p fframes
 cargo test -p fframes-media
-
-# Check WASM compilation for examples
-just check-wasm <example-name>
-just check-examples  # checks all examples
 ```
 
 ### Editor (ReScript/TypeScript) Commands
@@ -228,11 +216,8 @@ let make = (~prop1: type1, ~prop2: type2) => {
 **Rust Tests:**
 
 - Unit tests in `#[cfg(test)] mod tests` blocks
-- Integration tests in `/e2e/tests/`
-- Visual regression tests compare rendered frames using `odiff`
-- `just e2e cpu|skia-cpu|gpu` renders key frames of every example through its CLI and compares
-  them with `e2e/snapshots`, the same images for every renderer; pass `--update` after an
-  intended change and commit the new PNGs
+- Check changes against a representative local production project using the CLI below.
+- Keep review images, test renders, and source media out of Git.
 
 **Running specific tests:**
 
@@ -254,7 +239,7 @@ cargo test -- --nocapture
 /fframes-media             # Audio/video decoding (ffmpeg), fonts, images, subtitles
 /fframes-skia-renderer     # Optional Skia backend (GPU via vulkan/metal, or Skia CPU)
 /fframes-native-player     # Real-time preview window: fframes_native_player::play(&video, &PlayerOptions)
-/fframes-editor            # Web editor UI (ReScript + React), published as @fframes/editor
+/fframes-editor            # Web editor UI (ReScript + React)
 /fframes-editor-controller # WASM bridge between a Video impl and the editor
 /fframes-test-utils        # Snapshot helpers for svgr! trees
 /fframes-three-d           # 3D: three.js style scene graph, glTF, CPU rasterizer or wgpu (GPU texture shared with Skia)
@@ -262,9 +247,9 @@ cargo test -- --nocapture
 /media-dir-macro           # include_media_dir! (embeds a media folder into the binary)
 /webvtt-parser             # Subtitle format parser
 /cargo-fframes             # `cargo fframes new`: project scaffolding (templates/)
-/scripts/new-video.sh      # curl | bash bootstrap for cargo-fframes
-/e2e                       # End-to-end visual regression test
-/examples                  # Example video projects (each is a lib + bin + editor bridge)
+/scripts/aset-bersama      # Shared production tools and 3D library
+/projects                  # Local standalone projects and assets (ignored)
+/research                  # Reusable Markdown and CSV reports
 ```
 
 ## Local video projects
@@ -277,22 +262,14 @@ Keep versioned exports in `output/<name>-vNN.mp4` and link them from the local
 in `research/<name>/`. Keep source media, players and subtitle files local.
 Run Cargo inside the project folder. Do not register production crates in the root
 workspace, initialize nested Git repositories, or force-add production files.
-The instructions below about workspace members apply only to framework examples.
 
 ## Creating a New Video
 
-Every video is a Rust crate under `examples/` (or your own crate) with three parts: a library
-crate implementing `fframes::Video`, a binary that renders it, and a small WASM crate that
-plugs it into the web editor for live preview. `examples/hello-world` is the minimal template;
-`examples/teej-podcast` shows video sources, dynamic media and the Skia GPU backend;
-`examples/beta` shows scenes.
+### 1. Generate a standalone project
 
-### 1. Start from an example
-
-Copy `examples/hello-world` to `examples/my-video`, rename the crate and add it to the
-workspace members. Keep the `cli` and `compile-time-svgtree` features behind a `renderer`
-feature like hello-world does: the editor bridge builds the library with
-`default-features = false`.
+Use `just new my-video`. The [templates](cargo-fframes/templates) generate a library
+implementing `fframes::Video` and a CLI binary. Native preview requires a Skia backend.
+If adding a web editor bridge, keep native-only dependencies out of the WASM build.
 
 ### 2. Media
 
@@ -300,7 +277,7 @@ Embed static assets with `include_media_dir!`. The path is relative to the **wor
 and every file in the folder becomes a field of the generated struct; fonts are registered by
 their family name. Audio (`mp3`, `wav`, `flac`, `aac`, `ogg`, `m4a`) is decoded to mono at
 compile time unless the macro gets the `stereo` option
-(`include_media_dir!(pub struct MyVideoMedia, "examples/my-video/media", stereo)`, twice the
+(`include_media_dir!(pub struct MyVideoMedia, "media", stereo)`, twice the
 embedded size); files loaded with `MediaDirectory` keep stereo.
 
 Images and audio are decoded once and kept in the build directory (`fframes-media/` in
@@ -313,7 +290,7 @@ it, edit a source file of the crate.
 ```rust
 use fframes::include_media_dir;
 
-include_media_dir!(pub struct MyVideoMedia, "examples/my-video/media");
+include_media_dir!(pub struct MyVideoMedia, "media");
 ```
 
 - In `main.rs`: `let media = MyVideoMedia::prepare()?;` and pass `media: Some(&media)` in
@@ -414,8 +391,7 @@ let opacity = frame.animate(&fframes::timeline!(at 0.0 => 0.3, animate 0.0_f32 =
 - Easings: `Linear`, `EaseIn`, `EaseOut`, `EaseInOut`, `CubicBezier(x1, y1, x2, y2)`,
   `Spring { mass, stiffness, damping }`. A spring computes its own settle time; an explicit
   `=> end` shorter than that cuts it off, so leave the end out unless you want the cut.
-- Store `timeline!` results that never change in `self` (see `KeyFramesAnimation<f32>` in
-  `examples/teej-podcast`) instead of rebuilding them every frame.
+- Store reusable `timeline!` results as `KeyFramesAnimation<f32>` or the appropriate type in `self`.
 
 ### 5. Text
 
@@ -513,7 +489,7 @@ let pip = plan.image_at_width(&frame, ctx, 440).map(|image| svgr!( // decoded at
 // One frame of a file (a freeze frame): seconds of the file, not of the timeline.
 let still = frame.video_frame_at(ctx, "IMG_0926.mov", 21.0, None);
 
-// Audio spectrum for the current frame (see examples/audio-announce).
+// Audio spectrum for the current frame.
 let bars = frame.visualize_audio_frame(fframes::VisualizeFrameInput {
     audio: ctx.get_audio("track.mp3")?, // listed in `fn audio`, so it is loaded
     sample_size: fframes::SampleSize::S256,
@@ -529,8 +505,7 @@ let phrase = ctx.get_subtitles("subs.vtt").and_then(|s| frame.get_subtitle_phras
 
 `fframes::Shader` runs SkSL (or pasted Shadertoy GLSL) on the Skia backend's GPU surface
 while it draws the frame. The pixels never leave the GPU, and SVG transforms, clips, masks
-and opacity apply to the layer like to any element. See `examples/shaders` and
-`examples/neon-triangle`.
+and opacity apply to the layer like to any element.
 
 ```rust
 use fframes::{Shader, ShaderUniforms};
@@ -561,7 +536,7 @@ fframes::svgr!(<image href={layer.href()} x="0" y="0" width="1920" height="1080"
   `fframes_skia_renderer::render::compile_shader(&shader)`.
 - Only the Skia backend (GPU, or `SkiaCpuCtx`) executes shaders. The tiny-skia CPU backend
   draws nothing in their place, and the editor shows a placeholder.
-- Requires the `compile-time-svgtree` feature (the default `renderer` feature of the examples).
+- Requires the `compile-time-svgtree` feature.
 
 ### 7d. 3D scenes (`fframes::three_d`)
 
@@ -628,8 +603,7 @@ svgr!(<image href={image.href()} x="0" y="0" width="1920" height="1080" />)
   GPU caches meshes and textures by their `Arc`, so build geometry once. Only the sun
   (`Light::sun`) casts shadows. Set `.shadows(false, ..)` on floors and far scenery to keep
   the shadow map tight. `fframes-three-d/tests/gpu.rs` compares both renderers.
-- `examples/arm` is a short film that uses most of the crate. Its `src/effects.rs` builds
-  camera shake, a light beam in hazy air, spark streaks and a printed grid from these blocks.
+
 
 ### 7e. Your own wgpu passes (`fframes::wgpu_layer`)
 
@@ -729,8 +703,7 @@ AudioTrack::new("whoosh.wav", Second(4.)..Eof).rate(0.8).width(1.5); // a lower,
 With `fframes = { features = ["lottie"] }`, a Lottie `.json` file is media like an image. Put it
 into the `include_media_dir!` folder or a `MediaDirectory` folder and play it by name.
 [velato](https://github.com/linebender/velato) reads and evaluates the file. fframes draws each
-frame as `svgr!` vector graphics, on every backend and in the editor. See
-`examples/lottie`.
+frame as `svgr!` vector graphics, on every backend and in the editor.
 
 ```rust
 use fframes::LottieOptions;
@@ -810,7 +783,7 @@ let video = MyVideo { media: &media, title: &args.app.title.clone() };
 cli::new(&video, options).args(args).run()
 ```
 
-See `examples/teej-podcast/src/main.rs`.
+See [the Skia CLI template](cargo-fframes/templates/main_skia.rs.tmpl).
 
 | command | what |
 | --- | --- |
@@ -827,7 +800,7 @@ See `examples/teej-podcast/src/main.rs`.
 Always open the native preview with audio for the first cut and each revised video unless
 the user opts out. Start just before the change, even if the previous window has closed.
 For [live review](skills/fframes-video/SKILL.md#follow-live-preview-comments), run
-`just preview <example-name> --json`. Follow stdout while the user reviews the video.
+`just preview <project-name> --json`. Follow stdout while the user reviews the video.
 Handle each `fframes.review` line as it arrives and read the remaining output on exit.
 
 Global flags: `--json` (one JSON document on stdout, one line per review for `preview`, JSON progress events on stderr),
@@ -857,8 +830,7 @@ a scene name.
 - Backends: `fframes::cpu::CpuRenderingBackend` (default, tiny-skia, multi-threaded) or the
   Skia backend from `fframes_skia_renderer` with `SkiaFFramesRenderer::new_vulkan(&SkiaVulkanCtx::new(W, H)?, SkiaPipelineConfig { .. })`
   (`features = ["vulkan"]`; `new_metal` with `metal`). The Skia backend walks the `svgr!` tree
-  directly and caches static subtrees as pictures; it is roughly 10x faster than the CPU
-  backend on 1080p (see `cargo run --release -p fframes_skia_renderer --features vulkan --example svgr_vs_skia`).
+  directly and caches static subtrees as pictures.
 - The Skia backend hands frames to the encoder the fastest way both support
   (`SkiaFFramesRenderer::frame_export(SkiaFrameExport::Auto)`, the default):
   1. hardware frames, the encoder reads the texture Skia drew and nothing is read back:
@@ -897,14 +869,14 @@ a scene name.
 - `--renderer skia-cpu|gpu` needs `.renderers(SkiaRenderers::default())` before `.run()`
   (`fframes_skia_renderer::cli`, feature `cli`): it builds the Skia backend that is asked for
   (Metal on macOS, Vulkan elsewhere). `SkiaRenderers::gpu(SkiaPipelineConfig { .. })` also
-  renders on the GPU without the flag. Every example does this.
+  renders on the GPU without the flag.
 - macOS: request `hevc_videotoolbox` only with `fframes = { features = ["videotoolbox"] }`
-  (see `examples/teej-podcast/Cargo.toml`), otherwise the encoder silently falls back.
+  in the project manifest, otherwise the encoder silently falls back.
 - In code: `fframes::Previewer::new(&video, &options)` keeps fonts, images and caches between
   frames (`render`, `render_inspected`, `svg`, `inspect`, `timeline()`, `timeline_report()`);
   `RenderOptions::frame_range` renders part of a video with matching audio.
 - A panic in `render_frame` fails the render with the frame, second and scene it happened in.
-- `just render my-video` renders and opens the result; `just bench my-video` times it.
+- Run `just render my-video` from the repository root for a local render.
 
 ### 9. Editor preview
 
@@ -913,7 +885,7 @@ a scene name.
 ```rust
 #![cfg(target_arch = "wasm32")]
 use fframes_editor_controller::prelude::*;
-use my_video_example::{MyVideo, MyVideoMedia};
+use my_video::{MyVideo, MyVideoMedia};
 
 impl_wasm_bridge_for!(MyVideo<'static>, MyVideoMedia);
 
@@ -928,8 +900,7 @@ pub fn create_wasm_bridge() -> WasmBridge {
 }
 ```
 
-- `just run my-video` builds the WASM bridge in watch mode, starts the Vite dev server and the
-  editor; `just check-wasm my-video` type-checks the bridge without a browser.
+- If the project includes a bridge, run `cargo check --lib --target wasm32-unknown-unknown` from the bridge crate.
 - Anything renderer-only (`MediaDirectory`, `RenderOptions`, the Skia backend) must be behind
   `#[cfg(not(target_arch = "wasm32"))]`; the bridge builds the library with `default-features = false`.
 - The editor cannot measure system fonts and decodes video frames through WebCodecs, so text
@@ -937,7 +908,7 @@ pub fn create_wasm_bridge() -> WasmBridge {
 
 ### 10. Verify before you finish
 
-Look at the video without playing it (`R` = `cargo run --release -p my-video --`):
+Run inside the project directory with `R="cargo run --release --"` in Bash.
 
 ```bash
 $R timeline                         # the structure is what you intended
@@ -946,7 +917,7 @@ $R strip -n 12                      # overall flow; `strip Intro -n 8` for one s
 $R frame Intro@end,Outro@50%        # full size details, check text stays inside its boxes
 $R audio analyze --waveform w.png   # levels, silence, cue positions
 $R render                           # final file
-just clippy && cargo fmt --all && just check-wasm my-video   # if it has an editor bridge
+cargo clippy -- -D warnings && cargo fmt --all --check
 ```
 
 ## Important Notes
@@ -954,4 +925,4 @@ just clippy && cargo fmt --all && just check-wasm my-video   # if it has an edit
 - Run `just clippy` before committing - warnings are errors
 - Use `cargo fmt` for Rust formatting
 - Use `pnpm prettier --write .` for JS/TS/ReScript formatting
-- Check WASM compilation with `just check-wasm <example>` when modifying editor bridge code
+- Check any modified editor bridge with the WASM command in section 9.

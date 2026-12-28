@@ -8,6 +8,5 @@ onlyBuiltDependencies:
   - "@parcel/watcher"
   - esbuild
   - gentype
-  - odiff-bin
   - rescript
   - wasm-pack
