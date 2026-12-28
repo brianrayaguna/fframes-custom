@@ -308,13 +308,35 @@ mod tests {
     use super::*;
     use crate::MediaProvider;
 
+    // Exercise real folder imports without depending on a production project.
+    fn with_fonts(source: &str) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!(
+            "fframes-media-{}-{}",
+            std::process::id(),
+            rand::random::<u64>()
+        ));
+        fs::create_dir(&dir).unwrap();
+        for entry in fs::read_dir(source).unwrap() {
+            let entry = entry.unwrap();
+            fs::copy(entry.path(), dir.join(entry.file_name())).unwrap();
+        }
+        for font in ["DMSans-Regular.ttf", "JetBrainsMono-Regular.ttf"] {
+            fs::copy(
+                Path::new(env!("CARGO_MANIFEST_DIR"))
+                    .join("../fframes-test-utils/fonts")
+                    .join(font),
+                dir.join(font),
+            )
+            .unwrap();
+        }
+        dir
+    }
+
     #[test]
     fn imports_and_decodes_mixed_media_in_deterministic_order() {
-        let dir = concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../examples/tiktok/media/files"
-        );
-        let (directory, report) = MediaDirectory::read_folder_with_report(dir).unwrap();
+        let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/test-media/mixed");
+        let dir = with_fonts(dir);
+        let (directory, report) = MediaDirectory::read_folder_with_report(&dir).unwrap();
         let accepted: Vec<_> = report
             .accepted
             .iter()
@@ -325,9 +347,9 @@ mod tests {
             vec![
                 "DMSans-Regular.ttf",
                 "JetBrainsMono-Regular.ttf",
-                "goose2.png",
-                "thought.mp3",
-                "thought.vtt",
+                "blue.png",
+                "caption.vtt",
+                "mono.mp3",
             ]
         );
         assert_eq!(report.skipped.len(), 1);
@@ -335,9 +357,10 @@ mod tests {
         assert_eq!(report.skipped[0].reason, "unsupported media extension");
 
         let provider = directory.process_media_source().unwrap();
-        assert!(provider.resolve_image("goose2.png").is_some());
-        assert!(provider.resolve_audio("thought.mp3").is_some());
-        assert!(provider.resolve_subtitles("thought.vtt").is_some());
+        fs::remove_dir_all(dir).unwrap();
+        assert!(provider.resolve_image("blue.png").is_some());
+        assert!(provider.resolve_audio("mono.mp3").is_some());
+        assert!(provider.resolve_subtitles("caption.vtt").is_some());
         let font_names: Vec<_> = provider
             .fontdata
             .iter()
@@ -351,24 +374,26 @@ mod tests {
 
     #[test]
     fn lottie_json_respects_feature_gate() {
-        let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../examples/lottie/media");
-        let (directory, report) = MediaDirectory::read_folder_with_report(dir).unwrap();
+        let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/test-media/lottie");
+        let dir = with_fonts(dir);
+        let (directory, report) = MediaDirectory::read_folder_with_report(&dir).unwrap();
         let provider = directory.process_media_source().unwrap();
+        fs::remove_dir_all(dir).unwrap();
 
         #[cfg(feature = "lottie")]
         {
             assert!(report.skipped.is_empty());
-            assert_eq!(provider.lottie.len(), 16);
-            assert!(provider.resolve_lottie("tiger.json").is_some());
+            assert_eq!(provider.lottie.len(), 1);
+            assert!(provider.resolve_lottie("empty.json").is_some());
         }
         #[cfg(not(feature = "lottie"))]
         {
-            assert_eq!(report.skipped.len(), 16);
+            assert_eq!(report.skipped.len(), 1);
             assert!(report.skipped.iter().all(|s| {
                 s.reason
                     == "JSON is not recognized as subtitles; animations require the lottie feature"
             }));
-            assert_eq!(provider.fontdata.len(), 4);
+            assert_eq!(provider.fontdata.len(), 2);
         }
     }
 }

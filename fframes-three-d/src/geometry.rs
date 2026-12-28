@@ -1727,12 +1727,11 @@ mod tests {
     /// holes stay open.
     #[test]
     fn caps_cover_exactly_the_outline() {
-        let Ok(font) = std::fs::read(concat!(
+        let font = std::fs::read(concat!(
             env!("CARGO_MANIFEST_DIR"),
-            "/../examples/conference-splash-screen/media/Inter_18pt-ExtraBold.ttf"
-        )) else {
-            return;
-        };
+            "/../fframes-test-utils/fonts/DMSans-Medium.ttf"
+        ))
+        .unwrap();
         for g in Geometry::text_shapes(&font, "fframes aeo8B@%&gQR", 1.0, 0.0).unwrap() {
             for shape in &g.shapes {
                 let expected = signed_area(&shape.outer).abs()

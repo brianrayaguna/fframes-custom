@@ -958,7 +958,7 @@ fn verify_correct_algiment_of_the_file() {
 
     let initial_slize: &[f32] = &fframes_media::PreloadedAudioData::decode_raw_file(
         Some(44100),
-        &PathBuf::from("../examples/marketing/media/marketing.mp3"),
+        &PathBuf::from("../fframes/test-media/mixed/mono.mp3"),
     )
     .unwrap()
     .samples;

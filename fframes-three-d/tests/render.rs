@@ -20,12 +20,11 @@ fn renders_showcase() {
 
 #[test]
 fn renders_text_with_holes() {
-    let Ok(font) = std::fs::read(concat!(
+    let font = std::fs::read(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../examples/conference-splash-screen/media/Inter_18pt-ExtraBold.ttf"
-    )) else {
-        return;
-    };
+        "/../fframes-test-utils/fonts/DMSans-Medium.ttf"
+    ))
+    .unwrap();
     let text = Geometry::text(&font, "fframes aeo8B", 1.0, 0.25, 0.03).unwrap();
     let b = text.bounds();
     let mut scene = Scene::new()

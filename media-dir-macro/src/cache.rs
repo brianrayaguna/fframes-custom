@@ -336,6 +336,6 @@ mod audio_cache_tests {
 
     #[test]
     fn mono_stays_mono_with_stereo_requested() {
-        check("../examples/marketing/media/end.mp3", false);
+        check("../fframes/test-media/mixed/mono.mp3", false);
     }
 }

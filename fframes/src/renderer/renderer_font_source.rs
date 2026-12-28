@@ -219,14 +219,14 @@ mod tests {
     use super::*;
     use crate::FontSource;
 
-    const MEDIA_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../examples/hello-world/media");
+    const MEDIA_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../fframes-test-utils/fonts");
     const DM_SANS_PATH: &str = concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../examples/hello-world/media/DMSans-Medium.ttf"
+        "/../fframes-test-utils/fonts/DMSans-Medium.ttf"
     );
     const MONO_PATH: &str = concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../examples/hello-world/media/JetBrainsMono-Regular.ttf"
+        "/../fframes-test-utils/fonts/JetBrainsMono-Regular.ttf"
     );
 
     #[test]
