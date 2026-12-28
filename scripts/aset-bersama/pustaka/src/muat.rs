@@ -2,7 +2,11 @@
 //! Semua fungsi membaca berkas dari disk, jadi panggil di konstruktor, bukan di `render_frame`.
 use crate::bentuk::Part;
 use fframes::three_d::*;
-use std::{path::Path, sync::Arc};
+use std::{
+    collections::HashMap,
+    path::{Path, PathBuf},
+    sync::{Arc, LazyLock, Mutex, PoisonError},
+};
 
 /// Folder koleksi lokal dari folder proyek di `projects/<nama>`.
 pub const KOLEKSI: &str = "../aset-bersama";
@@ -47,12 +51,17 @@ pub fn kulit(dir: impl AsRef<Path>, nama: &str, n: f32) -> Material {
     }
     m
 }
-/// Cahaya lingkungan dari berkas HDR.
+/// Cahaya lingkungan dari berkas HDR. Setiap berkas diurai sekali dan `Arc`-nya dipakai bersama,
+/// jadi GPU juga menyiapkannya sekali walaupun fungsi ini dipanggil di setiap frame.
 pub fn langit(p: impl AsRef<Path>, kuat: f32) -> Environment {
-    Environment::map(
-        Arc::new(EnvironmentMap::decode(&berkas(p)).expect("hdri")),
-        kuat,
-    )
+    static PETA: LazyLock<Mutex<HashMap<PathBuf, Arc<EnvironmentMap>>>> =
+        LazyLock::new(Mutex::default);
+    let p = p.as_ref();
+    let mut peta = PETA.lock().unwrap_or_else(PoisonError::into_inner);
+    let e = peta
+        .entry(p.to_owned())
+        .or_insert_with(|| Arc::new(EnvironmentMap::decode(&berkas(p)).expect("hdri")));
+    Environment::map(e.clone(), kuat)
 }
 pub fn glb(p: impl AsRef<Path>) -> Model {
     let p = p.as_ref();

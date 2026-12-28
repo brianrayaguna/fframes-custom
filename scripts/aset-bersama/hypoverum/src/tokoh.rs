@@ -502,9 +502,10 @@ fn badan(r: &Rangka, k: &Kostum, kain: &str) -> Vec<(Geometry, Material)> {
     let mut baju = Bagian::new(v, 0.045);
     baju.kelim = Some((pinggul.y - k.turun(), 0.0045));
     baju.tebal = k.tebal();
+    // `pola` asks for every pixel, so the bones are looked up once.
+    let [kiri, kanan] = ["L", "R"].map(|s| (p(&format!("{s} UpperArm")), p(&format!("{s} Hand"))));
     let lengan = |x: f32, y: f32| {
-        let s = if x > 0. { "L" } else { "R" };
-        let (a, b) = (p(&format!("{s} UpperArm")), p(&format!("{s} Hand")));
+        let (a, b) = if x > 0. { kiri } else { kanan };
         let d = (b - a).truncate();
         let q = vec2(x, y) - a.truncate();
         let t = q.dot(d) / d.length_squared();
