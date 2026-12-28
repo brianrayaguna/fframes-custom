@@ -4,6 +4,8 @@ Empat video sejarah menggunakan ilustrasi kartun berlapis. Kontur gelap memisahk
 
 **Gaya keempat video dapat ditiru di fframes dengan ilustrasi raster 2,5D dan kamera perspektif.** Pakai model 3D untuk tokoh dan objek yang perlu berputar, disentuh, atau saling menutupi dari beberapa sudut. [Panduan](../../.agents/skills/hypoverum/references/panduan.md#pilih-jalur-render) memuat syarat pemilihan jalurnya. Video akhir tidak mengungkap perangkat lunak, format aset, maupun cara pembuat mengatur lapisan.
 
+Laporan ini membahas video pendek 9:16. Referensi mendatar dibahas dalam [laporan video panjang](video-panjang.md).
+
 [Pengukuran](pengukuran.md) memuat metode dan batas interpretasi. [Data sumber](referensi.csv) memakai nomor yang sama dengan bagian berikut. [Panduan produksi](../../.agents/skills/hypoverum/references/panduan.md) memuat keputusan penyutradaraan.
 
 ## 01. The Deadliest War Was in Paraguay?!

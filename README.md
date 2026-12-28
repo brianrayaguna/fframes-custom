@@ -63,7 +63,7 @@ dipakai ulang di `research/`.
 - Baca [aturan produksi](.agents/bersama/produksi.md), lalu pilih satu profil.
   Gunakan [Geografi](.agents/skills/geografi/SKILL.md) untuk gaya peta bergerak,
   [Hypoverum](.agents/skills/hypoverum/SKILL.md) untuk karakter berkepala
-  bulat putih, atau [Geoverum](.agents/skills/geoverum/SKILL.md) untuk video
+  bulat putih dalam video pendek 9:16 atau panjang 16:9, atau [Geoverum](.agents/skills/geoverum/SKILL.md) untuk video
   edukasi pendek bernarasi lainnya. Ikuti pilihan eksplisit pengguna.
 - Lihat [pustaka 3D](scripts/aset-bersama/pustaka/README.md) untuk aset bersama.
 - Lihat [panduan teknis video](skills/fframes-video/SKILL.md) dan

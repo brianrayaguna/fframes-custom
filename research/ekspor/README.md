@@ -29,4 +29,4 @@ Bahan: animasi 3D 5 detik pada 30 fps, dirender pada 1080 × 1920 dan 1440 × 25
 - YouTube hanya ditiru. Belum ada unggahan nyata yang diukur.
 - Bitrate 1080p berasal dari [pengukuran Sera Studio](https://serastudio.app/insights/shorts-reels-quality-loss). Bitrate 1440p adalah perkiraan.
 - Acuannya render 1440p, sehingga angka 1080p memuat kehilangan akibat ukurannya.
-- Hanya satu potongan video yang diuji.
+- Hanya satu potongan video tegak yang diuji. Ukuran mendatar 2560 × 1440 memakai jumlah piksel dan setelan yang sama, tetapi belum diuji.

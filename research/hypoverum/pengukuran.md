@@ -1,5 +1,7 @@
 # Catatan pengukuran Hypoverum
 
+Berkas ini memuat referensi pendek 9:16. Referensi video panjang ada di [laporan terpisah](video-panjang.md).
+
 ## Empat video sejarah
 
 Keempat berkas berukuran 1080 × 1920 piksel pada 60 fps. Jumlahnya 17.888 frame. Durasi gambar dihitung dari jumlah frame dibagi laju frame. Durasi kontainer dapat sedikit lebih panjang karena audio.
@@ -11,13 +13,13 @@ Keempat berkas berukuran 1080 × 1920 piksel pada 60 fps. Jumlahnya 17.888 frame
 | 03 Balkan | 4.368 | 72,800 | 28 / 94 / 208 | F1875, 31,250 detik | Bendera ke petak peta |
 | 04 Gereja | 4.370 | 72,833 | 30 / 88 / 205 | F2118, 35,300 detik | Ruang gelap ke langit |
 
-[Skrip ukur](../../.agents/skills/hypoverum/scripts/ukur.py) memerlukan Python 3.11 atau lebih baru, NumPy, FFmpeg, dan FFprobe. Jalankan dari akar repositori dengan video 9:16 berlaju tetap dan nama keluaran yang belum ada.
+[Skrip ukur](../../.agents/skills/hypoverum/scripts/ukur.py) memerlukan Python 3.11 atau lebih baru, NumPy, FFmpeg, dan FFprobe. Jalankan dari akar repositori dengan video tegak atau mendatar berlaju tetap dan nama keluaran yang belum ada.
 
 ```bash
 python3 .agents/skills/hypoverum/scripts/ukur.py 1.mp4 2.mp4 3.mp4 4.mp4 -o hasil.csv
 ```
 
-- Skrip menghitung SHA-256 dan membaca setiap frame dalam skala abu-abu 144 × 256 piksel. Y10, Y50, dan Y90 adalah persentil ke-10, ke-50, dan ke-90 dari seluruh piksel pada skala 0–255, termasuk caption. Nilai ini menggambarkan sebaran terang seluruh video. Untuk memeriksa kepala putih, ukur bagian kepala secara terpisah.
+- Skrip menghitung SHA-256 dan membaca setiap frame dalam skala abu-abu dengan sisi panjang 256 piksel, yaitu 144 × 256 untuk video 9:16. Y10, Y50, dan Y90 adalah persentil ke-10, ke-50, dan ke-90 dari seluruh piksel pada skala 0–255, termasuk caption. Nilai ini menggambarkan sebaran terang seluruh video. Untuk memeriksa kepala putih, ukur bagian kepala secara terpisah.
 - Untuk setiap pasangan frame berurutan, skrip menghitung rata-rata selisih absolut piksel. Kolom `beda_median` memuat median hasil tersebut. Kolom `puncak_frame` menunjuk frame kedua dari pasangan dengan selisih terbesar. Gerak kamera, perubahan objek, dan kilatan juga dapat menghasilkan nilai tinggi. Angka ini tidak menghitung potongan.
 - Pemeriksaan visual menggunakan sampel sepanjang masing-masing video dengan jarak sekitar tiga detik, lima frame di sekitar setiap puncak, dan sampel berjarak 0,4 detik pada empat bagian terpilih. Pemeriksaan dengar terbatas pada 3,5 detik mulai dari detik 30, 55, 32, dan 12 untuk video 01–04 secara berurutan.
 - [Data CSV](referensi.csv) menyimpan sidik berkas. [Laporan visual](README.md) memisahkan pengamatan dari usulan teknik. Aturan kamera diam, pemilihan pose, dan penggunaan ilustrasi raster merupakan keputusan produksi berdasarkan contoh tersebut.

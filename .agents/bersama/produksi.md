@@ -19,7 +19,7 @@ Jika dua arahan bertentangan, ikuti urutan ini:
 - **Bukti** adalah gambar atau bunyi yang mendukung ucapan narator.
 - **Kontak** adalah frame saat dua benda bersentuhan.
 - **Caption** adalah teks ucapan narator. **Label** adalah nama atau angka pada objek atau peta.
-- Ukuran memakai kanvas 1080 × 1920 piksel. Untuk kanvas lain, kalikan ukuran dan koordinat dengan perbandingan lebarnya. Ukuran file mengikuti bagian [Ekspor](#ekspor).
+- Ukuran memakai kanvas 1080 × 1920 piksel untuk video tegak dan 1920 × 1080 piksel untuk video mendatar. Kedua kanvas memakai satuan yang sama, sehingga ukuran huruf tidak perlu dikalikan. Ukuran file mengikuti bagian [Ekspor](#ekspor).
 - Angka dalam frame berlaku pada 30 fps, dimulai dari F0. Jika proyek memakai laju lain, ubah angka itu ke detik lebih dahulu. Angka dalam detik berlaku pada semua laju.
 
 ## Cakupan permintaan
@@ -63,7 +63,7 @@ Jika gambar, label, atau angka mengungkap jawaban, tampilkan saat narator menyeb
 - Ambil waktu kata dari rekaman narasi.
 - Satukan angka dengan satuannya dalam satu caption. Hitung keduanya sebagai satu kata saat menerapkan batas jumlah kata profil. Contoh: "15 juta kilometer" dihitung satu kata.
 - Pertahankan kata pembatas seperti "hampir", "hanya", dan "belum".
-- Jika teks lebih lebar dari 860 px, pecah menjadi beberapa caption pada batas makna. Jangan kecilkan hurufnya.
+- Jika teks lebih lebar dari 860 px pada video tegak atau 1200 px pada video mendatar, pecah menjadi beberapa caption pada batas makna. Jangan kecilkan hurufnya.
 - Jangan biarkan caption, label, dan judul bertumpuk.
 
 ## Suara
@@ -77,11 +77,12 @@ Jika gambar, label, atau angka mengungkap jawaban, tampilkan saat narator menyeb
 
 ## Ekspor
 
-Setelan ini berlaku untuk YouTube Shorts dan semua profil.
+Setelan ini berlaku untuk YouTube dan semua profil. Gunakan ukuran tegak untuk Shorts dan ukuran mendatar untuk video panjang 16:9.
 
 | Bagian | Setelan |
 |---|---|
-| Ukuran file | 1440 × 2560 piksel, 30 fps |
+| Ukuran file tegak | 1440 × 2560 piksel, 30 fps |
+| Ukuran file mendatar | 2560 × 1440 piksel, 30 fps |
 | Video | MP4, H.264 High, `yuv420p`, CRF 18, preset `medium` |
 | Warna | BT.709 |
 | Keyframe | Paling jauh 15 frame, dengan 2 B-frame |
@@ -102,9 +103,9 @@ audio_encoder_options: EncoderOptions {
 },
 ```
 
-1. Isi `WIDTH` dengan 1440 dan `HEIGHT` dengan 2560. Pertahankan `viewBox="0 0 1080 1920"` agar ukuran dan koordinat tidak berubah.
-2. Buat `three_d::Renderer` atau `perender` dengan `WIDTH` dan `HEIGHT`. Jangan memperbesar gambar 1080p. Untuk `camera.project` dan `camera.pixel_size`, tetap pakai ukuran kanvas 1080 × 1920.
-3. Jika shader proyek membaca gambar 3D dengan `eval` pada koordinat kanvas, kalikan koordinatnya dengan `WIDTH / 1080`. Tanpa pengali ini, gambar terpotong dan membesar. Lewati langkah ini untuk shader yang sudah memakai ukuran gambar, misalnya `uImgSize`.
+1. Untuk video tegak, isi `WIDTH` dengan 1440 dan `HEIGHT` dengan 2560, lalu pertahankan `viewBox="0 0 1080 1920"`. Untuk video mendatar, isi `WIDTH` dengan 2560 dan `HEIGHT` dengan 1440, lalu pertahankan `viewBox="0 0 1920 1080"`.
+2. Buat `three_d::Renderer` atau `perender` dengan `WIDTH` dan `HEIGHT`. Jangan memperbesar gambar 1080p. Untuk `camera.project` dan `camera.pixel_size`, tetap pakai ukuran kanvas.
+3. Jika shader proyek membaca gambar 3D dengan `eval` pada koordinat kanvas, kalikan koordinatnya dengan `WIDTH` dibagi lebar kanvas. Tanpa pengali ini, gambar terpotong dan membesar. Lewati langkah ini untuk shader yang sudah memakai ukuran gambar, misalnya `uImgSize`.
 4. Jangan memakai `--scale` untuk mencapai ukuran file. Opsi itu tidak menambah piksel render 3D.
 5. Jangan menurunkan CRF untuk menaikkan bitrate. YouTube mengompres ulang setiap unggahan.
 6. Jika pengguna atau platform meminta ukuran lain, ikuti permintaan itu.
@@ -116,7 +117,7 @@ Dasar angka ini ada di [riset ekspor](../../research/ekspor/README.md).
 1. Putar tanpa suara. Pastikan urutan aksi dapat dipahami.
 2. Periksa frame sebelum, saat, dan sesudah setiap potongan, kontak, dan gerak cepat. Cari adegan yang tercampur, lompatan posisi, teks bertumpuk, dan jawaban yang terlihat lebih awal.
 3. Dengarkan tanpa gambar pada volume rendah, lalu dalam mono. Periksa nama, angka, dan akhir kata.
-4. Putar hasil ekspor pada kecepatan normal di layar ponsel. Pastikan tombol aplikasi tidak menutupi caption.
+4. Putar hasil ekspor pada kecepatan normal di layar ponsel. Pastikan tombol aplikasi tidak menutupi caption dan label.
 5. Jalankan `inspect` dan `audio analyze`. Pakai `audio at` untuk memeriksa trek yang aktif pada satu waktu.
 6. Cocokkan durasi gambar, durasi audio, dan jumlah frame. Periksa ukuran, warna, dan audio dengan `ffprobe`.
 7. Laporkan masalah beserta waktunya, perbaikannya, dan hal yang belum diperiksa.

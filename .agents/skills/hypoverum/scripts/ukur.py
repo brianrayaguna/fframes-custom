@@ -1,4 +1,4 @@
-"""Ukur distribusi terang dan perubahan gambar pada video vertikal berlaju tetap."""
+"""Ukur distribusi terang dan perubahan gambar pada video tegak atau mendatar berlaju tetap."""
 
 import argparse
 import csv
@@ -19,15 +19,18 @@ def ukur(path):
         "stream=width,height,avg_frame_rate,nb_frames", "-of", "json", str(path),
     ]))["streams"][0]
     fps = Fraction(meta["avg_frame_rate"])
-    if fps <= 0 or meta["width"] * 16 != meta["height"] * 9:
-        raise ValueError(f"{path}: gunakan video 9:16 dengan laju frame yang diketahui")
+    if fps <= 0:
+        raise ValueError(f"{path}: gunakan video dengan laju frame yang diketahui")
+    # Sisi panjang 256 piksel; video 9:16 menjadi 144 × 256.
+    skala = 256 / max(meta["width"], meta["height"])
+    lebar, tinggi = round(meta["width"] * skala), round(meta["height"] * skala)
     hist = np.zeros(256, dtype=np.int64)
     perubahan = []
     sebelumnya = None
-    ukuran = 144 * 256
+    ukuran = lebar * tinggi
     with subprocess.Popen([
         "ffmpeg", "-v", "error", "-i", str(path), "-map", "0:v:0",
-        "-vf", "scale=144:256:flags=area,format=gray", "-fps_mode", "passthrough",
+        "-vf", f"scale={lebar}:{tinggi}:flags=area,format=gray", "-fps_mode", "passthrough",
         "-f", "rawvideo", "-",
     ], stdout=subprocess.PIPE) as proses:
         while raw := proses.stdout.read(ukuran):
