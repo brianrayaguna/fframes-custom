@@ -21,7 +21,7 @@ pub use bicara::Suara;
 pub use caption::Kata;
 pub use gerak::{Gerak, Naskah};
 pub use judul::{Judul, Letak};
-pub use kamera::{Kamera, Peralihan};
+pub use kamera::{Kamera, Kanvas, Peralihan};
 pub use kostum::Kostum;
 pub use tempat::Koleksi;
 pub use tokoh::{Pegang, Tokoh};

@@ -3,7 +3,7 @@
 //!
 //! Call [`Judul::tulis`] in every frame with the camera that renders it.
 use crate::gerak::lenting;
-use crate::kamera::{LEBAR, TINGGI};
+use crate::kamera::Kanvas;
 use fframes::three_d::*;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, PoisonError};
@@ -77,6 +77,7 @@ struct Glif {
 pub struct Judul {
     fon: Vec<u8>,
     glif: Mutex<HashMap<char, Option<Glif>>>,
+    kanvas: Kanvas,
 }
 impl std::fmt::Debug for Judul {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -89,7 +90,12 @@ impl Judul {
         Self {
             fon: fon.to_vec(),
             glif: Mutex::default(),
+            kanvas: Kanvas::TEGAK,
         }
+    }
+    /// Picture that the pixels of [`Letak`] refer to; 9:16 without this call.
+    pub fn kanvas(self, kanvas: Kanvas) -> Self {
+        Self { kanvas, ..self }
     }
     /// `None` for a space and for a letter that the font does not have.
     fn glif(&self, c: char) -> Option<Glif> {
@@ -140,12 +146,12 @@ impl Judul {
         let tinggi = c
             .ortho_height
             .unwrap_or_else(|| 2. * jarak * (c.fov.to_radians() * 0.5).tan());
-        let px = tinggi / TINGGI;
+        let px = tinggi / self.kanvas.tinggi;
         let (kanan, atas, depan) = (c.right(), c.up_vector(), c.forward());
         let pusat = c.position
             + depan * jarak
-            + kanan * ((l.x - LEBAR / 2.) * px)
-            + atas * ((TINGGI / 2. - l.y) * px);
+            + kanan * ((l.x - self.kanvas.lebar / 2.) * px)
+            + atas * ((self.kanvas.tinggi / 2. - l.y) * px);
         let q = Quat::from_mat3(&Mat3::from_cols(kanan, atas, -depan))
             * Quat::from_rotation_z(l.roll.to_radians())
             * Quat::from_rotation_y(l.yaw.to_radians())
@@ -211,14 +217,18 @@ mod tests {
 
     #[test]
     fn judul_berada_di_piksel_yang_diminta() {
-        let j = Judul::new(&[]);
-        for kabur in [0., 4.] {
+        for (kabur, v) in [
+            (0., Kanvas::TEGAK),
+            (4., Kanvas::TEGAK),
+            (4., Kanvas::DATAR),
+        ] {
+            let j = Judul::new(&[]).kanvas(v);
             let mut k = Kamera::BADAN.arah(25., 12.);
             k.kabur = kabur;
             let (mut s, c) = (Scene::new(), k.kamera());
             j.tulis(&mut s, &c, &[], Letak::di(300., 400., 2., 150.), 1.);
             let (_, n) = s.nodes().next().unwrap();
-            let p = c.project(n.position, LEBAR, TINGGI).unwrap();
+            let p = c.project(n.position, v.lebar, v.tinggi).unwrap();
             assert!(
                 (p.x - 300.).abs() < 0.5 && (p.y - 400.).abs() < 0.5,
                 "{p:?}"

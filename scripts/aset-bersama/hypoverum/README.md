@@ -39,6 +39,23 @@ svgr!(<image href={gambar.href()} x="0" y="0" width="1080" height="1920" />)
 
 `WIDTH` dan `HEIGHT` mengikuti [setelan ekspor bersama](../../../.agents/bersama/produksi.md#ekspor), sedangkan `viewBox` tetap 1080 × 1920.
 
+### Video 16:9
+
+Judul, caption, dan peralihan memakai kanvas tegak kecuali jika diberi `Kanvas::DATAR`.
+
+```rust
+// Konstruktor
+let judul = Judul::new(fon).kanvas(Kanvas::DATAR);
+let peralihan = Peralihan::untuk(Kanvas::DATAR);
+let kata = Kata::untuk(&track, Kanvas::DATAR); // hanya jika caption ditulis di dalam gambar
+
+// render_frame, dengan viewBox="0 0 1920 1080"
+let kamera = Kamera::BADAN_DATAR.di(0.33, 0.75, 0.).dorong(t, 0.02); // tokoh di sebelah kiri
+let (x, y) = kamera.di_kanvas(titik, Kanvas::DATAR)?;
+```
+
+`UTUH_DATAR`, `BADAN_DATAR`, dan `WAJAH_DATAR` menggantikan `UTUH`, `BADAN`, dan `WAJAH`. Contoh `datar` memperlihatkan ketiganya.
+
 Satuan panjang adalah meter. Tokoh setinggi 1,24 m berdiri di titik nol dan menghadap +Z. Kamera melihat ke arah −Z.
 
 ## Isi
@@ -53,7 +70,7 @@ Satuan panjang adalah meter. Tokoh setinggi 1,24 m berdiri di titik nol dan meng
 | `benda` | 17 benda untuk tangan |
 | `papan` | Lukisan berbingkai, awan pikiran, judul 3D, label, grafik, penggaris, panah, dan tanda benar atau salah |
 | `judul` | Judul dan angka 3D yang muncul huruf demi huruf |
-| `kamera` | Gerak kamera, peralihan geser dan putar, serta warna akhir `film` |
+| `kamera` | Ukuran kanvas, gerak kamera, peralihan geser dan putar, serta warna akhir `film` |
 | `caption` | Caption satu atau dua kata yang muncul bersamaan |
 
 Model lain dari koleksi dapat ditambahkan dengan `Koleksi::taruh`. Contoh: `koleksi.taruh(&mut s, "perabot/sofa", vec3(1., 0., -1.), 0.3, 0.6)`. Angka terakhir adalah tingginya dalam meter.
@@ -108,6 +125,7 @@ Jalankan dari folder ini:
 cargo run --release --example lembar -- --lembar gerak --renderer gpu frame 2s -o /tmp/lembar
 cargo run --release --example latar -- --renderer gpu frame 1.9s,5.9s -o /tmp/latar
 cargo run --release --example detail -- --renderer gpu strip -n 6 -o /tmp/detail.png
+cargo run --release --example datar -- --renderer gpu strip -n 6 -o /tmp/datar.png
 ```
 
 Contoh `detail` memperlihatkan judul, caption, dan genggaman. Contoh ini memakai fon dari folder [aset ilustrasi](#aset-dan-perintah). Pilihan `--lembar` adalah `gerak`, `kostum`, `sisi`, `dekat`, `rangkai`, dan `benda`.

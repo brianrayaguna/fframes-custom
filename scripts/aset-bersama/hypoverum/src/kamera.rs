@@ -6,6 +6,30 @@ use fframes::{Frame, Shader, ShaderUniforms, Svgr, svgr};
 pub const LEBAR: f32 = 1080.;
 pub const TINGGI: f32 = 1920.;
 
+/// Size of the `viewBox`, in its units. Titles, captions and cuts are laid out on it.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Kanvas {
+    pub lebar: f32,
+    pub tinggi: f32,
+}
+impl Default for Kanvas {
+    fn default() -> Self {
+        Self::TEGAK
+    }
+}
+impl Kanvas {
+    /// 9:16, for a short.
+    pub const TEGAK: Self = Self {
+        lebar: LEBAR,
+        tinggi: TINGGI,
+    };
+    /// 16:9, for a long video.
+    pub const DATAR: Self = Self {
+        lebar: 1920.,
+        tinggi: 1080.,
+    };
+}
+
 /// A camera that looks at a point from a distance.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Kamera {
@@ -47,6 +71,24 @@ impl Kamera {
     pub const WAJAH: Self = Self {
         tuju: vec3(0., 0.84, 0.),
         jarak: 2.1,
+        ..Self::UTUH
+    };
+    /// The whole figure on a 16:9 picture, with its feet over the captions.
+    pub const UTUH_DATAR: Self = Self {
+        tuju: vec3(0., 0.60, 0.),
+        jarak: 3.7,
+        ..Self::UTUH
+    };
+    /// From the knees up, 16:9.
+    pub const BADAN_DATAR: Self = Self {
+        tuju: vec3(0., 0.75, 0.),
+        jarak: 2.5,
+        ..Self::UTUH
+    };
+    /// Head and shoulders, 16:9.
+    pub const WAJAH_DATAR: Self = Self {
+        tuju: vec3(0., 0.93, 0.),
+        jarak: 1.6,
         ..Self::UTUH
     };
 
@@ -144,9 +186,15 @@ impl Kamera {
             c
         }
     }
-    /// Where a point of the scene lands on the picture.
+    /// Where a point of the scene lands on a 9:16 picture.
     pub fn di_layar(self, p: Vec3) -> Option<(f32, f32)> {
-        self.kamera().project(p, LEBAR, TINGGI).map(|p| (p.x, p.y))
+        self.di_kanvas(p, Kanvas::TEGAK)
+    }
+    /// Where a point of the scene lands on `k`.
+    pub fn di_kanvas(self, p: Vec3, k: Kanvas) -> Option<(f32, f32)> {
+        self.kamera()
+            .project(p, k.lebar, k.tinggi)
+            .map(|p| (p.x, p.y))
     }
 }
 
@@ -167,20 +215,26 @@ pub struct Peralihan {
     geser: Shader,
     kabur: Shader,
     film: Shader,
+    kanvas: Kanvas,
 }
 impl Default for Peralihan {
     fn default() -> Self {
+        Self::untuk(Kanvas::TEGAK)
+    }
+}
+impl Peralihan {
+    pub fn untuk(kanvas: Kanvas) -> Self {
         Self {
             geser: Shader::sksl(include_str!("geser.sksl")),
             kabur: Shader::sksl(include_str!("kabur.sksl")),
             film: Shader::sksl(include_str!("film.sksl")),
+            kanvas,
         }
     }
-}
-fn penuh<'a>(href: fframes::media::ImageData<'static>) -> Svgr<'a> {
-    svgr!(<image href={href.href()} x="0" y="0" width={LEBAR} height={TINGGI} />)
-}
-impl Peralihan {
+    fn penuh<'a>(&self, href: fframes::media::ImageData<'static>) -> Svgr<'a> {
+        let k = self.kanvas;
+        svgr!(<image href={href.href()} x="0" y="0" width={k.lebar} height={k.tinggi} />)
+    }
     /// Sideways cut. `u` is the time to the cut in seconds (negative before it) and `arah`
     /// is 1 to the right, -1 to the left. Draw it over both scenes, below the captions.
     pub fn geser<'a>(&self, frame: &Frame, u: f32, arah: f32) -> Option<Svgr<'a>> {
@@ -194,14 +248,16 @@ impl Peralihan {
             return None;
         };
         let (a, b) = ((pusat - lebar) * arah, (pusat + lebar) * arah);
-        Some(penuh(
-            self.geser.draw(
-                frame,
-                ShaderUniforms::new()
-                    .float2("uPutar", 0., 0.)
-                    .float2("uGeser", a, b),
+        Some(
+            self.penuh(
+                self.geser.draw(
+                    frame,
+                    ShaderUniforms::new()
+                        .float2("uPutar", 0., 0.)
+                        .float2("uGeser", a, b),
+                ),
             ),
-        ))
+        )
     }
     /// Turning cut, for a change of place or time.
     pub fn putar<'a>(&self, frame: &Frame, u: f32, arah: f32) -> Option<Svgr<'a>> {
@@ -215,24 +271,26 @@ impl Peralihan {
             return None;
         };
         let r = std::f32::consts::PI / 180. * arah;
-        Some(penuh(
-            self.geser.draw(
-                frame,
-                ShaderUniforms::new()
-                    .float2("uPutar", a * r, b * r)
-                    .float2("uGeser", 0., 0.),
+        Some(
+            self.penuh(
+                self.geser.draw(
+                    frame,
+                    ShaderUniforms::new()
+                        .float2("uPutar", a * r, b * r)
+                        .float2("uGeser", 0., 0.),
+                ),
             ),
-        ))
+        )
     }
     /// Contrast, warmth and a soft dark edge over the finished 3D picture. Draw it before
     /// titles and captions.
     pub fn film<'a>(&self, frame: &Frame) -> Svgr<'a> {
-        penuh(self.film.draw(frame, ShaderUniforms::new()))
+        self.penuh(self.film.draw(frame, ShaderUniforms::new()))
     }
     /// Blurs what is drawn so far, for a title over a scene. `warna` 0 is grey.
     pub fn kabur<'a>(&self, frame: &Frame, sigma: f32, warna: f32) -> Option<Svgr<'a>> {
         (sigma > 0.3).then(|| {
-            penuh(
+            self.penuh(
                 self.kabur.draw(
                     frame,
                     ShaderUniforms::new()
@@ -280,6 +338,18 @@ mod tests {
             .di_layar(vec3(0.3, 0.7, 0.1))
             .expect("in view");
         assert!((x - 540.).abs() < 1. && (y - 960.).abs() < 1.);
+    }
+    #[test]
+    fn tokoh_datar_di_atas_caption() {
+        let y = |k: Kamera, t: f32| {
+            let (_, y) = k.di_kanvas(vec3(0., t, 0.), Kanvas::DATAR).unwrap();
+            y
+        };
+        // Feet of the whole figure, and the top of the head in every size.
+        assert!(y(Kamera::UTUH_DATAR, 0.) < 930.);
+        for k in [Kamera::UTUH_DATAR, Kamera::BADAN_DATAR, Kamera::WAJAH_DATAR] {
+            assert!(y(k, crate::tokoh::TINGGI) > 40., "{k:?}");
+        }
     }
     #[test]
     fn dorong_sesuai_laju() {
