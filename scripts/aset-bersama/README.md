@@ -32,6 +32,8 @@ Skrip pemulihan tidak mengunduh `models/`, `langit/`, `textures/polyhaven/`, `au
 
 ### Masukkan gambar Hypoverum ke katalog
 
+Katalog Hypoverum menampilkan dua lembar ekspresi dan empat pose di bawah ini. Simpan gambar lain di proyek masing-masing.
+
 Jika koleksi belum memuat gambar Hypoverum, jalankan [contoh dua tokoh](hypoverum/README.md#coba-dua-tokoh) di proyek baru. Dari akar repositori, salin hasilnya bersama patokan yang sesuai. Jalankan pembuat katalog dari folder koleksi.
 
 ```sh

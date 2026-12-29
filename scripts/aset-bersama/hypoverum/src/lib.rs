@@ -12,5 +12,5 @@ pub mod wajah;
 pub use caption::Kata;
 #[cfg(feature = "judul")]
 pub use judul::{Judul, Letak};
-pub use panggung::{Kam, Kanvas, Lantai, Lembar, Taruh};
+pub use panggung::{Dinding, Kam, Kanvas, Lantai, Lembar, Taruh};
 pub use peralihan::Peralihan;

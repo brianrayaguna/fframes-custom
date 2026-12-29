@@ -7,6 +7,7 @@
 | Pose, tatapan, dan urutan lapisan | [20 cuplikan](data/animasi.csv) dari [4 video animasi](data/animasi-sumber.csv) | [Gerak dan tatapan](animasi.md) |
 | Pergantian aksi, caption, dan bunyi | [11 video dengan caption berkotak](#sebelas-video-dengan-caption-berkotak) dan [4 video dengan caption bergaris tepi](#empat-video-dengan-caption-bergaris-tepi) | [Pengukuran penyuntingan](pengukuran.md) |
 | Durasi adegan dan posisi teks | [7 video tambahan](data/ringkas-sumber.csv) | [Pengukuran ringkas](tujuh-video.md) |
+| Ruang, cahaya, dan hubungan narasi dengan kamera | 4 video pendek bertinta di luar 26 video itu | [Analisis ruang dan kamera](../hypoverum/empat-short.md) |
 
 [Uji sambungan tubuh](sambungan.md) memakai sepuluh pose Blender yang dibuat untuk [Durian di Hotel](../../.agents/skills/flofarana/references/contoh.md). Contoh ini memakai potongan narasi dari salah satu acuan animasi.
 

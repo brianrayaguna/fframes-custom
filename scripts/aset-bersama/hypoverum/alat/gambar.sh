@@ -1,6 +1,6 @@
 #!/bin/zsh
 # gambar.sh <proyek> <tahap> [nama ...]
-# Tahap: kain, tokoh, wajah, alam, benda, ekspresi, semua. Tanpa nama, semua isi gambar/daftar.py dikerjakan.
+# Tahap: kain, tokoh, wajah, alam, ruang, benda, ekspresi, semua. Tanpa nama, semua isi gambar/daftar.py dikerjakan.
 set -e
 if (( $# < 2 )); then sed -n '2,3p' $0; exit 2; fi
 export HYPOVERUM_PROYEK=${1:a} PYTHONDONTWRITEBYTECODE=1; alat=${0:a:h}; tahap=$2; shift 2
@@ -17,7 +17,8 @@ case $tahap in
   wajah) py rias $@ ;;
   ekspresi) py wajah ;;
   alam) py alam $@ ;;
+  ruang) py ruang $@ ;;
   benda) py benda $@ ;;
-  semua) py kain; tokoh; py rias; py alam; py benda ;;
+  semua) py kain; tokoh; py rias; py alam; py ruang; py benda ;;
   *) echo "Tahap tidak dikenal: $tahap" >&2; exit 2 ;;
 esac

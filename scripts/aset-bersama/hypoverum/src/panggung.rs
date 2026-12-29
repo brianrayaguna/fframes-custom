@@ -307,6 +307,136 @@ pub fn lantai<'a>(
     svgr!(<image href={g.href()} x={-LEBIH.0} y={atas} width={w} height={bawah - atas} opacity={pekat} />)
 }
 
+/// Langit-langit setinggi `tinggi` T dari gambar lantai yang sama. Kamera dicerminkan, jadi
+/// garisnya menuju titik hilang ruangan. Gambar sebelum [`dinding`].
+pub fn langit_langit<'a>(
+    ctx: &FFramesContext<'a, '_>,
+    frame: &Frame,
+    kam: &Kam,
+    l: Lantai,
+    tinggi: f32,
+    pekat: f32,
+) -> Svgr<'a> {
+    let cermin = Kam {
+        z: tinggi - kam.z,
+        dongak: -kam.dongak,
+        ..*kam
+    };
+    if cermin.z <= 0.0 {
+        return Svgr::empty();
+    }
+    let t = format!("translate(0 {}) scale(1 -1)", kam.kanvas.tinggi);
+    svgr!(<g transform={t}>{lantai(ctx, frame, &cermin, l, pekat)}</g>)
+}
+
+/// Dinding tegak di `x`, memanjang menjauhi kamera dari `y.0` sampai `y.1`. Garisnya
+/// menuju titik hilang yang sama dengan [`lantai`].
+#[derive(Clone, Copy, Debug)]
+pub struct Dinding {
+    pub besar: &'static str,
+    /// Salinan seperdelapan ukuran, untuk bagian yang jauh.
+    pub kecil: &'static str,
+    /// Ukuran gambar dalam piksel, dan piksel per T. Gambar berulang sepanjang `y`.
+    pub w: f32,
+    pub h: f32,
+    pub ppt: f32,
+    /// Warna kabut dan kepekatannya, lalu jarak awal dan akhirnya dalam T.
+    pub kabut: [f32; 4],
+    pub jarak: (f32, f32),
+}
+
+pub fn penggambar_dinding() -> &'static Shader {
+    static S: OnceLock<Shader> = OnceLock::new();
+    S.get_or_init(|| Shader::sksl(include_str!("dinding.sksl")))
+}
+
+pub fn dinding<'a>(
+    ctx: &FFramesContext<'a, '_>,
+    frame: &Frame,
+    kam: &Kam,
+    l: Dinding,
+    x: f32,
+    y: (f32, f32),
+) -> Svgr<'a> {
+    let (Some(besar), Some(kecil)) = (ctx.get_image(l.besar), ctx.get_image(l.kecil)) else {
+        return Svgr::empty();
+    };
+    let (cx, cy) = kam.kanvas.tengah();
+    let (sp, cp) = kam.dongak.to_radians().sin_cos();
+    let (st, ct) = kam.toleh.to_radians().sin_cos();
+    let g = penggambar_dinding().draw(
+        frame,
+        ShaderUniforms::new()
+            .float3("uMata", kam.x, kam.y, kam.z)
+            .float4("uLensa", kam.f, cx, cy, l.ppt)
+            .float4("uSudut", cp, sp, ct, st)
+            .float2("uGeser", -LEBIH.0, -LEBIH.1)
+            .float4("uBidang", x, y.0, y.1, l.h / l.ppt)
+            .float2("uUkuran", l.w, l.h)
+            .float4("uKabut", l.kabut[0], l.kabut[1], l.kabut[2], l.kabut[3])
+            .float2("uJarak", l.jarak.0, l.jarak.1)
+            .image("uBesar", besar)
+            .image("uKecil", kecil),
+    );
+    let (w, h) = (
+        kam.kanvas.lebar + 2.0 * LEBIH.0,
+        kam.kanvas.tinggi + 2.0 * LEBIH.1,
+    );
+    svgr!(<image href={g.href()} x={-LEBIH.0} y={-LEBIH.1} width={w} height={h} />)
+}
+
+/// Gelapkan seluruh layar kecuali lingkaran di sekitar `p` berjari-jari `r` T, seperti lampu
+/// sorot. `kuat` 0..1. Berikan `id` berbeda untuk setiap sorot dalam satu frame.
+pub fn sorot<'a>(kam: &Kam, p: [f32; 3], r: f32, kuat: f32, id: u32) -> Svgr<'a> {
+    let (x, y, d) = kam.layar(p);
+    if d < 0.1 || kuat <= 0.0 {
+        return Svgr::empty();
+    }
+    let (nama, url) = (format!("sorot{id}"), format!("url(#sorot{id})"));
+    let (w, h) = (
+        kam.kanvas.lebar + 2.0 * LEBIH.0,
+        kam.kanvas.tinggi + 2.0 * LEBIH.1,
+    );
+    svgr!(<g opacity={kuat} style="mix-blend-mode:multiply">
+        <defs><radialGradient id={nama} gradientUnits="userSpaceOnUse" cx={x} cy={y} r={r * kam.f / d}>
+            <stop offset="0" stop-color="#ffffff" /><stop offset="0.62" stop-color="#e9e2df" />
+            <stop offset="0.86" stop-color="#6f6884" /><stop offset="1" stop-color="#2a2540" />
+        </radialGradient></defs>
+        <rect x={-LEBIH.0} y={-LEBIH.1} width={w} height={h} fill={url} />
+    </g>)
+}
+
+/// Bidang cahaya jendela yang jatuh di lantai: empat sudut `(x, y)` dalam T, dibagi empat kaca.
+pub fn cahaya_lantai<'a>(
+    kam: &Kam,
+    sudut: [(f32, f32); 4],
+    warna: &'static str,
+    pekat: f32,
+) -> Svgr<'a> {
+    let titik = |u: f32, v: f32| {
+        let m = |f: fn((f32, f32)) -> f32| {
+            let [a, b, c, d] = sudut.map(f);
+            (a + (b - a) * u) * (1.0 - v) + (d + (c - d) * u) * v
+        };
+        kam.layar([m(|p| p.0), m(|p| p.1), 0.0])
+    };
+    let kaca = [(0.0, 0.0), (0.54, 0.0), (0.0, 0.54), (0.54, 0.54)]
+        .into_iter()
+        .filter_map(|(u, v)| {
+            let q = [(u, v), (u + 0.46, v), (u + 0.46, v + 0.46), (u, v + 0.46)]
+                .map(|(u, v)| titik(u, v));
+            q.iter().all(|q| q.2 > 0.05).then(|| {
+                let d = format!(
+                    "M{} {} L{} {} L{} {} L{} {} Z",
+                    q[0].0, q[0].1, q[1].0, q[1].1, q[2].0, q[2].1, q[3].0, q[3].1
+                );
+                svgr!(<path d={d} />)
+            })
+        })
+        .collect::<Vec<_>>();
+    svgr!(<g fill={warna} opacity={pekat} style="mix-blend-mode:screen">{kaca}</g>)
+}
+
 /// Miringkan seluruh adegan menurut kamera. Diperbesar 4% agar sudutnya tidak kosong.
 pub fn bingkai<'a>(kam: &Kam, isi: Svgr<'a>) -> Svgr<'a> {
     let (x, y) = kam.kanvas.tengah();
@@ -388,6 +518,19 @@ mod uji {
     }
 
     #[test]
+    fn langit_langit_adalah_cermin_lantai() {
+        let atas = K.layar([0.7, 1.3, 2.2]);
+        let cermin = Kam {
+            z: 2.2 - K.z,
+            dongak: -K.dongak,
+            ..K
+        };
+        let bawah = cermin.layar([0.7, 1.3, 0.0]);
+        assert!((atas.0 - bawah.0).abs() < 1e-2);
+        assert!((atas.1 - (K.kanvas.tinggi - bawah.1)).abs() < 1e-2);
+    }
+
+    #[test]
     fn makin_jauh_makin_dekat_cakrawala() {
         let y = |j: f32| K.layar([0.0, j, 0.0]).1;
         assert!(y(1.0) > y(5.0) && y(5.0) > y(500.0));
@@ -414,5 +557,21 @@ mod uji {
     #[test]
     fn penggambar_lantai_bisa_dikompilasi() {
         fframes_skia_renderer::render::compile_shader(penggambar_lantai()).expect("tanah.sksl");
+        fframes_skia_renderer::render::compile_shader(penggambar_dinding()).expect("dinding.sksl");
+    }
+
+    #[test]
+    fn titik_dinding_kembali_ke_tempatnya() {
+        // Hitungan yang sama dengan dinding.sksl harus membalik proyeksi kamera.
+        let p = [1.4, 1.9, 1.1];
+        let (x, y, _) = K.layar(p);
+        let (sp, cp) = K.dongak.to_radians().sin_cos();
+        let (st, ct) = K.toleh.to_radians().sin_cos();
+        let (cx, cy) = K.kanvas.tengah();
+        let (u, v) = ((x - cx) / K.f, (cy - y) / K.f);
+        let (dy, dz) = (cp - v * sp, sp + v * cp);
+        let s = (p[0] - K.x) / (u * ct + dy * st);
+        let (qy, qz) = (K.y + s * (dy * ct - u * st), K.z + s * dz);
+        assert!((qy - p[1]).abs() < 1e-3 && (qz - p[2]).abs() < 1e-3);
     }
 }

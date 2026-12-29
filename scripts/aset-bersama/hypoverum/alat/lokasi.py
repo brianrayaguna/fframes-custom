@@ -15,7 +15,7 @@ def episode(nama):
 
 
 def pilih(semua, diminta, jenis):
-    """Tanpa daftar, gambar semua aset. Daftar kosong melewati tahap ini."""
+    """Tanpa filter, pilih semua nama di daftar yang diberikan."""
     if diminta is None:
         return list(semua)
     salah = [n for n in diminta if n not in semua]
@@ -35,7 +35,8 @@ def gambar(kerja, jenis):
     import daftar
 
     nama = sys.argv[1:] or getattr(daftar, jenis.upper(), None)
+    if not nama:
+        return
     pilihan = pilih(kerja, nama, jenis)
-    if pilihan:
-        with Pool(min(3, len(pilihan))) as pekerja:
-            pekerja.map(_kerja, [kerja[n] for n in pilihan], 1)
+    with Pool(min(3, len(pilihan))) as pekerja:
+        pekerja.map(_kerja, [kerja[n] for n in pilihan], 1)

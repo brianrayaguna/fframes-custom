@@ -253,9 +253,10 @@ TANGAN = {
 
 # Garis di antara jari yang terlipat, dalam sumbu lokal yang sama.
 RUAS = {
-    "genggam": [[(.36, y, .24), (.50, y, .21), (.61, y, .11), (.66, y, -.04)] for y in (.13, -.01, -.15)],
-    "tunjuk": [[(.40, .115, .23), (.54, .12, .17), (.64, .125, .02)], [(.42, -.03, .23), (.56, -.03, .16), (.66, -.03, -.02)]],
-    "buka": [], "telapak": [[(.36, y * .8, .24), (.48, y * .9, .20), (.66, y, .10)] for y in (.13, -.01, -.15)],
+    "genggam": [[(.50, y, .21), (.59, y, .14), (.64, y, .04), (.66, y, -.08)] for y in (.13, -.01, -.15)],
+    "tunjuk": [[(.50, .12, .19), (.60, .125, .10), (.65, .125, -.04)], [(.50, -.03, .19), (.61, -.03, .09), (.67, -.03, -.06)]],
+    # Celah jari di punggung tangan, dari pangkal ruas sampai ujung yang terbuka.
+    "buka": [], "telapak": [[(.54, y, .11), (.66, y, .07), (.80, y * 1.08, .03)] for y in (.13, -.01, -.15)],
 }
 
 
@@ -264,7 +265,7 @@ def tangan(lap, nama, p, arah, punggung, bentuk, mat, k=0.105, kanan=False, ruas
     g = lambda q: np.asarray(p, float) + (x * q[0] + y * q[1] + z * q[2]) * k
     ob = lebur(lap, nama, [(g(a), g(b), ra * k, rb * k) for a, b, ra, rb in TANGAN[bentuk]], mat, voxel=k * 0.022, k=k * 0.028, **kw)
     for i, r in enumerate(RUAS[bentuk] if ruas else ()):
-        try: goresan_kain(lap, f"ruas_{nama}{i}", ob, [g(q) for q in r[::-1]], k * 0.021, 0)  # dari garis luar, meruncing ke punggung tangan
+        try: goresan_kain(lap, f"ruas_{nama}{i}", ob, [g(q) for q in r[::-1]], k * 0.014, 0)  # dari garis luar, meruncing ke punggung tangan
         except (ValueError, IndexError): pass  # ruas menghadap ke belakang
     return ob, g
 
@@ -459,8 +460,8 @@ def lipat_ketiak(lap, nama, ob, knot, mat, tebal=.0044):
     P = catmull(knot, 60); c, r = P[:, :3], P[:, 3]; g = n(KAM - c[20]); s = 1 if c[25][0] > 0 else -1
     tr = c[24] - c[8]; tr = n(tr - g * (tr @ g)); b = np.cross(g, tr); b = b if b[2] < 0 or (abs(b[2]) < .3 and b[0] * s < 0) else -b  # b = ke bawah lengan
     if n(c[45] - c[8])[2] < -.88: return  # lengan menggantung: garis lengan sudah cukup
-    A = c[19] + b * r[19] * .98; R = .055
-    for j, (sudut, L, baji) in enumerate(((150, 1.9, .17),) + (((62, 1.3, 0),) if tr[2] > -.1 else ())):  # lengan terangkat: satu lagi ke arah siku
+    A = c[23] + b * r[23] * .98; R = .055
+    for j, (sudut, L, baji) in enumerate(((150, 1.05, .15),) + (((62, 1.3, 0),) if tr[2] > -.1 else ())):  # lengan terangkat: satu lagi ke arah siku
         a = math.radians(sudut); e = tr * math.cos(a) - b * math.sin(a) * .62; q = np.cross(g, n(e)); q = q if q[2] < 0 else -q
         jejak = [A + (e * x - q * .20 * math.sin(x / L * 2.6)) * R for x in np.linspace(0, L, 7)]
         _lipatan(lap, f"{nama}{j}", ob, jejak, mat, tebal * (1, .7)[j], R * baji, q * R * .22)

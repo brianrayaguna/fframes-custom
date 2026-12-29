@@ -18,6 +18,12 @@ Untuk setiap frasa, penyunting mencatat waktu ucapan, gambar yang diperlukan, da
 | Perbandingan | Kedua keadaan memakai sudut, skala, cahaya, dan titik tumpu yang sama. | Gambar berganti saat narator menyebut perubahan. Hasilnya bertahan cukup lama untuk dibandingkan. |
 | Dugaan yang keliru | Tokoh bertindak sesuai dugaannya. Detail berikutnya menunjukkan letak kekeliruannya. | Tokoh bereaksi setelah detail itu terlihat. |
 
+| Sebab yang belum diketahui tokoh | Kepala tokoh menutupi sebab itu. Kamera mundur sambil bergeser ke samping sampai keduanya terlihat. | Sebab terlihat tepat saat narator menyebutnya. Tokoh menyadarinya sesudah penonton. |
+| Ancaman yang bertambah | Sosok atau benda muncul satu per satu di belakang tokoh. Ruangan meredup. | Setiap kemunculan mengikuti satu kata dalam narasi. |
+| Daftar alasan | Satu meja terlihat dari atas dan bendanya berganti. | Benda berganti saat narator memulai alasan berikutnya. |
+
+[Analisis empat video pendek](../../../../research/hypoverum/empat-short.md#narasi-dan-kamera) mencatat contoh dan laju kameranya.
+
 Sebagai [perkiraan awal](../../../../research/flofarana/pengukuran.md#tempo-dan-bentuk-gambar-pada-sepuluh-video), satu adegan berlangsung 1,5 sampai 3,2 detik. Adegan bisa lebih panjang selama penonton masih mengikuti perubahan, misalnya retakan yang melebar hingga bilah patah.
 
 Jika kalimat penutup sudah lengkap, gambar bertahan sampai reaksi terakhir terlihat. Jika kalimatnya menyambung ke awal video, penyunting memutar penutup dan pembuka secara berurutan untuk memeriksa sambungan ucapan dan gambar.
@@ -33,7 +39,13 @@ Ilustrator membentuk dan mengatur pose pemeran baru di Blender. Ia juga memodelk
 | Benda | Bentuk luar dan bagian yang menjelaskan fungsinya terlihat jelas. | Tutup berputar pada engsel. Jarum berputar pada poros. Isi wadah dapat bergerak sendiri. |
 | Latar | Sapuan cat memberi tekstur pada tanah, dinding, dan tumbuhan. Garis menipis dan kontras berkurang di kejauhan. | Saat kamera bergeser ke samping, benda dekat bergeser lebih jauh di layar daripada latar. |
 
-Kontur luar berwarna cokelat kehitaman. Tebal awalnya sekitar 3 sampai 4 persen dari lebar kepala manusia. Garis di dalam bentuk lebih tipis dan meruncing. Batas antara warna dasar, bagian terang, dan bayangan tampak tegas. Bayangan paling gelap berada di titik sentuh, misalnya di bawah telapak kaki.
+Kontur luar berwarna cokelat kehitaman. Tebal awalnya sekitar 3 sampai 4 persen dari lebar kepala manusia. Garis di dalam bentuk lebih tipis dan meruncing. Batas antara warna dasar, bagian terang, dan bayangan tampak tegas. Sisi yang menghadap jendela, lampu, atau api mendapat garis terang berwarna. Bayangan paling gelap berada di titik sentuh, misalnya di bawah telapak kaki.
+
+### Ruang dan kedalaman
+
+Satu gambar biasanya memuat tiga sampai lima lapisan, misalnya surat yang terpotong tepi layar, tokoh, meja, rak, dan dinding. Garis lantai dan rak menuju titik hilang yang sama. Garis itu mengarahkan mata penonton ke tokoh atau benda yang sedang dibahas.
+
+[Alat ruang](../../../../scripts/aset-bersama/hypoverum/README.md#susun-ruangan) menyediakan lantai, dinding, langit-langit, fasad rumah, dan perabot. Ilustrator bisa memakai latar dan benda itu bersama pemeran baru Flofarana.
 
 ### Dari Blender ke fframes
 
@@ -55,7 +67,7 @@ Ilustrator menyiapkan [aset episode](../../../../scripts/aset-bersama/hypoverum/
 | --- | --- |
 | `gambar/tokoh_baru.py` | Kostum dan pose baru untuk Blender. Benda yang ikut berputar dalam genggaman memakai sumbu yang sama dengan tangan. |
 | `gambar/kain_baru.py` | Tekstur pakaian untuk badan, lengan, dan kaki. |
-| `gambar/wajah_baru.py` | Ekspresi bertinta. Untuk mata yang bergerak, bidang putih, pupil, dan kelopak disiapkan terpisah. |
+| `gambar/wajah_baru.py` | Ekspresi bertinta. Untuk mata yang bergerak, akhiran `:tanpa_mata` pada nama ekspresi mengosongkan tempat mata. |
 | `gambar/benda_baru.py` | Gambar Skia untuk properti, latar, dan efek. |
 | `gambar/daftar.py` | [Daftar kain, kamera, pose, dan keluaran](../../../../scripts/aset-bersama/hypoverum/README.md#daftar-gambar). `AKTING` menghasilkan kepala polos untuk ekspresi bergerak. `WAJAH` menghasilkan ekspresi tetap. |
 
@@ -67,7 +79,7 @@ Setelah daftar gambar terisi, perintah berikut menjalankan [tahap pembuatan gamb
 scripts/aset-bersama/hypoverum/alat/gambar.sh projects/video-saya semua
 ```
 
-Blender merender tubuh dengan latar transparan. Tahap `wajah` menulis gambar ke `film/` dan patokan kepala serta kaki ke `src/daftar.rs`. Jika mata bergerak terpisah, ilustrator mendaftarkan fungsi Skia untuk menggambarnya di `KERJA` pada `benda_baru.py` dan mencantumkan nama tugasnya di `BENDA` pada `daftar.py`.
+Blender merender tubuh dengan latar transparan. Tahap `wajah` menulis gambar ke `film/` dan patokan kepala serta kaki ke `src/daftar.rs`. Jika mata bergerak terpisah, ilustrator mencantumkan `mata_goyang` di `BENDA`. Tahap `benda` lalu membuat bidang putih, pupil, dan garis kelopak. Pusat serta jari-jari kedua mata tercatat di `src/daftar.rs`. [Contoh kodenya](../../../../scripts/aset-bersama/hypoverum/README.md#pisahkan-mata) ada di README pustaka.
 
 Jika proyek memakai templat fframes, penyunting [memuat gambar di `film/`](../../../../scripts/aset-bersama/hypoverum/README.md#susun-adegan) sekali di `src/main.rs`. Ia menggabungkan gambar dengan fon dan suara di `media/` melalui `CombinedMediaProvider`, lalu memakai gabungan itu sebagai `RenderOptions.media`. Di `src/lib.rs`, deklarasi `mod daftar;` memberi akses ke patokan tiap pose. Jika memakai kamera pustaka, penyunting memilih `Kanvas::TEGAK`. Laju video tetap 30 fps.
 
@@ -99,7 +111,7 @@ Foto dipakai bila penonton perlu melihat ciri asli objek atau mengenali tempat d
 
 | Peran foto | Cara menyusun gambar |
 | --- | --- |
-| Latar | Arah cahaya, cakrawala, skala, dan bayangan tokoh mengikuti foto. Jika tokoh lewat di belakang daun, daun menutupi bagian tubuh yang melintas. Detail di belakang tokoh bisa diredupkan. |
+| Latar | Arah cahaya, cakrawala, skala, dan bayangan tokoh mengikuti foto. Ilustrator memilih [cahaya tokoh](../../../../scripts/aset-bersama/hypoverum/README.md#daftar-gambar) yang paling dekat dengan foto, misalnya `senja` untuk sinar kuning dari samping. Jika tokoh lewat di belakang daun, daun menutupi bagian tubuh yang melintas. Detail di belakang tokoh bisa diredupkan. |
 | Bukti | Bentuk, warna, ukuran relatif, dan isi dokumen tetap terlihat. Mata kartun dan efek komedi tidak menutupi detail yang sedang dibahas. Jika foto hanya menunjukkan contoh sejenis, keterangannya menyebut batas itu. |
 | Peralihan | Satu patokan, misalnya bintik pada sayap, berada di posisi, arah, dan ukuran yang sama pada ilustrasi dan foto. Panah muncul setelah bintik terlihat. |
 | Penjelasan | Ujung panah berhenti di tepi detail. Untuk menjelaskan mekanisme kunci, foto lubang kunci bisa beralih ke penampang bertinta saat anak kunci berputar. |
@@ -143,7 +155,7 @@ Jika narasi membahas mata hewan, bentuk dan letak mata mengikuti anatomi spesies
 
 ### Kamera dan potongan
 
-Penyunting biasanya langsung memotong ke gambar berikutnya. Jika letak detail belum jelas, kamera mengikuti tangan atau penunjuk lalu mendekat selama 6 sampai 10 frame. Untuk menunjukkan perbandingan ukuran atau jarak, kamera mundur hingga kedua objek terlihat.
+Penyunting biasanya langsung memotong ke gambar berikutnya. Jika letak detail belum jelas, kamera mengikuti tangan atau penunjuk lalu mendekat selama 6 sampai 10 frame. Untuk menunjukkan perbandingan ukuran atau jarak, kamera mundur hingga kedua objek terlihat. Untuk mengungkap sebab di belakang tokoh, kamera mundur selama 45 sampai 60 frame dan tokoh mengecil 18 sampai 30 persen per detik.
 
 Saat sudut berganti, gerak berlanjut dari posisi terakhir. Misalnya, aliran udara yang keluar ke kanan tetap bergerak ke kanan di ruangan berikutnya. Jika bentuk benda berubah, penyunting memakai bagian yang tetap sebagai patokan. Kamera berhenti dan gambar kembali tajam sebelum penonton perlu membaca, membandingkan, atau melihat kontak.
 
@@ -197,5 +209,6 @@ Sebelum ekspor, penyunting menerapkan [ukuran berkas dan setelan enkode](../../.
 - [ ] Pupil mengikuti kepala, tetap di dalam mata, dan hilang saat kelopak tertutup.
 - [ ] Saat pose ditahan, kamera, tetesan, asap, dan rekaman asli tetap bergerak sesuai waktunya.
 - [ ] Ciri hewan dan benda sesuai dengan sumber. Saat gambar beralih ke foto, patokan yang sama langsung terlihat.
+- [ ] Sisi terang tokoh menghadap sumber cahaya di latar atau foto. Garis lantai dan dinding bertemu di titik hilang yang sama.
 - [ ] Foto, ilustrasi, dan rekonstruksi bisa dibedakan. Catatan proyek memuat sumber, lisensi, dan kredit foto.
 - [ ] Label dan caption tidak menutupi tindakan. Pergantian pose dalam satu ayunan tidak memicu bunyi sapuan tambahan.

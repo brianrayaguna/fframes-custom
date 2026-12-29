@@ -49,7 +49,7 @@ Di [modul gambar](../../scripts/aset-bersama/hypoverum/src/wajah/gambar.rs), kek
 
 Di pasar, empat [nat lantai](ukur-akting/nat.csv) pada F19800 bertemu dekat x531 dan y175. Satu kelompok garis memberi satu titik hilang. Arah cakrawala masih memerlukan kelompok kedua atau informasi kemiringan kamera. [Perpindahan lapisan](ukur-akting/ruang.csv) memperlihatkan perubahan skala lokal selama kamera bergerak.
 
-[Studi perpindahan fokus](rencana-bidikan.csv) memakai satu bidikan selama 300 frame. Ranting, tokoh dan latar berada pada jarak relatif 0,74, 1,28 dan 5. Pada F135, tepi kuat mengisi 1,557% wilayah wajah dan 0% wilayah buah. Pada F170, nilainya 0% dan 2,054%. Kedua wilayah kembali terbaca pada F202. Wajah berubah pada F208, lalu keringat muncul setelah F214. Angka tersebut mengukur tepi di dalam dua wilayah gambar. Kontras dan gerak objek juga memengaruhinya.
+Pada [bidikan pasar](ukur-akting/pasar.csv), tepi kuat di wilayah pembeli naik dari 0% pada F20079 menjadi 7,546% pada F20086. Tepi pedagang masih terbaca pada F20086 dan hilang pada F20096. Selama beberapa frame, penonton bisa melihat reaksi pembeli dan penyebabnya sekaligus. Di [aula](ukur-akting/aula.csv), kedua wilayah hampir kehilangan semua tepi sebelum kamera di kanan terlihat tajam. Kontras dan gerak juga memengaruhi [ukuran tepi](ukur-akting/README.md#fokus).
 
 ## Ketepatan waktu tawa
 

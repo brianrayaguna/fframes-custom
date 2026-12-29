@@ -1,0 +1,43 @@
+// Bidang tegak x = tetap, sejajar arah pandang awal kamera: dinding lorong, rak, atau deretan rumah.
+uniform float3 uMata;    // letak kamera dalam tinggi tokoh
+uniform float4 uLensa;   // fokus, titik tengah x, titik tengah y, piksel tekstur per tinggi tokoh
+uniform float4 uSudut;   // cos dan sin mendongak, cos dan sin menoleh
+uniform float2 uGeser;   // awal bidang gambar pada kanvas
+uniform float4 uBidang;  // x dinding, y awal, y akhir, tinggi
+uniform float2 uUkuran;  // ukuran tekstur dalam piksel
+uniform float4 uKabut;   // warna dan kepekatan
+uniform float2 uJarak;   // awal dan akhir kabut
+uniform shader uBesar;
+uniform shader uKecil;
+
+half4 main(float2 c) {
+    float2 p = c + uGeser;
+    float u = (p.x - uLensa.y) / uLensa.x;
+    float v = (uLensa.z - p.y) / uLensa.x;
+    float dy = uSudut.x - v * uSudut.y;
+    float dz = uSudut.y + v * uSudut.x;
+    float2 a = float2(u * uSudut.z + dy * uSudut.w, dy * uSudut.z - u * uSudut.w);
+    float jarak = uBidang.x - uMata.x;
+    if (abs(a.x) < 0.0005 || jarak / a.x <= 0.05) return half4(0);
+    float s = jarak / a.x;
+    float y = uMata.y + s * a.y;
+    float z = uMata.z + s * dz;
+    // Tepi dihaluskan selebar satu piksel kanvas.
+    float satu = s / uLensa.x;
+    float alfa = clamp((uBidang.w - z) / satu + 0.5, 0.0, 1.0) * clamp(z / satu + 0.5, 0.0, 1.0);
+    float lebar = satu / max(abs(a.x), 0.02);
+    alfa *= clamp((y - uBidang.y) / lebar + 0.5, 0.0, 1.0) * clamp((uBidang.z - y) / lebar + 0.5, 0.0, 1.0);
+    if (alfa <= 0.0) return half4(0);
+    float kaki = satu * uLensa.w;
+    float panjang = lebar * uLensa.w;
+    float kecil = clamp((kaki - 1.1) / 2.2, 0.0, 1.0);
+    float t = clamp(uUkuran.y - z * uLensa.w, 1.0, uUkuran.y - 1.0);
+    float3 w = float3(0);
+    for (int i = 0; i < 8; i++) {
+        float2 e = float2(mod((y - uBidang.y) * uLensa.w + panjang * (float(i) - 3.5) / 8.0, uUkuran.x), t);
+        w += mix(uBesar.eval(e).rgb, uKecil.eval(e / 8.0).rgb, kecil);
+    }
+    w /= 8.0;
+    float k = clamp((s - uJarak.x) / (uJarak.y - uJarak.x), 0.0, 1.0);
+    return half4(half3(mix(w, uKabut.rgb, k * uKabut.a) * alfa), half(alfa));
+}

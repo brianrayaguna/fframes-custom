@@ -137,3 +137,29 @@ fn lirik_atas_mempertahankan_pusat_jika_tidak_diarahkan() {
     let atas = Mimik { lirik_y: -1., ..m };
     assert_eq!(atas.buka, m.buka);
 }
+
+#[test]
+fn bukaan_tawa_mengikuti_tiga_putaran_acuan() {
+    let data = include_str!("../../../../research/hypoverum/ukur-akting/tertawa.csv");
+    let mut n = 0;
+    let mut galat = [0.0_f64; 2];
+    for baris in data.lines().skip(1) {
+        let kolom: Vec<_> = baris.split(',').collect();
+        let f = kolom[0].parse::<usize>().unwrap();
+        if !(66702..=66821).contains(&f) {
+            continue;
+        }
+        assert_eq!(kolom[9], "uji");
+        assert_eq!(f, 66702 + n);
+        let ukur = kolom[4].parse::<f64>().unwrap();
+        let dua = kolom[10].parse::<f64>().unwrap();
+        let delapan = f64::from(Raut::Tawa.pada(f - 66662).buka) * 89.;
+        assert!((delapan - kolom[11].parse::<f64>().unwrap()).abs() < 0.001);
+        galat[0] += (dua - ukur).abs();
+        galat[1] += (delapan - ukur).abs();
+        n += 1;
+    }
+    assert_eq!(n, 120);
+    assert!((galat[0] / n as f64 - 20.125).abs() < 0.001);
+    assert!((galat[1] / n as f64 - 3.439).abs() < 0.001);
+}

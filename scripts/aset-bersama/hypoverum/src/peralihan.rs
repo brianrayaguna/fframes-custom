@@ -1,6 +1,7 @@
 //! Efek satu layar: potongan antaradegan, kabur, dan kontras akhir.
-use crate::panggung::Kanvas;
-use fframes::{Frame, Shader, ShaderUniforms, Svgr, svgr};
+use crate::benda::ASAP;
+use crate::panggung::{Kanvas, Lembar};
+use fframes::{FFramesContext, Frame, Shader, ShaderUniforms, Svgr, svgr};
 
 /// Efek yang membaca gambar di bawahnya. Simpan satu di struct video.
 #[derive(Debug)]
@@ -68,6 +69,58 @@ impl Peralihan {
                         .float2("uGeser", 0., 0.),
                 ),
             ),
+        )
+    }
+    /// Gumpalan asap naik dan menutup layar pada potongan (`u` = 0), lalu menipis ke atas.
+    /// Berlangsung dari 0,45 detik sebelum sampai 0,55 detik sesudah potongan.
+    pub fn asap<'a>(&self, ctx: &FFramesContext<'a, '_>, u: f32) -> Option<Svgr<'a>> {
+        if !(-0.45..0.55).contains(&u) {
+            return None;
+        }
+        // `naik` 0 tersembunyi di bawah layar, 1 menutup seluruh layar, 2 lewat di atas layar.
+        let naik = if u < 0. {
+            1. - (-u / 0.45).powi(2)
+        } else {
+            1. + (u / 0.55).powi(2)
+        };
+        let Kanvas { lebar, tinggi } = self.kanvas;
+        let besar = lebar.max(tinggi) * 0.62;
+        let gumpal = (0..24)
+            .filter_map(|i| {
+                let g = ctx.get_image(ASAP[i % 4].berkas)?;
+                let (k, b) = ((i % 4) as f32, (i / 4) as f32);
+                let x = lebar * (k + 0.5 * (b % 2.)) / 3.5;
+                let y = tinggi * (1. - naik) * 1.65 + tinggi * b / 5.;
+                let s = besar * (0.86 + 0.09 * ((i * 7) % 4) as f32);
+                let t = format!("translate({x} {y}) rotate({})", u * 26. + (i * 53) as f32);
+                Some(svgr!(<g transform={t}>
+                    <image href={g.href()} x={-s / 2.} y={-s / 2.} width={s} height={s} />
+                </g>))
+            })
+            .collect::<Vec<_>>();
+        Some(svgr!(<g>{gumpal}</g>))
+    }
+    /// Benda besar yang melintas di depan lensa dan menutup layar tepat pada potongan.
+    /// Pilih gambar yang padat di tengah. `arah` 1 ke kanan dan -1 ke kiri.
+    pub fn tutup<'a>(
+        &self,
+        ctx: &FFramesContext<'a, '_>,
+        l: Lembar,
+        u: f32,
+        arah: f32,
+    ) -> Option<Svgr<'a>> {
+        if !(-0.3..0.3).contains(&u) {
+            return None;
+        }
+        let g = ctx.get_image(l.berkas)?;
+        let Kanvas { lebar, tinggi } = self.kanvas;
+        // Bagian tengah 45% gambar harus lebih besar daripada layar.
+        let s = (lebar / l.w).max(tinggi / l.h) / 0.45;
+        let (w, h) = (l.w * s, l.h * s);
+        let jalan = (u / 0.3).powi(3) * 0.55 + u / 0.3 * 0.45;
+        let x = lebar / 2. + jalan * arah * (lebar + w) / 2. - w / 2.;
+        Some(
+            svgr!(<image href={g.href()} x={x} y={(tinggi - h) / 2.} width={w} height={h} preserveAspectRatio="none" />),
         )
     }
     /// Kaburkan semua yang sudah digambar, untuk judul di atas adegan. `warna` 0 menjadi kelabu.

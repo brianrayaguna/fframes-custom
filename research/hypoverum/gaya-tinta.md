@@ -117,27 +117,23 @@ Dasarnya adalah [Guilty Gear Toon Line Control Techniques](https://www.docswell.
 
 ## Terang dan kontras
 
-Tabel ini membandingkan nilai tengah 77 gambar acuan dengan 30 gambar uji pencahayaan. Untuk ukuran wajah pada adegan kantor pos, lihat [Kiriman Bersayap](hasil-wajah.md).
+Nilai tengah dari 77 gambar acuan memberi patokan pencahayaan. Untuk ukuran wajah pada adegan kantor pos, lihat [Kiriman Bersayap](hasil-wajah.md).
 
-| Ukuran | Acuan | Uji pencahayaan |
-|---|---:|---:|
-| Terang median, 0 sampai 255 | 129 | 121 |
-| Bagian tergelap 10% | 40 | 41 |
-| Bagian terterang 10% | 215 | 216 |
-| Luas piksel sangat gelap | 12% | 11% |
-| Kejenuhan warna | 40% | 39% |
+| Ukuran | Acuan |
+|---|---:|
+| Terang median, 0 sampai 255 | 129 |
+| Persentil ke-10 | 40 |
+| Persentil ke-90 | 215 |
+| Luas piksel dengan terang di bawah 45 | 12% |
+| Kejenuhan warna | 40% |
 
-Bagian tergelap dan terterang adalah batas persentil ke-10 dan ke-90. Piksel sangat gelap memiliki terang di bawah 45.
-
-Gambar uji memakai [kurva terang `nada`](../../scripts/aset-bersama/hypoverum/src/nada.sksl). Titik tengahnya 0,38 pada skala 0 sampai 1. Bagian di bawahnya digelapkan dengan pangkat 1,62 dan bagian di atasnya dicerahkan dengan pangkat 1,40. Tanpa kurva ini, bagian tergelap bernilai 57, bagian terterang 198, dan piksel sangat gelap 7%.
-
-Dalam pengujian pada Mac M1 dengan memori 8 GB, Blender memerlukan sekitar 60 sampai 90 detik untuk 11 pose. Pembuatan wajah dan latar memerlukan sekitar 20 detik. Render akhir berdurasi 15 detik memerlukan sekitar 2,5 menit.
+[Kurva terang `nada`](../../scripts/aset-bersama/hypoverum/src/nada.sksl) memakai titik tengah 0,38 pada skala 0 sampai 1. Nilai di bawahnya digelapkan dengan pangkat 1,62 dan nilai di atasnya dicerahkan dengan pangkat 1,40.
 
 ## Batas
 
 - Semua ukuran berasal dari satu video.
 - Angka yang sama tidak membuktikan bahwa gambarnya identik.
 - Jari buatan pustaka lebih sederhana daripada acuan. Pakaiannya memiliki lebih sedikit detail, misalnya saku dan jahitan.
-- Pustaka memiliki empat gaya rambut. Sudut baru masih membutuhkan satu gambar tubuh baru.
+- Pustaka memiliki tiga gaya rambut. Sudut baru masih membutuhkan satu gambar tubuh baru.
 - Gambar tubuh, kostum dan latar dibuat tersendiri untuk Hypoverum.
 - Perangkat lunak yang dipakai pembuat video tidak diketahui.

@@ -281,8 +281,8 @@ fn keringat<'a>(t: f32) -> Svgr<'a> {
 
 pub(super) fn wajah<'a>(kepala: Kepala, m: Mimik, lebar: f32, id: u32) -> Svgr<'a> {
     let tinta = match kepala.waktu {
-        Waktu::Siang => "#211311",
-        Waktu::Malam => "#120e19",
+        Waktu::Siang | Waktu::Senja | Waktu::Api => "#211311",
+        Waktu::Malam | Waktu::Sorot => "#120e19",
         Waktu::Netral => "#180e0e",
     };
     let detail = ((lebar - 70.) / 83.).clamp(0., 1.);
@@ -314,7 +314,7 @@ pub(super) fn wajah<'a>(kepala: Kepala, m: Mimik, lebar: f32, id: u32) -> Svgr<'
     });
     svgr!(<g fill={tinta}>
         {dahi}{mata}
-        {mulut(m, id, kepala.kumis.is_some(), tinta, kepala.waktu==Waktu::Malam)}
+        {mulut(m, id, kepala.kumis.is_some(), tinta, matches!(kepala.waktu, Waktu::Malam | Waktu::Sorot))}
         {kumis}
         {keringat(m.keringat)}
     </g>)

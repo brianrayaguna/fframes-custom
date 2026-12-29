@@ -12,12 +12,39 @@ from tinta import *
 from wajah import Muka, lukis
 
 
-def warnai(im, waktu):
-    """`siang` hangat, `malam` kebiruan, `netral` tanpa perubahan. Kulit putih tetap terang supaya wajah mudah dibaca."""
+# Pengali sisi teduh dan sisi terang, warna garis tepi, dan arah datangnya cahaya (x ke kanan, y ke bawah).
+CAHAYA = {
+    "senja": ((.74, .56, .66), (1.05, .90, .72), "#ffb35c", (1, -.35)),
+    "sorot": ((.42, .44, .60), (1.02, 1.0, .92), "#fff4cf", (.25, -1)),
+    "api": ((.52, .36, .42), (1.08, .82, .60), "#ff9a3c", (-.7, .75)),
+}
+# Akhiran `:balik` mencerminkan arah cahaya, misalnya `api:balik` untuk api di kanan tokoh.
+WAKTU = ("netral", "siang", "malam", *CAHAYA, *(f"{k}:balik" for k in CAHAYA))
+
+
+def warnai(im, waktu, tepi=6):
+    """`siang` hangat, `malam` kebiruan, `netral` tanpa perubahan. Kulit putih tetap terang supaya wajah mudah dibaca.
+
+    `senja`, `sorot`, dan `api` meredupkan sisi yang jauh dari sumber cahaya, lalu memberi garis terang selebar
+    `tepi` piksel di dalam kontur sisi yang menghadap sumbernya.
+    """
     a = im.astype(np.float32); al = a[..., 3:] / 255; q = np.where(al > 0, a[..., :3] / np.maximum(al, 1e-3), 0) / 255
     if waktu == "malam":
         p = np.clip((q.min(-1, keepdims=True) - .55) / .4, 0, 1); kali_ = np.array([.74, .76, .97]) * (1 - p) + np.array([.93, .97, 1.0]) * p; gr = q @ np.array([.3, .59, .11]); q = np.clip(gr[..., None] + (q - gr[..., None]) * 1.16, 0, 1) * kali_; h = np.linspace(0, 1, len(q))[:, None, None]; q *= 1 - h * .16
     elif waktu == "siang": q = np.clip(q * np.array([1.03, 1.01, .95]) + .01, 0, 1)
+    elif (dasar := waktu.removesuffix(":balik")) in CAHAYA:
+        from scipy.ndimage import distance_transform_edt, gaussian_filter
+        teduh, terang, garis, (dx, dy) = CAHAYA[dasar]; dx = -dx if waktu != dasar else dx; padat = al[..., 0] > .5; ys, xs = np.nonzero(padat)
+        u = (np.arange(q.shape[1]) - xs.mean()) / max(np.ptp(xs), 1) * 2; v = (np.arange(q.shape[0]) - ys.mean()) / max(np.ptp(ys), 1) * 2
+        d = math.hypot(dx, dy); t = (u[None] * dx + v[:, None] * dy) / d; t = np.clip((t + .22 + .05 * np.sin(v[:, None] * 5)) / .02 + .5, 0, 1)[..., None]  # dua nada bertepi tegas
+        # Kulit putih hanya menerima sebagian warna teduh, jadi raut tetap terbaca.
+        p = np.clip((q.min(-1, keepdims=True) - .55) / .4, 0, 1); k = np.array(teduh) * (1 - t) + np.array(terang) * t; k = k + (1 - (1 - np.minimum(k, 1)) * .34 - k) * p; q = np.clip(q * k, 0, 1)
+        # Garis tepi: bidang di dalam kontur tinta yang hilang jika siluetnya digeser dari arah cahaya.
+        dalam = distance_transform_edt(np.pad(padat, 1))[1:-1, 1:-1]; gy, gx = np.gradient(gaussian_filter(dalam, tepi * .4))
+        hadap = np.clip((-(gx * dx + gy * dy) / d - .35) / .25, 0, 1); lum = q @ np.array([.3, .59, .11])
+        tinta = gaussian_filter((lum < .13).astype(np.float32), tepi * .25)
+        g = hadap * np.clip((tepi * 3.6 - dalam) / 1.5 + .5, 0, 1) * np.clip((dalam - tepi * .7) / 1.5, 0, 1) * np.clip(1.2 - tinta * 1.4, 0, 1)
+        q += (np.array(rgb(garis)) / 255 - q) * (g * .92)[..., None]
     a[..., :3] = np.clip(q, 0, 1) * 255 * al; return a.astype(np.uint8)
 
 
@@ -39,6 +66,7 @@ def kerja(nama):
     sf = skia.Surface.MakeRaster(skia.ImageInfo.MakeN32Premul(im.width(), im.height()))
     c = sf.getCanvas()
     c.drawImage(im, 0, 0)
+    polos = nama in TETAP and ekspresi.endswith(":tanpa_mata"); mata = {}
     if nama in TETAP:
         # Perbesar tinta ekspresi tetap sesuai jarak kamera.
         besar = 1.12 if d["dekat"] else 1.22
@@ -52,19 +80,21 @@ def kerja(nama):
     y += (gx * math.sin(a) + gy * math.cos(a)) * r
     if nama in TETAP:
         muka = Muka(c, x, y, r * k, d["miring"],
-                    tebal=1.30 if r < 150 else 1.12, warna_kumis=d["kumis"])
-        lukis(ekspresi, muka, v)
+                    tebal=1.30 if r < 150 else 1.12, warna_kumis=d["kumis"], tanpa_mata=polos)
+        lukis(ekspresi.removesuffix(":tanpa_mata"), muka, v)
+        if polos: mata = dict(zip(("mata_kiri", "mata_kanan"), sorted(muka.mata)))
 
     b = sf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
     al = b[..., 3:].astype(np.float32) / 255
     b = np.dstack([(b[..., :3] * al).astype(np.uint8), b[..., 3]])
-    b = warnai(b, waktu)
+    b = warnai(b, waktu, max(3, r * .022))
     ys, xs = np.nonzero(b[..., 3] > 4)
     y0, y1 = max(ys.min() - 3, 0), ys.max() + 4
     x0, x1 = max(xs.min() - 3, 0), xs.max() + 4
     b = np.ascontiguousarray(b[y0:y1, x0:x1])
     skia.Image.fromarray(b, colorType=skia.kRGBA_8888_ColorType).save(f"{lokasi.FILM}/{nama}.png", skia.kPNG)
     titik = {a: (p[0] - x0, p[1] - y0) for a, p in d["titik"].items()}
+    titik |= {a: (p[0] - x0, p[1] - y0, p[2]) for a, p in mata.items()}
     hasil = [nama, b.shape[1], b.shape[0], d["kaki"][0] - x0, d["kaki"][1] - y0, d["ppt"], titik]
     if nama in AKTING:
         hasil.append([x - x0, y - y0, r * k, d["miring"], d["kumis"], waktu])
@@ -101,6 +131,9 @@ def tulis_daftar(ukuran):
         else:
             baris.append(f"pub const {kode}: Lembar = {lembar};")
         for t, p in q[5].items():
+            if len(p) == 3:
+                baris.append(f"/// Pusat dan jari-jari {t} pada gambar {nama}.\npub const {kode}_{t.upper()}: [f32; 3] = [{p[0]:.1f}, {p[1]:.1f}, {p[2]:.1f}];")
+                continue
             baris.append(f"/// Titik {t} pada gambar {nama}.\npub const {kode}_{t.upper()}: (f32, f32) = ({p[0]:.1f}, {p[1]:.1f});")
     (Path(lokasi.PROYEK) / "src/daftar.rs").write_text("\n".join(baris) + "\n")
 
@@ -110,8 +143,10 @@ if __name__ == "__main__":
     if TETAP.keys() & AKTING.keys():
         sys.exit("Pilih hanya satu jenis untuk setiap nama gambar di WAJAH dan AKTING.")
     for nama, (_, waktu, _, k) in AKTING.items():
-        if waktu not in ("netral", "siang", "malam") or not (math.isfinite(k) and k > 0):
+        if waktu not in WAKTU or not (math.isfinite(k) and k > 0):
             sys.exit(f"Periksa waktu dan skala kepala di AKTING untuk {nama}.")
+    for nama, (_, _, _, waktu, *_) in TETAP.items():
+        if waktu not in WAKTU: sys.exit(f"Cahaya {waktu} pada {nama} tidak dikenal. Pilihan: {', '.join(WAKTU)}")
     cache = Path(lokasi.POLOS) / "daftar.json"
     aktif = {**TETAP, **AKTING}
     pilihan = lokasi.pilih(aktif, sys.argv[1:] or None, "Wajah")

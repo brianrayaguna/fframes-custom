@@ -55,6 +55,55 @@ GAYA_RAMBUT["ombak"] = dict(
            [(-36,51),(-53,48),(-66,79)],[(39,49),(64,69),(72,89)]])
 
 
+# Rambut sebahu: cambang turun melewati dagu dan membingkai pipi. Ujung bawahnya ditambah oleh `helai_panjang`.
+GAYA_RAMBUT["panjang"] = dict(
+    garis=[(-180,150),(-110,146),(-80,142),(-66,132),(-60,112),(-55,88),(-48,70),(-36,56),(-20,47),(-6,42),
+           (10,50),(26,60),(40,68),(50,82),(57,102),(63,126),(78,142),(110,146),(180,150)],
+    jambul=.07, belah=-8, tinggi=52, lebar=40,
+    gores=[[(-6,41),(-26,44),(-46,60),(-58,90)],[(-8,34),(-40,42),(-66,72),(-74,112)],[(-4,41),(16,46),(38,58),(52,84)],
+           [(0,34),(34,42),(60,70),(70,110)],[(-60,40),(-82,74),(-90,120)],[(56,40),(80,74),(88,122)]],
+    kilat=[[(-18,26),(-44,38),(-64,62)],[(16,28),(40,38),(60,60)],[(66,58),(76,86),(80,112)]],
+    gelap=[[(-10,39),(-38,46),(-60,76),(-66,116)],[(4,40),(32,50),(54,78),(64,118)]])
+
+# Sanggul: rambut ditarik ke belakang, bulatan diletakkan oleh `sanggul`.
+GAYA_RAMBUT["sanggul"] = dict(
+    garis=[(-180,130),(-100,124),(-78,112),(-70,96),(-64,78),(-54,62),(-38,50),(-18,44),(4,44),(24,49),(42,60),
+           (55,76),(64,96),(72,112),(98,124),(180,130)],
+    jambul=.05, belah=6, tinggi=48, lebar=60,
+    gores=[[(-40,50),(-30,34),(-14,18)],[(-60,72),(-54,44),(-36,20)],[(-14,44),(-8,30),(0,16)],[(16,46),(16,30),(12,16)],
+           [(44,60),(42,38),(32,20)],[(66,94),(66,56),(52,26)],[(-72,98),(-72,60),(-58,28)]],
+    kilat=[[(-26,40),(-18,26),(-6,15)],[(30,46),(30,30),(22,17)],[(56,66),(56,44),(44,24)]],
+    gelap=[[(-52,60),(-44,40),(-26,20)],[(54,72),(54,46),(40,22)]])
+
+
+def helai_panjang(L, c, r, f, s, u, w, terang):
+    """Dua untai di belakang pipi yang melengkung ke bahu."""
+    m = bahan("rambut" + L.nama, None, w, BAYANG, .02, rim=.24, tepi=terang)
+    for t in (-1, 1):
+        P = [(t * .86, -.24, .10, .20, .26), (t * 1.02, -.20, -.42, .25, .28), (t * 1.05, -.12, -.94, .24, .25), (t * .92, .0, -1.40, .09, .10)]
+        tabung(L, f"untai{t}", [(*(c + r * (-x * s + y * f + z * u)), a * r, b * r) for x, y, z, a, b in P], m, f, 40, 40, bulat=(r * .14, r * .08), dalam=.8)
+
+
+def sanggul(L, c, r, f, s, u, w, terang):
+    """Bulatan rambut di puncak belakang dengan ikat dan dua goresan melingkar."""
+    m = bahan("rambut" + L.nama, None, w, BAYANG, .02, rim=.24, tepi=terang); p = c + r * (u * 1.22 - f * .10 - s * .10)
+    ob = bola(L, "bulatan", p, (r * .43, r * .40, r * .37), m, 40, f, atas=u)
+    tabung(L, "ikat", [(*(c + r * (u * .94 - f * .06 - s * .08)), r * .30, r * .28), (*(c + r * (u * 1.0 - f * .07 - s * .085)), r * .30, r * .28)], bahan("ikat" + L.nama, None, "#b8433c", BAYANG, 0), f, 40, 8, dalam=.8)
+    for i, t in enumerate(([(-.30, .02), (-.12, .22), (.14, .20), (.28, .0)], [(-.20, -.12), (.0, .06), (.20, -.06)])):
+        try: goresan_kain(L, f"bulat{i}", ob, [p + r * (-x * s + z * u + f * .5) for x, z in t], r * .022, .3)
+        except (ValueError, IndexError): pass
+
+
+def topi_pet(L, c, r, f, u, w="#5c6343", pita="#3d4330"):
+    """Topi pet: mahkota lebar, pita, lencana, dan lidah mengilap di atas dahi."""
+    s = np.cross(f, u); a = n(u - f * .16); d = n(f + u * .16); o = c + a * r * .52
+    m, g, k = bahan("topi" + L.nama, None, w, BAYANG, .02, rim=.28), bahan("pitatopi" + L.nama, None, pita, BAYANG, 0), bahan("lidah" + L.nama, None, "#241a20", "#8a7a88", .35, rim=.3)
+    tabung(L, "pita_topi", [(*(o + a * r * h), r * q, r * q) for h, q in ((0, .97), (.12, .97), (.26, .96))], g, d, nu=16, dalam=.8)
+    tabung(L, "mahkota", [(*(o + a * r * h), r * q, r * q) for h, q in ((.22, .96), (.40, 1.16), (.54, 1.19), (.66, 1.04), (.70, .60), (.71, .05))], m, d, nu=40, dalam=.9)
+    lidah = lambda x, y: o + a * r * (.02 - .24 * y + .10 * (abs(x * 2 - 1)) ** 2) + r * (math.sin((x - .5) * 2.1) * -s + math.cos((x - .5) * 2.1) * d) * (.96 + .40 * y * math.cos((x - .5) * 2.6))
+    kisi(L, "lidah", lidah, 40, 8, k, False, r * .03, dalam=.9); bola(L, "lencana", o + a * r * .44 + d * r * 1.15, (r * .10, r * .05, r * .12), bahan("lencana", None, "#e0b04e", BAYANG, 0), 16, d, atas=a, garis=.6)
+
+
 def gelombang_depan(L, c, r, f, s, u, warna, terang):
     """Bentuk lengkung di atas pelipis, melipat masuk ke belahan rambut."""
     titik = [
@@ -104,6 +153,8 @@ def rambut(L, c, r, depan, atas, gaya, w, terang):
     ob = kisi(L, "rambut", p, len(sudut) - 1, 48, bahan("rambut" + L.nama, None, w, BAYANG, .02, rim=.24, tepi=terang), True, .004, dalam=.64 if "belah" in g else .8)
     if gaya == "sisir":
         gelombang_depan(L, c, r, f, s, u, w, terang)
+    elif gaya == "panjang": helai_panjang(L, c, r, f, s, u, w, terang)
+    elif gaya == "sanggul": sanggul(L, c, r, f, s, u, w, terang)
     P = lambda t: [c + arah(math.radians(a), math.radians(q)) * r * 1.06 for a, q in t]; ujung = lambda l: lambda x: l * min(1, x / .3) ** .7 * (1 - x) ** .8
     for nama, l, m, d in (("gelap", r * .062, bahan("rambutgelap" + L.nama, None, w, BAYANG, 9), .0010), ("kilat", r * .020, bahan("rambutkilat" + L.nama, None, terang, terang, -9), .0018)):
         for i, t in enumerate(g[nama]):
@@ -127,4 +178,9 @@ def jas(nama, rambut, kumis=None):
 KOSTUM = {
     "kurir": jas("kurir", ("sisir", "#71422d", "#c78954")),
     "kepala": jas("kepala", ("ombak", "#412e2a", "#7d5847"), ("#4a3029", "#936855")),
+    # Rambut `None` menghasilkan kepala botak.
+    "perwira": dict(jas("kurir", None, ("#3a2a26", "#82604e")), kain="seragam", lengan="lengan_seragam", manset="#7d8558", lipat="#343a29", topi=topi_pet),
+    "ilmuwan": dict(jas("kurir", ("sanggul", "#4b3a3f", "#9a7f7c")), kain="lab", lengan="lengan_lab", manset="#fffdf6", lipat="#b9b0ad"),
+    "warga": dict(jas("kurir", ("panjang", "#8a5a34", "#d9a566")), kain="jubah", lengan="lengan_jubah", kaki="kaki_polos", manset="#fffdf8", lipat="#c4b49a", sepatu="#8a5a3c"),
+    "senator": dict(jas("kurir", None), kain="jubah", lengan="lengan_jubah", kaki="kaki_polos", manset="#fffdf8", lipat="#c4b49a", sepatu="#8a5a3c"),
 }

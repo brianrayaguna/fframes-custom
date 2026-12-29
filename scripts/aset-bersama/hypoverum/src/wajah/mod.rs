@@ -149,6 +149,12 @@ pub enum Waktu {
     Netral,
     Siang,
     Malam,
+    /// Matahari rendah dari kanan.
+    Senja,
+    /// Lampu sorot dari atas, sekeliling gelap.
+    Sorot,
+    /// Api dari kiri bawah.
+    Api,
 }
 
 /// Patokan dalam piksel gambar yang sudah dipangkas, sebelum proyeksi layar.

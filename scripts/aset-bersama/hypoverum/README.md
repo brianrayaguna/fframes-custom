@@ -28,7 +28,7 @@ Untuk [judul 3D](#judul-dan-caption), tambahkan `features = ["judul"]` ke entri 
 
 ## Pakai gambar dari koleksi
 
-Di `projects/aset-bersama/hypoverum/`, `raut.png` dan `ekspresi.png` adalah lembar untuk memilih ekspresi. Folder `film/` berisi empat gambar tubuh bermuka polos. `daftar.rs` menyimpan posisi kepala dan kaki pada setiap gambar. Salin gambar bersama patokannya agar gerak mata dan mulut mengikuti tubuh.
+Di `projects/aset-bersama/hypoverum/`, `raut.png` dan `ekspresi.png` adalah lembar untuk memilih ekspresi. `ruang.png`, `benda.png`, dan `kostum.png` menampilkan latar, benda, dan pakaian yang bisa digambar. Folder `film/` berisi empat gambar tubuh bermuka polos. `daftar.rs` menyimpan posisi kepala dan kaki pada setiap gambar. Salin gambar bersama patokannya agar gerak mata dan mulut mengikuti tubuh.
 
 Untuk mencoba seluruh lembar raut tanpa Blender, mulai dari proyek baru yang sudah [terhubung ke pustaka](#pasang-di-proyek). Jalankan dari akar repositori.
 
@@ -43,7 +43,7 @@ cp projects/aset-bersama/fonts/Montserrat-Black.ttf "$proyek/media/"
 (cd "$proyek" && cargo run --release --example raut -- frame 45 -o gambar/raut)
 ```
 
-Untuk pose menunjuk atau tangan di pipi, salin juga `teguran.png` atau `gugup.png`. Jika episode sudah memiliki `src/daftar.rs`, simpan patokan koleksi sebagai `src/loket.rs`. Muat lewat `mod loket;`. Panggil misalnya `loket::ATASAN`. Tahap `wajah` hanya menulis ke `src/daftar.rs`.
+Untuk pose menunjuk atau tangan di pipi, salin juga `teguran.png` atau `gugup.png`. Jika episode sudah memiliki `src/daftar.rs`, simpan patokan koleksi sebagai `src/loket.rs`. Muat lewat `mod loket;`. Panggil misalnya `loket::ATASAN`. Tahap `wajah` menulis patokan ke `src/daftar.rs` dan `gambar/polos/daftar.json`. Keduanya mengikuti nama yang terdaftar di `WAJAH` dan `AKTING`.
 
 ## Coba dua tokoh
 
@@ -70,23 +70,24 @@ cp projects/aset-bersama/fonts/Montserrat-Black.ttf "$proyek/media/"
 | `gambar/raut/45.png` | Sembilan raut pada kurir dan kepala kantor. Bandingkan letak bibir dengan dan tanpa kumis. |
 | `gambar/raut/0.png` dan `5.png` | Alis pada `Reda` turun. Mulut pada `Tawa` membuka. |
 | `gambar/raut/25.png` dan `67.png` | Perhatikan letak lidah pada `Teriak` dan tetes keringat pada `Panik`. |
-| `gambar/ekspresi.png` | Delapan belas ekspresi tetap, masing-masing dengan dan tanpa kumis. |
+| `gambar/ekspresi.png` | Dua puluh enam ekspresi tetap, masing-masing dengan dan tanpa kumis. |
 | `film/` dan `src/daftar.rs` | Empat tubuh tanpa tinta wajah dan empat konstanta `Tokoh`. Lembar raut memakai `KURIR` dan `ATASAN` agar sudutnya tetap sama. |
 
 Contoh memakai Skia CPU. Kesembilan raut tampil bersamaan selama 80 frame. Bukaan `Bicara` ditahan pada 0,78 untuk membandingkan bentuk bibir. Setelah memilih raut, pindahkan pengaturan yang diperlukan ke [adegan](#susun-adegan).
 
 ## Daftar gambar
 
-Tulis pilihan setiap episode di `gambar/daftar.py`. Gunakan nama keluaran yang bisa menjadi pengenal Rust, misalnya `kurir` atau `kurir_diam`. Tahap `wajah` mengubah nama ini menjadi huruf kapital di `src/daftar.rs`.
+Tulis pilihan setiap episode di `gambar/daftar.py`. Simpan tambahan khusus cerita di [folder episode](#tambah-gambar-untuk-episode). Gunakan nama keluaran yang bisa menjadi pengenal Rust, misalnya `kurir` atau `kurir_diam`. Tahap `wajah` mengubah nama ini menjadi huruf kapital di `src/daftar.rs`.
 
 ```python
-KAIN = ["jas_kurir", "lengan_kurir", "kaki_petani"]
+KAIN = ["jas_kurir", "lengan_kurir", "celana_jas"]
 KAMERA = {
     "kurir:senang": (1.30, .72, 4, 4800, (-.27, .27, .48, 1.102)),
 }
 AKTING = {"kurir": ("kurir:senang", "netral", (-.075, .018), .98)}
 WAJAH = {"kurir_diam": ("kurir:senang", "senyum", 0, "netral", (0, 0), 1)}
 ALAM = []
+RUANG = []
 BENDA = []
 ```
 
@@ -94,8 +95,9 @@ BENDA = []
 - Ukur batas kiri, kanan, bawah dan atas dalam T dari titik di antara kaki. Jika tangan atau benda terpotong, lebarkan batas terkait.
 - Untuk kamera datar, gunakan setidaknya `f / jarak × lebar berkas / lebar kanvas` piksel per T. Ambil jarak terdekat dalam bidikan. Saat kamera mendongak atau menunduk, periksa resolusi bagian tubuh yang paling dekat ke lensa.
 - Isi `AKTING` dengan pose, cahaya, geseran pusat tinta dan skala. Untuk `WAJAH`, tambahkan nama ekspresi dan nomor gambar 0 atau 1 setelah pose. Beri nama keluaran berbeda walau posenya sama.
-- Pilih `netral` untuk warna asli, `siang` untuk cahaya hangat atau `malam` untuk bayang kebiruan. Ukur geseran dalam jari-jari kepala. Sumbu x ke kanan dan y ke bawah mengikuti kemiringan kepala.
-- Untuk `KAIN`, `ALAM` dan `BENDA`, tulis hanya nama yang dipakai. Isi `[]` untuk melewati satu kelompok. Jika variabelnya tidak ada, alat menggambar seluruh kelompok. Nama di baris perintah menggantikan pilihan dalam daftar untuk tahap itu.
+- Pilih `netral` untuk warna asli, `siang` untuk cahaya hangat atau `malam` untuk bayang kebiruan. `senja` datang dari kanan, `sorot` dari atas, dan `api` dari kiri bawah. Ketiganya memberi dua nada bertepi tegas dan garis tepi berwarna. Tambahkan `:balik` untuk mencerminkan arahnya, misalnya `api:balik` untuk api di kanan tokoh.
+- Ukur geseran dalam jari-jari kepala. Sumbu x ke kanan dan y ke bawah mengikuti kemiringan kepala.
+- Untuk `KAIN`, `ALAM`, `RUANG` dan `BENDA`, tulis hanya nama yang dipakai. Jika daftar kosong atau tidak ada, alat melewati kelompok itu. Nama di baris perintah menggantikan pilihan dalam daftar untuk tahap itu.
 
 ## Buat gambar
 
@@ -103,11 +105,12 @@ Jalankan `scripts/aset-bersama/hypoverum/alat/gambar.sh projects/loket semua` da
 
 | Yang berubah | Tahap yang perlu dijalankan, sesuai urutan | Berkas yang diperbarui |
 |---|---|---|
-| Tekstur pakaian atau topi | `kain`, `tokoh`, `wajah` | `gambar/kain/`, `gambar/polos/`, `film/` dan `src/daftar.rs` |
+| Tekstur pakaian | `kain`, `tokoh`, `wajah` | `gambar/kain/`, `gambar/polos/`, `film/` dan `src/daftar.rs` |
 | Pose, garis kepala, kostum atau kamera | `tokoh`, `wajah` | PNG dan JSON tubuh, gambar siap pakai dan patokannya |
 | Geseran wajah, skala, cahaya, ekspresi tetap atau jenis keluaran | `wajah` | `film/<nama>.png` dan `src/daftar.rs` |
 | Tatapan, waktu atau bentuk raut bergerak | Render dari Rust | Gambar atau video hasil render |
 | Langit, tanah, pohon atau dahan | `alam` | Latar di `film/` |
+| Lantai, dinding, fasad atau pilar | `ruang` | Latar di `film/` |
 | Benda dan tulisan | `benda` | Benda di `film/` |
 | Lembar pilihan ekspresi tetap | `ekspresi` | `gambar/ekspresi.png` |
 
@@ -120,7 +123,7 @@ alat=scripts/aset-bersama/hypoverum/alat
 "$alat/lihat.sh" projects/loket/gambar/tubuh.png 700 2 projects/loket/film/*.png
 ```
 
-Jika ada beberapa keluaran dari satu pose, sebutkan semuanya setelah `wajah`. Untuk draf, tambahkan `-d` setelah `tokoh`. Sebelum ekspor, ulangi `tokoh` pada ukuran penuh lalu `wajah`. Untuk `pohon_jauh`, buat pohon lewat `alam` lebih dahulu.
+Jika ada beberapa keluaran dari satu pose, sebutkan semuanya setelah `wajah`. Untuk draf, tambahkan `-d` setelah `tokoh`. Sebelum ekspor, ulangi `tokoh` pada ukuran penuh lalu `wajah`. Untuk `pohon_jauh`, pilih `pohon_hijau` atau `pohon_rimbun` di `ALAM`. Jalankan tahap `alam` sebelum `benda`.
 
 ## Akting wajah
 
@@ -141,6 +144,12 @@ Panggil `raut.pada(frame_lokal)` pada 60 fps. Mulai hitungan dari nol setiap kal
 | `Panik` | Tekanan kelopak turun selama 15 frame. Nilai `keringat` naik dari 0 sampai 1 antara frame 6 dan 67. |
 
 Atur `kedip` dari 0 sampai 1 untuk menutup kelopak. Atur `tekan` dari 0 sampai 1 untuk mengubah tekanan kelopak dan lipatan pada raut yang memakainya. [Garis wajah](src/wajah/gambar.rs) memakai satuan jari-jari 100. Detail sekunder memudar saat lebar bidang wajah turun dari 153 ke 70 satuan kanvas. Periksa ulang di ukuran ekspor. Lihat [data gerak dan hasil gambar](../../../research/hypoverum/hasil-wajah.md).
+
+### Pisahkan mata
+
+Pakai cara ini untuk mata goyang Flofarana. Tulis ekspresi tetap dengan akhiran `:tanpa_mata`, misalnya `"cemas:tanpa_mata"`, lalu tambahkan `mata_goyang` ke `BENDA`. Tahap `wajah` menulis `<NAMA>_MATA_KIRI` dan `<NAMA>_MATA_KANAN` ke `src/daftar.rs`. Isinya pusat x, pusat y, dan jari-jari dalam piksel gambar tubuh.
+
+Kalikan jari-jari dengan skala yang sama seperti tubuh. Pada `mata_putih.png` dan `mata_pupil.png`, jari-jari 200 px sama dengan satu jari-jari mata. Geser pupil paling jauh 0,4 jari-jari dari pusat. Saat bukaan mencapai nol, ganti keduanya dengan `mata_pejam.png`.
 
 ## Susun adegan
 
@@ -188,13 +197,37 @@ fn reaksi<'a>(ctx: &FFramesContext<'a, '_>, f: usize) -> Svgr<'a> {
 
 Lihat [modul panggung](src/panggung.rs) untuk `langit`, `bukit`, `lantai`, `bayangan` dan `taruh`. Untuk dua gambar tetap yang bergantian, gunakan `dua(t, gambar_a, gambar_b)`.
 
+### Susun ruangan
+
+Isi `RUANG` dan `BENDA` dengan nama yang dipakai. Konstanta ukuran dan titik pijaknya ada di [`benda.rs`](src/benda.rs). Gambar dari belakang ke depan.
+
+```rust
+use hypoverum::{Taruh, benda::*, panggung::*};
+
+let biasa = Taruh::default();
+{langit_langit(ctx, &frame, &kam, LANTAI_PAPAN, 2.2, 1.)}
+{lantai(ctx, &frame, &kam, LANTAI_PAPAN, 1.)}
+{taruh(ctx, &kam, DINDING_KANTOR, [0., 4.7, 0.], biasa)}
+{dinding(ctx, &frame, &kam, DINDING_SISI, -1.6, (-2., 4.7))}
+{dinding(ctx, &frame, &kam, DINDING_SISI, 1.6, (-2., 4.7))}
+{cahaya_lantai(&kam, [(-1.25, 4.4), (-0.75, 4.4), (-0.35, 2.9), (-1.0, 2.9)], "#e8a45c", 0.42)}
+{taruh(ctx, &kam, MEJA, [0.35, 3.5, 0.], biasa)}
+{taruh(ctx, &kam, BUKU, [-0.10, 3.5, MEJA_ATAS], biasa)}
+{sorot(&kam, [0.45, 3.5, 0.8], 3.2, 0.62, 0)}
+```
+
+- Samakan tinggi `langit_langit` dengan tinggi dinding. Dinding kantor setinggi 2,2 T dan selebar 3,2 T, jadi dinding sampingnya berada di x = −1,6 dan 1,6. Dinding aula setinggi 2,6 T.
+- Isi `dinding` dengan letak x serta y awal dan akhir. Untuk jalan, letakkan beberapa `FASAD_*` berdiri pada jarak y yang berbeda.
+- Untuk melihat meja dari atas, pakai `DAUN_MEJA` sebagai lantai dan tundukkan kamera 60 sampai 85 derajat.
+- Ganti `API[langkah(t).rem_euclid(4) as usize]` setiap 7 frame. Kecilkan asap di akhir geraknya, karena asap yang memudar memperlihatkan garis di dalamnya.
+
 | Modul | Isi |
 |---|---|
 | `wajah` | Pusat wajah, sembilan raut dan gerak mata, rahang, alis, lidah serta keringat |
-| `panggung` | Kamera, lembaran berdiri, tanah, langit, bukit, bayangan kaki, berkas cahaya, dan butiran udara |
+| `panggung` | Kamera, lembaran berdiri, tanah, langit, bukit, dinding samping, langit-langit, lampu sorot, cahaya jendela, bayangan kaki, berkas cahaya, dan butiran udara |
 | `gerak` | `gepeng` untuk ganti pose, `muncul`, `pantul`, `guncang`, `getar` kamera, `halus`, `cepat`, dan `langkah` |
-| `benda` | Ukuran dan titik pijak pohon, pagar, lumbung, lentera, serta tanah siang dan malam |
-| `peralihan` | `geser` dan `putar` di sekitar potongan, `kabur` satu layar, serta `nada` untuk kontras akhir |
+| `benda` | Ukuran dan titik pijak pohon, perabot, api, asap, lantai serta dinding |
+| `peralihan` | `geser`, `putar`, `asap` dan `tutup` di sekitar potongan, `kabur` satu layar, serta `nada` untuk kontras akhir |
 | `judul` | Judul 3D yang muncul huruf demi huruf |
 | `caption` | Caption satu atau dua kata |
 
@@ -239,18 +272,17 @@ Isi setiap cue dengan satu atau dua kata. Angka beserta satuannya [dihitung satu
 
 | Jenis | Nama |
 |---|---|
-| Kostum | `kurir` berjas hijau, `kepala` berjas ungu dan berkumis, `petani` bertopi, `tetangga` bertopi jerami |
-| `KAIN` untuk `kurir` dan `kepala` | `jas_kurir`, `lengan_kurir`, `jas_kepala`, `lengan_kepala`. Keduanya memakai `kaki_petani`. |
-| `KAIN` untuk `petani` | `badan_petani`, `lengan_petani`, `kaki_petani`, `topi` |
-| `KAIN` untuk `tetangga` | `badan_tetangga`, `lengan_tetangga`, `jerami`. `badan_tetangga` juga menghasilkan tekstur kaki. |
-| Gaya rambut | `topi` di bawah topi, `klimis` dengan jambul, `sisir` berbelah samping, `ombak` berikal di dahi |
-| Pose | `senang`, `periksa`, `teguran`, `gugup`, `gigil`, `hai`, `bangga`, `pipi`, `hore`, `lemas`, `samping`, `tuding`, `bisik`, `semprot`, `putar1`, `putar2` |
-| Ekspresi tetap | `senyum`, `datar`, `bicara`, `bisik`, `murka`, `panik`, `melotot`, `melongo`, `girang`, `gila`, `ngeden`, `gigil`, `kedip`, `mohon`, `licik`, `jijik`, `lega`, `tumbang` |
+| Kostum | `kurir` berjas hijau, `kepala` berjas ungu dengan kumis, `perwira` berseragam dan bertopi pet, `ilmuwan` berjas lab, `warga` dan `senator` berkain sampir |
+| `KAIN` | `jas_kurir` dan `lengan_kurir` untuk kurir, `jas_kepala` dan `lengan_kepala` untuk kepala kantor, `celana_jas` untuk kurir, kepala, perwira dan ilmuwan, `seragam` dan `lengan_seragam` untuk perwira, `lab` dan `lengan_lab` untuk ilmuwan, `jubah`, `lengan_jubah` dan `kaki_polos` untuk warga dan senator |
+| Gaya rambut | `klimis` dengan jambul, `sisir` berbelah samping, `ombak` berikal di dahi, `panjang` sebahu, `sanggul` di puncak kepala, atau `None` untuk kepala botak |
+| Pose | `senang`, `periksa`, `teguran`, `gugup`, `gigil`, `hai`, `bangga`, `pipi`, `hore`, `lemas`, `samping`, `tuding`, `bisik` |
+| Ekspresi tetap | `senyum`, `datar`, `bicara`, `bisik`, `murka`, `panik`, `melotot`, `melongo`, `girang`, `gila`, `ngeden`, `gigil`, `kedip`, `mohon`, `licik`, `jijik`, `lega`, `tumbang`, `syok`, `haru`, `cibir`, `cemas`, `tunduk`, `angkuh`, `curiga`, `pasrah` |
 | [Raut bergerak](#akting-wajah) | `Senyum`, `Girang`, `Tegas`, `Reda`, `Bicara`, `Tawa`, `Murka`, `Teriak`, `Panik` |
-| `ALAM` | `langit_malam`, `langit_siang`, `tanah_malam`, `tanah_siang`, `pohon_hijau`, `pohon_es`, `pohon_rimbun`, `pohon_ranting`, `dahan`, `dahan_es`, `daun_malam`, `daun_siang`, `jeruk` |
-| `BENDA` | `bukit_malam`, `bukit_siang`, `pohon_jauh`, `pagar_malam`, `pagar_siang`, `lumbung_malam`, `lumbung_siang`, `lentera`, `kalender`, `air`, `efek` |
+| `ALAM` | `langit_malam`, `langit_siang`, `tanah_malam`, `tanah_siang`, `pohon_hijau`, `pohon_rimbun`, `pohon_ranting`, `dahan`, `daun_malam`, `daun_siang` |
+| `RUANG` | `lantai_papan`, `lantai_ubin`, `jalan_batu`, `meja_atas`, `dinding_kantor`, `dinding_sisi`, `dinding_aula`, `fasad_krem`, `fasad_bata`, `fasad_biru`, `pilar`, `tirai`, `batang_gelap` |
+| `BENDA` | `bukit_malam`, `bukit_siang`, `pohon_jauh`, `lentera`, `efek`, `meja`, `kursi`, `buku`, `surat`, `gulungan`, `globe`, `papan_nama`, `api`, `asap`, `mata_goyang` |
 
-Lihat [bentuk kepala](alat/kepala.py), [kostum](alat/kostum.py), [tekstur](alat/kain.py) dan [pose](alat/pose.py). Pose `semprot` memegang nosel, dan `putar1` serta `putar2` memutar keran. Letak ujung nosel dan keran tersedia di `src/daftar.rs`, misalnya `SEMPROT_A_NOSEL`.
+Lihat [bentuk kepala](alat/kepala.py), [kostum](alat/kostum.py), [tekstur](alat/kain.py) dan [pose](alat/pose.py).
 
 ## Tambah gambar untuk episode
 
@@ -263,15 +295,15 @@ Buat berkas berikut di folder `gambar/` milik proyek. Alat memuatnya jika ada.
 | `wajah_baru.py` | Satu fungsi untuk setiap ekspresi, misalnya `def lelah(m, v=0)` |
 | `benda_baru.py` | `KERJA` berisi benda dan latar |
 
-Untuk membuat kostum ilmuwan, tambahkan dua berkas berikut. Masukkan `badan_ilmuwan`, `kaki_ilmuwan` dan `lengan_ilmuwan` ke `KAIN`. Pakai `ilmuwan:periksa` di `KAMERA` dan `AKTING`.
+Untuk membuat kostum apoteker, tambahkan dua berkas berikut. Masukkan `badan_apoteker`, `kaki_apoteker` dan `lengan_apoteker` ke `KAIN`. Pakai `apoteker:periksa` di `KAMERA` dan `AKTING`.
 
 ```python
 # gambar/tokoh_baru.py
 from kostum import KOSTUM as ADA
 
 KOSTUM = {
-    "ilmuwan": dict(ADA["petani"], kain="badan_ilmuwan", lengan="lengan_ilmuwan", kaki="kaki_ilmuwan",
-                    sepatu="#4d3a3a", manset="#d5dad4", lipat="#eef0ea", tali=None, topi=None,
+    "apoteker": dict(ADA["kurir"], kain="badan_apoteker", lengan="lengan_apoteker", kaki="kaki_apoteker",
+                    sepatu="#4d3a3a", manset="#d5dad4", lipat="#eef0ea",
                     rambut=("klimis", "#3a2c28", "#8a7468")),  # gaya, warna, warna kilat
 }
 ```
@@ -282,18 +314,18 @@ from kain import Kain, lengan
 
 
 def badan():
-    k = Kain("badan_ilmuwan", 2048, 2048, "#eef0ea")
+    k = Kain("badan_apoteker", 2048, 2048, "#eef0ea")
     k.isi("0.40,-0.05! 0.60,-0.05! 0.5,0.34!", "#5f86a8").tinta("0.5,0.34 0.505,0.7 0.5,1.05", 24, "")
     k.lipat("0.30,0.60 0.38,0.64 0.46,0.62", 24, 60)  # garis, tebal garis, tebal bayangan
     k.simpan()
 
 
 def kaki():
-    Kain("kaki_ilmuwan", 1024, 1024, "#4e5a72").simpan()
+    Kain("kaki_apoteker", 1024, 1024, "#4e5a72").simpan()
 
 
-KERJA = {"badan_ilmuwan": (badan,), "kaki_ilmuwan": (kaki,),
-         "lengan_ilmuwan": (lengan, "lengan_ilmuwan", "#eef0ea", "#ffffff", None)}
+KERJA = {"badan_apoteker": (badan,), "kaki_apoteker": (kaki,),
+         "lengan_apoteker": (lengan, "lengan_apoteker", "#eef0ea", "#ffffff", None)}
 ```
 
 - Titik ditulis sebagai `x,y` dan dihubungkan dengan lengkung halus. Tanda `!` membuat sudut tajam.
@@ -302,6 +334,8 @@ KERJA = {"badan_ilmuwan": (badan,), "kaki_ilmuwan": (kaki,),
 - Gaya rambut baru ditambahkan ke `GAYA_RAMBUT` di [`kostum.py`](alat/kostum.py).
 - Isi `silang=True` pada pose jika lengan menyentuh badan selain di bahu. Tanpa itu, lengan melebur ke badan di titik sentuhnya.
 - Pakai `pegang` di `pose.py` jika tangan menggenggam gagang. Fungsi itu menghitung letak pergelangan dari titik dan arah gagang.
+- Untuk papan nama dengan tulisan lain, daftarkan `"papan_manajer": (papan_nama, "papan_manajer", "MANAJER")` di `KERJA`. Fungsinya diimpor dari `benda`.
+- Latar tambahan bisa ditulis di `ruang_baru.py` dengan susunan `KERJA` yang sama.
 - Benda di `benda_baru.py` memerlukan `Lembar` di kode proyek, yang berisi ukuran gambar, titik pijak, dan piksel per T.
 
 ## Uji pustaka

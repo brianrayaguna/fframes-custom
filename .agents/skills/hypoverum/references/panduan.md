@@ -15,7 +15,8 @@ Pilih format sebelum menyusun adegan. Jika pengguna tidak menyebut format, gunak
 | Bantahan atas dugaan keliru | Paling lambat detik ke-5 | Paling lambat 10 detik setelah dugaan disebut |
 | Letak potongan | Awal kata pertama, geser paling banyak 0,1 detik | 0,1 sampai 0,4 detik sebelum kalimat |
 | Laju kamera maju | Tokoh membesar 6 sampai 10% per detik | Tokoh membesar 1 sampai 3% per detik |
-| Laju kamera mundur | Tokoh mengecil 4% per detik | Tokoh mengecil 2% per detik |
+| Laju kamera mundur saat menjelaskan | Tokoh mengecil 4% per detik | Tokoh mengecil 2% per detik |
+| Laju kamera mundur saat mengungkap | Tokoh mengecil 18 sampai 30% per detik | Tokoh mengecil 10 sampai 20% per detik |
 | Batas `getar` dan `putar` | `getar` dua kali dan `putar` sekali per video | `getar` dua kali dan `putar` sekali per babak |
 | Area judul dan bukti | y = 120 sampai 1200 px | x = 96 sampai 1824 px, y = 60 sampai 900 px |
 | Ucapan sebagai teks | [Caption](#tulis-caption) di dalam gambar | Berkas `.srt`. Tambahkan caption di dalam gambar hanya jika diminta. |
@@ -40,7 +41,7 @@ Jika perbandingan dimulai dengan dugaan keliru, cari bagian berikut dalam rekama
 | 2. Bantahan | Munculkan bantahan sebelum batas waktu di [tabel format](#pilih-format). | Saat narator mengucapkan "Salah!" atau bantahan lain, ubah ekspresi tokoh dan munculkan judul 3D dengan efek hentakan. |
 | 3. Pembanding | Sebutkan satu angka yang mudah diingat. | Tunjukkan nilainya dengan grafik, penggaris, atau benda yang dikenal penonton. |
 | 4. Peningkatan | Perkenalkan contoh yang lebih besar. Jika narator mengucapkan "tapi", siapkan perubahan gambar pada jeda sesudahnya. | Letakkan pembanding yang sama di samping setiap contoh baru. |
-| 5. Jawaban | Ungkapkan jawaban utama. Untuk perbandingan ukuran, sebutkan nilai terbesar. | Tarik kamera hingga seluruh objek terlihat. Tampilkan reaksi tokoh. |
+| 5. Jawaban | Ungkapkan jawaban utama. Untuk perbandingan ukuran, sebutkan nilai terbesar. | [Tarik kamera](#gerakkan-kamera) hingga seluruh objek terlihat. Tampilkan reaksi tokoh. |
 
 Tandai [kata penentu](../../../bersama/produksi.md#gambar-dan-jawaban), yaitu kata atau frasa yang mengungkap jawaban.
 
@@ -56,6 +57,7 @@ Jika rekaman langsung menyebut kejadian, tampilkan kejadian itu sejak frame pert
 - Tampilkan perubahan yang sesuai dengan ucapan. Ambil jedanya dari [tabel format](#pilih-format). Misalnya, hadirkan benda baru, ubah ekspresi tokoh, atau alihkan sasaran kamera.
 - Untuk menjelaskan konsep abstrak, gunakan contoh visual. Balok air dapat menunjukkan kedalaman laut.
 - Sampaikan humor lewat ekspresi dan gerakan tokoh. Pertahankan gaya bicara narator yang wajar.
+- Untuk lelucon kedua, taruh satu benda yang janggal atau tulisan kecil di latar, misalnya papan nama di meja yang terbakar. Pastikan penonton tidak mengira benda itu fakta sejarah.
 - Saat membahas korban, hentikan humor. Gunakan ekspresi sedih atau biarkan tokoh diam.
 
 ## Buat daftar adegan
@@ -87,7 +89,8 @@ Ukur tebal garis terhadap lebar kepala yang terlihat. Gunakan angka berikut untu
 | Bibir dan lipatan mata | Tebal sekitar 1,65% dan 1,23%. Runcingkan ujung goresan. |
 | Kerut dahi | Tebal 0,62 sampai 0,82%. Jaga sela putih di antara dua kerut. |
 | Cahaya | Pilih sumber yang terlihat atau tersirat, misalnya jendela di kanan atas. Samakan arah bayangan pada tokoh, benda dan tanah. |
-| Bayangan | Pisahkan sisi terang dan gelap dengan satu tepi tegas. Tambahkan garis terang di sisi yang menghadap sumber cahaya. |
+| Bayangan | Pisahkan sisi terang dan gelap dengan satu tepi tegas. Tambahkan garis terang di sisi yang menghadap sumber cahaya. Untuk jendela sore, lampu sorot, atau api, pilih [`senja`, `sorot`, atau `api`](../../../../scripts/aset-bersama/hypoverum/README.md#daftar-gambar). |
+| Nada | Sisakan 10 sampai 25% bidang yang hampir hitam. Jadikan wajah bidang paling terang di sekitarnya. |
 | Warna | Pilih satu keluarga warna. Mulai dengan kejenuhan rata-rata 21 sampai 44%. |
 | Jarak | Beri benda dekat garis gelap tebal. Tipiskan garis benda jauh. Turunkan kontras di belakang wajah. |
 
@@ -106,7 +109,8 @@ Turunkan bahu hingga leher tertutup. Pilih pakaian dan benda sesuai dengan peran
 | Kaki | 20% tinggi badan |
 | Tangan | 0,35 sampai 0,45 kali lebar kepala |
 
-- Periksa [kostum, pose, ekspresi, dan latar yang tersedia](../../../../scripts/aset-bersama/hypoverum/README.md#isi-yang-tersedia). Jika topiknya memerlukan yang lain, [buat di folder episode](../../../../scripts/aset-bersama/hypoverum/README.md#tambah-gambar-untuk-episode).
+- Pilih [kostum, pose, ekspresi dan latar](../../../../scripts/aset-bersama/hypoverum/README.md#isi-yang-tersedia) sesuai adegan. Daftarkan hanya yang dipakai di `gambar/daftar.py`.
+- Simpan tokoh, kostum dan properti khusus cerita di [folder episode](../../../../scripts/aset-bersama/hypoverum/README.md#tambah-gambar-untuk-episode).
 - Gunakan satu kostum utama sepanjang video. Ganti hanya jika tokoh berperan sebagai orang lain.
 - Bedakan warna atasan dari warna latar.
 - Jika tokoh memerankan orang nyata, beri label namanya. Jangan memberinya kutipan yang tidak ada sumbernya.
@@ -129,11 +133,13 @@ Turunkan bahu hingga leher tertutup. Pilih pakaian dan benda sesuai dengan peran
 | Langit | Gelap di atas dan terang di cakrawala, dengan awan tanpa garis tinta |
 | Bukit dan pohon jauh | Pucat, dengan garis cokelat tipis atau tanpa garis |
 | Tanah | Sapuan mendatar panjang dengan warna yang berdekatan |
+| Lantai dan jalan | Papan, ubin, atau batu yang garisnya menuju titik hilang |
 | Pohon dan semak | Satu gumpalan bertepi gelombang, diisi sabit terang dan gelap |
 | Dinding | Setiap papan memiliki warna sendiri, celah gelap, dan satu tepi terang |
 | Benda terdekat | Gelap atau kabur di tepi gambar |
 
 - Pakai benda yang menjelaskan tempat, waktu, atau lelucon, misalnya papan nama, poster, kalender, dan termometer.
+- Untuk adegan di dalam ruangan, susun lantai, dinding samping, dinding belakang, dan langit-langit dari [alat ruang](../../../../scripts/aset-bersama/hypoverum/README.md#susun-ruangan). Pada 9:16, langit-langit dan lantai mengisi sebagian besar gambar.
 - Beri benda utama tiga tingkat warna, kontur tebal, dan bayangan jatuh.
 - Periksa ejaan setiap tulisan pada benda.
 
@@ -141,14 +147,15 @@ Turunkan bahu hingga leher tertutup. Pilih pakaian dan benda sesuai dengan peran
 
 Untuk melihat pilihan raut, buka [lembar dua tokoh](../../../../scripts/aset-bersama/hypoverum/README.md#coba-dua-tokoh). Jika emosi berubah di tengah bidikan, gunakan `AKTING`. Jika satu ekspresi cukup sampai potongan berikutnya, gunakan `WAJAH`.
 
-Kumpulkan mata, kumis dan mulut dalam satu pita. Sisakan bidang putih di dahi dan dagu. Ukur jarak dan lebar berikut dalam kelipatan lebar kepala yang terlihat. Periksa lagi setelah memasang rambut dan bayangan.
+Kumpulkan mata, kumis dan mulut dalam satu pita. Saat tokoh menghadap kamera, sisakan bidang putih di dahi dan dagu. Saat ia mendongak, menunduk, atau menoleh, geser seluruh pita ke arah hadapnya. Ukur jarak dan lebar berikut dalam kelipatan lebar kepala yang terlihat. Periksa lagi setelah memasang rambut dan bayangan.
 
 | Bagian | Ukuran |
 |---|---|
-| Garis mata | 55 sampai 65% tinggi kepala dari atas, termasuk rambut |
+| Garis mata saat menghadap kamera | 55 sampai 65% tinggi kepala dari atas, termasuk rambut |
+| Garis mata saat mendongak atau menunduk | Naik atau turun 0,10 sampai 0,15 dari letak itu |
 | Jarak kedua mata | 0,43 sampai 0,58 |
 | Pusat wajah saat menoleh | Bergeser 0,15 ke arah hadap |
-| Kumis | Lebar 0,42 sampai 0,50 dan tinggi 0,19 sampai 0,22 |
+| Kumis | Lebar 0,38 sampai 0,50 dan tinggi 0,14 sampai 0,22. Sisakan sela ke mata dan perlihatkan mulut di bawahnya. |
 | Mulut tertawa | Lebar 0,39 dan tinggi 0,31 |
 | Alis | Goresan setebal 0,01 |
 
@@ -171,13 +178,18 @@ Isi rongga mulut dengan abu keunguan. Beri lidah merah bata satu sisi gelap dan 
 | Keadaan | Ekspresi | Pose |
 |---|---|---|
 | Menjelaskan | `bicara` | `samping`, `bangga` |
-| Curiga | `bisik` | `bisik`, `lemas` |
+| Curiga | `bisik`, `curiga` | `bisik`, `lemas` |
 | Membantah | `murka` | `tuding` |
 | Terkejut | `melotot`, `melongo` | `pipi` |
+| Melihat bencana | `syok` | `pipi` |
+| Menunggu kabar buruk | `cemas` | `lemas`, `gugup` |
+| Terharu atau malu | `haru`, `tunduk` | `lemas`, `pipi` |
+| Meremehkan atau sombong | `cibir`, `angkuh` | `bangga`, `samping` |
 | Gugup | `panik` | `pipi`, `lemas` |
 | Kedinginan | `gigil` | `gigil` |
 | Berhasil | `girang`, `lega` | `hore`, `bangga` |
-| Bekerja keras | `ngeden` | `putar1` dan `putar2` |
+| Bekerja keras | `ngeden` | Buat pose sesuai letak tangan pada benda. |
+| Menyerah | `pasrah` | `lemas` |
 | Kalah | `tumbang` | `lemas` |
 
 ## Arahkan perhatian penonton
@@ -243,7 +255,24 @@ Pilih sudut menurut hal yang perlu dirasakan atau dipahami penonton. Satuan T ad
 | Dari sela benda | Benda gelap dan kabur di 0,3 sampai 0,6 T | Mengintip dan kedalaman |
 | Benda raksasa | Benda utama di 0,5 sampai 1 T, tokoh kecil di 2,5 T | Skala, tekanan, atau lelucon |
 
-- Tentukan letak benda depan, tokoh dan latar pada tiga jarak berbeda.
+### Pilih kamera dari narasi
+
+Tentukan dulu apa yang sudah dan belum diketahui penonton pada kalimat itu. Pakai [contoh waktunya](../../../../research/hypoverum/empat-short.md#narasi-dan-kamera) jika perlu.
+
+| Isi kalimat | Kamera dan susunan |
+|---|---|
+| Sebab yang belum diketahui | Sejajarkan kamera, kepala tokoh, dan sebabnya sehingga sebab itu tertutup. Mundur sambil bergeser ke samping pada kata penentu. |
+| Ancaman yang bertambah | Tahan kamera di depan tokoh. Munculkan sosok satu per satu di belakangnya sambil meredupkan ruangan. |
+| Kekuasaan mutlak | Susun ruangan simetris. Letakkan tokoh di titik hilang, lalu maju pelan dari posisi rendah. |
+| Hubungan dua tempat | Naikkan kamera sampai kedua tempat terlihat dalam satu bidang. |
+| Skala atau kekosongan | Mundur cepat sampai tokoh tampak kecil di ruang kosong. |
+| Reaksi orang lain | Letakkan wajah besar di depan dan kejadiannya kecil di belakang. |
+| Daftar alasan | Tahan satu meja dari atas. Ganti bendanya pada setiap alasan. |
+
+### Susun kedalaman
+
+- Pakai tiga sampai lima lapisan. Tentukan jarak benda depan, tokoh, dan latar dalam T. Biarkan benda terdepan terpotong tepi gambar.
+- Arahkan garis lantai, rak, atau deretan rumah ke tokoh atau sebab kejadian.
 - Untuk mencari cakrawala, pilih dua kelompok garis mendatar yang sejajar di dunia dan berbeda arah antarkelompok. Perpanjang garis setiap kelompok hingga bertemu. Hubungkan kedua titik hilang. Jika hanya satu kelompok terlihat, tentukan kemiringan kamera dari petunjuk lain.
 - Saat kamera bergeser ke samping, periksa posisi ketiga lapisan di awal, tengah dan akhir. Benda dekat yang diam berpindah lebih jauh di layar daripada benda jauh yang diam.
 - Jika sisi baru wajah terlihat, gambar pose dari sudut itu di Blender. Pertahankan sumbu tatapan dan letak benda yang disentuh.
@@ -260,6 +289,7 @@ Tahan kamera saat penonton membandingkan angka, mengikuti kontak, atau membaca r
 | Mengikuti penjelasan | Maju pelan dengan `campur` dan `halus` | Laju maju di [tabel format](#pilih-format) |
 | Memunculkan grafik | Mundur perlahan sampai semua nilai muncul, lalu tahan | Laju mundur di [tabel format](#pilih-format) |
 | Memperlihatkan ukuran objek | Mundur dari detail ke tampilan utuh | 1 sampai 1,3 detik |
+| Mengungkap sebab di belakang tokoh | Mundur sambil bergeser ke samping, lalu tahan sampai sebabnya terbaca | 1,5 sampai 2 detik, menurut laju mengungkap di [tabel format](#pilih-format) |
 | Menekankan satu kata | Maju mendadak dengan `cepat` | 0,2 sampai 0,4 detik |
 | Menandai benturan | `getar` | 0,45 detik |
 | Memindahkan perhatian antartokoh | Pindah fokus dengan `kabur` | 0,3 detik |
@@ -273,7 +303,7 @@ Tahan kamera saat penonton membandingkan angka, mengikuti kontak, atau membaca r
 ### Peralihan
 
 - Gunakan potongan langsung sebagai pilihan awal, juga saat berpindah tempat.
-- Gunakan benda dalam adegan sebagai penutup lensa jika ceritanya memungkinkan, misalnya air, debu, atau kertas.
+- Gunakan benda dalam adegan sebagai penutup lensa jika ceritanya memungkinkan, misalnya air, debu, atau kertas. Pakai `asap` jika adegan memuat api atau ledakan. Pakai `tutup` untuk benda besar yang melintas.
 - Gunakan `geser` hanya jika arah geraknya menghubungkan dua tempat atau topik.
 - Jika cerita memiliki titik balik, gunakan `putar` pada bagian itu. Ikuti batasnya di [tabel format](#pilih-format).
 - Jika tindakan berlanjut, cocokkan posisi tangan dan benda di kedua sisi potongan.
@@ -377,5 +407,7 @@ Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-ak
 - [ ] Saat mulut terbuka penuh, bibir tidak menembus kerah. Periksa lagi saat alis berhenti dan tetes keringat jatuh.
 - [ ] Pada ukuran ekspor dan layar ponsel, garis alis masih terpisah. Wajah mengikuti tubuh saat dicerminkan, ditekan atau dikaburkan.
 - [ ] Kontur, lipatan, dan bayangan menyambung di bahu, siku, dan pergelangan. Tepi gambar tidak bergaris putih.
-- [ ] Arah cahaya sama pada tokoh, benda, dan tanah.
+- [ ] Arah cahaya sama pada tokoh, benda, dan tanah. Sisi terang tokoh menghadap api, lampu, atau jendela yang terlihat.
+- [ ] Pada bidikan yang mengungkap sebab, sebab itu tertutup sampai kata penentu.
+- [ ] Pada tokoh berkumis, mata dan mulut terlihat di atas dan di bawah kumis.
 - [ ] Gambar tidak pecah pada titik terdekat kamera.
