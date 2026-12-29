@@ -1,6 +1,6 @@
 # Riset video panjang Hypoverum
 
-Laporan ini memuat dasar [panduan video panjang](../../.agents/skills/hypoverum/references/panjang.md). Diukur pada 28 Desember 2026 dari satu video sejarah, "The Gulf Wars", nomor 5 di [data sumber](referensi.csv). Tokohnya putih dan berkepala bulat seperti pada empat referensi pendek.
+Pengukuran untuk [panduan video panjang](../../.agents/skills/hypoverum/references/panjang.md) memakai satu video sejarah tentang Perang Teluk. Baris 5 di [data sumber](referensi.csv) mencatat resolusi 854 × 428 pada 30 fps. [Riset gaya tinta](gaya-tinta.md) menggunakan salinan 60 fps untuk memeriksa garis dan gerak wajah.
 
 | Ukuran | Hasil |
 |---|---|
@@ -15,21 +15,21 @@ Laporan ini memuat dasar [panduan video panjang](../../.agents/skills/hypoverum/
 
 | Waktu | Isi |
 |---|---|
-| 0:00–0:41 | Satu kejadian di satu ruangan, tanpa judul |
-| 0:41–1:03 | Pertanyaan besar dengan cuplikan babak mendatang |
-| 1:03–1:06 | Judul seri |
-| 1:17–2:13 | Sponsor |
-| 2:13–4:32 | Latar belakang, mundur ke masa setelah Perang Dunia II |
-| 4:32–4:55 | Narasi kembali ke kejadian pembuka |
+| 0:00 sampai 0:41 | Satu kejadian di satu ruangan, tanpa judul |
+| 0:41 sampai 1:03 | Pertanyaan besar dengan cuplikan babak mendatang |
+| 1:03 sampai 1:06 | Judul seri |
+| 1:17 sampai 2:13 | Sponsor |
+| 2:13 sampai 4:32 | Latar belakang, mundur ke masa setelah Perang Dunia II |
+| 4:32 sampai 4:55 | Narasi kembali ke kejadian pembuka |
 | 7:39 | Perang pertama. Penghitung babak muncul di 7:41. |
 | 13:50 | Invasi Kuwait, awal perang kedua. Penghitung muncul di 15:23. |
 | 17:14 | Penghitung muncul lagi dengan panah ke kotak ketiga yang kosong |
 | 22:34 | Perang ketiga |
-| 26:44–27:14 | Akibat |
-| 27:15–27:24 | Penutup di teras |
-| 27:24–27:36 | Layar akhir berisi kredit dan iklan |
+| 26:44 sampai 27:14 | Akibat |
+| 27:15 sampai 27:24 | Penutup di teras |
+| 27:24 sampai 27:36 | Layar akhir berisi kredit dan iklan |
 
-Penghitung 7:41 dan 15:23 meluncur masuk selama 0,5–0,8 detik. Seluruh penanda pertama tampil sekitar 6 detik.
+Penghitung 7:41 dan 15:23 meluncur masuk selama 0,5 sampai 0,8 detik. Seluruh penanda pertama tampil sekitar 6 detik.
 
 ## Tempo dan letak potongan
 
@@ -37,17 +37,17 @@ Calon potongan memakai skor perubahan adegan FFmpeg di atas 0,3 dengan jarak min
 
 | Bagian | Median jarak | Paling panjang |
 |---|---:|---:|
-| Pembuka, 0:00–1:03 | 3,6 detik | 8,5 detik |
+| Pembuka, 0:00 sampai 1:03 | 3,6 detik | 8,5 detik |
 | Latar belakang | 9,6 detik | 29,8 detik |
 | Perang pertama | 11,9 detik | 32,7 detik |
 | Perang kedua | 8,9 detik | 36,7 detik |
 | Perang ketiga | 10,7 detik | 24,1 detik |
 
-Dari 152 potongan di luar sponsor, 66% jatuh 0–0,5 detik sebelum awal kalimat. Untuk waktu acak, angkanya sekitar 8%. Puncaknya berada 0,3–0,4 detik sebelum kalimat. Pada 38 awal ucapan setelah jeda, selisih median antara cap waktu transkripsi dan naiknya energi suara adalah 0 detik. Jadi, cap waktu transkripsi tidak terlambat secara sistematis.
+Dari 152 potongan di luar sponsor, 66% jatuh 0 sampai 0,5 detik sebelum awal kalimat. Untuk waktu acak, angkanya sekitar 8%. Puncaknya berada 0,3 sampai 0,4 detik sebelum kalimat. Pada 38 awal ucapan setelah jeda, selisih median antara cap waktu transkripsi dan naiknya energi suara adalah 0 detik. Jadi, cap waktu transkripsi tidak terlambat secara sistematis.
 
 ## Gambar
 
-Porsi berikut diperkirakan secara visual dari satu frame per detik, dengan kesalahan sekitar 5–10 poin.
+Porsi berikut diperkirakan secara visual dari satu frame per detik, dengan kesalahan sekitar 5 sampai 10 poin.
 
 | Jenis | Empat bagian video | Rata-rata |
 |---|---|---:|
@@ -56,15 +56,15 @@ Porsi berikut diperkirakan secara visual dari satu frame per detik, dengan kesal
 
 | Unsur | Pengamatan |
 |---|---|
-| Tokoh seluruh badan | Tinggi 70–85% kanvas |
-| Kepala pada gambar setengah badan | Tinggi 57–65%, lebar 29–35% |
+| Tokoh seluruh badan | Tinggi 70 sampai 85% kanvas |
+| Kepala pada gambar setengah badan | Tinggi 57 sampai 65%, lebar 29 sampai 35% |
 | Dua tokoh | Pusat di sekitar x 33% dan 70% |
-| Lencana tahun | Kanan atas, lebar 14–21%, tinggi 10–12% |
-| Kotak penghitung | x 14–31%, 42–59%, 70–87%, dan y 36–71% |
-| Perubahan pada peta | Setiap 0,5–3 detik |
+| Lencana tahun | Kanan atas, lebar 14 sampai 21%, tinggi 10 sampai 12% |
+| Kotak penghitung | x 14 sampai 31%, 42 sampai 59%, 70 sampai 87%, dan y 36 sampai 71% |
+| Perubahan pada peta | Setiap 0,5 sampai 3 detik |
 | Geser pelan | Sekitar 10% lebar dalam 9 detik, atau 3% dalam 8 detik |
-| Pindah fokus | 0,2–0,6 detik |
-| Larut | 0,4–0,9 detik |
+| Pindah fokus | 0,2 sampai 0,6 detik |
+| Larut | 0,4 sampai 0,9 detik |
 | Mundur dari peta ke ruangan | 0,5 detik (14:21) |
 | Memudar ke hitam | Turun 0,5 detik, hitam 0,5 detik (26:43) |
 
@@ -82,5 +82,4 @@ Porsi berikut diperkirakan secara visual dari satu frame per detik, dengan kesal
 2. Penghitung babak, peta di layar rapat, dan penutup diperiksa ulang pada frame rapat.
 3. Transkrip berasal dari layanan ucapan ke teks. Beberapa nama dan angka salah tulis. Klaim sejarahnya tidak diperiksa.
 4. Musik dan efek suara tidak dianalisis. Aturan jumlah lagu, lama penutup, dan format `.srt` merupakan keputusan produksi.
-5. Tokoh 3D di pustaka lebih kecil daripada tokoh referensi pada `UTUH_DATAR`, agar kaki tetap terlihat di atas area caption.
-6. Semua angka berasal dari satu video. Pakai sebagai nilai awal.
+5. Semua angka berasal dari satu video. Pakai sebagai nilai awal.

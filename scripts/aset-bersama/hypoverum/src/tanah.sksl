@@ -1,0 +1,47 @@
+// Bidang tanah z = 0: tiap piksel ditarik kembali ke tekstur yang dilukis dari atas.
+uniform float3 uMata;    // letak kamera dalam tinggi tokoh
+uniform float4 uLensa;   // fokus, titik tengah x, titik tengah y, piksel tekstur per tinggi tokoh
+uniform float4 uSudut;   // cos dan sin mendongak, cos dan sin menoleh
+uniform float2 uGeser;   // awal bidang gambar pada kanvas
+uniform float4 uKabut;   // warna dan kepekatan
+uniform float4 uJarak;   // awal kabut, akhir kabut, ukuran tekstur, 1 = berulang
+uniform shader uBesar;
+uniform shader uKecil;
+
+half4 main(float2 c) {
+    float2 p = c + uGeser;
+    float u = (p.x - uLensa.y) / uLensa.x;
+    float v = (uLensa.z - p.y) / uLensa.x;
+    float dz = uSudut.y + v * uSudut.x;
+    if (dz > -0.0008) return half4(0);
+    float dy = uSudut.x - v * uSudut.y;
+    float s = -uMata.z / dz;
+    float2 a = float2(u * uSudut.z + dy * uSudut.w, dy * uSudut.z - u * uSudut.w);
+    float2 q = (uMata.xy + s * a) * uLensa.w;
+    float kaki = s / uLensa.x * uLensa.w;
+    float panjang = kaki / max(-dz, 0.02);
+    float kecil = clamp((kaki - 1.1) / 2.2, 0.0, 1.0);
+    float n = uJarak.z;
+    float2 arah = normalize(a);
+    float3 w = float3(0);
+    for (int i = 0; i < 8; i++) {
+        float2 r = q + arah * panjang * (float(i) - 3.5) / 8.0;
+        float2 e = float2(r.x, -r.y);
+        if (uJarak.w > 0.5) {
+            e = mod(e, n);
+            w += mix(uBesar.eval(e).rgb, uKecil.eval(e / 8.0).rgb, kecil);
+        } else {
+            e += n * 0.5;
+            // Di luar peta: papan meja yang makin gelap.
+            float2 d = max(max(-e, e - n), float2(0));
+            float papan = 0.86 + 0.14 * step(0.03, fract(e.y / 400.0));
+            float gelap = exp(-length(d) / 900.0);
+            float3 meja = float3(0.30, 0.17, 0.13) * papan * gelap;
+            float luar = step(0.5, d.x + d.y);
+            w += mix(mix(uBesar.eval(e).rgb, uKecil.eval(e / 8.0).rgb, kecil), meja, luar);
+        }
+    }
+    w /= 8.0;
+    float k = clamp((s - uJarak.x) / (uJarak.y - uJarak.x), 0.0, 1.0);
+    return half4(half3(mix(w, uKabut.rgb, k * uKabut.a)), 1);
+}

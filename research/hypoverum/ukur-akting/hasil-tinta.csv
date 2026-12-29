@@ -1,0 +1,6 @@
+frame_hypoverum,bagian,x,y_awal,y_akhir,tebal_px,lebar_kepala_px,tebal_setara_px,acuan_f39136_px
+0,dahi_atas,1627,546,552,7,1077,3.159,3
+0,dahi_bawah,1627,568,576,9,1077,4.061,4
+0,senyum,1627,811,827,17,1077,7.671,8
+0,mata_kanan_isi,1930,644,695,52,1077,23.465,23
+0,mata_kanan_lipatan,1930,709,721,13,1077,5.866,6

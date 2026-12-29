@@ -38,6 +38,21 @@ data = {
     for k, pats in assets.items()
 }
 assert all(data.values()) and len(data["Pilihan"]) == 5
+# Hanya lembar pilihan dan pose dari contoh dua tokoh yang masuk koleksi.
+hypoverum = [
+    str(path)
+    for path in map(Path, (
+        "hypoverum/ekspresi.png",
+        "hypoverum/film/atasan.png",
+        "hypoverum/film/gugup.png",
+        "hypoverum/film/kurir.png",
+        "hypoverum/film/teguran.png",
+        "hypoverum/raut.png",
+    ))
+    if path.is_file()
+]
+if hypoverum:
+    data["Hypoverum"] = hypoverum
 models = sorted(str(f) for f in Path("models").glob("**/*.glb"))
 if models:
     data["Model"] = models

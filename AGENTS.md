@@ -9,7 +9,7 @@ Choose one profile before planning scenes:
 | Request | Profile |
 | --- | --- |
 | The user names the Geografi profile or asks for its moving-map style | [geografi](.agents/skills/geografi/SKILL.md) |
-| The user names the Hypoverum profile or asks for the white round-headed character, in a 9:16 short or a long 16:9 video | [hypoverum](.agents/skills/hypoverum/SKILL.md) |
+| The user names the Hypoverum profile or asks for inked 2D characters with nearly round white heads, slightly asymmetric cheeks and a short chin, in a 9:16 short or a long 16:9 video | [hypoverum](.agents/skills/hypoverum/SKILL.md) |
 | Any other Indonesian educational short with narration | [geoverum](.agents/skills/geoverum/SKILL.md) |
 
 - A geography topic alone does not select Geografi.

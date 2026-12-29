@@ -28,6 +28,7 @@ passenger.mp3
 /analisis-*/
 /.agents/skills/archives/
 /.agents/skills/**/*.zip
+/.agents/skills/hypoverum/references/video/*.mp4
 
 # Share research reports and measurements. Keep source media and players local.
 /research/**/*

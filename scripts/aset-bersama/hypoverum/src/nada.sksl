@@ -1,0 +1,14 @@
+// Tone curve on luminance: ink and shade go darker, lit areas brighter, hue and saturation stay.
+uniform shader uBackdrop;
+uniform float uKuat;
+const float P = 0.38;
+half4 main(float2 p) {
+    float4 a = float4(uBackdrop.eval(p));
+    float l = clamp(dot(a.rgb, float3(0.2126, 0.7152, 0.0722)), 0.0, 1.0);
+    float y = l < P ? P * pow(max(l, 0.0001) / P, 1.62) : 1.0 - (1.0 - P) * pow((1.0 - l) / (1.0 - P), 1.40);
+    y = mix(l, y, uKuat);
+    float3 c = a.rgb * (y / max(l, 0.001));
+    float m = max(c.r, max(c.g, c.b));
+    if (m > 1.0) { c = mix(c, float3(y), (m - 1.0) / max(m - y, 0.0001)); }
+    return half4(half3(clamp(c, 0.0, 1.0)), half(a.a));
+}

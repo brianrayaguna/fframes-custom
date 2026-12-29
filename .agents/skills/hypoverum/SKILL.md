@@ -1,40 +1,43 @@
 ---
 name: hypoverum
 description: >-
-  Gunakan jika pengguna memilih profil Hypoverum, meminta video edukasi pendek 9:16
-  atau panjang 16:9 bernarasi dengan tokoh putih berkepala bulat dalam adegan 2,5D atau 3D, atau meminta
-  perubahan aturan profil ini.
+  Gunakan untuk profil Hypoverum, video edukasi Indonesia 9:16 atau 16:9
+  dengan tokoh putih berkepala hampir bulat dalam ilustrasi 2D bertinta,
+  serta pekerjaan pada gaya gambar, pustaka, atau aset profil ini.
 ---
 
 # Hypoverum
 
-Hypoverum adalah profil video edukasi berbahasa Indonesia dalam format pendek 9:16 dan panjang 16:9. Tokoh utama bertubuh putih dan berkepala bulat. Adegannya memakai tokoh dan model 3D atau ilustrasi raster berlapis dengan kamera perspektif. Pilih [jalur render](references/panduan.md#pilih-jalur-render) menurut gerak tokoh dan sudut kamera. Gunakan SVG secara selektif untuk ekspresi, caption, diagram, penunjuk, dan komposisi akhir.
+Gambar tokoh dengan kepala putih hampir bulat, pipi yang sedikit berbeda dan dagu pendek yang bergeser dari tengah. Pertahankan kontur gelap, bayangan bertepi tegas dan latar bertekstur cat. Saat tokoh bereaksi, pilih bagian yang bergerak sesuai makna ucapan. Tatapan dapat berpindah lebih dahulu sementara tubuh tetap diam.
 
-Baca [aturan produksi bersama](../../bersama/produksi.md) terlebih dahulu. Ikuti [cakupan permintaan](../../bersama/produksi.md#cakupan-permintaan) untuk menentukan berkas yang perlu diubah. Untuk analisis atau revisi panduan, langsung gunakan rujukan yang sesuai.
+Baca [aturan produksi bersama](../../bersama/produksi.md). Tentukan berkas yang perlu dikerjakan menurut [cakupan permintaan](../../bersama/produksi.md#cakupan-permintaan).
 
-## Rujukan
+## Video acuan
 
-| Kebutuhan | Berkas |
+Untuk produksi rutin, gunakan panduan dan pustaka. Saat menilai garis, ekspresi, perspektif atau gerak kamera, buka bagian yang relevan dari [video acuan utama](references/video/acuan-utama.mp4). Cocokkan nomor frame dengan [pengukuran 60 fps](../../../research/hypoverum/ukur-akting/README.md).
+
+Video disimpan secara lokal di luar Git. Jika berkas belum tersedia, gunakan tabel pengukuran. Untuk mengukur ulang, periksa sidik berkas sebelum memilih salinan.
+
+## Pilih pekerjaan
+
+| Pekerjaan | Mulai di sini |
 |---|---|
-| Menyusun cerita dan mengatur adegan, genggaman, kamera, judul, caption, serta suara | [Panduan produksi](references/panduan.md) |
-| Menyusun babak, komposisi mendatar, peta, dan penutup untuk video 16:9 | [Panduan video panjang](references/panjang.md) |
-| Memakai tokoh, latar, papan, benda, dan kamera | [Pustaka Hypoverum](../../../scripts/aset-bersama/hypoverum/README.md) |
-| Mencari model, musik, dan efek suara | [Aset bersama](../../bersama/produksi.md#aset) |
-| Menyiapkan rig 2,5D dan menguji adegan | [Pustaka lapisan](../../../scripts/aset-bersama/hypoverum/README.md#ilustrasi-berlapis) dan [riset visual](../../../research/hypoverum/README.md#pilihan-teknis-untuk-fframes) |
-| Menelusuri asal nilai acuan | [Catatan pengukuran](../../../research/hypoverum/pengukuran.md) dan [pengukuran video panjang](../../../research/hypoverum/video-panjang.md) |
-| Memakai API, merender, dan memeriksa hasil | [fframes-video](../../../skills/fframes-video/SKILL.md) |
-| Menilai susunan cerita dan potongan | [editing-decisions](../../../skills/editing-decisions/SKILL.md) |
+| Menyusun video | [Format dan cerita](references/panduan.md#pilih-format). Untuk 16:9, lanjutkan ke [babak dan komposisi mendatar](references/panjang.md). |
+| Mengarahkan gambar | [Garis dan warna](references/panduan.md#pilih-gaya-gambar), [wajah](references/panduan.md#gambar-wajah), [ruang dan kamera](references/panduan.md#pilih-sudut-kamera) |
+| Memakai aset yang tersedia | [Koleksi siap pakai](../../../scripts/aset-bersama/hypoverum/README.md#pakai-gambar-dari-koleksi), [isi pustaka](../../../scripts/aset-bersama/hypoverum/README.md#isi-yang-tersedia) dan [aset bersama](../../bersama/produksi.md#aset) |
+| Menggambar tubuh atau kostum | [Contoh dua tokoh](../../../scripts/aset-bersama/hypoverum/README.md#coba-dua-tokoh) dan [tambahan untuk episode](../../../scripts/aset-bersama/hypoverum/README.md#tambah-gambar-untuk-episode) |
+| Mengubah mimik pada satu pose | [Akting wajah](../../../scripts/aset-bersama/hypoverum/README.md#akting-wajah) |
+| Memeriksa sebuah potongan | [Pemeriksaan gambar](references/panduan.md#periksa-hasil) dan [editing-decisions](../../../skills/editing-decisions/SKILL.md) |
+| Memakai API, merender atau memeriksa media | [fframes-video](../../../skills/fframes-video/SKILL.md) |
+| Menelusuri ukuran atau memperbaiki profil | [Riset dan metode ukur](../../../research/hypoverum/README.md) dan [pemeliharaan profil](../../bersama/produksi.md#pemeliharaan-profil) |
 
-## Urutan produksi video baru
+## Produksi video bernarasi
 
-1. Jika rekaman narasi belum tersedia, minta rekamannya. Dengarkan atau transkripsikan seluruh rekaman.
-2. Catat waktu mulai dan waktu selesai setiap kata. Jika perlu memakai layanan berbayar, pastikan pengguna sudah mengizinkannya.
-3. Pilih [format](references/panduan.md#pilih-format). Petakan isi rekaman ke [bagian cerita](references/panduan.md#susun-cerita), atau ke [babak](references/panjang.md#susun-babak) untuk video 16:9. Tandai kata yang mengungkap jawaban.
-4. Cocokkan nama, angka, dan satuan dengan sumber tepercaya.
-5. Buat [daftar adegan](references/panduan.md#buat-daftar-adegan). Pilih kamera diam atau satu gerak utama sesuai dengan informasi yang perlu terlihat.
-6. Tentukan [jalur render](references/panduan.md#pilih-jalur-render) tiap adegan, lalu pilih [kostum dan tempat](references/panduan.md#pilih-kostum-dan-tempat) sesuai dengan topik.
-7. Buat proyek dengan `just new <nama>`. Ikuti petunjuk [pemasangan pustaka Hypoverum](../../../scripts/aset-bersama/hypoverum/README.md#pasang-di-proyek).
-8. Kerjakan adegan yang paling menentukan pemahaman penonton terlebih dahulu. Jika perlu membuat kostum, latar, gerakan, atau benda baru, buat di proyek episode tersebut.
-9. Lengkapi adegan lain sesuai urutan rekaman. Tambahkan musik, efek suara, dan teks ucapan sesuai dengan [format](references/panduan.md#pilih-format).
-10. Tulis [dokumen deskripsi YouTube](references/panduan.md#buat-dokumen-deskripsi) yang memuat sumber dan kredit.
-11. Render video dan jalankan [pemeriksaan hasil](references/panduan.md#periksa-hasil). Laporkan temuan dan usulkan aset yang dapat dipakai kembali untuk koleksi bersama.
+1. Jika rekaman belum tersedia, minta rekaman narasi.
+2. Dengarkan seluruh rekaman. Catat awal dan akhir tiap kata. Sebelum memakai layanan berbayar, periksa izin pengguna.
+3. Pilih format. Tandai kata yang mengungkap jawaban. Periksa nama, angka dan satuan pada sumber tepercaya.
+4. Buat [daftar adegan](references/panduan.md#buat-daftar-adegan). Bedakan saat penonton melihat penyebab, saat tokoh menyadarinya dan saat reaksinya terbaca.
+5. [Siapkan proyek](../../../scripts/aset-bersama/hypoverum/README.md#pasang-di-proyek). Jika perlu menggambar aset baru, tulis pilihannya di `gambar/daftar.py`.
+6. Uji bidikan yang paling menentukan pemahaman penonton. Periksa siluet, tatapan, kontak tangan dan gerak kamera pada ukuran ekspor.
+7. Lengkapi adegan mengikuti rekaman. Atur [teks ucapan](references/panduan.md#tulis-caption) dan [suara](references/panduan.md#susun-suara).
+8. Tulis [deskripsi YouTube](references/panduan.md#buat-dokumen-deskripsi). Render video. Jalankan [pemeriksaan akhir](references/panduan.md#periksa-hasil).

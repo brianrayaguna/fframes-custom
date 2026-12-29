@@ -62,8 +62,10 @@ dipakai ulang di `research/`.
 
 - Baca [aturan produksi](.agents/bersama/produksi.md), lalu pilih satu profil.
   Gunakan [Geografi](.agents/skills/geografi/SKILL.md) untuk gaya peta bergerak,
-  [Hypoverum](.agents/skills/hypoverum/SKILL.md) untuk karakter berkepala
-  bulat putih dalam video pendek 9:16 atau panjang 16:9, atau [Geoverum](.agents/skills/geoverum/SKILL.md) untuk video
+  [Hypoverum](.agents/skills/hypoverum/SKILL.md) untuk ilustrasi 2D
+  bertinta dengan kepala putih hampir bulat, pipi sedikit asimetris dan dagu pendek
+  dalam video 9:16 atau 16:9. Lihat [pustaka tokoh dan raut](scripts/aset-bersama/hypoverum/README.md).
+  Pilih [Geoverum](.agents/skills/geoverum/SKILL.md) untuk video
   edukasi pendek bernarasi lainnya. Ikuti pilihan eksplisit pengguna.
 - Lihat [pustaka 3D](scripts/aset-bersama/pustaka/README.md) untuk aset bersama.
 - Lihat [panduan teknis video](skills/fframes-video/SKILL.md) dan

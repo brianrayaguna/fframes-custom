@@ -1,17 +1,18 @@
 [package]
 name = "hypoverum"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 publish = false
 
 [dependencies]
-image = { version = "0.25", default-features = false, features = ["png"] }
-fframes = { path = "../../../fframes", features = ["3d", "compile-time-svgtree", "captions"] }
-pustaka_bersama = { path = "../pustaka" }
+fframes = { path = "../../../fframes", features = ["compile-time-svgtree", "captions"] }
 
 [dev-dependencies]
-fframes = { path = "../../../fframes", features = ["cli", "wgpu", "h264", "libav-agree-gpl"] }
-fframes_skia_renderer = { path = "../../../fframes-skia-renderer", features = ["metal", "cli"] }
+fframes_skia_renderer = { path = "../../../fframes-skia-renderer", features = ["metal"] }
+
+[features]
+# Judul 3D. Proyek juga menyalakan `wgpu` pada fframes agar huruf dirender di GPU.
+judul = ["fframes/3d"]
 
 [workspace]
 

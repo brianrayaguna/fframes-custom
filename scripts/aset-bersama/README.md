@@ -28,7 +28,22 @@ Tujuan harus kosong saat pertama kali dipakai. Bila proses terhenti, ulangi peri
 
 Skrip pemulihan tidak mengunduh `models/`, `langit/`, `textures/polyhaven/`, `audio/tambahan/`, dan musik Selat. Cadangkan folder `projects/aset-bersama/` agar bahan itu tidak hilang.
 
-[Pustaka Hypoverum](hypoverum/README.md) berisi tokoh utama 3D, tempat, benda, kamera, dan caption untuk profil Hypoverum. Pustaka ini juga memerlukan koleksi.
+[Pustaka Hypoverum](hypoverum/README.md) memuat kostum, pose, raut, latar dan benda bertinta. [Contoh dua tokoh](hypoverum/README.md#coba-dua-tokoh) menghasilkan lembar raut bergerak dan ekspresi tetap. Di katalog lokal, kategori Hypoverum memuat kedua lembar dan [empat tubuh siap pakai](hypoverum/README.md#pakai-gambar-dari-koleksi). Gunakan Montserrat Black untuk caption dan lembar ekspresi. Untuk nama tempat, tanggal dan lembaga, gunakan Source Serif 4 Bold.
+
+### Masukkan gambar Hypoverum ke katalog
+
+Jika koleksi belum memuat gambar Hypoverum, jalankan [contoh dua tokoh](hypoverum/README.md#coba-dua-tokoh) di proyek baru. Dari akar repositori, salin hasilnya bersama patokan yang sesuai. Jalankan pembuat katalog dari folder koleksi.
+
+```sh
+proyek=projects/loket
+koleksi=projects/aset-bersama/hypoverum
+mkdir -p "$koleksi/film"
+cp "$proyek"/film/{kurir,atasan,teguran,gugup}.png "$koleksi/film/"
+cp "$proyek/src/daftar.rs" "$koleksi/"
+cp "$proyek/gambar/raut/45.png" "$koleksi/raut.png"
+cp "$proyek/gambar/ekspresi.png" "$koleksi/"
+(cd projects/aset-bersama && python3 ../../scripts/aset-bersama/catalog.py)
+```
 
 ## Pemeriksaan
 

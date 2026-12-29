@@ -20,7 +20,7 @@ Jika dua arahan bertentangan, ikuti urutan ini:
 - **Kontak** adalah frame saat dua benda bersentuhan.
 - **Caption** adalah teks ucapan narator. **Label** adalah nama atau angka pada objek atau peta.
 - Ukuran memakai kanvas 1080 × 1920 piksel untuk video tegak dan 1920 × 1080 piksel untuk video mendatar. Kedua kanvas memakai satuan yang sama, sehingga ukuran huruf tidak perlu dikalikan. Ukuran file mengikuti bagian [Ekspor](#ekspor).
-- Angka dalam frame berlaku pada 30 fps, dimulai dari F0. Jika proyek memakai laju lain, ubah angka itu ke detik lebih dahulu. Angka dalam detik berlaku pada semua laju.
+- Laju video adalah 30 fps untuk Geoverum dan Geografi, serta 60 fps untuk Hypoverum. Angka dalam frame memakai laju profilnya dan dimulai dari F0. Jika proyek memakai laju lain, ubah angka itu ke detik lebih dahulu. Angka dalam detik berlaku pada semua laju.
 
 ## Cakupan permintaan
 
@@ -33,18 +33,18 @@ Jika dua arahan bertentangan, ikuti urutan ini:
 
 ## Aset
 
-Koleksi aset dan pustaka 3D berlaku untuk semua profil. Pilih aset yang cocok dengan gaya visual profil.
+Koleksi musik, bunyi, fon, dan peta berlaku untuk semua profil. Pilih model, gambar, dan tekstur yang cocok dengan gaya visual profil.
 
 | Kebutuhan | Tempat |
 |---|---|
 | Musik, efek suara, gambar, ikon, font, peta, dan model | `projects/aset-bersama/katalog.html`. Jika koleksi belum ada, ikuti [petunjuk pemulihan](../../scripts/aset-bersama/README.md). |
 | Model 3D, tokoh dan gerakannya, bahan, cahaya, cuaca, dan alat bunyi | [Pustaka bersama](../../scripts/aset-bersama/pustaka/README.md) |
-| Tokoh utama, tempat, dan kamera Hypoverum | [Pustaka Hypoverum](../../scripts/aset-bersama/hypoverum/README.md) |
+| Alat gambar tokoh, latar, dan benda serta kamera Hypoverum | [Pustaka Hypoverum](../../scripts/aset-bersama/hypoverum/README.md) |
 | Lisensi dan kredit | [Daftar sumber](../../scripts/aset-bersama/credits.md) dan `projects/aset-bersama/licenses/` |
 
 1. Cari di koleksi dan pustaka sebelum membuat atau mengunduh aset baru.
 2. Periksa lisensi setiap aset sebelum memakainya.
-3. Salin hanya berkas yang dipakai ke folder proyek. Model, tekstur, dan panorama yang dimuat lewat [pustaka bersama](../../scripts/aset-bersama/pustaka/README.md#model-dari-berkas) atau [pustaka Hypoverum](../../scripts/aset-bersama/hypoverum/README.md#pasang-di-proyek) dibaca langsung dari koleksi. Salin kredit lagu dari `projects/aset-bersama/licenses/audio.md`.
+3. Salin hanya berkas yang dipakai ke folder proyek. Model, tekstur, dan panorama yang dimuat lewat [pustaka bersama](../../scripts/aset-bersama/pustaka/README.md#model-dari-berkas) dibaca langsung dari koleksi. Salin kredit lagu dari `projects/aset-bersama/licenses/audio.md`.
 4. Sesuaikan warna, ukuran, dan bagian model dengan cerita episode.
 5. Jika kamera mengitari objek, periksa sisi samping dan belakangnya sebelum memilih model.
 6. Jika aset baru dapat dipakai di episode lain, usulkan penambahannya ke koleksi atau pustaka.
@@ -81,18 +81,19 @@ Setelan ini berlaku untuk YouTube dan semua profil. Gunakan ukuran tegak untuk S
 
 | Bagian | Setelan |
 |---|---|
-| Ukuran file tegak | 1440 × 2560 piksel, 30 fps |
-| Ukuran file mendatar | 2560 × 1440 piksel, 30 fps |
+| Ukuran file tegak | 1440 × 2560 piksel |
+| Ukuran file mendatar | 2560 × 1440 piksel |
+| Laju | Sesuai dengan [profil](#istilah-dan-satuan) |
 | Video | MP4, H.264 High, `yuv420p`, CRF 18, preset `medium` |
 | Warna | BT.709 |
-| Keyframe | Paling jauh 15 frame, dengan 2 B-frame |
+| Keyframe | Paling jauh 0,5 detik, dengan 2 B-frame |
 | Audio | AAC-LC stereo, 48 kHz, 384 kbps |
 
 ```rust
 video_encoder_options: EncoderOptions {
     preferred_encoder: Some("libx264"),
     color_matrix: YuvMatrix::Bt709,
-    gop_size: 15,
+    gop_size: 15, // setengah laju: 15 pada 30 fps, 30 pada 60 fps
     codec_params: Some(&[("crf", "18"), ("preset", "medium"), ("bf", "2")]),
     ..Default::default()
 },
@@ -104,7 +105,7 @@ audio_encoder_options: EncoderOptions {
 ```
 
 1. Untuk video tegak, isi `WIDTH` dengan 1440 dan `HEIGHT` dengan 2560, lalu pertahankan `viewBox="0 0 1080 1920"`. Untuk video mendatar, isi `WIDTH` dengan 2560 dan `HEIGHT` dengan 1440, lalu pertahankan `viewBox="0 0 1920 1080"`.
-2. Buat `three_d::Renderer` atau `perender` dengan `WIDTH` dan `HEIGHT`. Jangan memperbesar gambar 1080p. Untuk `camera.project` dan `camera.pixel_size`, tetap pakai ukuran kanvas.
+2. Buat `three_d::Renderer` dengan `WIDTH` dan `HEIGHT`. Jangan memperbesar gambar 1080p. Untuk `camera.project` dan `camera.pixel_size`, tetap pakai ukuran kanvas.
 3. Jika shader proyek membaca gambar 3D dengan `eval` pada koordinat kanvas, kalikan koordinatnya dengan `WIDTH` dibagi lebar kanvas. Tanpa pengali ini, gambar terpotong dan membesar. Lewati langkah ini untuk shader yang sudah memakai ukuran gambar, misalnya `uImgSize`.
 4. Jangan memakai `--scale` untuk mencapai ukuran file. Opsi itu tidak menambah piksel render 3D.
 5. Jangan menurunkan CRF untuk menaikkan bitrate. YouTube mengompres ulang setiap unggahan.

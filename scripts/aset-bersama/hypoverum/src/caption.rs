@@ -1,20 +1,22 @@
-//! Captions: a cue holds one or two words that appear together when the first is spoken.
+//! Caption: satu kelompok berisi satu atau dua kata yang muncul bersama saat kata pertama
+//! diucapkan.
 //!
-//! Word times come from the transcript of the recording, in a caption JSON file with
-//! `cues` and `words`. Word metadata: `{"merah": true}` for the word that carries the
-//! point, `{"besar": true}` for a shout; give a shout a cue of its own.
-use crate::gerak::keluar;
-use crate::kamera::Kanvas;
-use crate::warna::MERAH;
+//! Waktu kata berasal dari transkrip rekaman, dalam berkas JSON berisi `cues` dan `words`.
+//! Metadata kata: `{"merah": true}` untuk kata penentu dan `{"besar": true}` untuk seruan.
+//! Seruan perlu kelompok sendiri.
+use crate::gerak::cepat;
+use crate::panggung::Kanvas;
 use fframes::captions::{CaptionClock, CaptionMode, CaptionRect, CaptionTrack, Captions};
 use fframes::{FFramesContext, Frame, Svgr, svgr};
 
 pub const FON: &str = "Montserrat";
 pub const UKURAN: usize = 54;
+/// Kata penentu.
+pub const MERAH: &str = "#f01414";
 
 pub struct Kata {
     isi: Captions,
-    /// Start of every cue.
+    /// Awal tiap kelompok.
     mulai: Vec<f64>,
     bidang: CaptionRect,
 }
@@ -24,14 +26,17 @@ impl std::fmt::Debug for Kata {
     }
 }
 impl Kata {
-    /// `json` is the text of the caption file. Montserrat Black must be in `media/`.
+    /// `json` adalah isi berkas caption. Montserrat Black harus ada di `media/`.
     ///
     /// # Panics
-    /// When the file is not a valid caption track.
-    pub fn new(json: &str) -> Self {
-        Self::dari(&CaptionTrack::from_json(json).expect("caption file"))
+    /// Jika isinya bukan caption yang sah.
+    pub fn new(json: &str, kanvas: Kanvas) -> Self {
+        Self::dari(
+            &CaptionTrack::from_json(json).expect("berkas caption"),
+            kanvas,
+        )
     }
-    /// Centre of the block on the picture; two lines fit on 9:16, one on 16:9.
+    /// Tempat caption: dua baris pada 9:16, satu baris pada 16:9.
     fn bidang(k: Kanvas) -> CaptionRect {
         let datar = k.lebar > k.tinggi;
         let width = if datar { 1200. } else { 860. };
@@ -49,11 +54,7 @@ impl Kata {
             .mode(CaptionMode::Highlight)
             .clock(CaptionClock::Global)
     }
-    pub fn dari(track: &CaptionTrack) -> Self {
-        Self::untuk(track, Kanvas::TEGAK)
-    }
-    /// Captions placed for `kanvas`.
-    pub fn untuk(track: &CaptionTrack, kanvas: Kanvas) -> Self {
+    pub fn dari(track: &CaptionTrack, kanvas: Kanvas) -> Self {
         let bidang = Self::bidang(kanvas);
         Self {
             bidang,
@@ -61,7 +62,7 @@ impl Kata {
             isi: Self::gaya(Captions::new(track.clone(), bidang)),
         }
     }
-    /// Draw it last, over every transition.
+    /// Gambar paling akhir, di atas semua peralihan.
     pub fn gambar<'a, 'ctx, 'media: 'a>(
         &'a self,
         frame: &mut Frame,
@@ -69,9 +70,9 @@ impl Kata {
     ) -> Svgr<'a> {
         self.isi.render_with(frame, ctx, |s, _| {
             let ada = |k: &str| s.word.metadata.get(k).and_then(|v| v.as_bool()).unwrap_or(false);
-            // The whole cue grows around its centre within three frames.
+            // Seluruh kelompok membesar dari tengahnya dalam 0,1 detik.
             let u = self.mulai.get(s.word.cue_index).map_or(1., |m| (s.time - m) / 0.10);
-            let k = 0.90 + 0.10 * keluar(u.clamp(0., 1.) as f32);
+            let k = 0.90 + 0.10 * cepat(u as f32, 0., 1.);
             let b = self.bidang;
             let (px, py) = (b.x + b.width / 2. - s.composition_rect.x, b.y + b.height / 2. - s.composition_rect.y);
             let besar = if ada("besar") { 1.6 } else { 1. };

@@ -1,54 +1,46 @@
-//! Solid titles inside the scene: letters appear one per frame, drop and settle. They are
-//! placed by pixel on the picture and turned into the room.
-//!
-//! Call [`Judul::tulis`] in every frame with the camera that renders it.
-use crate::gerak::lenting;
-use crate::kamera::Kanvas;
+//! Judul 3D: huruf muncul satu per satu, jatuh, lalu diam. Letaknya dalam satuan kanvas dan
+//! kemiringannya mengikuti ruang adegan.
+use crate::gerak::cepat;
+use crate::panggung::Kanvas;
 use fframes::three_d::*;
+use fframes::{Svgr, svgr};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, PoisonError};
 
 pub const PUTIH: u32 = 0xffffff;
-/// For the number that carries the point.
-pub const KUNING: u32 = 0xffd21e;
-/// For danger or a limit.
+/// Untuk angka penentu.
+pub const KUNING: u32 = 0xffd23f;
+/// Untuk bahaya atau batas.
 pub const MERAH: u32 = 0xff4a36;
-const TINTA: u32 = 0x140d10;
-/// Outline, as a part of the em.
-const GARIS: f32 = 0.026;
+/// Warna kontur, sama dengan tinta benda dekat.
+const TINTA: u32 = 0x1a100b;
+/// Tebal kontur sebagai bagian dari tinggi huruf.
+const GARIS: f32 = 0.040;
 const SPASI: f32 = 0.27;
+const JARAK: f32 = 4.0;
 
-/// A piece of a line: text, color, and its size relative to the line.
+/// Potongan satu baris: teks, warna, dan ukurannya terhadap baris itu.
 pub type Potong<'a> = (&'a str, u32, f32);
 
-/// Place on the picture in pixels, distance from the camera in meters, tilt in degrees.
+/// Letak garis dasar baris pertama, tinggi huruf dalam satuan kanvas, dan kemiringan dalam derajat.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Letak {
     pub x: f32,
-    /// Baseline of the first line.
     pub y: f32,
-    /// Measured along the view. With depth of field, the distance of the
-    /// focus is used instead.
-    pub jarak: f32,
-    /// Height of the em in pixels.
     pub besar: f32,
     pub yaw: f32,
     pub pitch: f32,
     pub roll: f32,
-    /// Own light: high at night, low in a bright place.
-    pub nyala: f32,
 }
 impl Letak {
-    pub fn di(x: f32, y: f32, jarak: f32, besar: f32) -> Self {
+    pub fn di(x: f32, y: f32, besar: f32) -> Self {
         Self {
             x,
             y,
-            jarak,
             besar,
             yaw: 0.,
             pitch: 0.,
             roll: 0.,
-            nyala: 0.62,
         }
     }
     pub fn miring(self, yaw: f32, pitch: f32, roll: f32) -> Self {
@@ -59,25 +51,21 @@ impl Letak {
             ..self
         }
     }
-    /// For a bright place, where a glowing title would lose its edges.
-    pub fn siang(self) -> Self {
-        Self {
-            nyala: 0.10,
-            ..self
-        }
-    }
 }
+
 #[derive(Clone)]
 struct Glif {
     isi: Arc<Geometry>,
     garis: Arc<Geometry>,
     maju: f32,
 }
-/// One font. Letters are built once and kept; hold it in the video.
+
+/// Satu fon. Huruf dibuat sekali, jadi simpan di struct video.
 pub struct Judul {
     fon: Vec<u8>,
     glif: Mutex<HashMap<char, Option<Glif>>>,
     kanvas: Kanvas,
+    perender: Renderer,
 }
 impl std::fmt::Debug for Judul {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -85,19 +73,17 @@ impl std::fmt::Debug for Judul {
     }
 }
 impl Judul {
-    /// `fon` is the content of a TTF or OTF file.
-    pub fn new(fon: &[u8]) -> Self {
+    /// `fon` adalah isi berkas TTF atau OTF. `lebar` dan `tinggi` adalah ukuran file video.
+    pub fn new(fon: &[u8], kanvas: Kanvas, lebar: usize, tinggi: usize) -> Self {
         Self {
             fon: fon.to_vec(),
             glif: Mutex::default(),
-            kanvas: Kanvas::TEGAK,
+            kanvas,
+            perender: Renderer::new(lebar as u32, tinggi as u32).tone_mapping(ToneMapping::Linear),
         }
     }
-    /// Picture that the pixels of [`Letak`] refer to; 9:16 without this call.
-    pub fn kanvas(self, kanvas: Kanvas) -> Self {
-        Self { kanvas, ..self }
-    }
-    /// `None` for a space and for a letter that the font does not have.
+
+    /// `None` untuk spasi dan huruf yang tidak ada di fon.
     fn glif(&self, c: char) -> Option<Glif> {
         self.glif
             .lock()
@@ -124,7 +110,8 @@ impl Judul {
             })
             .clone()
     }
-    /// Width of a line in ems.
+
+    /// Lebar satu baris, dalam tinggi huruf.
     pub fn lebar(&self, baris: &[Potong]) -> f32 {
         baris
             .iter()
@@ -136,29 +123,33 @@ impl Judul {
             })
             .sum()
     }
-    /// Writes centred lines at `l`, `t` seconds after the first letter appears.
-    pub fn tulis(&self, s: &mut Scene, c: &Camera, baris: &[&[Potong]], l: Letak, t: f32) {
+
+    fn kamera() -> Camera {
+        Camera::perspective(30.)
+            .at(0., 0., JARAK)
+            .look_at(Vec3::ZERO)
+    }
+
+    /// Baris rata tengah di `l`, `t` detik sejak huruf pertama muncul.
+    pub fn gambar<'a>(&self, baris: &[&[Potong]], l: Letak, t: f32) -> Svgr<'a> {
         if t < 0. {
-            return;
+            return Svgr::empty();
         }
-        // In focus, so that the letters stay sharp in front of a blurred place.
-        let jarak = c.focus.map_or(l.jarak, |f| f.distance);
-        let tinggi = c
-            .ortho_height
-            .unwrap_or_else(|| 2. * jarak * (c.fov.to_radians() * 0.5).tan());
-        let px = tinggi / self.kanvas.tinggi;
-        let (kanan, atas, depan) = (c.right(), c.up_vector(), c.forward());
-        let pusat = c.position
-            + depan * jarak
-            + kanan * ((l.x - self.kanvas.lebar / 2.) * px)
-            + atas * ((self.kanvas.tinggi / 2. - l.y) * px);
-        let q = Quat::from_mat3(&Mat3::from_cols(kanan, atas, -depan))
-            * Quat::from_rotation_z(l.roll.to_radians())
+        let v = self.kanvas;
+        let px = 2. * JARAK * 15_f32.to_radians().tan() / v.tinggi;
+        let mut s = Scene::new().background(Background::Transparent);
+        s.add(Node::light(Light::ambient(Rgb::WHITE, 1.0)));
+        s.add(Node::light(Light::sun(Rgb::WHITE, 2.7, vec3(3., 4., 7.))));
+        let q = Quat::from_rotation_z(l.roll.to_radians())
             * Quat::from_rotation_y(l.yaw.to_radians())
             * Quat::from_rotation_x(l.pitch.to_radians());
-        let g = s.add(
+        let induk = s.add(
             Node::group()
-                .with_position(pusat)
+                .with_position(vec3(
+                    (l.x - v.lebar / 2.) * px,
+                    (v.tinggi / 2. - l.y) * px,
+                    0.,
+                ))
                 .with_rotation(q)
                 .scaled(l.besar * px),
         );
@@ -178,28 +169,21 @@ impl Judul {
                     let u = ((t - f32::from(urut) / 30.) / 0.26).clamp(0., 1.);
                     urut += 1;
                     if u > 0. {
-                        let m = lenting(u).max(0.02);
+                        // Membesar melewati ukurannya sekitar sepersepuluh, lalu kembali.
+                        let w = u - 1.;
+                        let m = (1. + 2.7 * w.powi(3) + 1.7 * w * w).max(0.02);
+                        let sisa = 1. - cepat(u, 0., 1.);
                         let id = s.add_to(
-                            g,
-                            Node::mesh(
-                                h.isi,
-                                Material::standard(*warna)
-                                    .roughness(0.45)
-                                    .emissive(*warna, l.nyala)
-                                    .no_fog(),
-                            )
-                            .with_position(vec3(
-                                x + maju * 0.5 * (1. - m),
-                                y + 0.35 * (1. - u).powi(2),
-                                0.,
-                            ))
-                            .with_rotation(Quat::from_rotation_z(-0.5 * (1. - u).powi(2)))
-                            .scaled(k * m)
-                            .shadows(false, false),
+                            induk,
+                            Node::mesh(h.isi, Material::standard(*warna).roughness(0.9))
+                                .with_position(vec3(x + maju * 0.5 * (1. - m), y + 0.35 * sisa, 0.))
+                                .with_rotation(Quat::from_rotation_z(-0.5 * sisa))
+                                .scaled(k * m)
+                                .shadows(false, false),
                         );
                         s.add_to(
                             id,
-                            Node::mesh(h.garis, Material::unlit(TINTA).side(Side::Back).no_fog())
+                            Node::mesh(h.garis, Material::unlit(TINTA).side(Side::Back))
                                 .shadows(false, false),
                         );
                     }
@@ -207,31 +191,25 @@ impl Judul {
                 }
             }
         }
+        let g = self.perender.render(&s, &Self::kamera());
+        svgr!(<image href={g.href()} x="0" y="0" width={v.lebar} height={v.tinggi} />)
     }
 }
 
 #[cfg(test)]
-mod tests {
+mod uji {
     use super::*;
-    use crate::kamera::Kamera;
 
     #[test]
-    fn judul_berada_di_piksel_yang_diminta() {
-        for (kabur, v) in [
-            (0., Kanvas::TEGAK),
-            (4., Kanvas::TEGAK),
-            (4., Kanvas::DATAR),
-        ] {
-            let j = Judul::new(&[]).kanvas(v);
-            let mut k = Kamera::BADAN.arah(25., 12.);
-            k.kabur = kabur;
-            let (mut s, c) = (Scene::new(), k.kamera());
-            j.tulis(&mut s, &c, &[], Letak::di(300., 400., 2., 150.), 1.);
-            let (_, n) = s.nodes().next().unwrap();
-            let p = c.project(n.position, v.lebar, v.tinggi).unwrap();
+    fn satuan_kanvas_sesuai_dengan_kamera() {
+        // Rumus letak di `gambar` harus membalik proyeksi kamera judul.
+        for v in [Kanvas::TEGAK, Kanvas::DATAR] {
+            let px = 2. * JARAK * 15_f32.to_radians().tan() / v.tinggi;
+            let p = vec3((300. - v.lebar / 2.) * px, (v.tinggi / 2. - 400.) * px, 0.);
+            let q = Judul::kamera().project(p, v.lebar, v.tinggi).unwrap();
             assert!(
-                (p.x - 300.).abs() < 0.5 && (p.y - 400.).abs() < 0.5,
-                "{p:?}"
+                (q.x - 300.).abs() < 0.5 && (q.y - 400.).abs() < 0.5,
+                "{q:?}"
             );
         }
     }

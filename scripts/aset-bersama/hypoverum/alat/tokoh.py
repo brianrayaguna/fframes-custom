@@ -1,0 +1,91 @@
+"""Tokoh berkepala polos. blender -b --factory-startup -P tokoh.py -- [kostum:pose ...] [-d]
+
+Tiap pose dirender dari kamera bidikannya sendiri, sesuai `KAMERA` pada gambar/daftar.py. Tokoh berdiri di
+titik nol, x ke kanan layar, y menjauh dari kamera. Letak kaki dan kepala ditulis ke gambar/polos/<nama>.json.
+`-d` merender setengah ukuran.
+"""
+import json, math, os, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from types import SimpleNamespace
+import bpy
+import numpy as np
+import bentuk, lokasi
+from bentuk import *
+from kostum import BAYANG, KOSTUM, rambut
+from pose import POSE
+import daftar
+
+UNGU = "#b79f9f"
+S = bpy.context.scene
+
+
+def badan_tokoh(nama, d):
+    kn, _, ps = nama.partition(":"); o, p = KOSTUM[kn], POSE[ps]; dekat = d < 1.4
+    L = Lapis(nama, .0092 if dekat else .0118, .48, 1.5, "#2c1c10"); f = n(p["depan"]); cx, cy = p["condong"]; turun = (.42, 0, "#c4a4ac"); kt = o["tangan"]
+    M = lambda q: (q[0] + cx * (q[2] / .76) ** 2, q[1] + cy * (q[2] / .76) ** 2, *q[2:])
+    putih = bahan("putih", None, "#ffffff", UNGU, -.30); wj = bahan("muka", None, "#ffffff", UNGU, -.13, cahaya=n((-.13, -.79, .64)), pantul=-.51)
+    sepatu = bahan(kn + "sepatu", None, o["sepatu"], BAYANG, .05); celana = bahan(kn + "kaki", o["kaki"], bayang=BAYANG, ambang=.02, rim=.30, turun=turun)
+    for s in (-1, 1):
+        x = .115 * s * p["rapat"]; tabung(L, f"sepatu{s}", [(x * 1.12, -.012, .075, .046, .046), (x * 1.14, -.018, .03, .051, .060), (x * 1.14, -.022, 0, .052, .064)], sepatu, f)
+        tabung(L, f"kaki{s}", [(x * .62, 0, .29, .078, .085), (x * .88, 0, .18, .070, .074), (x * 1.1, 0, .055, .056, .060)], celana, f)
+    b = [(0, 0, .765, .040, .036), (0, 0, .715, .066, .055), (0, -.002, .62, .100, .085), (0, -.012, .50, .134, .120), (0, -.016, .38, .168, .148), (0, -.010, .27, .180, .152), (0, 0, .195, .158, .130)]
+    badan = bagian([M(q) for q in b], depan=f, nu=90)
+    # `lurus` membatalkan condong dada, karena titik lengan digeser lagi oleh `M`.
+    t = SimpleNamespace(L=L, f=f, k=kt, bayang=BAYANG, titik={}, lurus=lambda q: tuple(np.array(q) - np.array(M((0, 0, q[2])))[:3] + np.array((0, 0, q[2]))))
+    R = p["lengan"](t) if callable(p["lengan"]) else p["lengan"]
+    lg = {s: [M(q) for q in v[0]] for s, v in R.items()}; hc = np.array(M((0, 0, o["leher"])))[:3]
+    m = bahan(kn + "baju", o["kain"], bayang=BAYANG, ambang=.02, rim=.30, turun=turun, lengan=o["lengan"])
+    baju = sambung(L, "baju", badan, [bagian(potong(q, .93), depan=(0, -1, .1)) for q in lg.values()], m, kepala=(hc, .115), bahu=[q[0][:3] for q in lg.values()] if p["silang"] else None)
+    if o["tali"]:
+        w, bawah, geser = o["tali"]; B = badan[0][:90 * 72].reshape(90, 72, 3); uv = lambda a, v: B[int(round(v * 89)), int(round(a * 72)) % 72]; emas = bahan("emas", None, "#efc04a", BAYANG, 0); tl = bahan(kn + "tali", None, w, BAYANG, -.3, jatuh=True)
+        for a in (.395, .605):
+            a2 = a + (.5 - a) * geser
+            try:
+                pita(L, "tali", baju, [uv(a2, bawah), uv(a2, bawah * .72), uv(a, bawah * .42), uv(a, .05), uv(a, .0)], lambda _: .0125, tl, .0085, tepi=.0032, badan=True)
+                c, _ = di_permukaan(baju, [uv(a2, bawah + .005)], .010, True); bola(L, "kancing_tali", c[0], (.0125, .005, .0125), emas, 14, garis=.45, luar=False, dalam=1.4)
+            except (ValueError, IndexError) as e: print(f"PERINGATAN {nama}: tali dilewati, {e}")
+    ml = bahan(kn + "manset", None, o["manset"], BAYANG, .02, rim=.3); lp = bahan(kn + "lipat", None, o["lipat"], BAYANG, 9)
+    for s, q in lg.items():
+        lipat_siku(L, f"siku{s}", baju, q, lp); lipat_ketiak(L, f"ketiak{s}", baju, q, lp)
+        manset(L, f"manset{s}", q, ml, depan=(0, -1, .1)); _, ar, pg, bt, ka = R[s]; tangan(L, f"tangan{s}", q[-1][:3], ar, pg, bt, putih, kt * {"buka": 1.05, "tunjuk": 1.25}.get(bt, 1), kanan=ka)
+    if o["kerah"]: tabung(L, "kerah", [(*(hc + (0, 0, -.098)), .062, .060), (*(hc + (0, .0, -.122)), .080, .074), (*(hc + (0, .002, -.142)), .090, .082)], bahan(kn + "kerah", None, o["kerah"], BAYANG, 0, rim=.3), f, nu=14, nv=72)
+    fk, up = (n(v) for v in p["muka"])
+    # Pisahkan dagu dari baju sepanjang garis pandang. Proyeksi, pusat, dan
+    # ukuran layar tetap sama karena jarak dan jari-jari berubah sebanding.
+    kamera = bentuk.KAM
+    skala = 1 - .096 / np.linalg.norm(hc - kamera)
+    hc = kamera + (hc - kamera) * skala
+    r = .115 * skala
+    bola(L, "kepala", hc, r, wj, 80, fk, True, up, garis=skala, dalam=1.9)
+    if o["topi"]: o["topi"](L, hc, r, fk, up)
+    if o["rambut"]: rambut(L, hc, r, fk, up, *o["rambut"])
+    return hc, r, up, t.titik
+
+
+def main():
+    arg = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []; sk = .5 if "-d" in arg else 1.0
+    e = lokasi.episode("tokoh_baru")
+    if e: KOSTUM.update(getattr(e, "KOSTUM", {})); POSE.update(getattr(e, "POSE", {}))
+    pilihan = lokasi.pilih(daftar.KAMERA, [a for a in arg if a != "-d"] or None, "Tokoh")
+    for nama in pilihan:
+        kn, _, ps = nama.partition(":")
+        if kn not in KOSTUM or ps not in POSE: sys.exit(f"{nama} tidak dikenal. Kostum: {', '.join(KOSTUM)}. Pose: {', '.join(POSE)}")
+    for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+    c = bpy.data.cameras.new("k"); c.sensor_width = 36; c.sensor_fit = "HORIZONTAL"; c.clip_start = .02; c.clip_end = 100; k = bpy.data.objects.new("k", c); S.collection.objects.link(k); S.camera = k
+    R = S.render; R.engine = "BLENDER_EEVEE"; R.film_transparent = True; R.image_settings.file_format = "PNG"; R.image_settings.color_mode = "RGBA"; S.view_settings.view_transform = "Standard"; S.eevee.taa_render_samples = 24
+    for nama in pilihan:
+        t0 = time.time(); d, tg, sudut, ppt, w = daftar.KAMERA[nama]; ppt *= sk; p = math.radians(sudut); bentuk.KAM = np.array([0, -d, tg]); dl = lambda q: (q[1] + d) * math.cos(p) + (q[2] - tg) * math.sin(p); fx = ppt * dl((0, 0, 0))
+        def layar(q): v = dl(q); return np.array([fx * q[0] / v, -fx * (-(q[1] + d) * math.sin(p) + (q[2] - tg) * math.cos(p)) / v])
+        kn = [layar((x, 0, z)) for x in w[:2] for z in w[2:]]; a, b = np.min(kn, 0), np.max(kn, 0); W, H = (int(v) // 2 * 2 for v in b - a); mid = (a + b) / 2
+        k.location = (0, -d, tg); k.rotation_euler = (math.pi / 2 + p, 0, 0); c.lens = 36 * fx / W; c.shift_x = mid[0] / W; c.shift_y = -mid[1] / W; R.resolution_x, R.resolution_y = W, H; geser = np.array([W / 2, H / 2]) - mid
+        hc, r, up, ti = badan_tokoh(nama, d); kol = bpy.data.collections[nama]
+        for q in bpy.data.collections: q.hide_render = q is not kol
+        h = layar(hc) + geser; u = layar(hc + up * r) + geser; s = layar(hc + np.array([r, 0, 0])) + geser; berkas = nama.replace(":", "_"); R.filepath = f"{lokasi.POLOS}/{berkas}.png"; bpy.ops.render.render(write_still=True)
+        json.dump(dict(dekat=d < 1.4, kumis=KOSTUM[nama.partition(":")[0]]["kumis"], kaki=(layar((0, 0, 0)) + geser).tolist(), ppt=ppt, kepala=h.tolist(), r=float(np.linalg.norm(s - h)), miring=math.degrees(math.atan2(u[0] - h[0], h[1] - u[1])), titik={a: (layar(b) + geser).tolist() for a, b in ti.items()}), open(f"{lokasi.POLOS}/{berkas}.json", "w"))
+        print(f"TOKOH {nama}: {W}x{H}, {time.time() - t0:.1f} dtk")
+
+
+try: main()
+except Exception:
+    import traceback
+    traceback.print_exc(); sys.exit(1)

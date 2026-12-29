@@ -1,27 +1,16 @@
-//! Character, places, camera and captions of the Hypoverum profile, in 3D.
-//! `README.md` shows how a project uses them.
+//! Panggung, gerak, judul, dan caption untuk gaya tinta profil Hypoverum.
+//! `README.md` menunjukkan cara memakainya di proyek.
 pub mod benda;
-pub mod bicara;
 pub mod caption;
 pub mod gerak;
+#[cfg(feature = "judul")]
 pub mod judul;
-pub mod kamera;
-pub mod kostum;
-pub mod kulit;
-pub mod lapis;
-pub mod papan;
-pub mod rangka;
-pub mod tempat;
-pub mod tokoh;
+pub mod panggung;
+pub mod peralihan;
 pub mod wajah;
-pub mod warna;
 
-pub use benda::Benda;
-pub use bicara::Suara;
 pub use caption::Kata;
-pub use gerak::{Gerak, Naskah};
+#[cfg(feature = "judul")]
 pub use judul::{Judul, Letak};
-pub use kamera::{Kamera, Kanvas, Peralihan};
-pub use kostum::Kostum;
-pub use tempat::Koleksi;
-pub use tokoh::{Pegang, Tokoh};
+pub use panggung::{Kam, Kanvas, Lantai, Lembar, Taruh};
+pub use peralihan::Peralihan;

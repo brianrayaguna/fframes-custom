@@ -1,4 +1,4 @@
 interface:
   display_name: "Hypoverum"
-  short_description: "Video edukasi 2,5D dengan tokoh kartun berkepala bulat."
-  default_prompt: "Gunakan $hypoverum untuk membuat video edukasi pendek 9:16 atau panjang 16:9 dari rekaman narasi berbahasa Indonesia di fframes."
+  short_description: "Ilustrasi 2D bertinta dengan pipi asimetris dan dagu pendek."
+  default_prompt: "Gunakan $hypoverum untuk menyusun video edukasi berbahasa Indonesia dari rekaman narasi. Tentukan sudut kamera, pose dan perubahan raut untuk tiap adegan."
