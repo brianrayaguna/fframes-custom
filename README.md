@@ -60,16 +60,25 @@ dipakai ulang di `research/`.
 
 ## Panduan tim
 
-- Baca [aturan produksi](.agents/bersama/produksi.md), lalu pilih satu profil.
-  Gunakan [Geografi](.agents/skills/geografi/SKILL.md) untuk gaya peta bergerak,
-  [Hypoverum](.agents/skills/hypoverum/SKILL.md) untuk ilustrasi 2D
-  bertinta dengan kepala putih hampir bulat, pipi sedikit asimetris dan dagu pendek
-  dalam video 9:16 atau 16:9. Lihat [pustaka tokoh dan raut](scripts/aset-bersama/hypoverum/README.md).
-  Pilih [Geoverum](.agents/skills/geoverum/SKILL.md) untuk video
-  edukasi pendek bernarasi lainnya. Ikuti pilihan eksplisit pengguna.
-- Lihat [pustaka 3D](scripts/aset-bersama/pustaka/README.md) untuk aset bersama.
-- Lihat [panduan teknis video](skills/fframes-video/SKILL.md) dan
-  [referensi mesin](AGENTS.md) untuk animasi, audio, renderer, dan CLI.
+Pilih satu profil dan baca [aturan produksi bersama](.agents/bersama/produksi.md).
+Jika pengguna menyebut nama profil, ikuti pilihannya.
+
+| Profil | Kapan dipakai |
+| --- | --- |
+| [Flofarana](.agents/skills/flofarana/SKILL.md) | Video edukasi pendek bernarasi dalam format 9:16 dengan pose patah-patah dan mata goyang. Ini pilihan awal jika pengguna tidak menentukan gaya lain. |
+| [Geografi](.agents/skills/geografi/SKILL.md) | Video dengan peta bergerak. |
+| [Hypoverum](.agents/skills/hypoverum/SKILL.md) | Video 9:16 atau 16:9 yang menonjolkan akting tokoh bertinta dengan kepala putih hampir bulat, pipi sedikit asimetris, dan dagu pendek. |
+
+Untuk memakai Flofarana, sebut `$flofarana` bersama rekaman narasi.
+Ilustrator membuat [pemeran baru di Blender](.agents/skills/flofarana/references/panduan.md#dari-blender-ke-fframes)
+dengan gaya tinta Hypoverum. Penyunting menyusun ekspresi, pose, dan
+[foto asli](.agents/skills/flofarana/references/panduan.md#foto-asli) di fframes pada 30 fps.
+Contoh [Durian di Hotel](.agents/skills/flofarana/references/contoh.md) memperlihatkan
+cara menempatkan jari di depan foto buah dan mengatur kedipan.
+
+[Pustaka 3D](scripts/aset-bersama/pustaka/README.md) memuat aset bersama.
+[Panduan teknis video](skills/fframes-video/SKILL.md) dan [referensi mesin](AGENTS.md)
+membahas animasi, audio, perender, dan perintah terminal.
 
 ## Memperbarui mesin
 

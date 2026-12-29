@@ -18,7 +18,7 @@ Nomor sumber mengikuti panduan `editing-decisions`. Paragraf pertama setiap bagi
 | `fframes-video` | Dalam contoh 02, gambar wajah muncul sebelum aksen. Pada contoh 14, klik terakhir sengaja bergeser dari pergantian gambar. | Tandai awal gambar, puncak gerak dan aksen suara secara terpisah. Pilih titik yang perlu bertepatan dengan ketukan. |
 | fframes | Perintah `audio at` sebelumnya memeriksa awal frame sehingga dua waktu berbeda dalam satu frame memberi hasil yang sama. | Periksa sampel sebelum dan tepat saat trek mulai. Bandingkan posisi bunyi dalam berkas asli dan hasil ekspor. |
 | Geografi | Contoh 07 dan 16 memperlihatkan cara mempertahankan posisi objek dan kesan satu perjalanan saat sudut berganti. | Ikuti satu barang sampai berpindah tangan. Dengarkan lintasan tanpa gambar dan hitung berapa kali kendaraan terdengar lewat. |
-| Geoverum | Pada contoh 03 dan 04, reaksi mengubah makna ucapan. Pada contoh 22, waktu baca baru dimulai setelah angka berhenti bergulir. | Dengarkan perubahan nada bicara sebelum memotong jeda. Periksa waktu kontak, kemunculan teks dan keterbacaan angka secara terpisah. |
+| [Flofarana](../../.agents/skills/flofarana/SKILL.md) | Pada contoh 03 dan 04, reaksi mengubah makna ucapan. Pada contoh 22, waktu baca baru dimulai setelah angka berhenti bergulir. | Dengarkan perubahan nada bicara sebelum memotong jeda. Periksa waktu kontak, kemunculan teks, dan keterbacaan angka secara terpisah. |
 
 ## Irama dan cerita
 
@@ -172,7 +172,7 @@ Kendaraan melintasi jembatan saat warna daratan berubah pada F36. Posisi horizon
 
 ### Bunyi stempel
 
-Stempel mulai turun pada F96 dan menyentuh kertas pada F102, tepat 3,400 detik. Bekas merah muncul saat kontak. Tulisan “1 cap” muncul pada F110. [Panduan Geoverum](../geoverum/pengukuran.md) memisahkan waktu gerak, kontak dan kemunculan teks.
+Stempel mulai turun pada F96 dan menyentuh kertas pada F102, tepat 3,400 detik. Bekas merah muncul saat kontak. Tulisan "1 cap" muncul pada F110. [Catatan waktu Flofarana](../flofarana/pengukuran.md#waktu-label-dan-bunyi) membedakan awal gerak, saat kontak, dan kemunculan teks.
 
 Puncak ketukan dalam berkas sumber berada pada 0,210 detik. Pemutaran dimulai dari posisi 0,040 detik dengan kecepatan dua kali. Jarak dari awal pemutaran ke puncak menjadi (0,210 − 0,040) ÷ 2 = 0,085 detik. Agar ketukan terdengar saat kontak, [mulai trek](../../skills/fframes-video/references/audio.md#timing-an-accent) pada 3,315 detik.
 

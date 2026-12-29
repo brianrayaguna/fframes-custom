@@ -4,15 +4,23 @@ This file provides guidelines for AI coding agents working on the fframes codeba
 
 ## Indonesian narrated videos
 
-Choose one profile before planning scenes:
+Choose one profile before planning scenes. An explicit profile name takes priority.
 
 | Request | Profile |
 | --- | --- |
-| The user names the Geografi profile or asks for its moving-map style | [geografi](.agents/skills/geografi/SKILL.md) |
-| The user names the Hypoverum profile or asks for inked 2D characters with nearly round white heads, slightly asymmetric cheeks and a short chin, in a 9:16 short or a long 16:9 video | [hypoverum](.agents/skills/hypoverum/SKILL.md) |
-| Any other Indonesian educational short with narration | [geoverum](.agents/skills/geoverum/SKILL.md) |
+| Geografi or its moving-map style | [geografi](.agents/skills/geografi/SKILL.md) |
+| Flofarana or a 9:16 explainer with stepped poses and googly eyes, including those with Hypoverum artwork and real photos | [flofarana](.agents/skills/flofarana/SKILL.md) |
+| Hypoverum or its inked 2D characters with nearly round white heads, slightly asymmetric cheeks and a short chin, in a 9:16 short or a long 16:9 video | [hypoverum](.agents/skills/hypoverum/SKILL.md) |
+| Other Indonesian educational shorts with narration | [flofarana](.agents/skills/flofarana/SKILL.md) |
 
 - A geography topic alone does not select Geografi.
+- Flofarana uses the [Hypoverum art style](scripts/aset-bersama/hypoverum/README.md#tambah-gambar-untuk-episode)
+  for original characters, animals, props and backgrounds. Model and pose the new cast
+  in Blender with the Hypoverum tools. Check the [joints and grips](research/flofarana/sambungan.md)
+  from the shot camera. Use Skia for ink and fframes for compositing and timing.
+  Do not draw the cast with SVG shapes or import characters from the Hypoverum collection.
+  Where the narration calls for a real photo, research the subject online and verify the
+  image source and reuse terms. Keep Flofarana's own timing, captions and 30 fps timeline.
 - Read the [shared production rules](.agents/bersama/produksi.md) and the guide of the chosen
   profile. Do not apply the guides of the other profiles.
 - All profiles share the asset collection in `projects/aset-bersama/` and the

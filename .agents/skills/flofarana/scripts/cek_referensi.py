@@ -1,4 +1,4 @@
-"""Periksa tabel Geoverum, lalu cocokkan dengan MP4 asli jika tersedia."""
+"""Periksa tabel Flofarana, lalu cocokkan dengan MP4 asli jika tersedia."""
 
 import argparse
 import csv
@@ -10,7 +10,8 @@ from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parents[4] / "research/geoverum/data"
+PROFIL = Path(__file__).resolve().parents[1]
+DATA = PROFIL.parents[2] / "research" / PROFIL.name / "data"
 
 
 def tabel(nama):
@@ -168,7 +169,7 @@ def periksa_bunyi(berkas, bunyi):
     print("Pasangan bunyi", len(pasangan))
 
 
-def periksa_sumber(folder, sumber, data):
+def cari_mp4(folder, sumber):
     ukuran = {int(s["byte"]) for s in sumber}
     berkas = {}
     for p in folder.glob("*.mp4"):
@@ -177,14 +178,25 @@ def periksa_sumber(folder, sumber, data):
                 berkas[hashlib.file_digest(f, "sha256").hexdigest()] = p
     for s in sumber:
         cek(s["sha256"] in berkas, f"MP4 tidak ditemukan untuk {s['video']}")
-        path = berkas[s["sha256"]]
-        n, fps = int(s["frame"]), float(Fraction(s["fps"]))
-        pts = subprocess.check_output([
-            "ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
-            "frame=best_effort_timestamp_time", "-of", "csv=p=0", str(path),
-        ], text=True)
-        waktu = [float(x.split(",")[0]) for x in pts.splitlines() if x.strip()]
-        cek(len(waktu) == n and all(abs(x - j / fps) < 1e-6 for j, x in enumerate(waktu)), path)
+    return {s["video"]: berkas[s["sha256"]] for s in sumber}
+
+
+def periksa_frame(path, s):
+    n, fps = int(s["frame"]), float(Fraction(s["fps"]))
+    pts = subprocess.check_output([
+        "ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+        "frame=best_effort_timestamp_time", "-of", "csv=p=0", str(path),
+    ], text=True)
+    waktu = [float(x.split(",")[0]) for x in pts.splitlines() if x.strip()]
+    cek(len(waktu) == n and all(abs(x - j / fps) < 1e-6 for j, x in enumerate(waktu)), path)
+
+
+def periksa_sumber(folder, sumber, data):
+    berkas = cari_mp4(folder, sumber)
+    for s in sumber:
+        path = berkas[s["video"]]
+        n = int(s["frame"])
+        periksa_frame(path, s)
         log = subprocess.run([
             "ffmpeg", "-hide_banner", "-nostdin", "-i", str(path), "-vn", "-af",
             "loudnorm=print_format=json", "-f", "null", "-",
@@ -195,12 +207,12 @@ def periksa_sumber(folder, sumber, data):
         rows = [r for r in data["frasa"] if r["video"] == s["video"]]
         dalam, luar = cocokkan_teks(path, rows, n)
         print(f"{s['video']}  {n} frame  {len(rows)} caption  {dalam:.4f} / {luar:.4f}", flush=True)
-    periksa_bunyi({s["video"]: berkas[s["sha256"]] for s in sumber}, data["bunyi"])
+    periksa_bunyi(berkas, data["bunyi"])
 
 
-def periksa_daftar(utama, ringkas):
-    cek(utama and ringkas, "Daftar sumber utama dan ringkas harus terisi")
-    semua = utama + ringkas
+def periksa_daftar(*daftar):
+    cek(all(daftar), "Setiap daftar sumber harus terisi")
+    semua = [s for kelompok in daftar for s in kelompok]
     for kolom in ("video", "sha256"):
         nilai = {s[kolom].strip().lower() for s in semua}
         cek("" not in nilai and len(nilai) == len(semua), f"{kolom} kosong atau berulang")
@@ -233,24 +245,35 @@ def periksa_ringkas(folder, sumber):
     if teks:
         print(len(teks), "caption berkotak, median", round(statistics.median(teks), 2), "detik")
     if folder:
-        ukuran = {int(s["byte"]) for s in sumber}
-        sidik = set()
-        for p in folder.glob("*.mp4"):
-            if p.stat().st_size in ukuran:
-                with p.open("rb") as f:
-                    sidik.add(hashlib.file_digest(f, "sha256").hexdigest())
-        for s in sumber:
-            cek(s["sha256"] in sidik, f"MP4 tidak ditemukan untuk {s['video']}")
+        cari_mp4(folder, sumber)
         print(f"SHA-256 {len(sumber)} MP4 ringkas cocok")
+
+
+def periksa_animasi(folder, sumber):
+    # Hanya cuplikan terpilih. Ada jeda antarcuplikan dan lapisan dapat bertumpuk.
+    cuplikan = tabel("animasi")
+    panjang = {s["video"]: int(s["frame"]) for s in sumber}
+    cek({r["video"] for r in cuplikan} == panjang.keys(), "Kode video animasi")
+    for r in cuplikan:
+        cek(0 <= int(r["awal"]) < int(r["akhir_eksklusif"]) <= panjang[r["video"]], r)
+        cek(r["lapisan"].strip() and r["pengamatan"].strip(), r)
+    print(f"Animasi: {len(cuplikan)} cuplikan dari {len(sumber)} video")
+    if folder:
+        berkas = cari_mp4(folder, sumber)
+        for s in sumber:
+            periksa_frame(berkas[s["video"]], s)
+        print(f"SHA-256 dan waktu tayang {len(sumber)} MP4 animasi cocok")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--media", type=Path, help="Folder berisi MP4 dari daftar sumber utama dan ringkas")
+    parser.add_argument("--animasi", type=Path, help="Folder berisi MP4 dari daftar sumber animasi")
     args = parser.parse_args()
     sumber = tabel("sumber")
     ringkas = tabel("ringkas-sumber")
-    periksa_daftar(sumber, ringkas)
+    animasi = tabel("animasi-sumber")
+    periksa_daftar(sumber, ringkas, animasi)
     data = {k: tabel(k) for k in ["frame", "frasa", "adegan", "bunyi", "label"]}
     video = {s["video"] for s in sumber}
     for k, rows in data.items():
@@ -258,6 +281,7 @@ def main():
     periksa_tabel(sumber, data)
     periksa_huruf(data["frasa"])
     periksa_ringkas(args.media, ringkas)
+    periksa_animasi(args.animasi, animasi)
     if args.media:
         periksa_sumber(args.media, sumber, data)
 

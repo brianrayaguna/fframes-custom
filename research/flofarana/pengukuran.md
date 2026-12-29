@@ -1,12 +1,12 @@
-# Pengukuran Geoverum
+# Pengukuran penyuntingan Flofarana
 
-Berkas ini memuat angka dan metode dari 22 video referensi. Aturan produksi ada di [panduan](../../.agents/skills/geoverum/references/panduan.md). Angka di sini menggambarkan video yang diukur dan bukan target. [Laporan tiap video](README.md) memuat urutan gambar, cara ukur, dan batas tafsiran.
+Laporan ini membahas caption, potongan, dan suara pada 22 video. [Gerak dan tatapan](animasi.md) membahas empat acuan animasi secara terpisah. [Indeks riset](README.md) memuat sumber, cara ukur, dan batas tafsiran. Nilai untuk produksi tercantum di [panduan Flofarana](../../.agents/skills/flofarana/references/panduan.md).
 
 ## Konvensi
 
 - Nomor frame mengikuti laju frame video sumber dan dimulai dari F0.
 - Rentang dalam teks mencakup kedua ujung. Di CSV, `akhir_eksklusif` adalah frame pertama setelah rentang.
-- Kelas A berarti bukti bunyi kuat. Kelas B berarti perkiraan karena bunyi lain ikut terdengar. Kelas C berarti dugaan lemah. Utamakan kelas A, dengarkan ulang kelas B, dan jangan memakai kelas C sebagai dasar aturan.
+- Kelas A menandai bunyi yang jelas atau berulang. Di kelas B, bunyi lain ikut terdengar sehingga waktu atau sumbernya sulit dipastikan. Kelas C hanya mencatat dugaan.
 
 ## Memilih acuan
 
@@ -20,56 +20,31 @@ Berkas ini memuat angka dan metode dari 22 video referensi. Aturan produksi ada 
 | Penutup | Ujung kalimat bersambung ke pembuka | Kalimat selesai dalam video |
 | Median kenyaringan per video | −16,505 LUFS | −17,91 LUFS |
 
-Median durasi seluruh 711 caption adalah 0,933 detik. Pilih ukuran huruf sesuai gaya caption yang menjadi acuan proyek.
+Median durasi 711 caption pada 15 video di atas adalah 0,933 detik. Tujuh video tambahan diukur secara terpisah.
 
-Untuk mengubah waktu ke proyek 30 fps, hitung detik tiap batas dahulu. Contoh Lebah F1052 berada pada detik 17,551. Frame proyek terdekat adalah F527. Pembagian dua menghasilkan F526 karena sumber sebenarnya memakai 60000/1001 fps. Pakai waktu asli dalam detik untuk pemicu audio.
+Laju video Lebah adalah 60000/1001 fps. F1052 jatuh pada detik 17,551. Pada 30 fps, posisi terdekatnya F527. Membagi nomor frame dengan dua akan menghasilkan F526, satu frame terlalu awal. Waktu bunyi tetap mengacu pada detik aslinya.
 
 ## Tempo dan bentuk gambar pada sepuluh video
 
-Bagian ini menggabungkan [tujuh video tambahan](tujuh-video.md) dengan Pulau, Lebah, dan Operasi. Angkanya menjadi dasar nilai awal di panduan.
+Bagian ini membandingkan [tujuh video tambahan](tujuh-video.md) dengan Pulau, Lebah, dan Operasi.
 
-| Ukuran | Hasil | Nilai awal di panduan |
-| --- | --- | --- |
-| Potongan pertama setelah wajah satu layar, sembilan video | Median 0,73 detik, rentang 0,27 sampai 1,40 detik | 0,7 detik, paling lambat 1,4 detik |
-| Durasi 124 adegan pada tujuh video | Median 2,13 detik, persentil ke-25 sampai ke-75 sebesar 1,56 sampai 3,21 detik | 2 detik, rentang 1,5 sampai 3,2 detik |
-| Durasi wajah penutup pada tujuh video | Median 2,07 detik | Sekitar 2 detik |
-| Median luma pada enam video selain Supermarket | 33,0 sampai 44,6 | 33 sampai 45 |
-| Silang merah, dua contoh | Sekitar 10 dan 18 frame | 10 sampai 18 frame |
-| Kabur radial ke skala mikroskopis, satu contoh | Sekitar 15 frame | Sekitar 15 frame |
+| Ukuran | Hasil pengamatan |
+| --- | --- |
+| Durasi 124 adegan pada tujuh video | Median 2,13 detik. Kuartil pertama 1,56 detik dan kuartil ketiga 3,21 detik. |
+| Median durasi bagian aksi | Pulau 2,30 detik, Lebah 2,68 detik, dan Operasi 1,80 detik |
+| Median luma pada enam video selain Supermarket | 33,0 sampai 44,6 |
+| Silang merah | Sekitar 10 frame di Titanic dan 18 frame di Burung |
+| Kabur radial ke skala mikroskopis | Sekitar 15 frame di Titanic |
 
-Median bagian aksi pada Pulau, Lebah, dan Operasi adalah 2,30, 2,68, dan 1,80 detik. Ketiganya berada di dalam rentang panduan.
+Pada 283 caption berkotak dari enam video tambahan, median durasinya 0,50 detik untuk satu kata, 0,80 untuk dua kata, 1,00 untuk tiga kata, 1,25 untuk empat kata, dan 1,70 untuk lima kata. Ketika caption bergeser ke bawah untuk memberi ruang bagi aksi, tepi bawahnya berada di y = 1478 sampai 1568. Perkiraan garis dasarnya 13 piksel lebih tinggi.
 
-Pada 283 caption berkotak dari enam video tambahan, median durasinya 0,50 detik untuk satu kata, 0,80 untuk dua kata, 1,00 untuk tiga kata, 1,25 untuk empat kata, dan 1,70 untuk lima kata. Selisihnya dari nilai awal panduan paling besar 0,15 detik, sehingga nilai awal tidak diubah.
-
-Posisi utama caption berkotak sama dengan kelompok lama. Saat menutupi aksi, tepi bawah teks turun ke 1478 sampai 1568. Dikurangi 13 piksel, garis dasarnya 1465 sampai 1555. Panduan memakai y = 1467 dan y = 1550. Saat wajah narator berada di bawah pada Tiket pesawat, tepi bawah teks naik ke 1107, sehingga panduan memakai y = 1095.
-
-Puncak Titanic, Menyetir pesawat, Pulau, dan Operasi melewati 0 dBTP. Median kenyaringan sepuluh video adalah −17,70 LUFS. Panduan tetap memakai −14 LUFS dan puncak di bawah −1 dBTP.
-
-## Kemunculan narator dan cara mengakhiri cerita
-
-Kolom "Wajah di tengah" memuat rentang kemunculan narator selama penjelasan. Kolom "Wajah di akhir" menunjukkan frame pertama saat narator kembali untuk menutup cerita. Batas transisi bertahap merupakan perkiraan.
-
-| Sumber | Potong dari pembuka | Wajah di tengah | Wajah di akhir | Fungsi penutup |
-| --- | ---: | --- | ---: | --- |
-| [COVID](covid.md) | Wajah kecil memudar | Tidak ada | F3725 | Jari menunjuk ke ajakan di F3842. |
-| [Dinosaurus](dino.md) | F17 | F126 sampai F147 dan F860 sampai F882 | F1499 | Minta tebakan setelah benda terang muncul lagi. |
-| [Korea Utara](korea.md) | F24 | F632 sampai F661 dan F962 sampai F1007 | F1431 | Reaksi pribadi setelah dua gambar di peta. |
-| [Operasi](operasi.md) | F42 | F703 sampai F743 | F1374 | Kamera di awal menjadi bahan lelucon. |
-| [Pulau](pulau.md) | F41 | Tidak ada | F1397 | Pertanyaan jenaka sesudah ancaman memenuhi layar. |
-| [Lebah](lebah.md) | F47 | F1052 sampai F1119 | F2427 | Minta pengalaman penonton. |
-| [Amazon](amazon.md) | F19 | F1091 sampai F1118 | F1394 | Komentar tentang tempat liburan. |
-| [Bakteri](bakteri.md) | F20 | F194 sampai F230 | F1395 | Peringatan disertai telunjuk. |
-| [Granat](granat.md) | F63 | F1091 sampai F1133 dan sekitar F2059 sampai F2182 | F2664 | Peringatan dan angka tersendiri. |
-| [Puasa](puasa.md) | F42 | Tidak ada | F3040 | Ajakan membagikan video. |
-| [Laut](laut.md) | F11 | F490 sampai F516 | F1387 | Pilihan antara dua hewan. |
-
-Sepuluh pembuka memakai wajah sebagai gambar utama. Median waktu dari pembuka hingga potongan pertama adalah 0,742 detik. Delapan video menyisipkan wajah di tengah. Di Korea Utara F632, narator membatasi pernyataannya dengan dua kata. Di Laut F490, ia menanyakan asal bukti. Di Lebah F1052, ia mulai menjelaskan jalan keluarnya. Jarak median dari kemunculan wajah terakhir ke akhir gambar sekitar 2,03 detik. Di Amazon, F1450 hanya menyisakan caption.
+Puncak Titanic, Menyetir pesawat, Pulau, dan Operasi melewati 0 dBTP. Median kenyaringan sepuluh video adalah −17,70 LUFS.
 
 ## Caption berkotak dan hubungannya dengan aksi
 
-Sebelas video memuat 233 bagian aksi. Setelah pembuka tiap video dikeluarkan dari hitungan, tersisa 222 pergantian aksi. Pada 122 pergantian, caption sebelumnya masih tampil. Sebanyak 98 pergantian bertepatan dengan caption baru. Dua lainnya terjadi tanpa caption utama. Di Korea Utara, 18 dari 22 awal bagian masih memakai frasa lama. Di Lebah hanya satu dari 15. Tentukan waktu aksi dan caption secara terpisah.
+Sebelas video memuat 233 bagian aksi. Setelah pembuka tiap video dikeluarkan dari hitungan, tersisa 222 pergantian aksi. Pada 122 pergantian, caption sebelumnya masih tampil. Sebanyak 98 pergantian bertepatan dengan caption baru. Dua lainnya terjadi tanpa caption utama. Di Korea Utara, frasa lama bertahan pada 18 dari 22 pergantian aksi. Di Lebah, hal ini hanya terjadi sekali dalam 15 pergantian.
 
-Beberapa gerak dimulai sangat dekat dengan batas teks. Untuk melihat seberapa besar pengaruhnya, hitung jarak awal aksi ke kedua batas frasa. Dari 122 pergantian yang masih menampilkan caption sebelumnya, 75 berjarak setidaknya 0,1 detik dari kedua batas. Di Operasi, kamera mulai mendekat pada F287. Caption "dan pasiennya kembali sehat" sudah tampil sejak F277 dan bertahan sampai F327. Lihat [rincian setiap video](README.md#kapan-gambar-dan-caption-berganti).
+Dari 122 pergantian yang masih menampilkan caption sebelumnya, 75 terjadi setidaknya 0,1 detik setelah teks muncul dan 0,1 detik sebelum teks hilang. Di Operasi, kamera mulai mendekat pada F287. Caption "dan pasiennya kembali sehat" sudah tampil sejak F277 dan bertahan sampai F327. Lihat [rincian setiap video](README.md#kapan-gambar-dan-caption-berganti).
 
 | Kata menurut spasi | Jumlah | Median detik | Persentil ke-25 sampai ke-75 dalam detik |
 | ---: | ---: | ---: | --- |
@@ -94,7 +69,7 @@ Median posisi tengah teks berada di x = 540. Lebar teks memiliki median 403 piks
 | Lebah dan Granat | 1424 | Posisi rendah sejak pembuka. |
 | Laut | 1467 | Posisi rendah bertahan saat klip mendatar masuk. |
 
-Dua puluh caption bergeser dari posisi utama videonya. Garis dasar merupakan taksiran dari huruf tanpa ekor. Lihat [kotak inti huruf per frasa](data/frasa.csv) sebelum mengatur ulang posisi teks.
+Dua puluh caption bergeser dari posisi utama videonya. Garis dasar merupakan taksiran dari huruf tanpa ekor. [Tabel frasa](data/frasa.csv) mencatat batas inti huruf pada setiap caption.
 
 ### Uji bentuk huruf
 
@@ -109,38 +84,40 @@ Uji ini membandingkan [541 caption dengan enam hasil render per frasa](data/huru
 | Inter 24pt | 53 | 4 | 0,638 |
 | Inter 24pt | 54 | 4 | 0,722 |
 
-Arial Bold 53 piksel memberi median IoU tertinggi pada setiap video. Di antara ukuran Inter yang diuji, 54 piksel memberi median IoU tertinggi pada setiap video. Di Amazon, selisih lebar mediannya nol, tetapi hanya 34 dari 49 caption yang lebarnya persis sama. Pada 492 caption dari sepuluh video lain, median selisih lebar adalah satu piksel. Hasil ini mendukung pilihan font untuk rekonstruksi. Identitas font asli tetap tidak diketahui.
+Arial Bold 53 piksel memberi median IoU tertinggi pada setiap video. Di antara ukuran Inter yang diuji, 54 piksel memberi median IoU tertinggi pada setiap video. Di Amazon, selisih lebar mediannya nol, tetapi hanya 34 dari 49 caption yang lebarnya persis sama. Pada 492 caption dari sepuluh video lain, median selisih lebar adalah satu piksel. Hasil ini menunjukkan seberapa dekat fon pengganti dengan gambar sumber. Nama fon asli tetap tidak diketahui.
 
 Uji ini hanya mencakup caption berkotak. Lihat [metode pengukuran huruf](README.md#uji-bentuk-huruf) untuk batas piksel dan toleransi posisi.
 
-## Gerak, warna dan urutan baca
+## Gerak, warna, dan urutan baca
 
-| Teknik | Frame sumber | Pengamatan dan keputusan |
+| Teknik | Frame sumber | Pengamatan |
 | --- | --- | --- |
 | Garis pembanding | Amazon F65 sampai F114 | Pada kanvas asli, pusat garis melewati x = 541,5 pada F76 dan mencapai x = 1000 pada F114. Dari F83 sampai F104 garis hanya bergeser 9 piksel dalam 0,73 detik. |
 | Sapuan balik | Amazon F144 sampai F151 | Garis bergerak dari kanan ke kiri dalam delapan frame. Pusatnya melewati x = 511,5 pada F146 dan mencapai x = 71 pada F149. Pada F151 hanya kolom paling kiri yang tersisa. |
 | Label yang melambat | Operasi F163 sampai F169 | Lebar label merah pada gambar 144 × 256 mencapai 46, 66, 77, 82, 86, 88, 90 piksel. Sekitar 0,20 detik memisahkan sampel pertama dan terakhir. Nama tetap terlihat saat panah menyusul. |
 | Label pada 60 fps | Puasa F1176, F1179, F1182, F1185, F1188 | Lebar berturut-turut 20, 44, 60, 68, 76 piksel pada gambar 144 × 256. Rentang waktu juga 0,20 detik. Caption istilah baru mulai F1199. |
-| Waktu cerita | Operasi F587 sampai F617 dan Pulau F280 sampai F308 | Operasi memakai gangguan garis di atas organ yang tetap di tempat. Pulau juga memakai ikon mundur. Pilih ikon bila arah waktu perlu dijelaskan. |
-| Menahan angka | Amazon F374 sampai F404 dan Pulau F985 sampai F1002 | Nilai akhir bertahan 1,03 dan 0,60 detik. Ular menutupi sebagian angka Pulau, sehingga 0,60 detik tidak dipakai sebagai batas waktu baca. Panduan memakai 1 detik. |
+| Waktu cerita | Operasi F587 sampai F617 dan Pulau F280 sampai F308 | Operasi memakai gangguan garis di atas organ yang tetap di tempat. Di Pulau, ikon mundur menunjukkan arah waktu. |
+| Menahan angka | Amazon F374 sampai F404 dan Pulau F985 sampai F1002 | Nilai akhir bertahan 1,03 dan 0,60 detik. Di Pulau, ular menutupi sebagian angka. Waktu untuk membaca angka secara utuh lebih singkat. |
 | Jam dan ucapan | Puasa F311 sampai F314 | Caption menyebut durasi sebelum angka jam berganti. Tiga frame sumber memberi selisih 0,05 detik. |
 | Mengubah cuaca | Dinosaurus F1115 sampai F1124 lalu F1141 sampai F1160 | Median luma Y50 turun dari 136,4 ke 89,5. Saturasi turun dari 31,7% ke 12,6%. Posisi leher hewan menunjukkan lokasinya tetap. |
-| Sorotan selektif | Pulau F1099 sampai F1110 lalu F1130 sampai F1184 | Median Y50 turun dari 84,8 ke 27,4 saat daun terbuka. Tubuh kuning tetap terlihat. Pertahankan warna objek ketika menurunkan terang latar. |
+| Sorotan selektif | Pulau F1099 sampai F1110 lalu F1130 sampai F1184 | Median Y50 turun dari 84,8 ke 27,4 saat daun terbuka. Warna kuning pada tubuh tetap terlihat. |
 
-Untuk kolase, catat frame pertama saat nilai dan satuannya lengkap serta frame pertama saat salah satunya tertutup atau berubah. Hitung selisih waktunya. Pisahkan durasi kenaikan angka dari waktu baca hasil. Sebagai pembanding, [penghitung pada iklan](../editing-decisions/README.md#18--vetted--fixe-studio-on-mixed-media) memperlihatkan kenaikan cepat, tetapi nilai akhirnya hanya muncul satu frame.
+Waktu baca dimulai pada frame pertama saat nilai dan satuannya terlihat lengkap. Waktu itu berakhir saat salah satunya tertutup atau berubah. Sebagai contoh, [penghitung dalam iklan](../editing-decisions/README.md#18--vetted--fixe-studio-on-mixed-media) bergerak cepat dan hanya memperlihatkan nilai akhir selama satu frame.
 
-[Ukuran 19 label](data/label.csv) memperlihatkan dua penempatan. Di Operasi F183, nama di atas foto berukuran 682 × 110 pada x = 190, y = 356. Di Puasa F1230, istilah di bawah objek berukuran 571 × 117 pada x = 255, y = 973. Tiga blok berita COVID selalu mulai di y = 260, tetapi lebarnya berubah mengikuti baris kedua. Warna hasil dekode bergantung pada konversi warna. Panduan memakai `#FC0000`.
+[Ukuran 19 label](data/label.csv) memperlihatkan dua penempatan. Di Operasi F183, nama di atas foto berukuran 682 × 110 pada x = 190, y = 356. Di Puasa F1230, istilah di bawah objek berukuran 571 × 117 pada x = 255, y = 973. Tiga blok berita COVID selalu mulai di y = 260, tetapi lebarnya berubah mengikuti baris kedua. Warna hasil dekode bergantung pada konversi warna. [Panduan label](../../.agents/skills/flofarana/references/panduan.md#label-angka-dan-penunjuk) memakai `#FC0000` sebagai warna awal.
 
 ### Waktu label dan bunyi
 
-Catat waktu berikut dalam detik:
+Waktu dalam detik memudahkan perbandingan sumber dengan laju frame berbeda. Tiap jenis adegan memiliki titik acuan sendiri.
 
-1. Awal gerak, kontak, aksen bunyi, dan frame pertama yang menunjukkan hasilnya.
-2. Frame saat teks atau potongan berikutnya menutupi hasil itu.
-3. Untuk ucapan yang melintasi potongan: frame terakhir wajah, awal sisipan bukti, frame saat wajah kembali, dan batas frasa.
-4. Untuk perbandingan bunyi: saat perbedaan mulai terdengar dan saat narator menjelaskannya.
+| Adegan | Waktu yang dibandingkan |
+| --- | --- |
+| Dua benda bersentuhan | Awal gerak, saat kontak, aksen bunyi, dan saat akibatnya terlihat. |
+| Angka atau label muncul | Saat hasil terlihat utuh dan saat teks atau potongan berikutnya menutupinya. |
+| Ucapan berlanjut ke gambar sisipan | Frame terakhir wajah, awal sisipan, saat wajah kembali, serta awal dan akhir frasa. Jika objek menutupi mulut, gerak bibir pada bagian itu tidak dapat dinilai. |
+| Dua bunyi dibandingkan | Saat perbedaannya mulai terdengar dan saat narator menjelaskannya. |
 
-Dengarkan tanpa gambar sebelum membaca label. Jika mengukur hening, tulis ambang, panjang jendela, dan kanal yang diperiksa. Jika mulut tertutup objek, catat bagian yang tidak dapat dinilai. Aksen yang menandai kontak dapat lebih pelan daripada puncak lain dalam rekaman yang sama.
+Mendengarkan rekaman sebelum melihat label membantu membedakan bunyi kontak dari puncak lain yang lebih keras. Untuk pengukuran hening, hasil bergantung pada ambang, panjang jendela, dan kanal yang diperiksa.
 
 [Uji sintetis](../editing-decisions/README.md#pemeriksaan-di-fframes) memuat contoh perhitungan awal trek, `offset`, dan `rate`.
 
@@ -156,26 +133,26 @@ Tabel [pengulangan bunyi](data/ulang.csv) membandingkan 30 pasangan. Setiap wakt
 | COVID 25,500 | COVID 42,267 dan 54,967 | 1,50 | 0,911 sampai 0,914 | Aksen berulang pada pose di lorong. |
 | Laut 33,300 | Laut 35,300 | 0,55 | 0,887 | Dua pulsa mengiringi gelombang dan pergantian sudut. |
 
-Di Operasi, puncak sapuan pertama ada pada detik 9,829 atau 129 milidetik setelah F291. Puncak berikutnya pada detik 34,696 mendahului F1042 sekitar 38 milidetik. Kedua frame menandai perubahan gambar terbesar di sekitar aksi. Bentuk gelombangnya serupa, tetapi waktunya perlu mengikuti gerak.
+Di Operasi, puncak sapuan pertama ada pada detik 9,829 atau 129 milidetik setelah F291. Puncak berikutnya pada detik 34,696 mendahului F1042 sekitar 38 milidetik. Kedua frame menandai perubahan gambar terbesar di sekitar aksi. Kedua sapuan memiliki bentuk gelombang serupa. Yang pertama memuncak setelah gerak, yang kedua sebelumnya.
 
-Di Puasa, iringan terdengar melintasi pergantian tempat. Cuplikan selisih stereo detik 21 mirip dengan detik 6,564 dan 35,436 pada jendela satu detik. Di Operasi, perbedaan kiri dan kanan terutama menonjol pada sapuan. Selisih stereo yang kecil juga bisa berarti iringan berada di tengah. Dengarkan campuran asli untuk memastikan apakah musik terdengar.
+Di Puasa, iringan terdengar melintasi pergantian tempat. Cuplikan selisih stereo detik 21 mirip dengan detik 6,564 dan 35,436 pada jendela satu detik. Di Operasi, perbedaan kiri dan kanan terutama menonjol pada sapuan. Musik yang sama kuat di kedua kanal bisa hilang dari sinyal selisih meski terdengar pada campuran asli.
 
-[Data campuran per sumber](data/sumber.csv) menunjukkan rentang −19,32 sampai −17,32 LUFS. Puncak Operasi +0,05 dBTP dan Pulau +0,10 dBTP menunjukkan perlunya mengukur ulang puncak setelah enkode AAC. Panduan meminta puncak di bawah −1 dBTP.
+[Data campuran per sumber](data/sumber.csv) menunjukkan rentang −19,32 sampai −17,32 LUFS. Puncak Operasi +0,05 dBTP dan Pulau +0,10 dBTP menunjukkan perlunya mengukur ulang puncak setelah enkode AAC. [Aturan suara](../../.agents/bersama/produksi.md#suara) menetapkan batas puncak setelah enkode.
 
 ## Empat video dengan caption bergaris tepi
 
-Kasir, Talenan, Permen, dan Nasgor memakai 1080 × 1920 piksel pada 30 fps. Pemutar lokal `research/geoverum/bedah-geoverum.html` hanya memuat keempat video ini.
+Kasir, Talenan, Permen, dan Nasgor memakai 1080 × 1920 piksel pada 30 fps. Pemutar lokal `research/flofarana/bedah-flofarana.html` hanya memuat keempat video ini.
 
 ### Narasi dan caption
 
-| Video | Narator keluar | Narator kembali | Akhir kalimat | Awal video |
-| --- | --- | --- | --- | --- |
-| Kasir | F24 | F1128 | "pantesan" | "banyak minimarket" |
-| Talenan | F17 | F1143 | "karena" | "salah pilih talenan" |
-| Permen | F24 | F1108 | "cuman kadang" | "warna merah" |
-| Nasgor | F19 | F948 | "yang jadi pertanyaan" | "kenapa" |
+Kalimat penutup pada keempat video menyambung ke kalimat pembuka.
 
-Caption terakhir Kasir muncul di F1130, dua frame setelah wajah narator kembali. Di Nasgor, caption terakhir muncul di F946, dua frame sebelum wajah kembali.
+| Video | Akhir kalimat | Awal video |
+| --- | --- | --- |
+| Kasir | "pantesan" | "banyak minimarket" |
+| Talenan | "karena" | "salah pilih talenan" |
+| Permen | "cuman kadang" | "warna merah" |
+| Nasgor | "yang jadi pertanyaan" | "kenapa" |
 
 | Video | Jumlah caption | Median durasi dalam frame | Median kata |
 | --- | ---: | ---: | ---: |
@@ -194,7 +171,7 @@ Durasi awal caption di panduan mengikuti median kedua kelompok video. Dari capti
 | 4 | 1,23 | 1,43 | 1,4 |
 | 5 | Tidak ada | 1,58 | 1,6 |
 
-Caption terlebar mencapai 855 px pada gaya bergaris tepi dan 847 px pada gaya berkotak. Batas 860 px di panduan berasal dari kedua angka ini.
+Caption terlebar mencapai 855 px pada gaya bergaris tepi dan 847 px pada gaya berkotak. Kedua angka ini menjadi dasar batas 860 px dalam [aturan caption](../../.agents/bersama/produksi.md#caption).
 
 Dari 170 caption, 25 berisi satu kata, 69 berisi dua kata, 59 berisi tiga kata, dan 17 berisi empat kata. Median durasi gabungan adalah 25 frame atau 0,83 detik. Kata "tapi" di Talenan F814 sampai F819 hanya bertahan 6 frame. Frasa "dan warna kurang merata" di Permen F1060 sampai F1106 bertahan 47 frame.
 
@@ -204,7 +181,7 @@ Pusat caption berada di sekitar x = 540. Warna bagian dalam huruf mendekati `#FC
 
 Caption turun sekitar 165 sampai 175 piksel di Talenan F851 sampai F918 dan Nasgor F334 sampai F407. Posisi ini memberi ruang untuk perbandingan usia dan piring di depan koki.
 
-Inter 24pt Bold pada ukuran sekitar 66 piksel mendekati median lebar caption yang terpusat. Nama font asli, jarak antarkarakter, dan pengaturan bayangan tidak bisa dipastikan dari gambar. Angka 24pt dan 18pt merupakan bagian dari nama varian Inter di proyek.
+Inter 24pt Bold pada ukuran sekitar 66 piksel mendekati median lebar caption yang terpusat. Nama fon asli, jarak antarkarakter, dan pengaturan bayangan tidak bisa dipastikan dari gambar. Angka 24pt dan 18pt merupakan bagian dari nama varian Inter di proyek.
 
 Koordinat berikut menunjukkan sudut kiri atas kotak. Warna menunjukkan median piksel merah pada frame contoh.
 
@@ -258,7 +235,7 @@ Nilai ini menggambarkan gambar akhir. Video tidak menyimpan pengaturan kamera at
 
 ### Musik
 
-Tempo dalam panduan merupakan tafsiran pola berulang. Frekuensi yang menonjol dapat berasal dari harmonik atau efek suara. Campuran akhir tidak cukup untuk memastikan judul lagu, instrumen, birama, atau ketukan pertama.
+Perkiraan tempo di tabel ini berasal dari pola yang berulang. Frekuensi yang menonjol dapat berasal dari harmonik atau efek suara. Campuran akhir tidak cukup untuk memastikan judul lagu, instrumen, birama, atau ketukan pertama.
 
 | Video | Pola yang terdengar atau terukur |
 | --- | --- |
@@ -299,7 +276,7 @@ Frame di bawah menandai awal cuplikan pembanding. Pengukuran memakai kemiripan k
 | Cairan | Kasir F202 dibandingkan dengan F372 | 3 frame | 0,833 |
 | Klik grafis | Talenan F880 dibandingkan dengan Talenan F1016, Permen F660 dan F737, serta Nasgor F585 | 3 frame | 0,704 sampai 0,951 |
 
-Sapuan dan embusan memakai selisih kanal stereo. Empat baris lainnya memakai sinyal tengah dengan frekuensi di bawah 2,6 kHz yang dilemahkan. Berkas `research/geoverum/data/kecocokan.csv` memuat semua pasangan, termasuk yang kemiripannya rendah.
+Sapuan dan embusan memakai selisih kanal stereo. Empat baris lainnya memakai sinyal tengah dengan frekuensi di bawah 2,6 kHz yang dilemahkan. [Tabel kecocokan](data/kecocokan.csv) memuat semua pasangan, termasuk yang kemiripannya rendah.
 
 ### Kenyaringan rekaman
 

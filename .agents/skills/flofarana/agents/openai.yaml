@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flofarana"
+  short_description: "Video 9:16 dengan pose patah-patah, mata goyang, dan foto asli"
+  default_prompt: "Gunakan $flofarana untuk membuat video 9:16 pada 30 fps dari rekaman narasi ini. Buat tokoh baru di Blender dengan gaya tinta Hypoverum. Atur pose patah-patah dan tatapan di fframes. Jika narasi memerlukan foto asli, telusuri sumber dan izin pakainya."

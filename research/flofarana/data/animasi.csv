@@ -1,0 +1,21 @@
+video,awal,akhir_eksklusif,lapisan,pengamatan
+durian,90,101,ancang-ancang,Buah terangkat di kiri layar. Kaki menapak di tempat yang sama.
+durian,101,113,ayunan,Buah berpindah ke kiri bawah lalu ke tengah lalu ke kanan atas dan kembali melalui tengah. Empat pose masing-masing dua frame diikuti empat frame di kiri atas.
+durian,113,137,ulangan,Dua ayunan lengkap mengulang urutan yang sama. Mata menyipit di tengah gerak.
+durian,137,145,ayunan,Empat pose berikutnya terlihat sebelum perpindahan kamera.
+durian,337,353,kedip,Mata menyempit dua kali. Bukaan terkecil tampak pada F340 dan F349.
+durian,389,397,reaksi,Senyum berganti menjadi pose memencet hidung pada F391. Dua lingkaran di kiri dan kanan masih terlihat.
+durian,430,447,lapisan,Tokoh terjungkal ke kanan. Gambar bahan tetap mengelilingi buah.
+angkasa,234,251,tangan,Telapak melintas di depan mata di kiri layar. Tetes hilang setelah telapak lewat.
+angkasa,521,528,kedip,Tetes tetap terlihat di depan mata yang menyempit. Saat terbuka kembali bagian putihnya mulai memerah.
+angkasa,646,676,tetes,Gumpalan bergerak melewati pangkal hidung. Arah kedua pupil mengikuti perpindahannya.
+gua,403,414,bentuk,Siluet hewan berganti di atas tanah yang sama. Pita nama merah melebar.
+gua,414,421,penunjuk,Panah putih melengkung muncul setelah nama terbaca.
+gua,500,510,kamera,Bidang pandang melebar sampai kedua hewan terlihat.
+gua,510,521,sergapan,Hewan besar menyambar ke arah hewan kecil lalu berhenti sejenak.
+gua,521,534,akibat,Hewan kecil terangkat ke arah mulut saat tubuh pemangsa nyaris diam.
+sarung,182,191,telunjuk,Beberapa tangan masuk dari tepi dan menunjuk ke tengah.
+sarung,191,204,reaksi,Posisi kepala berganti ketika telunjuk sudah mengarah ke tokoh.
+sarung,515,518,tumpuan,Tangan terentang di depan meja.
+sarung,518,526,sarung tangan,Sarung tangan masuk dari kiri atas dan menutupi jari-jari secara bertahap.
+sarung,526,535,hasil,Tangan yang memasang sarung tangan masih terlihat di depan pergelangan.
