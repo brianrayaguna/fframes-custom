@@ -1,12 +1,13 @@
 """Fetch the recorded sources and verify them before any extraction."""
 
 import argparse
-import hashlib
 import json
-import shutil
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+from katalog.arsip import copy_file
+from katalog.indeks import child, digest
 
 MANIFEST = Path(__file__).with_name("sources.json")
 
@@ -14,9 +15,34 @@ MANIFEST = Path(__file__).with_name("sources.json")
 def verify(path, source):
     if path.stat().st_size != source["bytes"]:
         raise ValueError(f"Wrong size for {path}")
-    with path.open("rb") as stream:
-        if hashlib.file_digest(stream, "sha256").hexdigest() != source["sha256"]:
-            raise ValueError(f"SHA-256 mismatch for {path}")
+    if digest(path) != source["sha256"]:
+        raise ValueError(f"SHA-256 mismatch for {path}")
+
+
+def cached_audio(cache, root, entries):
+    """Pelihara aset khusus koleksi lama hanya bila sumbernya dikenal."""
+    cache, root = cache.resolve(), root.resolve()
+    pages = set()
+    for name, info in entries.items():
+        if info.get("generator") == "sound.rs":
+            continue
+        source, target = child(cache, name), child(root, name)
+        if not source.is_file():
+            print("Tidak ada di cache:", name)
+            continue
+        if digest(source) != info["sha256"]:
+            raise ValueError(f"SHA-256 mismatch for {source}")
+        if target.exists():
+            if digest(target) != info["sha256"]:
+                raise ValueError(f"SHA-256 mismatch for {target}")
+        else:
+            copy_file(source, target)
+        if info.get("page", "").startswith("licenses/"):
+            pages.add(info["page"])
+    for name in pages:
+        source, target = child(cache, name), child(root, name)
+        if source.is_file() and not target.exists():
+            copy_file(source, target)
 
 
 def download(part, source):
@@ -55,15 +81,15 @@ def download(part, source):
 
 
 def fetch(path, source, cache=None, check=False):
-    if path.is_absolute() or ".." in path.parts:
-        raise ValueError(path)
+    child(Path.cwd(), str(path))
     if path.exists() or check:
         verify(path, source)
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     part = path.with_name(path.name + ".part")
+    child(Path.cwd(), str(part))
     if cache:
-        shutil.copyfile(cache / path, part)
+        copy_file(child(cache.resolve(), str(path)), part)
     else:
         download(part, source)
     try:
@@ -92,3 +118,6 @@ if __name__ == "__main__":
         for task in tasks:
             task.result()
     print(f"Verified {len(sources)} sources")
+    if args.cache:
+        metadata = MANIFEST.parent / "metadata/audio.json"
+        cached_audio(args.cache.resolve(), Path.cwd(), json.loads(metadata.read_text()))

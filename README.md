@@ -37,6 +37,17 @@ checkout ini. Edit adegan di `src/lib.rs`, titik masuk CLI di `src/main.rs`,
 dan simpan font serta media di `media/`. Proyek dengan `--backend cpu` bisa
 memeriksa frame lewat CLI tanpa jendela preview.
 
+Perintah `just new` juga menyiapkan folder sumber, gambar, suara, tinjauan,
+ekspor dan daftar aset. Lihat [panduan koleksi](scripts/aset-bersama/README.md)
+untuk pencarian, impor, kredit dan pencadangan. Contoh berikut mencari bunyi
+kemudian menyalin musik dan satu efek ke proyek yang baru dibuat.
+
+```sh
+just aset cari petikan
+just aset pakai video-saya musik-jejak-utuh sfx-baru-cangkir
+just aset kredit video-saya
+```
+
 Di preview, tekan spasi untuk menjeda dan gunakan koma atau titik untuk
 berpindah satu frame. Klik kanan untuk memberi catatan. Dengan
 `just preview video-saya --json`, catatan keluar sebagai baris JSON selama

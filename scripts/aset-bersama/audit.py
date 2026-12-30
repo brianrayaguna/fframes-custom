@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 
 import rasterio as rio
 from fontTools.ttLib import TTFont
+from katalog.indeks import audio_format, verified
 from PIL import Image
 
 Image.MAX_IMAGE_PIXELS = 500_000_000
@@ -30,10 +31,12 @@ files = sorted(
         "media",
         "models",
         "langit",
+        "hypoverum",
     ]
     for p in Path(root).rglob("*")
-    if p.is_file()
+    if p.is_file() and p.name != ".DS_Store"
 )
+verified(Path.cwd())
 index = []
 for f in files:
     suffix = f.suffix
@@ -51,15 +54,9 @@ for f in files:
         if "Variable" not in f.stem:
             assert "fvar" not in ft
     if suffix == ".wav":
+        audio_format(f)
         with wave.open(str(f)) as src:
-            width, channels = (
-                (2, 2) if f.parent.name in ("music", "tambahan") else (3, 1)
-            )
-            assert (src.getframerate(), src.getsampwidth(), src.getnchannels()) == (
-                48000,
-                width,
-                channels,
-            )
+            width, channels = src.getsampwidth(), src.getnchannels()
             assert (
                 src.getnframes() > 0
                 and len(src.readframes(src.getnframes()))

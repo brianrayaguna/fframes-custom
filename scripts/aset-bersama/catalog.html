@@ -1,278 +1,413 @@
 <!doctype html>
 <html lang="id">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  /><title>Geografi · Koleksi lokal</title>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; media-src 'self' file:; font-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
+  <title>Koleksi aset · fframes</title>
   <style>
-    * {
-      box-sizing: border-box;
+    * { box-sizing: border-box }
+    :root {
+      --ink: #1d2926; --muted: #576460; --line: #dcdeda;
+      --paper: #f7f8f6; --teal: #076957; --mint: #d9f0e5;
     }
     body {
-      font: 16px system-ui;
-      color: #142f3c;
-      margin: 0;
-      background: #f6f5ee;
+      display: grid; grid-template-columns: 224px minmax(0, 1fr);
+      margin: 0; color: var(--ink); background: var(--paper);
+      font: 14px/1.45 system-ui, sans-serif; font-variant-numeric: tabular-nums;
     }
-    main {
-      max-width: 1240px;
-      margin: auto;
-      padding: 4vw 4vw 8vw;
+    button, input, select { font: inherit; color: inherit }
+    button, select, summary { cursor: pointer }
+    input, select, button {
+      min-width: 0; background: white;
+      border: 1px solid #cfd5d1; border-radius: 8px; padding: 9px 12px;
     }
-    header,
-    footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+    button:enabled:hover, select:hover { background: #eef3ef; color: var(--teal) }
+    button:disabled { opacity: .45; cursor: default }
+    :focus-visible { outline: 3px solid #2fa28a; outline-offset: 2px }
+    a { color: var(--teal); text-underline-offset: 3px }
+    a:hover { text-decoration-thickness: 2px }
+    small { font-size: 12px; color: var(--muted) }
+    h1, h2, p, figure { margin: 0 }
+    aside {
+      background: white; border-right: 1px solid var(--line);
+      position: sticky; top: 0; height: 100dvh; overflow: auto; padding: 26px 16px;
     }
-    header {
-      border-bottom: 1px solid #a2b7b8;
-      padding-bottom: 20px;
+    .brand {
+      display: flex; gap: 10px; align-items: center; margin: 0 8px 24px;
+      font: 750 22px/1.1 system-ui; letter-spacing: -.9px;
     }
-    h1 {
-      font: 700 clamp(36px, 5vw, 66px) Georgia;
-      margin: 0;
-      letter-spacing: -2px;
+    .brand svg { width: 32px; height: 32px; color: var(--teal) }
+    .brand small {
+      display: block; margin-top: 4px; font-size: 11px; letter-spacing: .8px;
+      font-weight: 600; text-transform: uppercase;
     }
-    a {
-      color: #135974;
-      text-underline-offset: 4px;
+    nav button {
+      width: 100%; display: flex; align-items: center; gap: 6px;
+      border: 0; padding: 7px 10px; margin-bottom: 1px; text-align: left;
     }
-    input,
-    button {
-      font: inherit;
-      background: white;
-      color: inherit;
-      border: 1px solid #b5c6c4;
-      border-radius: 7px;
-      padding: 10px 14px;
+    nav button small { margin-left: auto; color: inherit; opacity: .78 }
+    nav button[aria-pressed="true"] { background: var(--mint); color: #045346; font-weight: 650 }
+    nav h2 {
+      color: var(--muted); font-size: 11px; font-weight: 600;
+      margin: 16px 10px 6px; letter-spacing: 1.4px; text-transform: uppercase;
     }
-    input {
-      width: min(360px, 100%);
+    aside footer { display: grid; gap: 8px; margin: 15px 8px; border-top: 1px solid var(--line); padding-top: 16px }
+    aside footer a { text-decoration: none; font-size: 13px }
+    aside footer a:hover { text-decoration: underline }
+    main { width: 100%; max-width: 1840px; margin: 0 auto; padding: 30px clamp(18px,3vw,58px) 52px; min-width: 0 }
+    header, .filters, .pager, .facts, .actions, .status, .row {
+      display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
     }
-    button {
-      cursor: pointer;
-    }
-    button:disabled {
-      opacity: 0.45;
-      cursor: default;
-    }
-    button[aria-pressed="true"] {
-      background: #11394e;
-      color: #fff;
-    }
-    nav {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin: 24px 0 12px;
-    }
-    section {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr));
-      gap: 18px;
-      margin: 24px 0;
-    }
+    header, .row { justify-content: space-between }
+    header { margin-bottom: 23px }
+    h1 { font-size: clamp(26px,3vw,36px); line-height: 1.2; letter-spacing: -.04em }
+    .search { flex: 1 1 320px; max-width: 540px; position: relative; min-width: 0 }
+    #query { width: 100%; padding: 12px 42px; font-size: 15px; border-radius: 10px }
+    .search svg, kbd { position: absolute; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none }
+    .search svg { left: 14px; width: 19px }
+    kbd { right: 14px; font: 13px monospace; border: 1px solid var(--line); padding: 2px 6px; border-radius: 4px }
+    #query:not(:placeholder-shown) + kbd { display: none }
+    .filters { align-items: flex-end }
+    .filters label { display: grid; gap: 5px; flex: 1 1 144px; min-width: 0; font-size: 12px; color: var(--muted) }
+    .filters select, .filters input { font-size: 14px; color: var(--ink); height: 39px }
+    .filters input { width: 100% }
+    #ranges { margin-top: 12px }
+    #advanced[aria-expanded="true"] { background: var(--ink); color: white }
+    #reset { border: 0; font-weight: 600; color: var(--teal); background: transparent }
+    .row { padding: 22px 0 12px; color: var(--muted); font-size: 13px }
+    .row small { font-size: 13px }
+    section { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(272px,100%),1fr)); gap: 18px }
     article {
-      background: white;
-      min-width: 0;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #dbe2df;
-    }
-    article > a {
-      display: block;
-      padding: 14px 16px;
-      font-size: 14px;
-      overflow-wrap: anywhere;
+      display: flex; flex-direction: column; background: white; min-width: 0; overflow-wrap: anywhere;
+      border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
     }
     figure {
-      display: grid;
-      place-items: center;
-      background: #deeaeb;
-      margin: 0;
-      min-height: 180px;
-      padding: 10px;
-      overflow: hidden;
+      display: grid; place-items: center; overflow: hidden;
+      height: 172px; background: #eaece9;
+      background-image: radial-gradient(#d7dbd7 .75px, transparent .9px);
+      background-size: 10px 10px;
     }
-    img {
-      width: 100%;
-      height: 210px;
-      object-fit: contain;
+    figure img, video { display: block; width: 100%; height: 172px; object-fit: contain }
+    figure img.icon { width: 68px; height: 68px }
+    figure strong { font-size: 28px; letter-spacing: -.03em }
+    figure.sound { display: block; height: auto; padding: 16px 14px; background: #dfede8 }
+    figure.music { background: #e7e6f6 }
+    figure.ambience { background: #e1ebf6 }
+    audio { display: block; width: 100%; min-width: 0; border-radius: 30px }
+    .facts { gap: 5px 12px; font-size: 12px; font-weight: 550; margin-bottom: 10px }
+    .facts:empty { display: none }
+    .info { display: grid; gap: 8px; padding: 16px; font-size: 13px }
+    .title { color: var(--ink); font-size: 16px; font-weight: 640; letter-spacing: -.25px; text-decoration: none }
+    .title:hover { text-decoration: underline }
+    .status { font-size: 12px; gap: 8px }
+    .status span { border-radius: 5px; padding: 3px 7px; background: #fff1d8; color: #87510b; font-weight: 600 }
+    .status .ready { background: var(--mint); color: #075a41 }
+    .note { color: #854905 }
+    .actions { margin-top: auto; padding: 0 16px 16px; gap: 6px }
+    .actions button { font-size: 12px; padding: 6px 9px }
+    summary { font-weight: 550; color: var(--teal) }
+    details p { margin-top: 6px; color: var(--muted) }
+    .pager { justify-content: center; margin: 28px 0 }
+    .empty { grid-column: 1 / -1; padding: 40px 12px; text-align: center }
+    #notice {
+      position: fixed; inset: auto 16px 16px; max-width: 540px; margin: auto; background: var(--ink);
+      color: white; padding: 10px 18px; border-radius: 9px; text-align: center;
     }
-    audio {
-      width: 100%;
-      min-width: 0;
+    #notice:empty { display: none }
+    @media (max-width: 900px) {
+      body { display: block }
+      aside { position: static; height: auto; border: 0; border-bottom: 1px solid var(--line); padding: 16px }
+      .brand { margin: 0 0 13px }
+      nav { display: flex; gap: 5px; overflow-x: auto; padding: 5px 0 }
+      nav button { width: auto; flex-shrink: 0; border: 1px solid var(--line) }
+      nav h2, kbd { display: none }
+      aside footer { display: flex; gap: 18px; margin: 8px 0 0; border: 0; padding: 0 }
+      main { padding-top: 20px }
+      .search { max-width: none }
+      input, select, #query, .filters input, .filters select { font-size: 16px }
     }
-    small {
-      color: #476471;
-      font-size: 14px;
-    }
-    strong {
-      font-size: 28px;
-    }
-    footer {
-      margin-top: 17px;
-    }
-    p {
-      line-height: 1.5;
+    @media (max-width: 540px) {
+      .filters { display: grid; grid-template-columns: 1fr 1fr }
+      .filters select { width: 100% }
+      .row small:last-child { font-size: 12px }
+      .pager button { padding: 8px }
     }
   </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+        <rect width="32" height="32" rx="8"/>
+        <path fill="white" d="M6 7h9v4h-5v4h4v4h-4v6H6zM17 7h9v4h-5v4h4v4h-4v6h-4z"/>
+      </svg>
+      <div>fframes<small>Koleksi aset</small></div>
+    </div>
+    <nav aria-label="Kategori"></nav>
+    <footer>
+      <a href="licenses/audio.md">Kredit audio ↗</a>
+      <a href="licenses/README.md">Panduan lisensi ↗</a>
+    </footer>
+  </aside>
   <main>
     <header>
-      <div>
-        <small>FFRAMES &nbsp; / &nbsp; KOLEKSI LOKAL</small>
-        <h1>Geografi</h1>
+      <h1>Semua aset</h1>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+        </svg>
+        <input id="query" type="search" aria-label="Cari aset" placeholder="Cari nama, tag, atau proyek" />
+        <kbd>/</kbd>
       </div>
-      <input
-        id="query"
-        type="search"
-        placeholder="Cari aset, misalnya pesisir"
-        aria-label="Cari aset"
-      />
     </header>
-    <nav></nav>
-    <footer>
-      <small id="total"></small><a href="licenses/audio.md">Kredit audio</a>
-      <a href="licenses/README.md">Lisensi dan kredit</a>
+    <div class="filters">
+      <label>Lisensi<select id="license"><option value="">Semua lisensi</option></select></label>
+      <label>Status<select id="status">
+        <option value="">Semua status</option><option value="siap">Siap</option><option value="tinjau">Tinjau</option>
+      </select></label>
+      <button id="advanced" aria-controls="ranges" aria-expanded="false">Durasi &amp; BPM</button>
+      <button id="reset">Atur ulang</button>
+    </div>
+    <div id="ranges" hidden>
+      <div class="filters">
+        <label>Durasi min. (detik)<input id="duration-min" type="number" min="0" step="any" placeholder="0" /></label>
+        <label>Durasi maks. (detik)<input id="duration-max" type="number" min="0" step="any" placeholder="∞" /></label>
+        <label>BPM min.<input id="bpm-min" type="number" min="0" step="any" placeholder="0" /></label>
+        <label>BPM maks.<input id="bpm-max" type="number" min="0" step="any" placeholder="∞" /></label>
+      </div>
+    </div>
+    <div class="row">
+      <small id="total" role="status"></small>
+      <small>Siap berarti metadata tersedia. Periksa izin sebelum terbit.</small>
+    </div>
+    <section aria-label="Hasil pencarian"></section>
+    <footer class="pager">
+      <button id="prev">← Sebelumnya</button><small id="page"></small><button id="next">Berikutnya →</button>
     </footer>
-    <section></section>
-    <footer>
-      <button id="prev">← Sebelumnya</button><small id="page"></small
-      ><button id="next">Berikutnya →</button>
-    </footer>
-    <p>
-      Nama berkas membuka aset asli. Pilih PNG untuk bahan siap render. Gunakan
-      kode negara seperti id atau nr untuk bendera. Batas Indonesia ADM1 tahun
-      2017 hanya untuk konteks historis.
-    </p>
+    <small>Pilih nama berkas untuk membuka aset. PNG siap dirender. Gunakan kode negara untuk bendera. Batas Indonesia ADM1 tahun 2017 hanya untuk konteks historis.</small>
   </main>
+  <div id="notice" role="status"></div>
+  <script id="asset-data" type="application/json">ASSET_INDEX</script>
   <script>
-    const { files: data, audio } = ASSET_INDEX;
-    document.addEventListener(
-      "play",
-      event => {
-        for (const player of document.querySelectorAll("audio, video")) {
-          if (player !== event.target) player.pause();
-        }
-      },
-      true
-    );
-    const $ = q => document.querySelector(q),
-      el = t => document.createElement(t);
-    let group = "Pilihan",
-      start = 0,
-      limit = 24;
-    for (const key of Object.keys(data)) {
-      let b = el("button");
-      b.textContent = key;
-      b.onclick = () => {
-        group = key;
-        start = 0;
-        $("#query").value = "";
-        draw();
+    const $ = selector => document.querySelector(selector);
+    const { files, audio = {}, visual = {} } = JSON.parse($("#asset-data").textContent);
+    const count = n => n.toLocaleString("id-ID");
+    const number = n => n.toLocaleString("id-ID", { maximumFractionDigits: 4 });
+    const all = "Semua aset";
+    const groups = { [all]: [...new Set(Object.values(files).flat())], ...files };
+    const audioGroups = ["Musik", "Efek", "Suasana"].filter(k => k in files);
+    let category = all, start = 0, noticeTimer;
+    const limit = 24;
+    const el = (tag, text = "", name = "") => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      node.className = name;
+      return node;
+    };
+    const entries = new Map();
+    const licenses = new Set();
+    for (const path of groups[all]) {
+      const info = audio[path] || visual[path] || {};
+      if (info.license) licenses.add(info.license);
+      const status = info.status === "siap" && info.license ? "siap" : "tinjau";
+      const text = [path, info.usage, info.id, info.license, info.credit, info.source, info.group,
+        info.kind, info.tags, info.projects, info.note].flat().join(" ").toLowerCase();
+      entries.set(path, { path, info, status, text });
+    }
+    for (const name of [...licenses].sort()) $("#license").add(new Option(name, name));
+
+    function addGroup(name) {
+      const button = el("button", name);
+      button.dataset.key = name;
+      button.append(el("small", count(groups[name].length)));
+      button.onclick = () => {
+        category = name;
+        refresh();
+        button.scrollIntoView({ block: "nearest", inline: "nearest" });
+        window.scrollTo(0, 0);
       };
-      $("nav").append(b);
+      $("nav").append(button);
     }
-    function draw() {
-      document
-        .querySelectorAll("nav button")
-        .forEach(b => b.setAttribute("aria-pressed", b.textContent === group));
-      const q = $("#query").value.trim().toLowerCase();
-      const list = (
-        q ? [...new Set(Object.values(data).flat())] : data[group]
-      ).filter(f =>
-        [f, audio[f]?.usage, audio[f]?.license, audio[f]?.credit]
-          .join(" ")
-          .toLowerCase()
-          .includes(q)
-      );
-      const end = Math.min(start + limit, list.length);
-      $("#total").textContent =
-        (q ? "Semua kategori" : group) +
-        " · " +
-        list.length.toLocaleString("id-ID") +
-        " berkas";
-      $("#prev").disabled = start === 0;
-      $("#next").disabled = end >= list.length;
-      $("#page").textContent = list.length
-        ? start + 1 + "–" + end
-        : "Tidak ada hasil";
-      const grid = $("section");
-      grid.replaceChildren();
-      for (const f of list.slice(start, end)) {
-        const card = el("article"),
-          v = el("figure"),
-          link = el("a"),
-          ext = f.split(".").pop();
-        link.href = f;
-        link.textContent = f;
-        if (["wav", "mp3", "mp4"].includes(ext)) {
-          const a = el(ext === "mp4" ? "video" : "audio");
-          if (ext === "mp4") a.style.width = "100%";
-          a.controls = true;
-          a.preload = "none";
-          a.src = f;
-          v.append(a);
-        } else if (ext === "ttf") {
-          const s = el("strong"),
-            name = "font" + list.indexOf(f);
-          s.textContent = "Bali 09.00";
-          v.append(s);
-          const font = new FontFace(name, 'url("' + f + '")');
-          font
-            .load()
-            .then(x => {
-              document.fonts.add(x);
-              s.style.fontFamily = name;
-            })
-            .catch(() => (s.textContent = "TTF"));
-        } else if (
-          ["svg", "png", "jpg"].includes(ext) &&
-          !f.includes("21600x")
-        ) {
-          const i = el("img");
-          i.loading = "lazy";
-          i.alt = f;
-          i.src = f;
-          v.append(i);
-        } else {
-          const s = el("strong");
-          s.textContent = ext.toUpperCase();
-          v.append(s);
+    addGroup(all);
+    if (files.Pilihan) addGroup("Pilihan");
+    for (const [title, keys] of [
+      ["Audio", audioGroups],
+      ["Visual", Object.keys(files).filter(k => !audioGroups.includes(k) && k !== "Pilihan")]
+    ]) {
+      if (keys.length) $("nav").append(el("h2", title));
+      keys.forEach(addGroup);
+    }
+
+    function copyButton(label, text) {
+      const button = el("button", "Salin " + label);
+      button.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          clearTimeout(noticeTimer);
+          $("#notice").textContent = label + " disalin";
+          noticeTimer = setTimeout(() => $("#notice").textContent = "", 2000);
+        } catch {
+          window.prompt("Salin " + label + " secara manual", text);
         }
-        card.append(v, link);
-        if (audio[f]) {
-          const info = audio[f];
-          const source = el("a");
-          source.textContent = info.license
-            ? info.license + " · Sumber"
-            : "Sintesis lokal";
-          source.href = info.page || "licenses/README.md";
-          const usage = el("p");
-          usage.style.margin = "0 16px";
-          usage.textContent = info.usage;
-          card.append(usage, source);
+      };
+      return button;
+    }
+
+    // Hanya berkas koleksi yang boleh dimuat. Tautan web memerlukan klik.
+    function local(path) {
+      if (!path || /[\\:\x00-\x1f]/.test(path)) return "";
+      const parts = path.split("/");
+      if (parts.some(p => !p || p === "." || p === "..")) return "";
+      return parts.map(encodeURIComponent).join("/");
+    }
+    function sourceLink(info) {
+      const page = info.page || "";
+      const url = /^https:\/\//i.test(page) ? page : local(page);
+      if (!url) return el("small", info.license || "Lisensi belum dicatat");
+      const a = el("a", info.license || "Sumber");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noreferrer noopener";
+      a.title = info.source || page;
+      return a;
+    }
+    const fonts = new Map();
+    function preview(path, url, info) {
+      const box = el("figure");
+      const ext = path.split(".").pop().toLowerCase();
+      if (["wav", "mp3", "flac", "ogg", "m4a", "aac", "mp4"].includes(ext)) {
+        const player = el(ext === "mp4" ? "video" : "audio");
+        player.controls = true;
+        player.preload = "none";
+        player.src = url;
+        player.setAttribute("aria-label", "Putar " + path);
+        if (ext !== "mp4") {
+          box.className = "sound " + (info.kind || "");
+          const facts = el("div", "", "facts");
+          if (Number.isFinite(info.duration)) facts.append(el("b", number(info.duration) + " dtk"));
+          if (Number.isFinite(info.bpm)) facts.append(el("span", number(info.bpm) + " BPM"));
+          if (Number.isFinite(info.accent)) facts.append(el("span", "Aksen " + number(info.accent) + " dtk"));
+          if (info.loop === true) facts.append(el("span", "↻ Loop"));
+          box.append(facts);
         }
-        grid.append(card);
+        box.append(player);
+      } else if (ext === "ttf") {
+        const sample = el("strong", "Bali 09.00");
+        box.append(sample);
+        if (!fonts.has(path)) {
+          const font = new FontFace("localfont" + fonts.size, 'url("' + url + '")');
+          fonts.set(path, font.load().then(face => { document.fonts.add(face); return face.family; }));
+        }
+        fonts.get(path).then(name => sample.style.fontFamily = name).catch(() => sample.textContent = "TTF");
+      } else if (["svg","png","jpg","jpeg","webp"].includes(ext) && !path.includes("21600x")) {
+        const image = el("img");
+        image.alt = path;
+        image.loading = "lazy";
+        image.src = url;
+        if (path.startsWith("icons/")) image.className = "icon";
+        box.append(image);
+      } else {
+        box.append(el("strong", ext.toUpperCase()));
       }
+      return box;
     }
-    $("#query").oninput = () => {
+    function card({path, status, info}) {
+      const node = el("article");
+      const url = local(path);
+      if (!url) return el("article", "Jalur aset tidak valid");
+      const title = el("a", path.split("/").pop(), "title");
+      title.title = path;
+      title.href = url;
+      const body = el("div", "", "info");
+      const state = el("div", "", "status");
+      state.append(status === "siap" ? el("span", "Siap", "ready") : el("span", "Tinjau"), sourceLink(info));
+      state.title = status === "siap" ? "Metadata tersedia. Periksa syarat sumber." : "Periksa sumber dan izin sebelum menggunakan aset.";
+      body.append(title, state);
+      if (info.usage) body.append(el("p", info.usage));
+      if (info.note) body.append(el("p", info.note, "note"));
+      if (info.group) body.append(el("small", "Grup · " + info.group));
+      if (info.projects?.length) {
+        const copies = el("small", "Ada di proyek · " + info.projects.join(", "));
+        copies.title = "Isi berkas cocok dengan salinan di proyek (SHA-256).";
+        body.append(copies);
+      }
+      const detail = el("details");
+      detail.append(el("summary", "Rincian"), el("p", path));
+      const credit = status === "siap" && (info.credit_text || info.credit);
+      const tags = Array.isArray(info.tags) ? info.tags.join(" · ") : info.tags;
+      for (const value of [info.id, tags, info.source, credit]) {
+        if (value) detail.append(el("p", value));
+      }
+      body.append(detail);
+      const actions = el("div", "", "actions");
+      if (info.id) actions.append(copyButton("ID", info.id));
+      actions.append(copyButton("jalur", path));
+      if (credit) actions.append(copyButton("kredit", credit));
+      node.append(preview(path, url, info), body, actions);
+      return node;
+    }
+
+    function draw() {
+      for (const b of document.querySelectorAll("nav button")) b.setAttribute("aria-pressed", b.dataset.key === category);
+      $("h1").textContent = category;
+      const words = $("#query").value.trim().toLowerCase().split(/\s+/);
+      const status = $("#status").value, license = $("#license").value;
+      const limits = ["duration", "bpm"].map(field => [field, $("#" + field + "-min").valueAsNumber, $("#" + field + "-max").valueAsNumber]);
+      const active = limits.filter(([,min,max]) => Number.isFinite(min) || Number.isFinite(max));
+      $("#advanced").textContent = "Durasi & BPM" + (active.length ? " •" : "");
+      const results = groups[category].filter(path => {
+        const item = entries.get(path);
+        if (status && status !== item.status) return false;
+        if (license && license !== item.info.license) return false;
+        for (const [key, min, max] of active) {
+          const value = item.info[key];
+          if (!Number.isFinite(value) || value < min || value > max) return false;
+        }
+        return words.every(word => item.text.includes(word));
+      });
+      const end = Math.min(start + limit, results.length);
+      $("#total").textContent = count(results.length) + " berkas";
+      $("#page").textContent = results.length ? count(start + 1) + "–" + count(end) : "0";
+      $("#prev").disabled = !start;
+      $("#next").disabled = end >= results.length;
+      const cards = results.slice(start, end).map(path => card(entries.get(path)));
+      if (!cards.length) cards.push(el("p", "Tidak ada hasil. Coba kategori lain atau atur ulang filter.", "empty"));
+      $("section").replaceChildren(...cards);
+    }
+    function refresh() {
       start = 0;
       draw();
+    }
+    document.addEventListener("play", event => {
+      for (const player of document.querySelectorAll("audio,video")) if (player !== event.target) player.pause();
+    }, true);
+    document.addEventListener("keydown", event => {
+      if (event.key === "/" && !event.target.matches("input,select,textarea")) {
+        event.preventDefault();
+        $("#query").focus();
+      }
+    });
+    const filters = document.querySelectorAll("input,select");
+    filters.forEach(field => field.oninput = refresh);
+    $("#reset").onclick = () => {
+      for (const field of filters) field.value = "";
+      category = all;
+      refresh();
     };
-    $("#prev").onclick = () => {
-      start -= limit;
+    $("#advanced").onclick = () => {
+      $("#ranges").hidden = !$("#ranges").hidden;
+      $("#advanced").setAttribute("aria-expanded", !$("#ranges").hidden);
+    };
+    function changePage(offset) {
+      start += offset;
       draw();
-      window.scrollTo(0, 0);
-    };
-    $("#next").onclick = () => {
-      start += limit;
-      draw();
-      window.scrollTo(0, 0);
-    };
+      $("header").scrollIntoView();
+    }
+    $("#prev").onclick = () => changePage(-limit);
+    $("#next").onclick = () => changePage(limit);
     draw();
   </script>
+</body>
 </html>

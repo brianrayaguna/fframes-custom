@@ -1,0 +1,468 @@
+{
+  "commit": "30f1dd71314bf99d22668318769e5f91834660ee",
+  "index_sha256": "985b7ca5ce9e367886274cb04ff028497c1b0603691fddfd0106b688003078e1",
+  "icons": {
+    "kaca-pembesar": {
+      "file": "General_items/Marcel_Tisch/magnifying-glass.svg",
+      "sha256": "29ac4abba250ecb156d393ca2c2cb79a81743892774cad39bc8ba4a0b1527de0",
+      "usage": "Sorot detail kecil atau petunjuk yang ditemukan.",
+      "tags": [
+        "pengamatan",
+        "fokus",
+        "detektif",
+        "lensa",
+        "optik"
+      ]
+    },
+    "kalkulator": {
+      "file": "General_items/OpenClipart/calculator.svg",
+      "sha256": "a07bca56908cced8094205add75cec8c2015300d773baffe83fb0763dafd936b",
+      "usage": "Perlihatkan perhitungan harga, anggaran, atau hasil pengukuran.",
+      "tags": [
+        "angka",
+        "hitung",
+        "matematika",
+        "keuangan"
+      ]
+    },
+    "dokumen": {
+      "file": "General_items/OpenClipart/Document.svg",
+      "sha256": "4d2d7f8799d0c00afe8f0c704660be8c18ec46437c3ac085f9420cb2ebeddc68",
+      "usage": "Tandai berkas laporan atau perubahan aturan.",
+      "tags": [
+        "arsip",
+        "kertas",
+        "surat",
+        "laporan"
+      ]
+    },
+    "berkas-gambar": {
+      "file": "General_items/OpenClipart/Image.svg",
+      "sha256": "82ff8185a17ef5ee2e15cd32b542ca18119f48e28460621c474df32641f0273c",
+      "usage": "Bedakan lampiran foto dari berkas teks di layar.",
+      "tags": [
+        "arsip",
+        "foto",
+        "lampiran",
+        "gambar"
+      ]
+    },
+    "termometer": {
+      "file": "General_items/kehan/thermometer.svg",
+      "sha256": "a2c48bf21dfb0a05b07e1f13c359921b1c8c6b85465b8bf083ad9608d80b9273",
+      "usage": "Tandai kenaikan suhu atau cuaca panas.",
+      "tags": [
+        "suhu",
+        "panas",
+        "cuaca",
+        "iklim"
+      ],
+      "frame": "56 24 98 257"
+    },
+    "sarung-tangan": {
+      "file": "General_items/Riccardo-Iacovelli/nitrile-gloves.svg",
+      "sha256": "05b2da6be4981760ba62b6918569bd8f1e7cb2bb69e032d3dd7ddd902d00b3d9",
+      "usage": "Tunjukkan sepasang sarung tangan pelindung.",
+      "tags": [
+        "pelindung",
+        "kebersihan",
+        "karet",
+        "nitril"
+      ],
+      "frame": "0 4 27 25"
+    },
+    "laptop": {
+      "file": "Computer_hardware/Simon_Dürr/laptop.svg",
+      "sha256": "7e2208b668267a80b08c439643d4876b0d8c806fe3b2ca339f36bd5957951c4f",
+      "usage": "Tempatkan cuplikan atau grafik di layar laptop.",
+      "tags": [
+        "teknologi",
+        "komputer",
+        "layar",
+        "belajar"
+      ]
+    },
+    "monitor": {
+      "file": "Computer_hardware/Simon_Dürr/screen.svg",
+      "sha256": "ef561f316d5113d1a9b473c04bfccd01e2e24e5741c3fc8bbffc4edde9c45860",
+      "usage": "Bingkai tampilan aplikasi atau pembacaan data.",
+      "tags": [
+        "teknologi",
+        "komputer",
+        "layar",
+        "tampilan"
+      ],
+      "frame": "0 0 271 222"
+    },
+    "komputer-meja": {
+      "file": "Computer_hardware/Simon_Dürr/workstation.svg",
+      "sha256": "47afe2de00da4883bf582c3e6aef0cb6c7d3905163993640b1d0e7881b719ed2",
+      "usage": "Tampilkan unit komputer di meja kerja.",
+      "tags": [
+        "teknologi",
+        "perangkat",
+        "komputer",
+        "pc"
+      ]
+    },
+    "kartu-grafis": {
+      "file": "Computer_hardware/Simon_Dürr/gpu-3d.svg",
+      "sha256": "2f7238dde3f40a09b47b3cdd0d293c6fa3d3110a6481855d1b9f3e6873af8595",
+      "usage": "Perlihatkan kipas dan bentuk kartu grafis.",
+      "tags": [
+        "teknologi",
+        "perangkat",
+        "komputer",
+        "gpu"
+      ]
+    },
+    "rak-komputer": {
+      "file": "Computer_hardware/Simon_Dürr/supercomputer.svg",
+      "sha256": "1a73d2a7662ba7a26ab618fa422855c3d58fa5b85c6d06add36e15610c999c60",
+      "usage": "Gambarkan komputasi skala besar di pusat data.",
+      "tags": [
+        "teknologi",
+        "server",
+        "superkomputer",
+        "jaringan"
+      ]
+    },
+    "terminal": {
+      "file": "General_items/OpenClipart/terminal.svg",
+      "sha256": "8ef555b33f50f0fb07c244915e89455132234c3cbe1e486bf884ca1b4ad6cf6a",
+      "usage": "Tandai perintah yang diketik di komputer.",
+      "tags": [
+        "teknologi",
+        "komputer",
+        "kode",
+        "pemrograman"
+      ]
+    },
+    "mikroskop": {
+      "file": "Lab_apparatus/Derek-Croote/microscope-cartoon.svg",
+      "sha256": "3e08df9594346d745d8380f0b68f257308cad5cb94252a0d5fa93d3ea1ac6412",
+      "usage": "Perkenalkan pembesaran objek dalam ilustrasi sains.",
+      "tags": [
+        "sains",
+        "optik",
+        "lensa",
+        "pengamatan"
+      ],
+      "frame": "212 86 600 840"
+    },
+    "labu-bulat": {
+      "file": "Lab_apparatus/Derek-Croote/round-bottomed-flask-cartoon.svg",
+      "sha256": "ab3497866edec68f0354b87736dc339808759fe0167b21abb1fad5bce17d92e2",
+      "usage": "Ilustrasikan wadah berbentuk bulat dengan garis hitam tebal.",
+      "tags": [
+        "sains",
+        "kaca",
+        "wadah",
+        "cairan"
+      ],
+      "frame": "243 152 532 724"
+    },
+    "labu-erlenmeyer": {
+      "file": "Lab_apparatus/KeHan/erlenmeyer_filled.svg",
+      "sha256": "49433d0a3e60d5c5db462a4cd493a2efe9befa481af5b9648f955a8463a2f0fe",
+      "usage": "Perlihatkan wadah berbentuk kerucut berisi cairan jingga.",
+      "tags": [
+        "sains",
+        "kaca",
+        "wadah",
+        "cairan"
+      ]
+    },
+    "gelas-air": {
+      "file": "Chemistry/nUll/Beaker_water.svg",
+      "sha256": "da67fca890b750bebf07a2a51fab41f0f0ce3401847c4f4dd73438106d653f88",
+      "usage": "Gambarkan permukaan air di dalam gelas beker.",
+      "tags": [
+        "sains",
+        "air",
+        "cairan",
+        "volume"
+      ]
+    },
+    "gelas-beker": {
+      "file": "Lab_apparatus/Xavax/Beakers.svg",
+      "sha256": "2bd67b8dc6fd6a7958cc1b9eb3e2ff24573f44e83b45381d6688db0ce2099a84",
+      "usage": "Bandingkan ukuran tiga gelas beker.",
+      "tags": [
+        "sains",
+        "kaca",
+        "volume",
+        "perbandingan"
+      ]
+    },
+    "gelas-ukur": {
+      "file": "Lab_apparatus/Xavax/Graduated_Cylinder_low_form_250ml.svg",
+      "sha256": "2288c1d87bb511653dc8a7c6240ab327b98e68e73f9c55b76642dadc93eb63c8",
+      "usage": "Tunjukkan skala volume pada tabung ukur.",
+      "tags": [
+        "sains",
+        "kaca",
+        "cairan",
+        "volume"
+      ],
+      "frame": "-32 -505 295 695"
+    },
+    "pipet-tetes": {
+      "file": "Lab_apparatus/OpenClipart/dropper-glas.svg",
+      "sha256": "33d3822167394ea23041e19a702540494fb6d6b47489af9870c5350d70a64e22",
+      "usage": "Tampilkan pipet kaca dengan ujung karet jingga.",
+      "tags": [
+        "sains",
+        "air",
+        "cairan",
+        "tetes"
+      ]
+    },
+    "penjepit": {
+      "file": "Lab_apparatus/OpenClipart/lab-tong.svg",
+      "sha256": "9bb027817ebe23ac181e76e623616bd56f3e80b143642f9052be8ef6573ebafa",
+      "usage": "Tunjukkan alat penjepit untuk memegang benda.",
+      "tags": [
+        "sains",
+        "alat",
+        "logam",
+        "tang"
+      ]
+    },
+    "kecambah": {
+      "file": "Plants_Algae/Gina-Vong/DicotSeedling.svg",
+      "sha256": "6db203817ff9df0b5a7ed1d7ac2f4724b5c98dd75d269fbf074093919ed3d8dc",
+      "usage": "Perlihatkan akar dan dua daun pertama pada kecambah.",
+      "tags": [
+        "alam",
+        "tumbuhan",
+        "bibit",
+        "akar"
+      ],
+      "frame": "60 126 59 81"
+    },
+    "daun": {
+      "file": "Plants_Algae/Gina-Vong/Leaf.svg",
+      "sha256": "b5f8b57717567babbc7d9125963103fcf4e783af5646d8101167508fb446c2da",
+      "usage": "Tandai daun hijau atau bahas fotosintesis.",
+      "tags": [
+        "alam",
+        "tumbuhan",
+        "hijau",
+        "fotosintesis"
+      ],
+      "frame": "68 46 57 27"
+    },
+    "lemna": {
+      "file": "Plants_Algae/Gina-Vong/Lemna.svg",
+      "sha256": "22b25bcfb48275c667ffdb4534b06caa1cd3e02d98a33a6ce07a9316a4fd1c4e",
+      "usage": "Ilustrasikan tumbuhan kecil yang mengapung di air.",
+      "tags": [
+        "alam",
+        "tumbuhan",
+        "air",
+        "lemna"
+      ],
+      "frame": "72 90 41 43"
+    },
+    "lumut": {
+      "file": "Plants_Algae/James-Lloyd/Moss_Gametophore.svg",
+      "sha256": "4cd1b1c690a83534617484ca483b64d18916668707b9a6c7d8627ddb5edc3094",
+      "usage": "Tunjukkan bagian lumut dengan rizoid di pangkal batang.",
+      "tags": [
+        "alam",
+        "tumbuhan",
+        "lumut",
+        "rizoid"
+      ]
+    },
+    "kamera": {
+      "file": "General_items/OpenClipart/camera.svg",
+      "sha256": "b104f30f041ca5175a221f54f693c1b45785405283d861945536b0d2d20d0061",
+      "usage": "Tandai dokumentasi foto, liputan, atau sudut pandang kamera.",
+      "tags": [
+        "foto",
+        "kamera",
+        "lensa",
+        "dokumentasi"
+      ]
+    },
+    "ponsel": {
+      "file": "General_items/OpenClipart/smartphone.svg",
+      "sha256": "6f7300aac76ce6f02f4b2ac74975d1d26e995a0c328f328dbe6f65c223db3f23",
+      "usage": "Bingkai tampilan pesan, aplikasi, atau layar ponsel.",
+      "tags": [
+        "teknologi",
+        "ponsel",
+        "layar",
+        "komunikasi"
+      ]
+    },
+    "prosesor": {
+      "file": "Computer_hardware/Simon_Dürr/cpu.svg",
+      "sha256": "455c7d079c0b327990244ad2e4afcfd1ca8a95c198b3951613e9899a6eef636f",
+      "usage": "Ilustrasikan inti chip komputasi dan pemrosesan data.",
+      "tags": [
+        "teknologi",
+        "perangkat",
+        "komputer",
+        "chip",
+        "cpu"
+      ]
+    },
+    "cakram-keras": {
+      "file": "Computer_hardware/Simon_Dürr/hdd.svg",
+      "sha256": "d40c81d087a760acecb0bc31e89c1d459c6c1af6ccc41747bfe757de5f834632",
+      "usage": "Gambarkan penyimpanan data dan kapasitas arsip digital.",
+      "tags": [
+        "teknologi",
+        "penyimpanan",
+        "komputer",
+        "arsip",
+        "data"
+      ],
+      "frame": "10 72 496 368"
+    },
+    "suntikan": {
+      "file": "Lab_apparatus/Derek-Croote/simple-syringe-cartoon.svg",
+      "sha256": "c2013b3a3c7e6f9a909536299ad20abd23d8161e997c5c5333d703457bfd2f4d",
+      "usage": "Ilustrasikan vaksinasi, dosis cairan, atau tindakan medis.",
+      "tags": [
+        "kesehatan",
+        "medis",
+        "vaksin",
+        "sains"
+      ],
+      "frame": "180 210 680 650"
+    },
+    "kapsul": {
+      "file": "Human_physiology/Marcel_Tisch/pill_red.svg",
+      "sha256": "43ef8d448536e242f55bee0f5f5713612cbb1b497bbb23494df418b6dfcf9495",
+      "usage": "Tunjukkan obat kapsul, antibiotik, atau suplemen kesehatan.",
+      "tags": [
+        "kesehatan",
+        "medis",
+        "obat",
+        "kapsul"
+      ]
+    },
+    "bakteri": {
+      "file": "Microbiology/Pauline_Franz/generic-bacterium.svg",
+      "sha256": "2984b266eedfad88aed6701fb0f5d3d1a11dbbdc88326a0f160e170d32df21bf",
+      "usage": "Gambarkan mikroba atau bakteri berflagela pada skala mikro.",
+      "tags": [
+        "biologi",
+        "mikroba",
+        "bakteri",
+        "kesehatan",
+        "sains"
+      ]
+    },
+    "virus": {
+      "file": "Viruses/Marcel_Tisch/virus-sketch.svg",
+      "sha256": "cd204f0cfd7a6e285b4c7d1d035d56b43106656b9bdaf45184b12885483e7476",
+      "usage": "Ilustrasikan partikel virus atau penularan penyakit.",
+      "tags": [
+        "biologi",
+        "virus",
+        "kesehatan",
+        "infeksi",
+        "sains"
+      ]
+    },
+    "dna": {
+      "file": "Genetics/David-Eccles--gringer-/DNA_symbolic_extending.svg",
+      "sha256": "be1ab4ac811b0fc22fb6c90b58c6c89cd6aa1a901e984f86d5c4d1f7fe172682",
+      "usage": "Perlihatkan untai ganda DNA untuk bahasan genetika dan pewarisan sifat.",
+      "tags": [
+        "biologi",
+        "genetika",
+        "dna",
+        "sains"
+      ]
+    },
+    "neuron": {
+      "file": "Human_physiology/Fabian-Mikulasch/Pyramidal_Neuron.svg",
+      "sha256": "128551d2aa862550a5a099aafa41496fe3de6fd0089303318c4e87daceb265c3",
+      "usage": "Gambarkan sel saraf otak saat membahas sinyal dan memori.",
+      "tags": [
+        "biologi",
+        "otak",
+        "saraf",
+        "kesehatan",
+        "sains"
+      ]
+    },
+    "tabung-darah": {
+      "file": "Blood_Immunology/Marcel_Tisch/blood_sample_tube.svg",
+      "sha256": "5f34965209758c8821d190aa7c0fabee2f3f4c31f8ec8f3b318aed1b770cf025",
+      "usage": "Tunjukkan tabung sampel laboratorium bertutup jingga.",
+      "tags": [
+        "sains",
+        "medis",
+        "tabung",
+        "sampel",
+        "laboratorium"
+      ]
+    },
+    "tikus": {
+      "file": "Animals/Ben-Murrell/Mouse.svg",
+      "sha256": "6b2f72e787f1947d0bbeaed0bbe3574aef29d7cf1911de61e5fafb10e98454ea",
+      "usage": "Tampilkan siluet tikus untuk bahasan mamalia kecil atau uji laboratorium.",
+      "tags": [
+        "hewan",
+        "mamalia",
+        "tikus",
+        "biologi"
+      ],
+      "frame": "10 8 178 88"
+    },
+    "lalat-buah": {
+      "file": "Animals/Bilyana-Popova/drosophila_fruit_fly.svg",
+      "sha256": "0909f70d86c48f9df85708bf845b81bb4cc095695438449376cb1b1076c891c5",
+      "usage": "Ilustrasikan serangga kecil atau lalat buah untuk biologi dan genetika.",
+      "tags": [
+        "hewan",
+        "serangga",
+        "lalat",
+        "biologi"
+      ]
+    },
+    "burung-air": {
+      "file": "Animals/EwaOz/avocet.svg",
+      "sha256": "84c5a4a3d7f88b428da82358e8d68e67386178a8a79ad471639282e0ff048ee6",
+      "usage": "Gambarkan burung pantai dalam bahasan migrasi, pesisir, atau satwa liar.",
+      "tags": [
+        "hewan",
+        "burung",
+        "alam",
+        "pesisir",
+        "migrasi"
+      ]
+    },
+    "distilasi": {
+      "file": "Lab_apparatus/OpenClipart/distillation.svg",
+      "sha256": "11fb780ca40fa91cea11def6796086f68111e1abef5d5a70cb4d8cce76960eef",
+      "usage": "Perlihatkan rangkaian pemanasan, penguapan, dan penyulingan cairan.",
+      "tags": [
+        "sains",
+        "kimia",
+        "distilasi",
+        "eksperimen",
+        "cairan"
+      ]
+    },
+    "bahaya-api": {
+      "file": "Safety_symbols/UNECE/flammable.svg",
+      "sha256": "3c59ddbc1e5d5d28d7ae16e44369982fe6074ec6ba561e0a3e5147db5933334a",
+      "usage": "Tandai bahan mudah terbakar atau peringatan bahaya panas dan api.",
+      "tags": [
+        "peringatan",
+        "bahaya",
+        "api",
+        "keselamatan",
+        "kimia"
+      ]
+    }
+  }
+}

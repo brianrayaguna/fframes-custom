@@ -2,6 +2,9 @@
 set -euo pipefail
 
 tools=$(cd "$(dirname "$0")" && pwd)
+if [[ ${1:-} == --cadangan ]]; then
+    exec python3 "$tools/aset.py" pulihkan "${2:?Pilih folder cadangan}" "${3:-$tools/../../projects/aset-bersama}"
+fi
 dest=${1:-"$tools/../../projects/aset-bersama"}
 case $# in
     0|1) set -- ;;
@@ -43,6 +46,13 @@ cp "$tools/metadata"/S2A_*.json maps/sentinel-2/
 "$python" "$tools/art.py"
 rustc -O "$tools/sound.rs" -o .cache/sound
 .cache/sound
+"$python" "$tools/audio/musik.py" .
+"$python" "$tools/audio/efek.py" .
+if [[ -n ${cache:-} && -d $cache/licenses/properti ]]; then
+    "$python" "$tools/visual/properti.py" . --cache "$cache"
+elif [[ -z ${cache:-} ]]; then
+    "$python" "$tools/visual/properti.py" .
+fi
 cp audio/music/Discovery.mp3 audio/sfx/{pop,flyby,chime,whoosh-long,tick}.wav media/
 "$python" "$tools/export.py" characters/flags/*.svg characters/presenter.svg characters/expressions/*.svg illustrations/*.svg
 "$python" "$tools/export.py" textures/*.svg --width 2160

@@ -33,21 +33,7 @@ Jika dua arahan bertentangan, ikuti urutan ini:
 
 ## Aset
 
-Koleksi musik, bunyi, fon, dan peta berlaku untuk semua profil. Pilih model, gambar, dan tekstur yang cocok dengan gaya visual profil.
-
-| Kebutuhan | Tempat |
-|---|---|
-| Musik, efek suara, gambar, ikon, fon, peta, dan model | `projects/aset-bersama/katalog.html`. Jika koleksi belum ada, ikuti [petunjuk pemulihan](../../scripts/aset-bersama/README.md). |
-| Model 3D, tokoh dan gerakannya, bahan, cahaya, cuaca, dan alat bunyi | [Pustaka bersama](../../scripts/aset-bersama/pustaka/README.md) |
-| Model Blender dan tinta Skia untuk Flofarana dan Hypoverum | [Alat gambar untuk episode baru](../../scripts/aset-bersama/hypoverum/README.md#tambah-gambar-untuk-episode) dan [pengaturan kamera](../../scripts/aset-bersama/hypoverum/README.md#daftar-gambar) |
-| Lisensi dan kredit | [Daftar sumber](../../scripts/aset-bersama/credits.md) dan `projects/aset-bersama/licenses/` |
-
-1. Cari di koleksi dan pustaka sebelum membuat atau mengunduh aset baru.
-2. Periksa lisensi setiap aset sebelum memakainya.
-3. Salin hanya berkas yang dipakai ke folder proyek. Model, tekstur, dan panorama yang dimuat lewat [pustaka bersama](../../scripts/aset-bersama/pustaka/README.md#model-dari-berkas) dibaca langsung dari koleksi. Salin kredit lagu dari `projects/aset-bersama/licenses/audio.md`.
-4. Sesuaikan warna, ukuran, dan bagian model dengan cerita episode.
-5. Jika kamera mengitari objek, periksa sisi samping dan belakangnya sebelum memilih model.
-6. Jika aset baru dapat dipakai di episode lain, usulkan penambahannya ke koleksi atau pustaka.
+Ikuti [panduan aset bersama](aset.md) untuk mencari, menyalin, mencatat sumber, dan memulihkan aset. Pilih aset sesuai gaya episode. Simpan berkas produksi di proyek lokal.
 
 ## Gambar dan jawaban
 
@@ -68,12 +54,7 @@ Jika gambar, label, atau angka mengungkap jawaban, tampilkan saat narator menyeb
 
 ## Suara
 
-1. Untuk aksi dengan kontak, letakkan aksen bunyi pada frame kontak, bukan awal berkasnya. Contoh: kontak terjadi pada detik 2,400 dan aksen berada 0,085 detik dari awal berkas. Mulai trek pada detik 2,315.
-2. Jika berkas memakai `offset` atau `rate`, ikuti [rumus waktu aksen](../../skills/fframes-video/references/audio.md#timing-an-accent).
-3. Jika satu gerak melintasi beberapa sudut, teruskan satu bunyi.
-4. Pertahankan jeda dalam rekaman narasi.
-5. Ikuti target kenyaringan proyek atau platform. Jika tidak ada, pakai target di panduan profil.
-6. Ukur ulang puncak sejati setelah enkode AAC. Jaga nilainya di bawah −1 dBTP.
+Ikuti [panduan audio bersama](audio.md) untuk memilih musik, menempatkan efek pada waktu kontak, dan memeriksa campuran.
 
 ## Ekspor
 
@@ -126,7 +107,7 @@ Dasar angka ini ada di [riset ekspor](../../research/ekspor/README.md).
 ## Pemeliharaan profil
 
 - Tulis aturan di panduan. Tulis angka referensi, metode ukur, dan asal aturan di `research/<profil>/`.
-- Tulis aturan yang berlaku untuk semua profil hanya di berkas ini. Jangan mengulangnya di panduan profil.
+- Simpan aturan untuk semua profil di `.agents/bersama/`. Tautkan panduan aset dan audio dari berkas ini. Hindari mengulang aturan di panduan profil.
 - Setiap kali aturan bersama atau panduan profil berubah, cocokkan aturan itu dengan ketiga profil. Selesaikan pertentangan sebelum pekerjaan dianggap selesai. Jika hanya sebagian profil memerlukan aturan itu, pindahkan ke panduan profil tersebut. Jangan menulis kalimat yang menyuruh pembaca memilih salah satu aturan.
 - Ubah berkas di tempat. Jangan membuat salinan bernomor atau arsip. Git menyimpan riwayatnya.
 - Uji perubahan profil di direktori sementara dengan bahan uji, bukan proyek produksi.

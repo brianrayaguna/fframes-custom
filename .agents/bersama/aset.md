@@ -1,0 +1,31 @@
+# Aset lintas profil
+
+Koleksi musik, bunyi, fon, dan peta berlaku untuk semua profil. Pilih model, gambar, dan tekstur yang cocok dengan gaya visual profil.
+
+| Kebutuhan | Tempat |
+|---|---|
+| Musik, efek suara, gambar, ikon, fon, peta, dan model | `projects/aset-bersama/katalog.html`. Jika koleksi belum ada, ikuti [petunjuk pemulihan](../../scripts/aset-bersama/README.md). |
+| Model 3D, tokoh dan gerakannya, bahan, cahaya, cuaca, dan alat bunyi | [Pustaka bersama](../../scripts/aset-bersama/pustaka/README.md) |
+| Model Blender dan tinta Skia untuk Flofarana dan Hypoverum | [Alat gambar untuk episode baru](../../scripts/aset-bersama/hypoverum/README.md#tambah-gambar-untuk-episode) dan [pengaturan kamera](../../scripts/aset-bersama/hypoverum/README.md#daftar-gambar) |
+| Lisensi dan kredit | [Daftar sumber](../../scripts/aset-bersama/credits.md) dan `projects/aset-bersama/licenses/` |
+
+1. Cari di koleksi dan pustaka sebelum membuat atau mengunduh aset baru.
+2. Periksa lisensi setiap aset sebelum memakainya.
+3. Salin hanya berkas yang dipakai ke folder proyek. Model, tekstur, dan panorama yang dimuat lewat [pustaka bersama](../../scripts/aset-bersama/pustaka/README.md#model-dari-berkas) dibaca langsung dari koleksi. Untuk aset dengan ID, ikuti langkah di bawah.
+4. Sesuaikan warna, ukuran, dan bagian model dengan cerita episode.
+5. Jika kamera mengitari objek, periksa sisi samping dan belakangnya sebelum memilih model.
+6. Jika aset baru dapat dipakai di episode lain, usulkan penambahannya ke koleksi atau pustaka.
+
+## Memilih dan mencatat aset
+
+1. Buka katalog luring atau jalankan `just aset cari petikan` dari akar repositori. Periksa pratinjau dan halaman sumber masing-masing aset.
+2. Pilih aset orisinal atau aset dengan izin bebas yang sesuai penggunaan. Periksa atribusi, izin perubahan dan penggunaan komersial. Periksa merek, wajah orang, serta materi pihak lain secara terpisah. Jika asal atau izinnya tidak dapat dibuktikan, cari pengganti.
+3. Untuk aset berstatus **Siap**, salin ID dari katalog. Jalankan `just aset pakai nama-video musik-jejak-utuh properti-kaca-pembesar`. Tambahkan `--folder film` jika proyek membaca media saat dijalankan. Catat perubahan lewat `--perubahan` pada saat memilih aset.
+4. Untuk aset lama tanpa ID, periksa catatan lisensi kelompok dan halaman sumber. Salin berkas secara manual bila izinnya jelas. Catat sumber dan perubahan di README episode. Status **Tinjau** memerlukan pemeriksaan terpisah.
+5. Jalankan `just aset kredit nama-video`. Cocokkan draf dengan aset yang benar-benar muncul di hasil akhir. Lengkapi perubahan, sumber narasi dan bahan di luar daftar sebelum publikasi.
+
+## Perawatan
+
+- Gunakan [alat koleksi](../../scripts/aset-bersama/README.md) untuk menambah aset. Periksa izin sebelum mengimpor. Keterangan lisensi yang diisi sendiri tetap perlu bukti.
+- Simpan catatan asal pada satu sumber per aset. Bangun ulang katalog dengan `just aset katalog` setelah mengubah metadata.
+- Jalankan `just aset cek --ketat`. Buat cadangan sesudah perubahan dan uji pemulihannya di folder kosong. Cadangkan episode dan `PROJECTS.md` secara terpisah.

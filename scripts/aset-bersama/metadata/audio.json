@@ -1,0 +1,748 @@
+{
+  "audio/ambience/laron-malam.wav": {
+    "id": "ambience-laron-malam",
+    "kind": "ambience",
+    "sha256": "615e6269259d617210df9ec2c4a923bd2ce38a3229d6bda6655ec437ff8e281a",
+    "source": "Sintesis lokal, generator suara/buat.py dari Laron dari Kusen",
+    "license": "Orisinal",
+    "usage": "Jangkrik jauh dan udara malam",
+    "tags": [
+      "malam",
+      "desa",
+      "jangkrik",
+      "laron"
+    ],
+    "loop": false
+  },
+  "audio/ambience/sea.wav": {
+    "usage": "Pesisir · Ombak ilustratif",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "ambience",
+    "sha256": "4877afcca37033124193b3e46381f57835feec1af12cf169cd00049741fab1e4",
+    "id": "ambience-sea",
+    "tags": [
+      "pesisir"
+    ]
+  },
+  "audio/ambience/ship.wav": {
+    "usage": "Pelayaran · Mesin dan ombak menyatu",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "ambience",
+    "sha256": "e30d89a05a42caf3ec89aea7bdd802c9180d0b7f6c59d3b2159609751a0e02e2",
+    "id": "ambience-ship",
+    "tags": [
+      "pelayaran"
+    ]
+  },
+  "audio/ambience/storm.wav": {
+    "usage": "Cuaca · Badai ilustratif",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "ambience",
+    "sha256": "7f5b43b6d39c7a800a2c3dcbfc981391f8f43a816f2f90515d3dc534a671d52c",
+    "id": "ambience-storm",
+    "tags": [
+      "cuaca"
+    ]
+  },
+  "audio/ambience/studio-netral.wav": {
+    "page": "https://freesound.org/people/pushkin/sounds/146435/",
+    "license": "CC0 1.0",
+    "credit": "room tone_M24 oleh pushkin, Freesound. Cuplikan pratinjau HQ detik 58 sampai 98, disaring dan disesuaikan levelnya.",
+    "usage": "Suasana ruangan netral · Room tone studio untuk jeda dialog · 40 detik",
+    "kind": "ambience",
+    "sha256": "5c83e3819a89be23a937bd6d485430e305e292187a7748ee871676612eabb696",
+    "id": "ambience-studio-netral",
+    "tags": [
+      "suasana ruangan netral"
+    ]
+  },
+  "audio/music/selat-bas.wav": {
+    "page": "licenses/selat.md",
+    "usage": "Selat · Stem bas · 96 BPM · 64 detik · Perjalanan dan narasi edukasi",
+    "source": "Sintesis lokal Selat",
+    "license": "Orisinal",
+    "bpm": 96,
+    "part": "bas",
+    "group": "Selat",
+    "loop": false,
+    "kind": "music",
+    "sha256": "d1c58b016ab2542a677270cc70ec91435cbfd9cce4fda5d600c567025e8d958f",
+    "id": "music-selat-bas",
+    "tags": [
+      "selat"
+    ]
+  },
+  "audio/music/selat-harmoni.wav": {
+    "page": "licenses/selat.md",
+    "usage": "Selat · Stem harmoni · 96 BPM · 64 detik · Perjalanan dan narasi edukasi",
+    "source": "Sintesis lokal Selat",
+    "license": "Orisinal",
+    "bpm": 96,
+    "part": "harmoni",
+    "group": "Selat",
+    "loop": false,
+    "kind": "music",
+    "sha256": "484079652149bd4adc7d3e283b91b39ec14db8c1a8dff6b39975038ce45b6848",
+    "id": "music-selat-harmoni",
+    "tags": [
+      "selat"
+    ]
+  },
+  "audio/music/selat-melodi.wav": {
+    "page": "licenses/selat.md",
+    "usage": "Selat · Stem melodi · 96 BPM · 64 detik · Perjalanan dan narasi edukasi",
+    "source": "Sintesis lokal Selat",
+    "license": "Orisinal",
+    "bpm": 96,
+    "part": "melodi",
+    "group": "Selat",
+    "loop": false,
+    "kind": "music",
+    "sha256": "5051edc7081f3e2fc5c3f6ba8534edf432d98130ff5a042df032dd2169d0cd70",
+    "id": "music-selat-melodi",
+    "tags": [
+      "selat"
+    ]
+  },
+  "audio/music/selat-perkusi.wav": {
+    "page": "licenses/selat.md",
+    "usage": "Selat · Stem perkusi · 96 BPM · 64 detik · Perjalanan dan narasi edukasi",
+    "source": "Sintesis lokal Selat",
+    "license": "Orisinal",
+    "bpm": 96,
+    "part": "perkusi",
+    "group": "Selat",
+    "loop": false,
+    "kind": "music",
+    "sha256": "d402f0fb77248cc82109b8d779ed4d10edc332a98899f4a9e12f0beea0aab673",
+    "id": "music-selat-perkusi",
+    "tags": [
+      "selat"
+    ]
+  },
+  "audio/music/selat-utuh.wav": {
+    "page": "licenses/selat.md",
+    "usage": "Selat · Campuran utuh, putar sendiri · 96 BPM · 64 detik · Perjalanan dan narasi edukasi",
+    "source": "Sintesis lokal Selat",
+    "license": "Orisinal",
+    "bpm": 96,
+    "part": "utuh",
+    "group": "Selat",
+    "loop": false,
+    "kind": "music",
+    "sha256": "b1774e867d8ba99c9d1e5a7136a1258abb24e135cb686b02329d03a4d79edbb1",
+    "id": "music-selat-utuh",
+    "tags": [
+      "selat"
+    ]
+  },
+  "audio/sfx/bubble.wav": {
+    "usage": "Ilustrasi air · Dua gelembung",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "sfx",
+    "sha256": "f9c41976ca298498c20821f1c421dd6b9c9868530340cfc434f73354f7619345",
+    "id": "sfx-bubble",
+    "tags": [
+      "ilustrasi air"
+    ]
+  },
+  "audio/sfx/cash-register.wav": {
+    "usage": "Transaksi · Mesin kasir",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "sfx",
+    "sha256": "1a38f0f30ce1d8fb6b3d34699367ad145908b1cad279a92db14e356cbf3ed9fa",
+    "id": "sfx-cash-register",
+    "tags": [
+      "transaksi"
+    ]
+  },
+  "audio/sfx/chime.wav": {
+    "usage": "Penanda · Hasil perbandingan",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "sfx",
+    "sha256": "52acd1b9d4b545c983352b970b680495aa66d94efca0d0e96cb343c9ce078ce5",
+    "id": "sfx-chime",
+    "tags": [
+      "penanda"
+    ]
+  },
+  "audio/sfx/egg-splat.wav": {
+    "usage": "Komedi · Telur pecah",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "sfx",
+    "sha256": "b9bbb51a4db81331afd489abf83fd1039ad9477c8efe5fa51bc4d1411dd7781f",
+    "id": "sfx-egg-splat",
+    "tags": [
+      "komedi"
+    ]
+  },
+  "audio/sfx/flyby.wav": {
+    "usage": "Gerak · Lintasan ilustratif",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "sfx",
+    "sha256": "1fada6a74405a7d4fab223ac6d76ead349cd376030e92bff1e1d8d32b493e6e3",
+    "id": "sfx-flyby",
+    "tags": [
+      "gerak"
+    ]
+  },
+  "audio/sfx/impact.wav": {
+    "usage": "Penekanan · Benturan bas",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "sfx",
+    "sha256": "280ec24675c772392dc898bfccbda1ca280eb5f6d9071640f64a7b331503b70e",
+    "id": "sfx-impact",
+    "tags": [
+      "penekanan"
+    ]
+  },
+  "audio/sfx/laron-gerogot.wav": {
+    "id": "sfx-laron-gerogot",
+    "kind": "sfx",
+    "sha256": "6a504ddd6554fcbcea22252d01ae968ae0c9d163fa1161cf613164be34ac11d8",
+    "source": "Sintesis lokal, generator suara/buat.py dari Laron dari Kusen",
+    "license": "Orisinal",
+    "usage": "Gemeretak rahang menggerogoti kayu",
+    "tags": [
+      "kayu",
+      "serangga",
+      "retak",
+      "gerogot",
+      "laron"
+    ],
+    "loop": false
+  },
+  "audio/sfx/laron-kawanan.wav": {
+    "id": "sfx-laron-kawanan",
+    "kind": "sfx",
+    "sha256": "82bfe7f340919865c2dd197740ff03e86e7c078dbeada4e82f977ff7614372c6",
+    "source": "Sintesis lokal, generator suara/buat.py dari Laron dari Kusen",
+    "license": "Orisinal",
+    "usage": "Kawanan serangga mendekati kamera",
+    "tags": [
+      "hewan",
+      "serangga",
+      "kawanan",
+      "laron"
+    ],
+    "loop": false
+  },
+  "audio/sfx/laron-kepak.wav": {
+    "id": "sfx-laron-kepak",
+    "kind": "sfx",
+    "sha256": "ef06946168785471823aac4b9edf80df395243df8e3cca6d51c085bf1105216c",
+    "source": "Sintesis lokal, generator suara/buat.py dari Laron dari Kusen",
+    "license": "Orisinal",
+    "usage": "Kepak sayap satu serangga",
+    "tags": [
+      "hewan",
+      "serangga",
+      "terbang",
+      "laron"
+    ],
+    "loop": false,
+    "accent": 0.9
+  },
+  "audio/sfx/laron-kocok.wav": {
+    "id": "sfx-laron-kocok",
+    "kind": "sfx",
+    "sha256": "8d5981ea09641883e630569fbade21141ac3562b4f5f6f45f82f2627f5c73915",
+    "source": "Sintesis lokal, generator suara/buat.py dari Laron dari Kusen",
+    "license": "Orisinal",
+    "usage": "Tiga ayunan bola logam di dalam kaleng",
+    "tags": [
+      "kaleng",
+      "kocok",
+      "logam",
+      "laron"
+    ],
+    "loop": false,
+    "accent": 0.08
+  },
+  "audio/sfx/laron-rana.wav": {
+    "id": "sfx-laron-rana",
+    "kind": "sfx",
+    "sha256": "9f2cd82d94910ebada2b73ffa8671d922bdfeb9cfbf7d7f2a8a5c6cf2de22ecc",
+    "source": "Sintesis lokal, generator suara/buat.py dari Laron dari Kusen",
+    "license": "Orisinal",
+    "usage": "Dua bilah rana kamera",
+    "tags": [
+      "kamera",
+      "foto",
+      "rana",
+      "laron"
+    ],
+    "loop": false,
+    "accent": 0.005
+  },
+  "audio/sfx/laron-rayap.wav": {
+    "id": "sfx-laron-rayap",
+    "kind": "sfx",
+    "sha256": "5110cbf11465aae8442bf52478328d582256da31bc35eef0cebfc8b67ac090c6",
+    "source": "Sintesis lokal, generator suara/buat.py dari Laron dari Kusen",
+    "license": "Orisinal",
+    "usage": "Gerogotan rayap diselingi jeda",
+    "tags": [
+      "hewan",
+      "serangga",
+      "kayu",
+      "hama",
+      "laron"
+    ],
+    "loop": false
+  },
+  "audio/sfx/laron-sapu.wav": {
+    "id": "sfx-laron-sapu",
+    "kind": "sfx",
+    "sha256": "bf1877aba69eac7d22248731c92076a59b8855f219ac103fb8e6f0a093743233",
+    "source": "Sintesis lokal, generator suara/buat.py dari Laron dari Kusen",
+    "license": "Orisinal",
+    "usage": "Sapuan ijuk di atas ubin",
+    "tags": [
+      "rumah",
+      "sapu",
+      "lantai",
+      "gesek",
+      "laron"
+    ],
+    "loop": false,
+    "accent": 0.06
+  },
+  "audio/sfx/paper-flip.wav": {
+    "usage": "Kartografi · Pergantian halaman",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "accent": 0.09,
+    "kind": "sfx",
+    "sha256": "9936f09814c975483402c1dc45b183d89bdd3024ee8f107bcde68ac265d06111",
+    "id": "sfx-paper-flip",
+    "tags": [
+      "kartografi"
+    ]
+  },
+  "audio/sfx/pencil.wav": {
+    "usage": "Kartografi · Arsiran berulang",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "sfx",
+    "sha256": "d6383ca2b8a858683f801808bbf8488f5e63bc06105849105faec4939a8cf8c8",
+    "id": "sfx-pencil",
+    "tags": [
+      "kartografi"
+    ]
+  },
+  "audio/sfx/pop.wav": {
+    "usage": "Penanda · Objek muncul",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "sfx",
+    "sha256": "f0010a98bf00a8f7126aaa6b4ae4b53eecc81d51e87ad29d89eb0c3c0e30a98c",
+    "id": "sfx-pop",
+    "tags": [
+      "penanda"
+    ]
+  },
+  "audio/sfx/punch.wav": {
+    "usage": "Komedi · Pukulan",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "sfx",
+    "sha256": "525a1e7cb43fcc504cfb219a53ddb29b901ee38ab0b3137583d5d8a47e3ce64b",
+    "id": "sfx-punch",
+    "tags": [
+      "komedi"
+    ]
+  },
+  "audio/sfx/record-scratch.wav": {
+    "usage": "Komedi · Interupsi",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "sfx",
+    "sha256": "4add4ce5a91e0d2a56c0074e0f26e9f204e6af479091cb2a4983ea009e186903",
+    "id": "sfx-record-scratch",
+    "tags": [
+      "komedi"
+    ]
+  },
+  "audio/sfx/splash.wav": {
+    "usage": "Ilustrasi air · Percikan",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "sfx",
+    "sha256": "6e9f67e6f02f96447bd999c7f1c3340504641ae93315765d2f49b15f564c4712",
+    "id": "sfx-splash",
+    "tags": [
+      "ilustrasi air"
+    ]
+  },
+  "audio/sfx/stamp.wav": {
+    "usage": "Dokumen · Stempel",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "accent": 0.01,
+    "kind": "sfx",
+    "sha256": "e390b4bf3546ea2e7a264af10e02e58cde3bf7a8fb5eae30988b9c6f350bd17f",
+    "id": "sfx-stamp",
+    "tags": [
+      "dokumen"
+    ]
+  },
+  "audio/sfx/sword-clash.wav": {
+    "usage": "Sejarah · Benturan pedang",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "sfx",
+    "sha256": "d73426e945e928e6ec6c44afb2c4cacafc8b40b99a6e4061ba185557eace9a73",
+    "id": "sfx-sword-clash",
+    "tags": [
+      "sejarah"
+    ]
+  },
+  "audio/sfx/thunder.wav": {
+    "usage": "Cuaca · Guntur",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "sfx",
+    "sha256": "423b0e577bc1f7577deb8659c5c6735cff8453cb3def0aeb36bbc2171dd62098",
+    "id": "sfx-thunder",
+    "tags": [
+      "cuaca"
+    ]
+  },
+  "audio/sfx/tick.wav": {
+    "usage": "Penanda · Langkah hitungan",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "accent": 0.01,
+    "kind": "sfx",
+    "sha256": "d0358d1ed0a4c76c335b48b47ac5141ae7f2142caef580d5f12ae3ed07772f0e",
+    "id": "sfx-tick",
+    "tags": [
+      "penanda"
+    ]
+  },
+  "audio/sfx/whoosh-long.wav": {
+    "usage": "Kamera · Perpindahan jauh",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "accent": 0.6,
+    "kind": "sfx",
+    "sha256": "29d4ff1075d6b3570a67c451e78ace66242c02bbd96704e9a22d94975749f29a",
+    "id": "sfx-whoosh-long",
+    "tags": [
+      "kamera"
+    ]
+  },
+  "audio/sfx/whoosh-short.wav": {
+    "usage": "Kamera · Gerak cepat",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "accent": 0.22,
+    "kind": "sfx",
+    "sha256": "27bbb801d31c614e3fc29c25721b28cd20f7d4a75b50838a25675220f7bbfe76",
+    "id": "sfx-whoosh-short",
+    "tags": [
+      "kamera"
+    ]
+  },
+  "audio/sfx/zoom-in.wav": {
+    "usage": "Kamera · Mendekat",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "sfx",
+    "sha256": "f5095eaba602f22df22b19d7f3ce2e24f69c9f219528366ec14a625368b18fe4",
+    "id": "sfx-zoom-in",
+    "tags": [
+      "kamera"
+    ]
+  },
+  "audio/sfx/zoom-out.wav": {
+    "usage": "Kamera · Menjauh",
+    "source": "Sintesis lokal",
+    "license": "Orisinal",
+    "generator": "sound.rs",
+    "kind": "sfx",
+    "sha256": "03893a2fc933d4ad5725cc145e31c4001e2cc7e0cd36018001f1a744ab2ce777",
+    "id": "sfx-zoom-out",
+    "tags": [
+      "kamera"
+    ]
+  },
+  "audio/tambahan/api.wav": {
+    "usage": "Suasana · Api unggun",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "kind": "ambience",
+    "sha256": "856c6ec8d92076de93e3ab35d615ac0d86e02232104d78f5e7776dc4b5a9599f",
+    "id": "ambience-api",
+    "tags": [
+      "suasana"
+    ]
+  },
+  "audio/tambahan/bendera.wav": {
+    "usage": "Benda · Bendera berkibar",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "kind": "sfx",
+    "sha256": "1c43cde19373740c6f738955435475894b1bf872ab44ba80b169297fadb7bd36",
+    "id": "sfx-bendera",
+    "tags": [
+      "benda"
+    ]
+  },
+  "audio/tambahan/cangkang.wav": {
+    "usage": "Benda · Cangkang udang beradu",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "kind": "sfx",
+    "sha256": "245912a309502afdea4dc7272e9ec82541cf0608a401073215bdba897884d26f",
+    "id": "sfx-cangkang",
+    "tags": [
+      "benda"
+    ]
+  },
+  "audio/tambahan/dentum.wav": {
+    "usage": "Penekanan · Tumbukan rendah",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "accent": 0.01,
+    "kind": "sfx",
+    "sha256": "2c466ed0e8235d8bb0b9ff6e10bb99ff4df7c02e8b958f29e9778d5d00ac4528",
+    "id": "sfx-dentum",
+    "tags": [
+      "penekanan"
+    ]
+  },
+  "audio/tambahan/derit.wav": {
+    "usage": "Benda · Kayu berderit",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "accent": 0.49,
+    "kind": "sfx",
+    "sha256": "08352e8e6725b670e73d96fefce37a42f16a9e4312b5c2f4816f6294b305ac48",
+    "id": "sfx-derit",
+    "tags": [
+      "benda"
+    ]
+  },
+  "audio/tambahan/dingin.wav": {
+    "usage": "Penanda · Suhu turun",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "kind": "sfx",
+    "sha256": "c6b3a03ef709421c0b756e49ac59eeefcf45e710dc5be820b4df071570a70d41",
+    "id": "sfx-dingin",
+    "tags": [
+      "penanda"
+    ]
+  },
+  "audio/tambahan/garam.wav": {
+    "usage": "Benda · Butiran garam",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "kind": "sfx",
+    "sha256": "4d4b751d6573bdc87bec663d667620cdd65a1b20b0551558647db1ba048b7e54",
+    "id": "sfx-garam",
+    "tags": [
+      "benda"
+    ]
+  },
+  "audio/tambahan/gemuruh.wav": {
+    "usage": "Alam · Gemuruh",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "kind": "sfx",
+    "sha256": "4cce98e2f325a06fd73d057f78d3d8e5196da1432b23864471aa1c4da5081a4f",
+    "id": "sfx-gemuruh",
+    "tags": [
+      "alam"
+    ]
+  },
+  "audio/tambahan/kabin.wav": {
+    "usage": "Penerbangan · Dalam kabin pesawat",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "kind": "ambience",
+    "sha256": "0f55f67860a96e030dfe6822e8347088d5b6567a6a2b840ef3fb64d2178fb8bd",
+    "id": "ambience-kabin",
+    "tags": [
+      "penerbangan"
+    ]
+  },
+  "audio/tambahan/kayu.wav": {
+    "usage": "Benda · Ketukan kayu",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "accent": 0,
+    "kind": "sfx",
+    "sha256": "e116b1a024a621071b913450182ce734b2aa5f3a1c9db1a4f78a8cef9221783a",
+    "id": "sfx-kayu",
+    "tags": [
+      "benda"
+    ]
+  },
+  "audio/tambahan/ketik.wav": {
+    "usage": "Dokumen · Tombol mesin tik",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "kind": "sfx",
+    "sha256": "f5bdc9075f5dfff935c2145285e129fe2fe6bc6ed0550f683b6c498d2403b786",
+    "id": "sfx-ketik",
+    "tags": [
+      "dokumen"
+    ]
+  },
+  "audio/tambahan/lintas-jauh.wav": {
+    "usage": "Penerbangan · Pesawat melintas jauh",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "kind": "sfx",
+    "sha256": "3c098b746d31f3fd81aad162a29f0fc1a02782bcc68376ca6099148f7cc2afa9",
+    "id": "sfx-lintas-jauh",
+    "tags": [
+      "penerbangan"
+    ]
+  },
+  "audio/tambahan/lintas.wav": {
+    "usage": "Penerbangan · Pesawat melintas dekat",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "kind": "sfx",
+    "sha256": "a43c3edbe87cce52abb20d65381f66ed709168745fb17ff548cebff631496fb3",
+    "id": "sfx-lintas",
+    "tags": [
+      "penerbangan"
+    ]
+  },
+  "audio/tambahan/lumpur.wav": {
+    "usage": "Benda · Langkah di lumpur",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "accent": 0.01,
+    "kind": "sfx",
+    "sha256": "164121c6c9b09a2b49622f3534f95b76880577d6156a209bf4e6c34f5194dbde",
+    "id": "sfx-lumpur",
+    "tags": [
+      "benda"
+    ]
+  },
+  "audio/tambahan/malam.wav": {
+    "usage": "Suasana · Malam di desa",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "kind": "ambience",
+    "sha256": "c9ea2d225e9f7790430a07ba44c4e39af6a624f25e8ba2c0d16901672eceab0f",
+    "id": "ambience-malam",
+    "tags": [
+      "suasana"
+    ]
+  },
+  "audio/tambahan/mesin.wav": {
+    "usage": "Penerbangan · Mesin pesawat baling-baling",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "kind": "ambience",
+    "sha256": "e99815c6b2a4a8b2cf38b3d0f0cc7e7bf5174c6591e4b6f8665689cefcf7912e",
+    "id": "ambience-mesin",
+    "tags": [
+      "penerbangan"
+    ]
+  },
+  "audio/tambahan/nyala.wav": {
+    "usage": "Benda · Lampu menyala",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "accent": 0,
+    "kind": "sfx",
+    "sha256": "e90ef40c17e62f598fe55869b788d657c751c502bbb4c347cda8c2bbbae6655a",
+    "id": "sfx-nyala",
+    "tags": [
+      "benda"
+    ]
+  },
+  "audio/tambahan/padam.wav": {
+    "usage": "Benda · Lampu padam",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "kind": "sfx",
+    "sha256": "a60c607fca2386d74ef104b54e112906c7cf0eadb6cb8fab908beb541f87eba1",
+    "id": "sfx-padam",
+    "tags": [
+      "benda"
+    ]
+  },
+  "audio/tambahan/padi.wav": {
+    "usage": "Alam · Gesekan padi",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "kind": "sfx",
+    "sha256": "428876f905aa1200ca6404edf5f3b29551a2b46793e78961f0090c9df718c45a",
+    "id": "sfx-padi",
+    "tags": [
+      "alam"
+    ]
+  },
+  "audio/tambahan/ping.wav": {
+    "usage": "Penanda · Sonar",
+    "source": "Sintesis lokal dari pustaka bunyi",
+    "license": "Orisinal",
+    "page": "licenses/tambahan.md",
+    "accent": 0,
+    "kind": "sfx",
+    "sha256": "4d079baf169cd0a3cf5537db51898a4f57d10ce75a87a519eb26326d055c36a5",
+    "id": "sfx-ping",
+    "tags": [
+      "penanda"
+    ]
+  }
+}

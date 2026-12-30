@@ -537,5 +537,160 @@
     "license": "CC0 1.0",
     "usage": "Pelayaran · Klakson kapal, pilih satu bunyi",
     "credit": "Ship Horn.mp3 by Grotelue"
+  },
+  "audio/tambahan/bawah-air.mp3": {
+    "url": "https://cdn.freesound.org/previews/482/482167_4838691-hq.mp3",
+    "bytes": 2915252,
+    "usage": "Suasana · Bawah air",
+    "page": "https://freesound.org/people/Tim_Verberne/sounds/482167/",
+    "kind": "ambience",
+    "sha256": "71c9c216dfc6772ac7502183de142b6e23d6934cdb48f248982610ef455bc2e4",
+    "id": "ambience-bawah-air",
+    "tags": [
+      "suasana"
+    ],
+    "credit": "Underwater Ambience.wav oleh Tim_Verberne (Freesound, pratinjau HQ)",
+    "license": "CC0 1.0"
+  },
+  "audio/tambahan/gemertak.mp3": {
+    "url": "https://cdn.freesound.org/previews/505/505264_10791958-hq.mp3",
+    "bytes": 1657920,
+    "usage": "Benda · Gemertak",
+    "page": "https://freesound.org/people/16FThumaF/sounds/505264/",
+    "kind": "sfx",
+    "sha256": "766b8c07556014415f8e34165bd90c1955e68ba0d2618d65b668b32e67a6aae0",
+    "id": "sfx-gemertak",
+    "tags": [
+      "benda"
+    ],
+    "credit": "Fireworks Crackle oleh 16FThumaF (Freesound, pratinjau HQ)",
+    "license": "CC0 1.0"
+  },
+  "audio/tambahan/guntur.mp3": {
+    "url": "https://cdn.freesound.org/previews/267/267551_2792951-hq.mp3",
+    "bytes": 901727,
+    "usage": "Cuaca · Guntur",
+    "page": "https://freesound.org/people/Yoyodaman234/sounds/267551/",
+    "kind": "sfx",
+    "sha256": "fbe6c67ce375ae9586e393b394ddfbf9221845696a6596692408508087fbcb23",
+    "id": "sfx-guntur",
+    "tags": [
+      "cuaca"
+    ],
+    "credit": "Thunder2 oleh Yoyodaman234 (Freesound, pratinjau HQ)",
+    "license": "CC0 1.0"
+  },
+  "audio/tambahan/hujan-atap.mp3": {
+    "url": "https://cdn.freesound.org/previews/771/771981_2771755-hq.mp3",
+    "bytes": 2777856,
+    "usage": "Cuaca · Hujan di atap",
+    "page": "https://freesound.org/people/Sassaby/sounds/771981/",
+    "kind": "ambience",
+    "sha256": "a8a6391f3debb1a4b320f54896145aa7dc52c4cf69d0a0a62bd24996e2b6581a",
+    "id": "ambience-hujan-atap",
+    "tags": [
+      "cuaca"
+    ],
+    "credit": "Medium rain on a tin roof oleh Sassaby (Freesound, pratinjau HQ)",
+    "license": "CC0 1.0"
+  },
+  "audio/tambahan/isi-air.mp3": {
+    "url": "https://cdn.freesound.org/previews/710/710550_15407943-hq.mp3",
+    "bytes": 153243,
+    "usage": "Benda · Air dituang",
+    "page": "https://freesound.org/people/ahamirikia/sounds/710550/",
+    "kind": "sfx",
+    "sha256": "a06a0e0002f241e799da2036add78c68d98d773fd2a45715836300cb7fca6e65",
+    "id": "sfx-isi-air",
+    "tags": [
+      "benda"
+    ],
+    "credit": "Pouring water into a glass oleh ahamirikia (Freesound, pratinjau HQ)",
+    "license": "CC0 1.0"
+  },
+  "audio/tambahan/kain.mp3": {
+    "url": "https://cdn.freesound.org/previews/701/701647_9616576-hq.mp3",
+    "bytes": 315264,
+    "usage": "Benda · Kain bergerak",
+    "page": "https://freesound.org/people/IENBA/sounds/701647/",
+    "accent": 0.56,
+    "kind": "sfx",
+    "sha256": "6c23355114c3d12d4c785acbfb10f7e5c854ddeb3bd28527a49289da6907a543",
+    "id": "sfx-kain",
+    "tags": [
+      "benda"
+    ],
+    "credit": "Fabric Flapping oleh IENBA (Freesound, pratinjau HQ)",
+    "license": "CC0 1.0"
+  },
+  "audio/tambahan/kapur.mp3": {
+    "url": "https://cdn.freesound.org/previews/210/210319_3844637-hq.mp3",
+    "bytes": 177042,
+    "usage": "Benda · Kapur di papan tulis",
+    "page": "https://freesound.org/people/Soundscape_Leuphana/sounds/210319/",
+    "kind": "sfx",
+    "sha256": "9ba3270025538ea31bcce748c5c655d4c838b2342ef3ea8d93bfe7464f07e7d3",
+    "id": "sfx-kapur",
+    "tags": [
+      "benda"
+    ],
+    "credit": "20131209_writing on a blackboard_OlympusLS10_xy.wav oleh Soundscape_Leuphana (Freesound, pratinjau HQ)",
+    "license": "CC0 1.0"
+  },
+  "audio/tambahan/kembang-api.mp3": {
+    "url": "https://cdn.freesound.org/previews/212/212684_3544904-hq.mp3",
+    "bytes": 50592,
+    "usage": "Benda · Kembang api",
+    "page": "https://freesound.org/people/deleted_user_3544904/sounds/212684/",
+    "kind": "sfx",
+    "sha256": "f2754d97c82a312d9869965ab5af1ca9df863be2f5549d5733cd20991c9b5852",
+    "id": "sfx-kembang-api",
+    "tags": [
+      "benda"
+    ],
+    "credit": "Firework Explosion 4 oleh deleted_user_3544904 (Freesound, pratinjau HQ)",
+    "license": "CC0 1.0"
+  },
+  "audio/tambahan/payung.mp3": {
+    "url": "https://cdn.freesound.org/previews/872/872434_18655065-hq.mp3",
+    "bytes": 35928,
+    "usage": "Benda · Payung dibuka",
+    "page": "https://freesound.org/people/ForBrighterWorld24/sounds/872434/",
+    "kind": "sfx",
+    "sha256": "ad26eaea8df9fb39bd48e5d87257c18433c5d76ddc8816ae4a478d7714c862bf",
+    "id": "sfx-payung",
+    "tags": [
+      "benda"
+    ],
+    "credit": "Umbrella opening oleh ForBrighterWorld24 (Freesound, pratinjau HQ)",
+    "license": "CC0 1.0"
+  },
+  "audio/tambahan/tetes.mp3": {
+    "url": "https://cdn.freesound.org/previews/22/22438_120830-hq.mp3",
+    "bytes": 49104,
+    "usage": "Alam · Tetes air",
+    "page": "https://freesound.org/people/Lunardrive/sounds/22438/",
+    "kind": "sfx",
+    "sha256": "6c6d9d873090bbff87a2148b19b9a5cf9de606802fbaf1198d81e445d5b29800",
+    "id": "sfx-tetes",
+    "tags": [
+      "alam"
+    ],
+    "credit": "Drip.wav oleh Lunardrive (Freesound, pratinjau HQ)",
+    "license": "CC0 1.0"
+  },
+  "audio/tambahan/tonggeret.mp3": {
+    "url": "https://cdn.freesound.org/previews/320/320113_3713344-hq.mp3",
+    "bytes": 979968,
+    "usage": "Suasana · Tonggeret",
+    "page": "https://freesound.org/people/laughatlantic/sounds/320113/",
+    "kind": "ambience",
+    "sha256": "8eefc14f6e776923ae65eeeab56a35c84d83583ebdfa6e4b467a0bfe921b2e9b",
+    "id": "ambience-tonggeret",
+    "tags": [
+      "suasana"
+    ],
+    "credit": "cicadas.wav oleh laughatlantic (Freesound, pratinjau HQ)",
+    "license": "CC0 1.0"
   }
 }

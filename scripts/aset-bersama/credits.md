@@ -1,4 +1,4 @@
-# Sumber dan kredit Geografi
+# Sumber dan kredit aset bersama
 
 Sesuaikan kredit dengan judul musik, sumber peta, tahun dan perubahan yang benar-benar dipakai. Pertahankan berkas lisensi ketika meneruskan paket aset.
 
@@ -7,7 +7,9 @@ Nama berkas di bawah mengacu pada folder `licenses/` di koleksi lokal.
 ## Musik, bunyi, huruf, dan gambar
 
 - Musik Scott Buckley tersedia gratis dengan [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Salin kredit lagu dari `licenses/audio.md` ke deskripsi YouTube. Cantumkan tautan sumber, lisensi, dan perubahan yang dilakukan. Lihat [ketentuan pencipta](https://www.scottbuckley.com.au/library/using-this-music/).
-- Rekaman MP3 di `audio/sfx` dan `audio/ambience` berasal dari pratinjau HQ Freesound dengan [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Katalog mencantumkan sumber tiap rekaman. WAV di kedua folder merupakan sintesis lokal tanpa sampel pihak ketiga.
+- Halaman sumber setiap rekaman Freesound dan lisensinya tercantum di `licenses/audio.md`. Sebelas MP3 lama di `audio/tambahan/` telah dicocokkan dengan SHA-256 pratinjau HQ dan [CC0](https://creativecommons.org/publicdomain/zero/1.0/) pada 30 Desember 2026. Lihat contoh [kain oleh IENBA](https://freesound.org/people/IENBA/sounds/701647/). Suara `studio-netral.wav` merupakan olahan [room tone oleh pushkin](https://freesound.org/people/pushkin/sounds/146435/). Rincian Selat dan studio tersimpan di `licenses/selat.md` pada koleksi lengkap.
+- Label **Orisinal** mencatat asal sintesis internal tanpa rekaman pihak ketiga. Label ini tidak memberikan lisensi publik kepada pihak lain. Periksa sumber per berkas saat mengimpor audio baru.
+- PNG di `ready/properti/` berasal dari bagian CC0 [Bioicons](https://bioicons.com/). Cocokkan nama, pembuat, tautan, dan checksum di `licenses/packs/visual.json`. Periksa merek dan konteks pemakaian sebelum menerbitkan.
 - Font statis berasal dari berkas variabel Google Fonts. Teks SIL OFL 1.1 tersedia untuk Inter (`Inter-OFL.txt`), Montserrat (`Montserrat-OFL.txt`), dan Source Serif 4 (`SourceSerif4-OFL.txt`). Sertakan pemberitahuan hak cipta dan OFL jika berkas font ikut dibagikan. Nama-nama ini pilihan produksi berdasarkan bentuk huruf yang terlihat di referensi.
 - Bendera berasal dari [flag-icons](https://github.com/lipis/flag-icons), termasuk bendera pada karakter. Ikon berasal dari [Tabler Icons](https://github.com/tabler/tabler-icons) 3.60.0. Pertahankan pemberitahuan MIT flag-icons (`flag-icons-MIT.txt`) dan MIT Tabler (`tabler-MIT.txt`) saat membagikan materi terkait. Periksa juga ketentuan merek atau lambang yang ditampilkan.
 - [Paper004](https://ambientcg.com/view?id=Paper004) dari ambientCG berlisensi [CC0](https://docs.ambientcg.com/license/). Untuk latar 2D, ambil berkas Color. Displacement, Normal dan Roughness dipakai bila membuat pencahayaan material.
@@ -29,7 +31,7 @@ GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid – a conti
 
 ## Model, tekstur, dan suara tambahan
 
-Bahan ini hanya ada di koleksi lokal. [Skrip pemulihan](README.md) tidak mengunduhnya.
+Gunakan [cadangan koleksi](README.md) untuk memulihkan seluruh bahan tambahan.
 
 | Bahan | Sumber dan lisensi |
 | --- | --- |
@@ -38,7 +40,7 @@ Bahan ini hanya ada di koleksi lokal. [Skrip pemulihan](README.md) tidak mengund
 | Ikan | Khronos glTF Sample Assets, BarramundiFish, CC0. |
 | Karang | Smithsonian 3D Digitization, CC0. |
 | Pesawat Sikorsky S-38 dan jemuran kain | Dibuat sendiri. |
-| Rekaman MP3 di `audio/tambahan` | Freesound, CC0. Nomor berkas ada di `licenses/tambahan.md`. WAV di folder yang sama adalah sintesis lokal. |
+| Rekaman MP3 di `audio/tambahan` | Freesound, CC0. Halaman setiap berkas tercantum di `licenses/audio.md`. WAV di folder yang sama adalah sintesis lokal. |
 | Elevasi dan citra dari `alat/medan.py` | Tulis “Terrain Tiles, Mapzen/AWS Open Data” dan “Sentinel-2 cloudless 2016 oleh EOX IT Services GmbH, CC BY 4.0, s2maps.eu (berisi data Copernicus Sentinel 2016 yang dimodifikasi)”. |
 
 ## Pelacakan

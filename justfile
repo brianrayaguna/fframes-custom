@@ -55,8 +55,28 @@ play project:
   fi
 
 # Create a local video crate in projects/ (flags: --format portrait --fps 60 --backend skia-metal ...)
+[positional-arguments]
 new name *ARGS:
-  cargo run -q -p cargo-fframes -- fframes new {{quote(name)}} --yes {{ARGS}}
+  #!/usr/bin/env bash
+  set -eu
+  name=$1
+  shift
+  cargo run -q -p cargo-fframes -- fframes new "$name" --yes "$@"
+  dir="projects/$name"
+  while (( $# )); do
+    case "$1" in
+      --dir) shift; dir=$1 ;;
+      --dir=*) dir=${1#--dir=} ;;
+      -h|--help) exit 0 ;;
+    esac
+    shift
+  done
+  python3 scripts/aset-bersama/aset.py siapkan "$(cd "$dir" && pwd -P)"
+
+# Cari, periksa, salin dan cadangkan aset produksi.
+[positional-arguments]
+aset *ARGS:
+  @python3 scripts/aset-bersama/aset.py "$@"
 
 test *ARGS:
   cargo test {{ARGS}}
