@@ -20,4 +20,4 @@ Selisih terbesar pada kedua belas campuran adalah dua satuan PCM 16 bit. Setiap 
 
 ## Sumber lama
 
-SHA-256 untuk 96 berkas audio lama sesuai inventaris awal. Sebelas rekaman tambahan yang sebelumnya hanya memiliki daftar nomor kini dipasangkan dengan halaman Freesound melalui kecocokan SHA-256 pratinjau HQ. Sumber dan lisensi tiap berkas tersimpan di [manifest](../../scripts/aset-bersama/sources.json). Contohnya [kain](https://freesound.org/people/IENBA/sounds/701647/), [guntur](https://freesound.org/people/Yoyodaman234/sounds/267551/) dan [hujan di atap](https://freesound.org/people/Sassaby/sounds/771981/).
+SHA-256 untuk 96 berkas audio lama sesuai inventaris awal. Sebelas rekaman tambahan dipasangkan dengan halaman Freesound melalui kecocokan SHA-256 pratinjau HQ. Sumber dan lisensi tiap berkas tersimpan di [manifest](../../scripts/aset-bersama/sources.json). Contohnya [kain](https://freesound.org/people/IENBA/sounds/701647/), [guntur](https://freesound.org/people/Yoyodaman234/sounds/267551/) dan [hujan di atap](https://freesound.org/people/Sassaby/sounds/771981/).

@@ -7,9 +7,9 @@ Koleksi ini memuat 40 ilustrasi PNG. Sisi terpanjang setiap gambar berukuran
 
 ## Sumber dan penggunaan
 
-Pada 30 Desember 2026, kami mencocokkan setiap ilustrasi dengan
+Setiap ilustrasi dicocokkan dengan
 [indeks resmi Bioicons](https://github.com/duerrsimon/bioicons/blob/30f1dd71314bf99d22668318769e5f91834660ee/static/icons/icons.json)
-dan memeriksa hasil rasterisasi. Hanya ilustrasi dari
+dan diperiksa hasil rasterisasinya. Hanya ilustrasi dari
 [bagian CC0](https://github.com/duerrsimon/bioicons/tree/30f1dd71314bf99d22668318769e5f91834660ee/static/icons/cc-0)
 yang masuk paket ini. Bioicons juga menyediakan karya dengan ketentuan berbeda.
 
@@ -18,7 +18,7 @@ penyalinan, perubahan, dan penggunaan komersial tanpa syarat atribusi.
 Ketentuan tersebut tidak mencakup hak merek atau izin untuk menyiratkan dukungan
 pembuat. Jika ingin memberi kredit, ambil nama pembuat dan tautan sumber dari
 `licenses/packs/visual.json` di koleksi lokal. Contoh kredit untuk laptop
-adalah “Ilustrasi laptop oleh Simon Dürr melalui Bioicons, CC0 1.0”.
+adalah "Ilustrasi laptop oleh Simon Dürr melalui Bioicons, CC0 1.0".
 
 ## Pasang dan pulihkan
 
