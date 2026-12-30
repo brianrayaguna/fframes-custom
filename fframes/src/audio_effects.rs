@@ -44,6 +44,19 @@ pub enum Effect {
         q: f32,
     },
     Compress(Compressor),
+    /// Smooth level change local to a clip, before any later effects.
+    Ride {
+        start: f32,
+        end: f32,
+        db: f32,
+        ramp: f32,
+    },
+    /// High-frequency peak control with stereo-linked gain.
+    DeEss {
+        hz: f32,
+        threshold_db: f32,
+        max_db: f32,
+    },
     /// Mid/side width: 0 mono, 1 unchanged, above 1 wider.
     Width {
         width: f32,
@@ -127,7 +140,7 @@ fn db_to_gain(db: f64) -> f64 {
 }
 
 /// RBJ Audio EQ Cookbook filters. Frequencies stay below Nyquist.
-fn biquad(effect: &Effect, sample_rate: f64) -> Option<Biquad> {
+pub(crate) fn biquad(effect: &Effect, sample_rate: f64) -> Option<Biquad> {
     let omega = |hz: f32| TAU * f64::from(hz).clamp(1., sample_rate * 0.49) / sample_rate;
     let alpha = |w: f64, q: f32| w.sin() / (2. * f64::from(q).max(0.05));
     Some(match *effect {
@@ -175,7 +188,11 @@ fn biquad(effect: &Effect, sample_rate: f64) -> Option<Biquad> {
                 ],
             )
         }
-        Effect::NormalizeLufs { .. } | Effect::Compress(_) | Effect::Width { .. } => return None,
+        Effect::NormalizeLufs { .. }
+        | Effect::Compress(_)
+        | Effect::Width { .. }
+        | Effect::Ride { .. }
+        | Effect::DeEss { .. } => return None,
     })
 }
 
@@ -223,6 +240,42 @@ fn width(channels: &mut Vec<Vec<f32>>, width: f32, sample_rate: f64) {
     }
 }
 
+fn de_ess(channels: &mut [Vec<f32>], rate: f64, hz: f32, threshold_db: f32, max_db: f32) {
+    let max_db = max_db.clamp(0., 24.);
+    if max_db == 0. {
+        return;
+    }
+    let Some(detector) = biquad(&Effect::Highpass { hz, q: 0.707 }, rate) else {
+        return;
+    };
+    let Some(shelf) = biquad(&Effect::HighShelf { hz, db: -max_db }, rate) else {
+        return;
+    };
+    let mut filters = vec![(detector, shelf); channels.len()];
+    let release = (-1. / (rate * 0.055)).exp();
+    let attack = 1. - (-1. / (rate * 0.001)).exp();
+    let threshold = db_to_gain(f64::from(threshold_db));
+    let mut held = 0.;
+    let mut mix = 0.;
+    for i in 0..channels[0].len() {
+        let mut peak = 0_f64;
+        for (x, (hp, _)) in channels.iter().zip(&mut filters) {
+            peak = peak.max(hp.process(f64::from(x[i])).abs());
+        }
+        let target = if peak > threshold {
+            (20. * (peak / threshold).log10() / f64::from(max_db)).min(1.)
+        } else {
+            0.
+        };
+        held = target.max(held * release);
+        mix += attack * (held - mix);
+        for (x, (_, eq)) in channels.iter_mut().zip(&mut filters) {
+            let dry = f64::from(x[i]);
+            x[i] = (dry + mix * (eq.process(dry) - dry)) as f32;
+        }
+    }
+}
+
 /// Runs `effects` in order on one or two channels at `sample_rate`. A mono track becomes
 /// stereo after `Width`. Returns the sum of the gains in dB that `NormalizeLufs` applied.
 pub(crate) fn apply_effects(
@@ -248,6 +301,32 @@ pub(crate) fn apply_effects(
                 }
             }
             Effect::Compress(compressor) => compressor.process(channels, rate),
+            Effect::DeEss {
+                hz,
+                threshold_db,
+                max_db,
+            } => de_ess(channels, rate, *hz, *threshold_db, *max_db),
+            Effect::Ride {
+                start,
+                end,
+                db,
+                ramp,
+            } => {
+                let a = (f64::from(*start) * rate).round() as usize;
+                let b = (f64::from(*end) * rate).round() as usize;
+                let edge = (f64::from(*ramp) * rate).round() as usize;
+                for i in a..b.min(channels[0].len()) {
+                    let t = if edge == 0 {
+                        1.
+                    } else {
+                        (i - a).min(b - 1 - i).min(edge) as f64 / edge as f64
+                    };
+                    let gain = db_to_gain(f64::from(*db) * t) as f32;
+                    for c in &mut *channels {
+                        c[i] *= gain;
+                    }
+                }
+            }
             Effect::Width { width: w } => width(channels, *w, rate),
             filter => {
                 if let Some(filter) = biquad(filter, rate) {
@@ -280,6 +359,20 @@ impl fmt::Display for Effect {
                 c.ratio,
                 c.attack * 1000.,
                 c.release * 1000.
+            ),
+            Effect::Ride {
+                start,
+                end,
+                db,
+                ramp,
+            } => write!(f, "ride {start}..{end}s {db:+.1} dB ramp {ramp}s"),
+            Effect::DeEss {
+                hz,
+                threshold_db,
+                max_db,
+            } => write!(
+                f,
+                "de-ess {hz} Hz above {threshold_db} dB up to {max_db} dB"
             ),
             Effect::Width { width } => write!(f, "width {width:.2}"),
         }
@@ -452,5 +545,31 @@ mod tests {
         let mut unchanged = vec![tone.clone()];
         apply_effects(&[Effect::Width { width: 0. }], RATE, &mut unchanged);
         assert_eq!(unchanged, [tone]);
+    }
+
+    #[test]
+    fn studio_treats_sibilance_and_local_gain_without_lowering_the_vowels() {
+        let deess = Effect::DeEss {
+            hz: 5500.,
+            threshold_db: -25.,
+            max_db: 6.,
+        };
+        assert!(response_db(deess, 8000.) < -3.);
+        assert!(response_db(deess, 300.).abs() < 0.1);
+        let mut c = vec![vec![0.5; RATE]];
+        apply_effects(
+            &[Effect::Ride {
+                start: 0.2,
+                end: 0.4,
+                db: -6.,
+                ramp: 0.02,
+            }],
+            RATE,
+            &mut c,
+        );
+        assert_eq!(c[0][0], 0.5);
+        assert!((c[0][RATE * 3 / 10] - 0.250_594).abs() < 0.0001);
+        assert_eq!(c[0][RATE / 2], 0.5);
+        assert!(c[0][RATE * 21 / 100] > 0.3 && c[0][RATE * 21 / 100] < 0.49);
     }
 }

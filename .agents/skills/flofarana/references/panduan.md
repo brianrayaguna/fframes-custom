@@ -189,7 +189,7 @@ Panah melengkung menunjuk satu detail. Garis putus-putus menunjukkan lintasan. P
 
 ## Suara
 
-Penyunting mendengarkan narasi dan bunyi tindakan sebelum memilih musik. [Waktu aksen](../../../bersama/produksi.md#suara) mengikuti kejadian di layar. Jika proyek atau platform tidak menetapkan target lain, sasaran campuran akhir Flofarana adalah [−14 LUFS terintegrasi](../../../../skills/fframes-video/references/audio.md#check-the-mix).
+Penyunting memakai [Profil::Flofarana](../../../../scripts/aset-bersama/audio/README.md#campuran-episode) pada 30 fps. Sejak menyunting narasi, ia mengikuti [panduan audio bersama](../../../bersama/audio.md). Sebelum memilih musik, ia mendengarkan narasi bersama bunyi tindakan. [Waktu aksen](../../../bersama/produksi.md#suara) mengikuti kejadian di layar. Jika proyek atau platform tidak menetapkan target lain, sasaran campuran akhir Flofarana adalah [−14 LUFS terintegrasi](../../../../skills/fframes-video/references/audio.md#check-the-mix).
 
 | Kejadian | Bunyi |
 | --- | --- |
@@ -198,6 +198,10 @@ Penyunting mendengarkan narasi dan bunyi tindakan sebelum memilih musik. [Waktu 
 | Beberapa benda muncul berurutan. | Tiap kelompok bisa mendapat satu aksen untuk membedakan urutannya. |
 | Tokoh menyadari sesuatu. | Musik mereda selama jeda. Kedipan bisa berlangsung tanpa bunyi. |
 | Narator membandingkan bunyi dua bahan. | Kedua contoh terdengar sama nyaring, kecuali jika selisih kenyaringan menjadi bukti. |
+
+Penyunting menyesuaikan irama bunyi dengan pergantian pose dan reaksi tokoh. Jika ketukan kayu atau gesekan memberi petunjuk tentang bahan benda, ia mengecilkan efek pendukung. Ia memastikan bunyi bahan itu tetap bisa dikenali dan akhir kata narator masih terdengar.
+
+Penyunting menjalankan `just audio NAMA flofarana` untuk mencari bagian yang perlu didengar ulang. Ia memeriksa apakah ada letupan pada narasi, gesekan yang masih terdengar setelah benda terangkat atau ketukan yang menutupi kata.
 
 ## Pemeriksaan hasil
 

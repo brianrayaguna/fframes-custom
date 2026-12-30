@@ -298,10 +298,10 @@ Ikuti juga [aturan suara bersama](../../../bersama/produksi.md#suara).
 
 ### Tempatkan bunyi di fframes
 
-1. Tandai narasi dengan `AudioTrack::voice()`. Pakai `duck_under_voice()` pada musik jika ucapan tertutup.
-2. Jika musik perlu terdengar lebih jelas selama jeda panjang, pisahkan klip narasi di kedua batas jeda. Pertahankan posisi setiap ucapan dan durasi jeda. Tandai hanya bagian yang berisi ucapan dengan `voice()` karena `duck_under_voice()` mengikuti rentang klip.
-3. Pakai `suara::count` dari [pustaka bersama](../../../../scripts/aset-bersama/pustaka/README.md) untuk angka yang digerakkan `ease`. Beri rentang frame yang sama agar ketukan mengikuti angka di layar.
-4. Atur suara lingkungan sekitar 13 dB di bawah narasi. Jaga puncak efek kecil di bawah puncak narasi. Turunkan bunyi yang menutupi ucapan.
+1. Gunakan [Profil::Geoverum](../../../../scripts/aset-bersama/audio/README.md#campuran-episode) pada 30 fps.
+2. Saat kamera mengikuti kendaraan, pilih satu bunyi utama untuk seluruh lintasan. Saat narator menyebut nama tempat, jarak atau penyebab kejadian, kecilkan suara mesin dan efek sapuan.
+3. Untuk angka yang digerakkan `ease`, samakan rentang frame [suara::count](../../../../scripts/aset-bersama/pustaka/README.md) dengan gerak angka. Jika ketukan menutupi ucapan, sisakan ketukan di awal, tengah dan akhir hitungan.
+4. Jalankan `just audio NAMA geoverum`. Saat narator menyebut angka penting, dengarkan suara kendaraan, dentum, suasana dan musik secara bersamaan. Pastikan angka dan satuannya terdengar jelas.
 
 ## Buat sampul
 

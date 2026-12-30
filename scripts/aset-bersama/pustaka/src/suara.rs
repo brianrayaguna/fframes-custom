@@ -1,16 +1,14 @@
-//! Penempatan bunyi pada frame, 30 fps.
+//! Campuran sesuai profil dan penempatan bunyi pada 30 fps.
+#[path = "../../audio/produksi.rs"]
+mod produksi;
+pub use produksi::Profil;
+
 use crate::gerak::ease;
 use fframes::{AudioTimestamp::*, AudioTrack};
 
 /// Letakkan aksen berkas pada `frame`. `accent`: jarak aksen dari awal berkas, dalam detik.
 pub fn hit(file: &'static str, frame: f32, accent: f32, gain: f32) -> AudioTrack<'static> {
-    let start = frame / 30. - accent;
-    let track = AudioTrack::new(file, Second(start.max(0.))..Eof).gain_db(gain);
-    if start < 0. {
-        track.offset(-start)
-    } else {
-        track
-    }
+    AudioTrack::contact(file, frame / 30., accent, 1., 0.).gain_db(gain)
 }
 /// Bunyi hitungan untuk angka yang digerakkan `ease(f, a, b)`: `n - 1` ketukan pada bagian nilai
 /// yang sama besar. Nada berjalan dari `low` ke `high`.
@@ -34,6 +32,7 @@ pub fn count(
                 }
             }
             AudioTrack::new(file, Second(lo / 30.)..Eof)
+                .accent()
                 .rate(low + (high - low) * k)
                 .gain_db(gain + 2. * k)
         })
@@ -42,7 +41,24 @@ pub fn count(
 /// Suasana tempat dari frame `a` sampai `b`. Berkas harus sepanjang adegannya.
 pub fn place(file: &'static str, a: f32, b: f32, gain: f32) -> AudioTrack<'static> {
     AudioTrack::new(file, Second(a / 30.)..Second(b / 30.))
+        .ambience()
         .gain_db(gain)
         .fade_in(0.25)
         .fade_out(0.35)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use fframes::SoundRole;
+
+    #[test]
+    fn peran_dan_waktu_bunyi() {
+        let tap = hit("tap", 3., 0.2, -5.);
+        assert_eq!(tap.mix.role, SoundRole::Action);
+        assert!((tap.mix.offset - 0.1).abs() < 1e-6);
+        assert_eq!(place("room", 0., 90., -9.).mix.role, SoundRole::Ambience);
+        let ticks = count("tick", (0., 30.), 2, (1., 2.), -8.);
+        assert_eq!(ticks[0].mix.role, SoundRole::Accent);
+    }
 }

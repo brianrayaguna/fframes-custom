@@ -1,5 +1,7 @@
 # Pemeriksaan audio koleksi
 
+Lihat [audit tiga profil](desain-suara.md) untuk mendengar cuplikan dan memeriksa kapan musik atau efek menutupi narasi.
+
 Pada 30 Desember 2026, dua belas komposisi orisinal diperiksa dari WAV keluaran [generator musik](../../scripts/aset-bersama/audio/musik.py). Setiap lagu memiliki campuran utuh dan empat lapisan instrumen. [Tabel pengukuran](musik.csv) memuat satu baris per campuran. Angka ini menggambarkan berkas sumber sebelum dicampur dengan narasi.
 
 ## Metode

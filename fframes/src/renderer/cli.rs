@@ -332,6 +332,17 @@ fn crop_frame<V: Video>(frame: &RgbaFrame, region: Region) -> RgbaFrame {
 
 #[derive(Debug, Clone, Subcommand)]
 pub enum AudioCommand {
+    /// Stream the four pre-limiter groups and the final master to float WAVs.
+    Stems {
+        #[arg(short, long)]
+        output: PathBuf,
+        /// Classify untagged location beds from older episodes by filename.
+        #[arg(long, value_delimiter = ',')]
+        ambience: Vec<String>,
+        /// Classify untagged music from older episodes by filename.
+        #[arg(long, value_delimiter = ',')]
+        music: Vec<String>,
+    },
     /// Mix the audio (or a range of it) to a stereo WAV file.
     Render {
         range: Option<String>,
@@ -1550,6 +1561,44 @@ fn mixer_for<'a, 'm: 'a, V: Video>(
     (mixer, samples)
 }
 
+fn export_stems(mixer: &mut AudioMixer<'_>, frames: usize, dir: &Path) -> CliResult<()> {
+    use crate::Stem;
+    use std::io::{BufWriter, Write};
+    if frames > (u32::MAX as usize - 50) / 8 {
+        return Err("Stem exceeds the 4 GiB WAV limit".into());
+    }
+    let header = crate::audio_analysis::wav_header(frames, mixer.sample_rate(), true);
+    for (name, stem) in [
+        ("voice", Some(Stem::Voice)),
+        ("music", Some(Stem::Music)),
+        ("ambience", Some(Stem::Ambience)),
+        ("effects", Some(Stem::Effects)),
+        ("master", None),
+    ] {
+        let mut out = BufWriter::new(
+            std::fs::File::create_new(dir.join(format!("{name}.wav"))).map_err(err)?,
+        );
+        out.write_all(&header).map_err(err)?;
+        let mut l = vec![0.; 4096];
+        let mut r = vec![0.; 4096];
+        for start in (0..frames).step_by(4096) {
+            let n = (frames - start).min(4096);
+            let (left, right) = (&mut l[..n], &mut r[..n]);
+            if let Some(group) = stem {
+                mixer.render_stem(group, start, left, right);
+            } else {
+                mixer.render(start, left, right);
+            }
+            for i in 0..n {
+                out.write_all(&left[i].to_le_bytes()).map_err(err)?;
+                out.write_all(&right[i].to_le_bytes()).map_err(err)?;
+            }
+        }
+        out.flush().map_err(err)?;
+    }
+    Ok(())
+}
+
 fn audio<'a, 'm: 'a, V: Video>(
     json: bool,
     previewer: &Previewer<'a, 'm, V>,
@@ -1563,6 +1612,47 @@ fn audio<'a, 'm: 'a, V: Video>(
     let sample_rate = previewer.options().audio_encoder_options.sample_rate;
 
     match command {
+        AudioCommand::Stems {
+            output,
+            ambience,
+            music,
+        } => {
+            let (mut mixer, samples) = mixer_for(previewer, timeline.full_range());
+            if !mixer.missing_files().is_empty() {
+                return Err(format!("Missing audio: {:?}", mixer.missing_files()));
+            }
+            let mut tracks = previewer.timeline_report().audio;
+            if ambience.iter().any(|name| music.contains(name)) {
+                return Err("A file cannot be both --ambience and --music".into());
+            }
+            for (files, role) in [
+                (ambience, crate::SoundRole::Ambience),
+                (music, crate::SoundRole::Music),
+            ] {
+                for file in files {
+                    mixer.label_bed(&file, role);
+                    for track in tracks.iter_mut().filter(|t| t.file == file) {
+                        track.mix.label_bed(role);
+                    }
+                }
+            }
+            let manifest = serde_json::json!({
+                "sample_rate": sample_rate,
+                "samples": samples.len(),
+                "tracks": tracks,
+            });
+            std::fs::create_dir_all(&output).map_err(err)?;
+            let path = output.join("tracks.json");
+            if path.exists() {
+                return Err(format!("Choose a new stem directory: {}", output.display()));
+            }
+            export_stems(&mut mixer, samples.len(), &output)?;
+            std::fs::write(&path, serde_json::to_vec_pretty(&manifest).map_err(err)?)
+                .map_err(err)?;
+            print(json, &manifest, || {
+                format!("Wrote audio stems to {}", output.display())
+            });
+        }
         AudioCommand::Render {
             range,
             output,
@@ -1969,5 +2059,10 @@ mod tests {
         assert!(parse_region("1,2,3").is_err());
         assert!(parse_region("1,2,0,4").is_err());
         assert!(parse_region("a,2,3,4").is_err());
+    }
+
+    #[test]
+    fn studio_stems_cli_accepts_a_review_directory() {
+        Cli::<NoArgs>::try_parse_from(["video", "audio", "stems", "-o", "review"]).unwrap();
     }
 }

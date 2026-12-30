@@ -83,6 +83,26 @@ aset *ARGS:
 transkrip *ARGS:
   @tinyasr "$@"
 
+# Audit narasi, musik, efek, suasana dan master. Simpan laporan di tinjauan/audio.
+[positional-arguments]
+audio project profile *ARGS:
+  #!/usr/bin/env bash
+  set -eu
+  dir="projects/$1"
+  profile="$2"
+  shift 2
+  python=projects/aset-bersama/.venv/bin/python
+  if [[ ! -x "$python" ]]; then python=python3; fi
+  "$python" scripts/aset-bersama/audio/periksa.py "$dir" "$profile" "$@"
+
+test-audio:
+  #!/usr/bin/env bash
+  set -eu
+  cargo test -p fframes --features cli studio_
+  python=projects/aset-bersama/.venv/bin/python
+  if [[ ! -x "$python" ]]; then python=python3; fi
+  "$python" -m unittest discover -s scripts/aset-bersama/tests -p test_mix.py
+
 test *ARGS:
   cargo test {{ARGS}}
   cargo test -p fframes_test_utils --no-default-features {{ARGS}}

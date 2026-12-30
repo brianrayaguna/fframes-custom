@@ -32,5 +32,5 @@ Baca [aturan produksi bersama](../../bersama/produksi.md) terlebih dahulu. Ikuti
 5. Catat [gerak tiap lapisan](references/panduan.md#atur-gerak-tiap-lapisan) sesuai rekaman. Jika perlu berpindah sudut, pilih [patokan untuk kembali ke peta](references/panduan.md#pilih-latar).
 6. Pilih aset sesuai dengan [aturan aset bersama](../../bersama/produksi.md#aset). Periksa ketajaman citra peta pada jarak kamera terdekat.
 7. Uji bagian yang paling mudah disalahpahami lebih dulu. Bandingkan hasilnya dengan adegan sejenis dari video standar.
-8. Susun seluruh video dan jalankan [pemeriksaan akhir](references/panduan.md#periksa-hasil).
+8. Susun [suara](references/panduan.md#atur-suara) dengan Profil::Geoverum. Jalankan `just audio NAMA geoverum`. Lakukan [pemeriksaan akhir](references/panduan.md#periksa-hasil).
 9. Buat [sampul](references/panduan.md#buat-sampul) dan laporkan hasil pemeriksaan.

@@ -1,0 +1,10 @@
+proyek,tahap,durasi_s,I_dual_mono_LUFS,puncak_sampel_dBFS,sampel_dekat_batas,rentang_P90_P10_LU
+koper-jenewa,awal,67.474,-17.61,-1.87,0,7.9
+koper-jenewa,cepat,51.903,-18.0,-1.86,0,7.3
+koper-jenewa,olah,51.903,-16.1,-0.88,0,4.0
+laron-flofarana,awal,53.708,-20.16,-4.05,0,8.2
+laron-flofarana,cepat,41.314,-20.84,-5.11,0,8.3
+laron-flofarana,olah,41.314,-14.4,6.4,123,5.2
+kulkas-dua-pot,awal,80.901,-17.56,-2.04,0,8.0
+kulkas-dua-pot,cepat,62.232,-18.05,-0.59,0,7.7
+kulkas-dua-pot,olah,62.232,-15.0,2.49,20,6.2

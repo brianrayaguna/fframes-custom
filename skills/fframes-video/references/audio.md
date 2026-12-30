@@ -89,6 +89,10 @@ second attack. A visual cut does not require restarting the sound.
 
 ## Timing an accent
 
+In this checkout, `AudioTrack::contact("cup.wav", 3.4, 0.21, 2., 0.04)`
+handles rate, offset and trimming an attack before time zero. Supply the final rate
+and offset in the constructor. Changing either later moves the accent.
+
 Measure times in seconds. For an accent at source time `A`, a source offset `O` and a
 positive playback rate `R`, set the track start to `event_time - (A - O) / R`. Check that
 the offset does not remove the accent. For a contact at 3.400 s with the accent at
@@ -128,9 +132,16 @@ identical, phase-aligned material. Equal-power fades can raise the midpoint of
 correlated audio. Check the sum before, during and after the ramp in the WAV.
 A spoken percentage on a volume control does not specify a gain in dB.
 
-Use `duck_under_voice()` for speech clearance. It follows scheduled voice ranges,
-including internal pauses. A command inside one long voice track needs its own
-timed change. Verify the source position with `F audio at` on both sides.
+With `.voice()`, ducking follows the entire scheduled voice clip. For a continuous
+take, use `.speech(Some(&captions))` or `.speech(None)` to detect speech by energy.
+Override the key with `.speech_ranges([0.2..1.4, 3.1..5.])` in source seconds.
+For Indonesian profiles use the [shared production module](../../../scripts/aset-bersama/audio/README.md#campuran-episode).
+Verify the source position with `F audio at` on both sides.
+
+Use `.ride(0.5..0.7, -3., 0.02)` before compression for a local gain change
+in played seconds. Try `.de_ess(6500., -24., 3.)` for strong sibilants.
+Use `.duck_eq(2800., -2., 0.85)` on a competing instrument for a bell cut keyed
+by speech. Without a separate duck setting it leaves broadband gain unchanged.
 
 With aligned stems, keep a common start and source offset. Mute one part at a time
 under the voice. Avoid doubling the full mix with its stems. With only a stereo master,
@@ -143,6 +154,13 @@ unrelated clips and `FadeCurve::Exponential` for a long exit. Listen at the midp
 for a jump in level. If the song already has a useful rest, keep one continuous track.
 
 ## Check the mix
+
+Mark tracks with `.music()`, `.ambience()`, `.action()` or `.accent()`.
+`F audio stems -o review` writes four synchronized stereo float WAVs before
+limiting, the final master and a track manifest. Actions and accents share the
+effects stem. All groups retain speech triggers and master gain. Choose a fresh
+directory on each export. For untagged files use `--ambience room.wav,sea.wav`
+or `--music bed.wav`. Untagged ducked tracks default to music.
 
 ```bash
 F timeline                         # every track with its seconds, gain, fades, voice/ducked

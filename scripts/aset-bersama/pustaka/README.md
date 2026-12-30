@@ -37,6 +37,10 @@ for (geometry, material) in laut::ship(hull) {
 tracks.extend(suara::count("tick.wav", (72., 98.), 11, (0.9, 1.45), -13.));
 ```
 
+Untuk [campuran episode](../audio/README.md#campuran-episode), gunakan
+`suara::Profil`. Jika laju efek berubah, masukkan laju langsung ke `profil.kontak`.
+Fungsi `suara::hit`, `suara::count` dan `suara::place` memakai 30 fps.
+
 ## Isi
 
 | Modul | Isi | Tekstur |

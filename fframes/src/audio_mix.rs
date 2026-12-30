@@ -11,7 +11,7 @@
 //!   limiter, so loud overlaps neither intermodulate nor clip.
 use crate::{
     AudioData, AudioTimelineSamples, AudioTimelineUnit, Ducking, Effect, MediaProvider,
-    ResolvedAudioMap, TrackMix,
+    ResolvedAudioMap, SpeechActivity, Stem, TrackMix,
 };
 use std::collections::VecDeque;
 use std::ops::Range;
@@ -313,6 +313,110 @@ impl PreparedTrack<'_> {
         )
     }
 
+    /// Key the music without cutting, renormalizing or silencing the voice.
+    fn speech_windows(&self, rate: f64) -> Vec<Range<f64>> {
+        let start = self.range.start as f64;
+        let end = self.range.end as f64;
+        let source_time =
+            |s: f64| start + (s - f64::from(self.mix.offset)) * rate / f64::from(self.mix.rate);
+        let times = |ranges: &[Range<f64>]| {
+            merge_ranges(
+                ranges
+                    .iter()
+                    .filter(|r| r.start.is_finite() && r.end.is_finite())
+                    .map(|r| source_time(r.start).max(start)..source_time(r.end).min(end))
+                    .filter(|r| r.start < r.end)
+                    .collect(),
+                0.,
+            )
+        };
+        let words = match &self.mix.activity {
+            SpeechActivity::Clip => return vec![start..end],
+            SpeechActivity::Manual(keys) => return times(keys),
+            SpeechActivity::Detect(keys) => times(keys),
+        };
+        // 20 ms blocks, referenced to the take's 90th percentile. Word timing
+        // admits quieter syllables but never forces a silent caption hold open.
+        let size = (rate / 50.).round().max(1.) as usize;
+        let blocks: Vec<_> = self
+            .range
+            .clone()
+            .step_by(size)
+            .map(|a| {
+                let b = (a + size).min(self.range.end);
+                let power = (a..b)
+                    .map(|n| {
+                        let (l, r) = self.frame(n);
+                        f64::from(l.abs().max(r.unwrap_or(0.).abs())).powi(2)
+                    })
+                    .sum::<f64>()
+                    / (b - a) as f64;
+                (a as f64..b as f64, power)
+            })
+            .collect();
+        let mut powers: Vec<_> = blocks
+            .iter()
+            .map(|(_, p)| *p)
+            .filter(|p| *p > 1e-7)
+            .collect();
+        if powers.is_empty() {
+            return Vec::new();
+        }
+        let ix = powers.len() * 9 / 10;
+        let reference = *powers.select_nth_unstable_by(ix, f64::total_cmp).1;
+        let mut word = 0;
+        let detected = blocks
+            .into_iter()
+            .filter_map(|(r, p)| {
+                while word < words.len() && words[word].end <= r.start {
+                    word += 1;
+                }
+                let guided = word < words.len() && words[word].start < r.end;
+                let relative = if guided { 0.00016 } else { 0.0016 };
+                (p > (reference * relative).max(1e-7)).then_some(r)
+            })
+            .collect();
+        merge_ranges(detected, 0.08 * rate)
+    }
+
+    fn key_from(&mut self, keys: &[(usize, Range<f64>)], index: usize, rate: f64) {
+        let Some(duck) = self.mix.duck else { return };
+        self.duck_under = merge_ranges(
+            keys.iter()
+                .filter(|(i, _)| *i != index)
+                .map(|(_, r)| r.clone())
+                .collect(),
+            f64::from(duck.merge_gap) * rate,
+        );
+        let (Some(eq), Some(channels)) = (self.mix.duck_eq, self.processed.as_mut()) else {
+            return;
+        };
+        let Some(filter) = crate::audio_effects::biquad(
+            &Effect::Peak {
+                hz: eq.hz,
+                db: eq.db,
+                q: eq.q,
+            },
+            rate,
+        ) else {
+            return;
+        };
+        // Keep the filter warm through pauses. Random seeks use the same wet
+        // samples as a complete render, even at an attack or release.
+        let key = Ducking {
+            depth_db: 1.,
+            ..duck
+        };
+        let mut filters = [filter; 2];
+        for i in 0..channels[0].len() {
+            let wet = duck_db(&self.duck_under, &key, (self.range.start + i) as f64, rate);
+            for (c, eq) in channels.iter_mut().zip(&mut filters) {
+                let dry = c[i];
+                c[i] += wet * (eq.process(f64::from(dry)) as f32 - dry);
+            }
+        }
+    }
+
     fn envelope(&self, n: usize, sample_rate: f64) -> f32 {
         let from_start = (n - self.range.start) as f64;
         let to_end = (self.range.end - n) as f64;
@@ -349,7 +453,11 @@ fn duck_db(voices: &[Range<f64>], ducking: &Ducking, n: f64, sample_rate: f64) -
     let raised_cosine = |t: f64| (1. - (t.clamp(0., 1.) * std::f64::consts::PI).cos()) * 0.5;
 
     let mut depth: f64 = 0.;
-    for voice in voices {
+    let first = voices.partition_point(|v| v.end + hold + release <= n);
+    for voice in &voices[first..] {
+        if voice.start - attack > n {
+            break;
+        }
         let down_from = voice.start - attack;
         let up_from = voice.end + hold;
         if n < down_from || n >= up_from + release {
@@ -426,14 +534,6 @@ impl<'m> AudioMixer<'m> {
         let rescale = sample_rate as f64 / map_sample_rate.max(1) as f64;
         let to_output = |sample: usize| (sample as f64 * rescale).round() as usize;
 
-        let voices: Vec<Range<f64>> = resolved
-            .iter()
-            .filter(|t| t.mix.voice)
-            .map(|t| {
-                to_output(t.range.start.as_usize()) as f64..to_output(t.range.end.as_usize()) as f64
-            })
-            .collect();
-
         let mut tracks = Vec::new();
         for track in resolved {
             let audio = match media.and_then(|m| m.resolve_audio(&track.file)) {
@@ -468,26 +568,27 @@ impl<'m> AudioMixer<'m> {
             let resampler = (ratio != 1.).then(|| SincResampler::new(source_rate * speed, rate));
 
             let mut normalize_db = 0.;
-            let processed = (!track.mix.effects.is_empty()).then(|| {
-                let read = |channel: &[f32]| -> Vec<f32> {
-                    (0..range.len())
-                        .map(|i| {
-                            let position = source_start + i as f64 * ratio;
-                            read_sample(resampler.as_ref(), channel, position)
-                        })
-                        .collect()
-                };
-                let mut channels: Vec<Vec<f32>> = std::iter::once(audio.samples.as_ref())
-                    .chain(audio.right.as_deref())
-                    .map(read)
-                    .collect();
-                normalize_db = crate::audio_effects::apply_effects(
-                    &track.mix.effects,
-                    sample_rate,
-                    &mut channels,
-                );
-                channels
-            });
+            let processed =
+                (!track.mix.effects.is_empty() || track.mix.duck_eq.is_some()).then(|| {
+                    let read = |channel: &[f32]| -> Vec<f32> {
+                        (0..range.len())
+                            .map(|i| {
+                                let position = source_start + i as f64 * ratio;
+                                read_sample(resampler.as_ref(), channel, position)
+                            })
+                            .collect()
+                    };
+                    let mut channels: Vec<Vec<f32>> = std::iter::once(audio.samples.as_ref())
+                        .chain(audio.right.as_deref())
+                        .map(read)
+                        .collect();
+                    normalize_db = crate::audio_effects::apply_effects(
+                        &track.mix.effects,
+                        sample_rate,
+                        &mut channels,
+                    );
+                    channels
+                });
             let stereo = processed
                 .as_ref()
                 .map_or(audio.is_stereo(), |channels| channels.len() == 2);
@@ -512,21 +613,6 @@ impl<'m> AudioMixer<'m> {
                 )
             };
 
-            let duck_under = match track.mix.duck {
-                Some(ducking) => merge_ranges(
-                    voices
-                        .iter()
-                        // A voice track does not duck itself.
-                        .filter(|v| {
-                            !(track.mix.voice && **v == (range.start as f64..range.end as f64))
-                        })
-                        .cloned()
-                        .collect(),
-                    f64::from(ducking.merge_gap) * rate,
-                ),
-                None => Vec::new(),
-            };
-
             tracks.push(PreparedTrack {
                 file: track.file.clone(),
                 left: audio.samples.as_ref(),
@@ -544,8 +630,16 @@ impl<'m> AudioMixer<'m> {
                 declick_in: options.declick && track.mix.offset > 0.,
                 declick_out: options.declick && (range.end as f64) < natural_end - 1.,
                 range,
-                duck_under,
+                duck_under: Vec::new(),
             });
+        }
+
+        let mut keys = Vec::new();
+        for (i, track) in tracks.iter().enumerate().filter(|(_, t)| t.mix.voice) {
+            keys.extend(track.speech_windows(rate).into_iter().map(|r| (i, r)));
+        }
+        for (index, track) in tracks.iter_mut().enumerate() {
+            track.key_from(&keys, index, rate);
         }
 
         Self {
@@ -570,14 +664,35 @@ impl<'m> AudioMixer<'m> {
         self.sample_rate
     }
 
-    /// Sums all tracks for `start..start + left.len()` without the master bus.
+    #[cfg(feature = "cli")]
+    pub(crate) fn label_bed(&mut self, file: &str, role: crate::SoundRole) {
+        for t in self.tracks.iter_mut().filter(|t| t.file == file) {
+            t.mix.label_bed(role);
+        }
+    }
+
+    /// Mix one group with master gain and intact speech keys, before the
+    /// limiter and range-edge fades. Summing groups recovers the raw mix.
+    pub fn render_stem(&self, stem: Stem, start: usize, left: &mut [f32], right: &mut [f32]) {
+        let n = left.len().min(right.len());
+        self.sum(Some(stem), start, &mut left[..n], &mut right[..n]);
+    }
+
+    /// Sums all tracks before the master limiter.
     fn mix_raw(&self, start: usize, left: &mut [f32], right: &mut [f32]) {
+        self.sum(None, start, left, right);
+    }
+
+    fn sum(&self, stem: Option<Stem>, start: usize, left: &mut [f32], right: &mut [f32]) {
         left.fill(0.);
         right.fill(0.);
         let end = start + left.len();
         let rate = self.sample_rate as f64;
 
         for track in &self.tracks {
+            if stem.is_some_and(|s| s != track.mix.stem()) {
+                continue;
+            }
             let from = track.range.start.max(start);
             let to = track.range.end.min(end);
             if from >= to {
@@ -1203,5 +1318,188 @@ mod tests {
         let (part_left, part_right) = part.render_all();
         assert_eq!(part_left, left[RATE / 2..]);
         assert_eq!(part_right, right[RATE / 2..]);
+    }
+    #[test]
+    fn studio_stems_follow_phrases_without_changing_the_sum() {
+        let mut speech = vec![0.; 5 * RATE];
+        speech[RATE..2 * RATE].fill(0.25);
+        speech[4 * RATE..].fill(0.125);
+        let media = Media(HashMap::from([
+            ("music".into(), audio(vec![0.5; 5 * RATE], RATE as u32)),
+            ("voice".into(), audio(speech, RATE as u32)),
+            ("room".into(), audio(vec![0.01; 5 * RATE], RATE as u32)),
+        ]));
+        let map = resolve(
+            AudioMap::from([
+                AudioTrack::new("music", Second(0.)..Eof)
+                    .music()
+                    .duck_under_voice(),
+                AudioTrack::new("voice", Second(0.)..Eof).speech(None),
+                AudioTrack::new("room", Second(0.)..Eof).ambience(),
+                AudioTrack::new("room", Second(1.)..Second(2.)).accent(),
+            ]),
+            &media,
+        );
+        let mut mix = AudioMixer::new(
+            Some(&map),
+            Some(&media),
+            RATE,
+            0..5 * RATE,
+            5 * RATE,
+            no_master(),
+        );
+        let (sum, _) = mix.render_all();
+        let mut total = vec![0.; 5 * RATE];
+        for stem in [Stem::Voice, Stem::Music, Stem::Effects, Stem::Ambience] {
+            let mut left = vec![0.; 5 * RATE];
+            let mut right = left.clone();
+            mix.render_stem(stem, 0, &mut left, &mut right);
+            assert_eq!(left, right);
+            if stem == Stem::Music {
+                assert!((left[RATE * 3 / 2] - 0.125_594_32).abs() < 1e-5);
+                assert_eq!(left[RATE * 7 / 2], 0.5);
+            } else if stem == Stem::Ambience {
+                assert_eq!(left[RATE], 0.01);
+            } else if stem == Stem::Effects {
+                assert_eq!(left[RATE * 3 / 2], 0.01);
+            }
+            for (t, v) in total.iter_mut().zip(left) {
+                *t += v;
+            }
+        }
+        assert!(sum.iter().zip(total).all(|(a, b)| (a - b).abs() < 1e-6));
+    }
+
+    #[test]
+    fn studio_contact_scales_the_accent_and_trims_negative_starts() {
+        let mut click = vec![0.; RATE];
+        click[RATE / 2] = 1.;
+        let media = Media(HashMap::from([(
+            "contact".into(),
+            audio(click, RATE as u32),
+        )]));
+        let map = resolve(
+            AudioMap::from([AudioTrack::contact("contact", 0.25, 0.5, 0.5, 0.125)]),
+            &media,
+        );
+        let (left, _) = AudioMixer::new(Some(&map), Some(&media), RATE, 0..RATE, RATE, no_master())
+            .render_all();
+        assert_eq!(
+            left.iter()
+                .enumerate()
+                .max_by(|a, b| a.1.total_cmp(b.1))
+                .unwrap()
+                .0,
+            RATE / 4
+        );
+    }
+
+    #[test]
+    fn studio_manual_ranges_follow_source_offset_and_speed() {
+        let media = Media(HashMap::from([
+            ("v".into(), audio(vec![0.; 4 * RATE], RATE as u32)),
+            ("m".into(), audio(vec![0.5; 4 * RATE], RATE as u32)),
+        ]));
+        let map = resolve(
+            AudioMap::from([
+                AudioTrack::new("v", Second(1.)..Eof)
+                    .rate(2.)
+                    .offset(0.5)
+                    .speech_ranges([1.5..2.5]),
+                AudioTrack::new("m", Second(0.)..Eof).duck_under_voice(),
+            ]),
+            &media,
+        );
+        let mix = AudioMixer::new(
+            Some(&map),
+            Some(&media),
+            RATE,
+            0..4 * RATE,
+            4 * RATE,
+            no_master(),
+        );
+        assert_eq!(mix.active_tracks_at(RATE)[1].ducked_db, 0.);
+        assert_eq!(mix.active_tracks_at(7 * RATE / 4)[1].ducked_db, -12.);
+    }
+
+    #[test]
+    fn studio_spectral_duck_restores_the_same_music_after_speech() {
+        let wave = (0..RATE * 4)
+            .map(|i| (i as f32 * std::f32::consts::TAU * 3000. / RATE as f32).sin() * 0.1)
+            .collect();
+        let media = Media(HashMap::from([
+            ("v".into(), audio(vec![0.; RATE], RATE as u32)),
+            ("m".into(), audio(wave, RATE as u32)),
+        ]));
+        let map = resolve(
+            AudioMap::from([
+                AudioTrack::new("v", Second(0.)..Eof).voice(),
+                AudioTrack::new("m", Second(0.)..Eof).duck_eq(3000., -6., 1.),
+            ]),
+            &media,
+        );
+        let (left, _) = AudioMixer::new(
+            Some(&map),
+            Some(&media),
+            RATE,
+            0..4 * RATE,
+            4 * RATE,
+            no_master(),
+        )
+        .render_all();
+        let peak = |x: &[f32]| x.iter().copied().fold(0., f32::max);
+        assert!((peak(&left[RATE / 2..RATE]) - 0.05).abs() < 0.002);
+        assert!((peak(&left[RATE * 3..]) - 0.1).abs() < 0.002);
+        // An excerpt starting during release must not restart the filter.
+        let range = RATE * 3 / 2..RATE * 2;
+        let (excerpt, _) = AudioMixer::new(
+            Some(&map),
+            Some(&media),
+            RATE,
+            range.clone(),
+            4 * RATE,
+            no_master(),
+        )
+        .render_all();
+        assert_eq!(excerpt, left[range]);
+    }
+
+    #[test]
+    fn studio_words_keep_quiet_syllables_but_not_silent_holds() {
+        let mut source = vec![0.; RATE * 5];
+        source[..RATE].fill(0.25);
+        source[RATE * 3..RATE * 4].fill(0.005);
+        let media = Media(HashMap::from([
+            ("v".into(), audio(source, RATE as u32)),
+            ("m".into(), audio(vec![0.5; RATE * 5], RATE as u32)),
+        ]));
+        let words = crate::media::CaptionTrack::from_json(
+            r#"{"cues":[{"start":0,"end":5,"words":[
+                {"text":"A","start":0,"end":3},{"text":"B","start":3,"end":5}
+            ]}]}"#,
+        )
+        .unwrap();
+        for captions in [None, Some(&words)] {
+            let map = resolve(
+                AudioMap::from([
+                    AudioTrack::new("m", Second(0.)..Eof)
+                        .music()
+                        .duck_under_voice(),
+                    AudioTrack::new("v", Second(0.)..Eof).speech(captions),
+                ]),
+                &media,
+            );
+            let mix = AudioMixer::new(
+                Some(&map),
+                Some(&media),
+                RATE,
+                0..5 * RATE,
+                5 * RATE,
+                no_master(),
+            );
+            assert_eq!(mix.active_tracks_at(5 * RATE / 2)[0].ducked_db, 0.);
+            let gain = mix.active_tracks_at(7 * RATE / 2)[0].ducked_db;
+            assert_eq!(gain, if captions.is_some() { -12. } else { 0. });
+        }
     }
 }

@@ -365,16 +365,14 @@ Pada kedua format, tulis judul, angka penentu, kata kunci, nama, dan tahun di da
 
 Ikuti juga [aturan suara bersama](../../../bersama/produksi.md#suara).
 
-1. Normalkan kenyaringan narasi ke −15 LUFS. Tandai treknya dengan `voice`.
-2. Pilih musik dokumenter yang menegangkan dan memiliki denyut tetap untuk cerita kecelakaan, konflik, atau penyelidikan. Untuk topik lain, sesuaikan dengan suasana. Normalkan musik ke −24 LUFS dan aktifkan `duck_under_voice`.
-3. Ukur tingkat bunyi lagu sebelum memotongnya. Gunakan `offset` untuk mulai saat ketukan sudah terdengar. Tepatkan ketukan kuat pada kejadian pembuka.
-4. Kecilkan musik saat narator membahas korban, lalu naikkan kembali pada adegan berikutnya.
-5. Jika ada jeda sebelum jawaban utama, kecilkan atau hentikan musik selama jeda itu.
-6. Untuk latar seperti laut atau jalan, tambahkan suara lingkungan dengan volume rendah.
-7. Selaraskan efek suara dengan peralihan, kemunculan angka, dan kontak antarobjek. Hindari pemberian efek pada setiap kata.
-8. Sesuaikan bunyi langkah dengan permukaan.
-9. Gunakan efek suara kartun hanya pada bagian lucu. Saat narator menyebut korban, hindari aksen komedi dan ketukan pada angka.
-10. Gunakan −15 LUFS sebagai target awal untuk campuran akhir.
+1. Gunakan [Profil::Hypoverum](../../../../scripts/aset-bersama/audio/README.md#campuran-episode) pada 60 fps. Jika proyek atau platform tidak menetapkan target, gunakan −15 LUFS terintegrasi untuk campuran akhir.
+2. Pertahankan gaya Hypoverum yang ekspresif dan sinematik. Saat emosi tokoh berubah, sesuaikan irama musik, pilihan instrumen atau bunyi tindakannya. Biarkan narator tetap berbicara wajar.
+3. Untuk cerita penyelidikan, konflik atau kecelakaan, coba musik dokumenter dengan ketukan teratur. Gunakan `offset` agar ketukan kuat jatuh tepat pada aksi pembuka. Jika lokasi tetap sama, coba ubah susunan instrumen sebelum mengganti lagu.
+4. Saat tokoh menyadari sesuatu, biarkan penonton melihat perubahan wajahnya sebelum musik masuk kembali. Untuk adegan lucu, bandingkan dua versi reaksi itu. Putar satu versi tanpa efek dan satu lagi dengan aksen pendek saat ekspresi berubah. Gunakan efek kartun hanya pada bagian lucu.
+5. Saat narator membahas korban, kecilkan musik. Hindari aksen komedi dan ketukan pada jumlah korban. Kembalikan musik sesuai suasana adegan berikutnya.
+6. Jika ada jeda sebelum jawaban utama, kecilkan atau hentikan musik. Jika lokasi tetap sama dan hanya musik yang berhenti, pertahankan suara lingkungan.
+7. Sesuaikan bunyi langkah dengan permukaan yang diinjak. Selaraskan bunyi dengan kontak, perubahan penting pada angka atau peralihan sudut pandang. Hindari efek pada setiap kata.
+8. Jalankan `just audio NAMA hypoverum`. Dengarkan bagian saat musik berganti sampai awal kalimat berikutnya. Periksa apakah musik masuk terlalu cepat saat tokoh bereaksi.
 
 ## Buat sampul
 

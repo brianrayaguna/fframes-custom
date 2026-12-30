@@ -367,10 +367,37 @@ pub fn analyze_audio(
 /// 32-bit float (keeps levels above full scale).
 pub fn encode_wav(left: &[f32], right: &[f32], sample_rate: usize, float: bool) -> Vec<u8> {
     let frames = left.len().min(right.len());
+    let mut out = wav_header(frames, sample_rate, float);
+    out.reserve(frames * if float { 8 } else { 4 });
+
+    // Deterministic TPDF dither: two uniform values from a xorshift generator.
+    let mut state: u32 = 0x9E37_79B9;
+    let mut uniform = move || {
+        state ^= state << 13;
+        state ^= state >> 17;
+        state ^= state << 5;
+        state as f32 / u32::MAX as f32
+    };
+
+    for i in 0..frames {
+        for sample in [left[i], right[i]] {
+            if float {
+                out.extend_from_slice(&sample.to_le_bytes());
+            } else {
+                let dither = uniform() - uniform();
+                let value = (sample * 32767. + dither).round().clamp(-32768., 32767.) as i16;
+                out.extend_from_slice(&value.to_le_bytes());
+            }
+        }
+    }
+    out
+}
+
+pub(crate) fn wav_header(frames: usize, sample_rate: usize, float: bool) -> Vec<u8> {
     let channels: u16 = 2;
     let bytes_per_sample: u16 = if float { 4 } else { 2 };
     let data_len = frames * channels as usize * bytes_per_sample as usize;
-    let mut out = Vec::with_capacity(data_len + 58);
+    let mut out = Vec::with_capacity(58);
 
     let fmt_len: u32 = if float { 18 } else { 16 };
     let fact_len: u32 = if float { 12 } else { 0 };
@@ -397,26 +424,6 @@ pub fn encode_wav(left: &[f32], right: &[f32], sample_rate: usize, float: bool) 
     out.extend_from_slice(b"data");
     out.extend_from_slice(&(data_len as u32).to_le_bytes());
 
-    // Deterministic TPDF dither: two uniform values from a xorshift generator.
-    let mut state: u32 = 0x9E37_79B9;
-    let mut uniform = move || {
-        state ^= state << 13;
-        state ^= state >> 17;
-        state ^= state << 5;
-        state as f32 / u32::MAX as f32
-    };
-
-    for i in 0..frames {
-        for sample in [left[i], right[i]] {
-            if float {
-                out.extend_from_slice(&sample.to_le_bytes());
-            } else {
-                let dither = uniform() - uniform();
-                let value = (sample * 32767. + dither).round().clamp(-32768., 32767.) as i16;
-                out.extend_from_slice(&value.to_le_bytes());
-            }
-        }
-    }
     out
 }
 

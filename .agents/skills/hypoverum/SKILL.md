@@ -39,5 +39,5 @@ Video disimpan secara lokal di luar Git. Jika berkas belum tersedia, gunakan tab
 4. Buat [daftar adegan](references/panduan.md#buat-daftar-adegan). Bedakan saat penonton melihat penyebab, saat tokoh menyadarinya dan saat reaksinya terbaca.
 5. [Siapkan proyek](../../../scripts/aset-bersama/hypoverum/README.md#pasang-di-proyek). Jika perlu menggambar aset baru, tulis pilihannya di `gambar/daftar.py`.
 6. Uji bidikan yang paling menentukan pemahaman penonton. Periksa siluet, tatapan, kontak tangan dan gerak kamera pada ukuran ekspor.
-7. Lengkapi adegan mengikuti rekaman. Atur [teks ucapan](references/panduan.md#tulis-caption) dan [suara](references/panduan.md#susun-suara).
+7. Lengkapi adegan mengikuti rekaman. Atur [teks ucapan](references/panduan.md#tulis-caption) dan [suara](references/panduan.md#susun-suara) dengan Profil::Hypoverum. Jalankan `just audio NAMA hypoverum`.
 8. Tulis [deskripsi YouTube](references/panduan.md#buat-dokumen-deskripsi). Render video. Jalankan [pemeriksaan akhir](references/panduan.md#periksa-hasil).

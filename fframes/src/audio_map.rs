@@ -257,6 +257,12 @@ pub struct TrackMix {
     pub duck: Option<Ducking>,
     /// This track is a voice: other tracks with `duck` get quieter while it plays.
     pub voice: bool,
+    /// Role used for stem routing and review.
+    pub role: crate::SoundRole,
+    /// Optional speech key, independent of the audible clip.
+    pub activity: crate::SpeechActivity,
+    /// Frequency-selective ducking, applied after per-track processing.
+    pub duck_eq: Option<crate::DuckEq>,
     /// Playback speed of the file, `1.0` is the original speed and pitch.
     pub rate: f32,
     /// Processing steps in order, see `Effect`.
@@ -274,6 +280,9 @@ impl Default for TrackMix {
             offset: 0.,
             duck: None,
             voice: false,
+            role: crate::SoundRole::Auto,
+            activity: crate::SpeechActivity::Clip,
+            duck_eq: None,
             rate: 1.,
             effects: Vec::new(),
         }

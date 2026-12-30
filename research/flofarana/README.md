@@ -9,6 +9,8 @@
 | Durasi adegan dan posisi teks | [7 video tambahan](data/ringkas-sumber.csv) | [Pengukuran ringkas](tujuh-video.md) |
 | Ruang, cahaya, dan hubungan narasi dengan kamera | 4 video pendek bertinta di luar 26 video itu | [Analisis ruang dan kamera](../hypoverum/empat-short.md) |
 
+[Uji suara Laron](../audio/desain-suara.md#uji-sistem-produksi) mengukur jarak narasi terhadap musik, waktu ketukan dan pengaruh letupan suara pada campuran lokal.
+
 [Uji sambungan tubuh](sambungan.md) memakai sepuluh pose Blender yang dibuat untuk [Durian di Hotel](../../.agents/skills/flofarana/references/contoh.md). Contoh ini memakai potongan narasi dari salah satu acuan animasi.
 
 ## Pemeriksaan ulang

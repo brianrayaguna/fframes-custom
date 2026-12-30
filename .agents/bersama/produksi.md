@@ -54,7 +54,7 @@ Jika gambar, label, atau angka mengungkap jawaban, tampilkan saat narator menyeb
 
 ## Suara
 
-Ikuti [panduan audio bersama](audio.md) untuk memilih musik, menempatkan efek pada waktu kontak, dan memeriksa campuran.
+Ikuti [panduan audio bersama](audio.md) sejak penyuntingan narasi. Gunakan [modul produksi](../../scripts/aset-bersama/audio/README.md#campuran-episode) sesuai profil.
 
 ## Ekspor
 
@@ -100,7 +100,7 @@ Dasar angka ini ada di [riset ekspor](../../research/ekspor/README.md).
 2. Periksa frame sebelum, saat, dan sesudah setiap potongan, kontak, dan gerak cepat. Cari adegan yang tercampur, lompatan posisi, teks bertumpuk, dan jawaban yang terlihat lebih awal.
 3. Dengarkan tanpa gambar pada volume rendah, lalu dalam mono. Periksa nama, angka, dan akhir kata.
 4. Putar hasil ekspor pada kecepatan normal di layar ponsel. Pastikan tombol aplikasi tidak menutupi caption dan label.
-5. Jalankan `inspect` dan `audio analyze`. Pakai `audio at` untuk memeriksa trek yang aktif pada satu waktu.
+5. Jalankan `inspect` dan `audio analyze`. Periksa [campuran dan ekspor AAC](audio.md#periksa-campuran) dengan `just audio`. Pakai `audio at` untuk memeriksa trek yang aktif pada satu waktu.
 6. Cocokkan durasi gambar, durasi audio, dan jumlah frame. Periksa ukuran, warna, dan audio dengan `ffprobe`.
 7. Laporkan masalah beserta waktunya, perbaikannya, dan hal yang belum diperiksa.
 

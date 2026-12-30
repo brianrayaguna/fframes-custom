@@ -48,6 +48,18 @@ just aset pakai video-saya musik-jejak-utuh sfx-baru-cangkir
 just aset kredit video-saya
 ```
 
+Untuk video bernarasi, gunakan [campuran sesuai profil](scripts/aset-bersama/audio/README.md#campuran-episode)
+di `Video::audio`. Periksa narasi, musik, suasana dan efek tanpa merender gambar.
+Untuk profil lain, ganti `flofarana` dengan `geoverum` atau `hypoverum`.
+
+```sh
+just audio video-saya flofarana --dengar 0..4
+just audio video-saya flofarana --final projects/video-saya/output/video-saya-v01.mp4
+```
+
+Lihat laporan dan cuplikan mono di `projects/video-saya/tinjauan/audio/`.
+Jalankan perintah kedua sesudah ekspor. Gunakan `just test-audio` untuk menguji alat.
+
 Di preview, tekan spasi untuk menjeda dan gunakan koma atau titik untuk
 berpindah satu frame. Klik kanan untuk memberi catatan. Dengan
 `just preview video-saya --json`, catatan keluar sebagai baris JSON selama
