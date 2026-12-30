@@ -25,7 +25,7 @@ Video disimpan secara lokal di luar Git. Jika berkas belum tersedia, gunakan tab
 | Menyusun video | [Format dan cerita](references/panduan.md#pilih-format). Untuk 16:9, lanjutkan ke [babak dan komposisi mendatar](references/panjang.md). |
 | Mengarahkan gambar | [Garis dan warna](references/panduan.md#pilih-gaya-gambar), [wajah](references/panduan.md#gambar-wajah), [ruang dan kamera](references/panduan.md#pilih-sudut-kamera) |
 | Memakai aset yang tersedia | [Koleksi siap pakai](../../../scripts/aset-bersama/hypoverum/README.md#pakai-gambar-dari-koleksi), [isi pustaka](../../../scripts/aset-bersama/hypoverum/README.md#isi-yang-tersedia) dan [aset bersama](../../bersama/produksi.md#aset) |
-| Menggambar tubuh atau kostum | [Contoh dua tokoh](../../../scripts/aset-bersama/hypoverum/README.md#coba-dua-tokoh) dan [tambahan untuk episode](../../../scripts/aset-bersama/hypoverum/README.md#tambah-gambar-untuk-episode) |
+| Menggambar tubuh atau kostum | [Kaki penopang](references/panduan.md#tentukan-kaki-penopang), [tumpuan dan potongan pakaian](../../../scripts/aset-bersama/hypoverum/README.md#atur-tumpuan) dan [tambahan untuk episode](../../../scripts/aset-bersama/hypoverum/README.md#tambah-gambar-untuk-episode) |
 | Mengubah mimik pada satu pose | [Akting wajah](../../../scripts/aset-bersama/hypoverum/README.md#akting-wajah) |
 | Memeriksa sebuah potongan | [Pemeriksaan gambar](references/panduan.md#periksa-hasil) dan [editing-decisions](../../../skills/editing-decisions/SKILL.md) |
 | Memakai API, merender atau memeriksa media | [fframes-video](../../../skills/fframes-video/SKILL.md) |

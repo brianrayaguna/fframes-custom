@@ -6,6 +6,7 @@ Untuk membuat video, ikuti [panduan produksi](../../.agents/skills/hypoverum/ref
 
 | Pertanyaan | Sumber |
 |---|---|
+| Mengapa paha tampak terpisah dari badan? Bagaimana menguji tumpuan, pakaian, poni dan ekspresi? | [Studi karakter dari panggul sampai wajah](karakter.md) |
 | Apa yang bergerak pada satu frame? | [Analisis akting, kamera dan narasi](bedah-akting.md), [tabel dan cara mengulang pengukuran](ukur-akting/README.md) |
 | Seberapa tebal garisnya? Bagaimana bentuk pipi, pakaian dan latar? | [Gaya tinta](gaya-tinta.md), [irisan piksel](ukur-akting/tinta.csv) |
 | Bagaimana waktu reaksi dan gerak kamera diterapkan? | [Akting dan proyeksi](sistem-akting.md), [pengukuran Kiriman Bersayap](hasil-wajah.md) |

@@ -91,15 +91,8 @@ def lengan(nama, w, terang, manset, l=14):
 
 
 def celana_jas():
-    """Lipatan di lutut dan garis setrika yang menyempit ke mata kaki."""
-    k = Kain("celana_jas", 1024, 1024, "#49516a")
-    k.bayang(".62,-.1! .65,.43 .61,1.1! .95,1.1! .92,-.1!")
-    k.tinta(".50,.06 .48,.30 .49,.51", 12, kilap="#717d97")
-    k.lipat(".32,.48 .43,.53 .55,.54 .63,.51", 16, 42, .02)
-    k.lipat(".68,.60 .57,.65 .47,.65", 12, 32, .018)
-    k.tinta(".47,.66 .49,.80 .50,.94", 10, kilap="#717d97")
-    k.bayang("-.1,.92! .53,.94 1.1,.92! 1.1,1.1! -.1,1.1!")
-    k.simpan()
+    """Pola dasar. Lipatan, kelim dan garis setrika mengikuti tungkai di Blender."""
+    Kain("celana_jas", 1024, 1024, "#49516a").simpan()
 
 
 def tulis(c, isi, x, y, ukuran, w=T, a=1.0, putar=0.0, luar=0):

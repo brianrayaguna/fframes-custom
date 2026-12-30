@@ -9,10 +9,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from types import SimpleNamespace
 import bpy
 import numpy as np
-import bentuk, lokasi
+import bentuk, busana, lokasi
 from bentuk import *
 from kostum import BAYANG, KOSTUM, rambut
 from pose import POSE
+from tungkai import Tumpuan
 import daftar
 
 UNGU = "#b79f9f"
@@ -22,24 +23,41 @@ S = bpy.context.scene
 def badan_tokoh(nama, d):
     kn, _, ps = nama.partition(":"); o, p = KOSTUM[kn], POSE[ps]; dekat = d < 1.4
     L = Lapis(nama, .0092 if dekat else .0118, .48, 1.5, "#2c1c10"); f = n(p["depan"]); cx, cy = p["condong"]; turun = (.42, 0, "#c4a4ac"); kt = o["tangan"]
-    M = lambda q: (q[0] + cx * (q[2] / .76) ** 2, q[1] + cy * (q[2] / .76) ** 2, *q[2:])
+    potongan = o.get("potongan")
+    tumpuan = p.get("tumpuan") or Tumpuan.berdiri(p["rapat"])
+    geser, kaki = tumpuan.hitung(o.get("lebar_panggul", .160))
+    geser = np.asarray(geser)
+    titik = {}
+
+    def M(q):
+        x, y, z, *r = q
+        a = (z / .76) ** 2
+        return x + cx * a + geser[0], y + cy * a + geser[1], z + geser[2], *r
+
+    def lurus(q):
+        # Ubah sasaran genggaman dari ruang adegan ke ruang lengan sebelum M.
+        x, y, z = np.asarray(q) - geser
+        a = (z / .76) ** 2
+        return x - cx * a, y - cy * a, z
+
     putih = bahan("putih", None, "#ffffff", UNGU, -.30); wj = bahan("muka", None, "#ffffff", UNGU, -.13, cahaya=n((-.13, -.79, .64)), pantul=-.51)
-    sepatu = bahan(kn + "sepatu", None, o["sepatu"], BAYANG, .05); celana = bahan(kn + "kaki", o["kaki"], bayang=BAYANG, ambang=.02, rim=.30, turun=turun)
-    for s in (-1, 1):
-        x = .115 * s * p["rapat"]; tabung(L, f"sepatu{s}", [(x * 1.12, -.012, .075, .046, .046), (x * 1.14, -.018, .03, .051, .060), (x * 1.14, -.022, 0, .052, .064)], sepatu, f)
-        tabung(L, f"kaki{s}", [(x * .62, 0, .29, .078, .085), (x * .88, 0, .18, .070, .074), (x * 1.1, 0, .055, .056, .060)], celana, f)
-    b = [(0, 0, .765, .040, .036), (0, 0, .715, .066, .055), (0, -.002, .62, .100, .085), (0, -.012, .50, .134, .120), (0, -.016, .38, .168, .148), (0, -.010, .27, .180, .152), (0, 0, .195, .158, .130)]
-    badan = bagian([M(q) for q in b], depan=f, nu=90)
-    # `lurus` membatalkan condong dada, karena titik lengan digeser lagi oleh `M`.
-    t = SimpleNamespace(L=L, f=f, k=kt, bayang=BAYANG, titik={}, lurus=lambda q: tuple(np.array(q) - np.array(M((0, 0, q[2])))[:3] + np.array((0, 0, q[2]))))
+    sepatu = bahan(kn + "sepatu", None, o["sepatu"], BAYANG, .05)
+    celana = bahan(kn + "kaki", o["kaki"], bayang=BAYANG, ambang=.02, rim=.30, turun=turun,
+                   lengan=o["kaki"] if potongan != "jubah" else None)
+    busana.pakaikan(L, potongan, f, kaki, geser, sepatu, celana, titik)
+    badan = busana.badan(potongan, M, f, kaki)
+    t = SimpleNamespace(L=L, f=f, k=kt, bayang=BAYANG, titik=titik, lurus=lurus)
     R = p["lengan"](t) if callable(p["lengan"]) else p["lengan"]
     lg = {s: [M(q) for q in v[0]] for s, v in R.items()}; hc = np.array(M((0, 0, o["leher"])))[:3]
     m = bahan(kn + "baju", o["kain"], bayang=BAYANG, ambang=.02, rim=.30, turun=turun, lengan=o["lengan"])
-    baju = sambung(L, "baju", badan, [bagian(potong(q, .93), depan=(0, -1, .1)) for q in lg.values()], m, kepala=(hc, .115), bahu=[q[0][:3] for q in lg.values()] if p["silang"] else None)
+    # Simpul pertama berada di leher. Pusat peleburan mengikuti bahu di simpul kedua.
+    bahu = [q[1][:3] for q in lg.values()] if p["silang"] else None
+    lengan = [bagian(potong(q, .93), depan=(0, -1, .1)) for q in lg.values()]
+    baju = sambung(L, "baju", badan, lengan, m, kepala=(hc, .115), bahu=bahu)
     if o["tali"]:
-        w, bawah, geser = o["tali"]; B = badan[0][:90 * 72].reshape(90, 72, 3); uv = lambda a, v: B[int(round(v * 89)), int(round(a * 72)) % 72]; emas = bahan("emas", None, "#efc04a", BAYANG, 0); tl = bahan(kn + "tali", None, w, BAYANG, -.3, jatuh=True)
+        w, bawah, condong_tali = o["tali"]; B = badan[0][:90 * 72].reshape(90, 72, 3); uv = lambda a, v: B[int(round(v * 89)), int(round(a * 72)) % 72]; emas = bahan("emas", None, "#efc04a", BAYANG, 0); tl = bahan(kn + "tali", None, w, BAYANG, -.3, jatuh=True)
         for a in (.395, .605):
-            a2 = a + (.5 - a) * geser
+            a2 = a + (.5 - a) * condong_tali
             try:
                 pita(L, "tali", baju, [uv(a2, bawah), uv(a2, bawah * .72), uv(a, bawah * .42), uv(a, .05), uv(a, .0)], lambda _: .0125, tl, .0085, tepi=.0032, badan=True)
                 c, _ = di_permukaan(baju, [uv(a2, bawah + .005)], .010, True); bola(L, "kancing_tali", c[0], (.0125, .005, .0125), emas, 14, garis=.45, luar=False, dalam=1.4)
@@ -85,7 +103,5 @@ def main():
         print(f"TOKOH {nama}: {W}x{H}, {time.time() - t0:.1f} dtk")
 
 
-try: main()
-except Exception:
-    import traceback
-    traceback.print_exc(); sys.exit(1)
+if __name__ == "__main__":
+    main()

@@ -177,11 +177,17 @@ pub struct Tokoh {
 }
 
 impl Tokoh {
+    /// Ganti tumpuan tubuh dan wajah sekaligus dengan titik pada lembar.
+    #[must_use]
+    pub fn dari_titik(mut self, titik: (f32, f32)) -> Self {
+        self.lembar = self.lembar.dari_titik(titik);
+        self
+    }
+
     /// Letakkan titik putar pada muka. Berguna untuk bidikan dekat.
     #[must_use]
-    pub fn dari_kepala(mut self) -> Self {
-        [self.lembar.ax, self.lembar.ay] = self.kepala.pusat;
-        self
+    pub fn dari_kepala(self) -> Self {
+        self.dari_titik(self.kepala.pusat.into())
     }
 
     /// Vektor dari titik pijak ke pusat wajah di dalam lembar.

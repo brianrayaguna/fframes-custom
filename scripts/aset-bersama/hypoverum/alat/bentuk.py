@@ -338,7 +338,7 @@ def sambung(lap, nama, badan, lengan, mat, k=0.018, voxel=0.0034, kepala=None, j
         print("LAPIS bagian terpisah:", sorted(c)[::-1]); s = akar == u[c.argmax()]; no = np.cumsum(s) - 1; F = [tuple(int(no[x]) for x in f) for f in F if s[f[0]]]; V, N, bl = V[s], N[s], bl[s]
         e = np.array([(f[i], f[(i + 1) % len(f)]) for f in F for i in range(len(f))]); jml = np.bincount(e.ravel(), minlength=len(V))
     euler = len(V) - len(np.unique(np.sort(e, 1), axis=0)) + len(F)  # 2 = satu bentuk tertutup tanpa lubang
-    print(f"LAPIS sambungan {lap.nama}: {'satu permukaan' if euler == 2 else f'PERIKSA, euler {euler}'}, {len(V)} titik")
+    print(f"LAPIS sambungan {lap.nama}: {'satu permukaan' if euler == 2 else f'PERIKSA {nama}, euler {euler}'}, {len(V)} titik")
     ce = _haluskan((np.einsum("ij,ij->i", _haluskan(V, e, jml, 10) - V, N) > voxel * .006).astype(float)[:, None], e, jml, 8)[:, 0]
     b = BVHTree.FromPolygons([Vector(p) for p in V], F); sinar = Vector(CAHAYA); gl = np.zeros(len(V))
     for i, (p, q) in enumerate(zip(V, N)):

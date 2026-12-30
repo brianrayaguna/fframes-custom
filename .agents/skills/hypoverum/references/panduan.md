@@ -106,7 +106,7 @@ Turunkan bahu hingga leher tertutup. Pilih pakaian dan benda sesuai dengan peran
 |---|---|
 | Tinggi badan | 3,6 kali tinggi kepala, termasuk rambut atau topi |
 | Pinggul | Bagian terlebar, 1,4 kali lebar kepala |
-| Kaki | 20% tinggi badan |
+| Kaki saat berdiri | Dari awal celah antarkaki ke lantai sekitar 20% tinggi badan, termasuk sepatu |
 | Tangan | 0,35 sampai 0,45 kali lebar kepala |
 
 - Pilih [kostum, pose, ekspresi dan latar](../../../../scripts/aset-bersama/hypoverum/README.md#isi-yang-tersedia) sesuai adegan. Daftarkan hanya yang dipakai di `gambar/daftar.py`.
@@ -116,12 +116,21 @@ Turunkan bahu hingga leher tertutup. Pilih pakaian dan benda sesuai dengan peran
 - Jika tokoh memerankan orang nyata, beri label namanya. Jangan memberinya kutipan yang tidak ada sumbernya.
 - Gambar setiap pose dari sudut kamera adegannya. Jika selisih sudut paling banyak 8 derajat dan sisi yang tampak tetap sama, gunakan kembali gambar tubuh.
 - Jika kamera perlu memperlihatkan sisi lain suatu benda, buat gambar baru untuk sudut itu dan pindah dengan potongan.
-- Jika bagian tubuh atau pakaian tampak terpisah, satukan bentuknya di Blender. Garis bahu mengalir dari leher, dan garis ketiak meruncing ke dada.
+- Jika lengan menyilang di depan dada, aktifkan `silang=True` dan tempatkan simpul kedua di bahu. Jaga garis bahu tetap menyambung dari leher dan sisakan garis pemisah di bawah lengan.
+
+### Tentukan kaki penopang
+
+- Sebelum menggambar dada dan tangan, tentukan kaki penopang. [Atur letak kedua sol](../../../../scripts/aset-bersama/hypoverum/README.md#atur-tumpuan), lalu geser panggul ke sisi penopang. Jika kaki merapat, pertahankan lebar panggul.
+- Untuk jas pendek, sisakan satu bidang celana dari kelim sampai percabangan paha. Mulai dari sekitar 9% tinggi tokoh saat berdiri santai. Untuk jas lab dan jubah, biarkan kelim menutup pangkal paha.
+- Saat tokoh menunjuk, condongkan dada ke arah yang mendukung geraknya. Saat ia bersorak, turunkan panggul dan buka lutut sambil menahan sol. Saat ia duduk, sesuaikan tinggi panggul dengan kursi dan arahkan lutut ke depan.
+- Jika satu langkah terlihat utuh, mulai dari `tumpu`, `langkah` dan `menapak`. Pertahankan tumit dan ujung sepatu penopang di lantai. Saat kaki kanan maju, ayunkan lengan kiri ke depan. Periksa siluet paha dan betis pada ketiga gambar dari kamera adegan.
 
 ### Gambar rambut dan lipatan baju
 
 - Gambar rambut sebagai satu bentuk yang mengikuti kepala. Garis dahinya melengkung, cambangnya lancip, dan goresan di dalamnya panjang serta searah sisiran.
 - Beri rambut 1 sampai 3 garis kilat tipis yang sejajar dengan goresannya.
+- Uji poni dengan alis paling tinggi dan cambang dengan senyum terlebar. Saat bahu naik, periksa ujung rambut panjang. Jika alis masih tertutup, ubah lengkung poni atau arah kepala.
+- Jika kaki lurus, ikuti garis setrika ke kelim. Jika lutut menekuk, pendekkan goresan di sisi dalam tekukan. Hentikan garis kaki belakang di tepi kaki depan.
 - Pakai sedikit lipatan yang panjang. Mulai garisnya dari ketiak, siku, pinggang, atau tepi baju, lalu runcingkan ke arah kain yang rata.
 - Letakkan bayangan berbentuk baji di bawah garis lipatan. Letakkan garis terang hanya di tepi tubuh yang terkena cahaya.
 - Tali dan kancing berada di bawah lengan yang menyilang di dada.
@@ -146,6 +155,8 @@ Turunkan bahu hingga leher tertutup. Pilih pakaian dan benda sesuai dengan peran
 ## Gambar wajah
 
 Untuk melihat pilihan raut, buka [lembar dua tokoh](../../../../scripts/aset-bersama/hypoverum/README.md#coba-dua-tokoh). Jika emosi berubah di tengah bidikan, gunakan `AKTING`. Jika satu ekspresi cukup sampai potongan berikutnya, gunakan `WAJAH`.
+
+Untuk raut tetap bawaan, mulai dengan [empat isian `WAJAH`](../../../../scripts/aset-bersama/hypoverum/README.md#akting-wajah) agar letak tinta mengikuti bidang wajah di bawah rambut. Jika tatapan harus tepat mengenai sasaran, sesuaikan pusat dan skala secara manual. Untuk `AKTING`, periksa kedua ujung gerak pada satu pusat wajah agar kepala tidak meloncat.
 
 Kumpulkan mata, kumis dan mulut dalam satu pita. Saat tokoh menghadap kamera, sisakan bidang putih di dahi dan dagu. Saat ia mendongak, menunduk, atau menoleh, geser seluruh pita ke arah hadapnya. Ukur jarak dan lebar berikut dalam kelipatan lebar kepala yang terlihat. Periksa lagi setelah memasang rambut dan bayangan.
 
@@ -216,7 +227,7 @@ Saat maksud tokoh berubah, tukar pose utama. Jika reaksi sudah terbaca dari waja
 
 - Jika satu kata memicu perubahan pose, tukar gambar tepat pada kata itu.
 - Tahan pose utama sampai niat tokoh terbaca. Gunakan 0,8 detik sebagai awal uji. Perubahan ekspresi di dalam pose dapat berlangsung satu frame.
-- Saat telapak kaki terlihat, gunakan kaki sebagai titik pijak. Untuk bidikan dekat, gunakan `dari_kepala()` jika pusat wajah perlu tetap di tempat.
+- Saat telapak kaki menumpu, gunakan `dari_titik` dengan patokan tumit pada tiap gambar dan tahan posisinya di ruang adegan. Untuk bidikan dekat, gunakan `dari_kepala()` jika pusat wajah perlu tetap di tempat.
 - Saat tokoh berbicara, ambil bukaan `Raut::Bicara` dari aksen dan jeda rekaman. Tutup mulut ketika ucapan berhenti. Biarkan tokoh pendengar bereaksi tanpa ikut mengucapkan narasi.
 - Untuk memindahkan tokoh, potong ke adegan berikutnya atau geser lembarannya sambil mengganti dua pose. Gaya ini tidak memakai siklus jalan.
 - Biarkan benda yang tidak dipegang tetap diam saat tokoh gepeng.
@@ -392,7 +403,7 @@ Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-ak
 - [ ] Gerak mulut sesuai dengan ucapan dan berhenti saat jeda atau saat tokoh hanya bereaksi.
 - [ ] Tangan, benda, dan pakaian tidak saling menembus saat tokoh bergerak maupun diam.
 - [ ] Jari mengelilingi gagang atau menahan tepi benda. Benda di tangan tidak menutupi mata dan mulut.
-- [ ] Kaki berada di atas bayangannya dan tidak bergeser saat pose berganti.
+- [ ] Saat pose berganti, tumit dan ujung sepatu penopang tetap di atas bayangannya. Periksa sambungan panggul, paha, lutut, kelim dan sepatu pada ukuran tayang.
 - [ ] Label, angka, dan penggaris terlihat utuh sepanjang gerak kamera.
 - [ ] Objek yang dibandingkan memakai skala yang sama. Dimensi ilustratif diberi keterangan.
 - [ ] Jika ada caption di dalam gambar, caption tidak menutupi wajah tokoh atau mengulang judul 3D. Setiap kelompok memuat paling banyak dua kata.

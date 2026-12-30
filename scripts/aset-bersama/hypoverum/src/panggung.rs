@@ -17,6 +17,16 @@ pub struct Lembar {
     pub ppt: f32,
 }
 
+impl Lembar {
+    /// Gunakan patokan gambar yang sudah dipangkas, misalnya `LANGKAH_TUMIT_KIRI`.
+    /// Tahan posisi dunia patokan itu saat mengganti pose kaki penopang.
+    #[must_use]
+    pub fn dari_titik(mut self, titik: (f32, f32)) -> Self {
+        (self.ax, self.ay) = titik;
+        self
+    }
+}
+
 /// Ukuran `viewBox`.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Kanvas {

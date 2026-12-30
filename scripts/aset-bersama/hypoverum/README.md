@@ -85,7 +85,7 @@ KAMERA = {
     "kurir:senang": (1.30, .72, 4, 4800, (-.27, .27, .48, 1.102)),
 }
 AKTING = {"kurir": ("kurir:senang", "netral", (-.075, .018), .98)}
-WAJAH = {"kurir_diam": ("kurir:senang", "senyum", 0, "netral", (0, 0), 1)}
+WAJAH = {"kurir_diam": ("kurir:senang", "senyum", 0, "netral")}
 ALAM = []
 RUANG = []
 BENDA = []
@@ -94,7 +94,7 @@ BENDA = []
 - Isi `KAMERA` dengan pasangan `kostum:pose`. Urutannya jarak, tinggi kamera, dongak dalam derajat, piksel per T dan batas gambar. Satu T sama dengan tinggi satu tokoh.
 - Ukur batas kiri, kanan, bawah dan atas dalam T dari titik di antara kaki. Jika tangan atau benda terpotong, lebarkan batas terkait.
 - Untuk kamera datar, gunakan setidaknya `f / jarak × lebar berkas / lebar kanvas` piksel per T. Ambil jarak terdekat dalam bidikan. Saat kamera mendongak atau menunduk, periksa resolusi bagian tubuh yang paling dekat ke lensa.
-- Isi `AKTING` dengan pose, cahaya, geseran pusat tinta dan skala. Untuk `WAJAH`, tambahkan nama ekspresi dan nomor gambar 0 atau 1 setelah pose. Beri nama keluaran berbeda walau posenya sama.
+- Isi `AKTING` dengan pose, cahaya, geseran pusat tinta dan skala. Isi `WAJAH` dengan pose, nama ekspresi, nomor gambar 0 atau 1 dan cahaya. Jika perlu [mengatur letak sendiri](#akting-wajah), tambahkan geseran dan skala. Beri nama keluaran berbeda walau posenya sama.
 - Pilih `netral` untuk warna asli, `siang` untuk cahaya hangat atau `malam` untuk bayang kebiruan. `senja` datang dari kanan, `sorot` dari atas, dan `api` dari kiri bawah. Ketiganya memberi dua nada bertepi tegas dan garis tepi berwarna. Tambahkan `:balik` untuk mencerminkan arahnya, misalnya `api:balik` untuk api di kanan tokoh.
 - Ukur geseran dalam jari-jari kepala. Sumbu x ke kanan dan y ke bawah mengikuti kemiringan kepala.
 - Untuk `KAIN`, `ALAM`, `RUANG` dan `BENDA`, tulis hanya nama yang dipakai. Jika daftar kosong atau tidak ada, alat melewati kelompok itu. Nama di baris perintah menggantikan pilihan dalam daftar untuk tahap itu.
@@ -125,9 +125,52 @@ alat=scripts/aset-bersama/hypoverum/alat
 
 Jika ada beberapa keluaran dari satu pose, sebutkan semuanya setelah `wajah`. Untuk draf, tambahkan `-d` setelah `tokoh`. Sebelum ekspor, ulangi `tokoh` pada ukuran penuh lalu `wajah`. Untuk `pohon_jauh`, pilih `pohon_hijau` atau `pohon_rimbun` di `ALAM`. Jalankan tahap `alam` sebelum `benda`.
 
+## Atur tumpuan
+
+Jika memakai gambar lama, pertahankan PNG dan patokannya berpasangan. Untuk membuat ulang tubuh dengan celana baru, jalankan `kain`, `tokoh` lalu `wajah`. Tekstur `celana_jas` yang lama masih menyimpan lipatan tetap.
+
+Untuk langkah ke depan, pakai `tumpu` saat beban pindah ke kaki kiri layar, `langkah` saat kaki kanan terangkat, lalu `menapak` saat kaki kanan menyentuh lantai. Pertahankan sudut kamera. Untuk pose sendiri, tambahkan entri di `gambar/tokoh_baru.py` dan daftarkan misalnya `kurir:melintas` di `KAMERA`.
+
+```python
+from pose import POSE as ADA
+from tungkai import Pijak, Tumpuan
+
+POSE = {
+    "melintas": dict(ADA["langkah"], tumpuan=Tumpuan(
+        kiri=Pijak(-.094),
+        kanan=Pijak(.11, -.04, .065, arah=18),
+        geser=(-.06, 0, -.012),
+    )),
+}
+```
+
+- Letakkan `Pijak(x, y, z)` di bawah pergelangan dalam satuan T. Sumbu x ke kanan layar, y menjauh dari kamera dan z ke atas. Nilai z nol menaruh sol di lantai. Atur `arah` tekukan lutut dalam derajat dari depan, positif ke kanan layar.
+- Geser panggul dan dada bersama lewat `geser`. Gunakan `condong` untuk mencondongkan dada saja. [Tungkai](alat/tungkai.py) mempertahankan panjang paha dan betis, lalu menurunkan panggul seperlunya. Jika kaki di luar jangkauan, dekatkan pijakan atau pindahkan panggul.
+- Jika cukup berdiri simetris, gunakan `tumpuan=None` dan atur `rapat`. Nilai 1 memberi jarak 0,188 T antarpusat pergelangan. Atur jarak antarsendi panggul lewat `lebar_panggul` di kostum, dengan nilai awal 0,160 T.
+- Untuk kostum baru, pilih `potongan` sesuai panjang kain, yaitu `"jas"`, `"seragam"`, `"lab"` atau `"jubah"`. Jika tidak diisi, [pembentuk pakaian](alat/busana.py) memakai panjang atasan lama. Untuk celana, biarkan bagian lutut pada tekstur polos agar lipatan mengikuti tekukan.
+
+Tahap `wajah` menulis patokan `TUMIT`, `UJUNG` dan `LUTUT` untuk sisi `KIRI` dan `KANAN` setelah gambar dipangkas. Gunakan `dari_titik` pada `Lembar` maupun `Tokoh`. Posisi di ruang adegan mengikuti patokan yang dipilih. Contoh ini memakai nama dari [daftar tumpuan](contoh/tumpuan.py).
+
+```rust
+let pose = match fase {
+    0 => daftar::PINDAH.dari_titik(daftar::PINDAH_TUMIT_KIRI),
+    1 => daftar::AYUN.dari_titik(daftar::AYUN_TUMIT_KIRI),
+    _ => daftar::TIBA.dari_titik(daftar::TIBA_TUMIT_KIRI),
+};
+hypoverum::panggung::taruh(ctx, &kam, pose, tumit_di_lantai, Taruh::default())
+```
+
+Pertahankan `tumit_di_lantai` selama kaki kiri menumpu. Saat kamera bergerak, ikuti proyeksi titik lantai itu. Periksa ujung sepatu juga. Jika gambar dicerminkan, nama sisi tetap mengikuti gambar sumber.
+
+Jika `tokoh` menampilkan `PERIKSA baju`, cek jarak lengan bawah ke dada dan letak simpul bahu. Jika muncul `PERIKSA celana`, cek apakah dua tungkai menyatu lagi di bawah panggul. Periksa bentuk dari kamera adegan sebelum melanjutkan ke `wajah`.
+
 ## Akting wajah
 
 Gunakan `AKTING` saat tatapan atau raut berubah dalam satu bidikan. Setiap [`Tokoh`](src/wajah/mod.rs) menyimpan lembar tubuh, pusat tinta, jari-jari, kemiringan, warna kumis dan cahaya. Untuk ekspresi tetap, `WAJAH` menghasilkan `Lembar` dengan tinta yang sudah menyatu pada tubuh.
+
+Untuk ekspresi bawaan, empat isian `WAJAH` mengaktifkan penyesuaian otomatis. Alat mengukur bidang terang di sekitar pusat kepala sebelum pewarnaan. Alat mencari satu letak dan ukuran untuk kedua variasi raut agar alis dan mulut tidak bergeser saat gambar berganti. Periksa hasilnya jika tangan, topi atau poni menutupi wajah.
+
+Untuk menentukan sendiri arah pandang dan ukuran, gunakan enam isian, misalnya `("kurir:senang", "senyum", 0, "netral", (-.075, .018), .98)`. Posisi manual dan `AKTING` selalu mengikuti setelan yang diberikan.
 
 Periksa lengkung pipi, dagu dan pangkal rambut pada gambar polos. Geser pusat tinta sedikit ke arah hadap tokoh. Saat mata jauh mendekati pelipis, periksa kembali skala dan arah geser. Jika jari menutup mata, gambar jari di lapisan depan.
 
@@ -275,7 +318,7 @@ Isi setiap cue dengan satu atau dua kata. Angka beserta satuannya [dihitung satu
 | Kostum | `kurir` berjas hijau, `kepala` berjas ungu dengan kumis, `perwira` berseragam dan bertopi pet, `ilmuwan` berjas lab, `warga` dan `senator` berkain sampir |
 | `KAIN` | `jas_kurir` dan `lengan_kurir` untuk kurir, `jas_kepala` dan `lengan_kepala` untuk kepala kantor, `celana_jas` untuk kurir, kepala, perwira dan ilmuwan, `seragam` dan `lengan_seragam` untuk perwira, `lab` dan `lengan_lab` untuk ilmuwan, `jubah`, `lengan_jubah` dan `kaki_polos` untuk warga dan senator |
 | Gaya rambut | `klimis` dengan jambul, `sisir` berbelah samping, `ombak` berikal di dahi, `panjang` sebahu, `sanggul` di puncak kepala, atau `None` untuk kepala botak |
-| Pose | `senang`, `periksa`, `teguran`, `gugup`, `gigil`, `hai`, `bangga`, `pipi`, `hore`, `lemas`, `samping`, `tuding`, `bisik` |
+| Pose | `senang`, `periksa`, `teguran`, `gugup`, `gigil`, `hai`, `bangga`, `pipi`, `hore`, `lemas`, `samping`, `tuding`, `bisik`, `duduk`, [`tumpu`, `langkah`, `menapak`](#atur-tumpuan) |
 | Ekspresi tetap | `senyum`, `datar`, `bicara`, `bisik`, `murka`, `panik`, `melotot`, `melongo`, `girang`, `gila`, `ngeden`, `gigil`, `kedip`, `mohon`, `licik`, `jijik`, `lega`, `tumbang`, `syok`, `haru`, `cibir`, `cemas`, `tunduk`, `angkuh`, `curiga`, `pasrah` |
 | [Raut bergerak](#akting-wajah) | `Senyum`, `Girang`, `Tegas`, `Reda`, `Bicara`, `Tawa`, `Murka`, `Teriak`, `Panik` |
 | `ALAM` | `langit_malam`, `langit_siang`, `tanah_malam`, `tanah_siang`, `pohon_hijau`, `pohon_rimbun`, `pohon_ranting`, `dahan`, `daun_malam`, `daun_siang` |
@@ -348,4 +391,17 @@ cargo test --release --all-features
 cargo clippy --release --all-targets --all-features -- -D warnings
 ```
 
-Uji Python memeriksa siluet kepala dan pemilihan aset. Uji Rust memeriksa proyeksi, gerak, garis wajah, waktu raut dan shader. Untuk memeriksa keluaran Blender dan sambungan tinta ke tubuh, jalankan [contoh dua tokoh](#coba-dua-tokoh) di proyek sementara.
+Uji Python memeriksa siluet kepala, panjang tungkai dan pemilihan aset. Uji Rust memeriksa proyeksi, titik pijak, gerak, garis wajah, waktu raut dan shader. Untuk memeriksa geometri serta tinta dari folder pustaka, gunakan proyek sementara.
+
+```bash
+proyek=$(mktemp -d)
+mkdir -p "$proyek/gambar" "$proyek/src"
+cp contoh/tumpuan.py "$proyek/gambar/daftar.py"
+alat/gambar.sh "$proyek" kain
+HYPOVERUM_PROYEK="$proyek" "${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}" -b --factory-startup --python-exit-code 1 -P tests/uji_blender.py
+uv run --no-project --python 3.12 --with skia-python --with numpy --with scipy python -B tests/uji_rias.py
+alat/gambar.sh "$proyek" tokoh
+alat/gambar.sh "$proyek" wajah
+```
+
+Bandingkan `pindah.png`, `ayun.png` dan `tiba.png` di `film/` pada patokan tumit kiri. Periksa siku pada `dingin.png`, lutut pada `duduk.png` dan alis pada `atasan.png`. Untuk raut bergerak, jalankan [contoh dua tokoh](#coba-dua-tokoh).

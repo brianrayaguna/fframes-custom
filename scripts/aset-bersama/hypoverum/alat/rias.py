@@ -9,7 +9,7 @@ import sys
 import numpy as np, skia
 import lokasi, daftar  # lokasi menambahkan folder daftar.py ke jalur impor
 from tinta import *
-from wajah import Muka, lukis
+from wajah import EKSPRESI, Muka, lukis
 
 
 # Pengali sisi teduh dan sisi terang, warna garis tepi, dan arah datangnya cahaya (x ke kanan, y ke bawah).
@@ -53,12 +53,75 @@ def warnai(im, waktu, tepi=6):
 TETAP = getattr(daftar, "WAJAH", {})
 AKTING = getattr(daftar, "AKTING", {})
 
+# Nilai awal dalam koordinat kepala, sebelum koreksi jarak kamera.
+LETAK = {
+    "curiga": ((-.10, .08), .90),
+    "senyum": ((-.10, .08), .90),
+    "angkuh": ((-.14, .24), .86),
+    "girang": ((-.16, .04), .90),
+    "syok": ((.04, .20), .78),
+    "murka": ((-.15, 0.), .80),
+}
+
+
+def pas_raut(im, d, nama, x, y, k, tebal):
+    """Cari pergeseran terkecil di bawah poni. Pakai satu letak untuk kedua variasi raut."""
+    from scipy.ndimage import binary_erosion, label
+    from scipy.signal import correlate
+
+    # Ukur hanya wilayah kepala pada resolusi tetap, juga untuk bidikan dekat.
+    r = d["r"]
+    cx, cy = d["kepala"]
+    radius, pusat = 80, 144
+    skala = radius / r
+    sisi = 2 * pusat + 1
+    sf = skia.Surface(sisi, sisi)
+    c = sf.getCanvas()
+    c.clear(0)
+    c.save()
+    c.translate(pusat, pusat)
+    c.scale(skala, skala)
+    c.drawImage(im, -cx, -cy)
+    c.restore()
+    b = sf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
+    bidang, _ = label((b[..., :3].min(2) >= 145) & (b[..., 3] >= 240))
+    tengah = bidang[pusat, pusat]
+    if not tengah:
+        return x, y, k
+    muka = binary_erosion(bidang == tengah, iterations=2)
+    dy, dx = np.mgrid[-18:19, -18:19]
+    biaya = (dx * dx + dy * dy) / radius ** 2
+    terbaik = float("inf")
+    for faktor in (1., .94, .88, .82, .76, .70, .64):
+        susut = (1 - faktor) ** 2 * 3
+        if susut >= terbaik:
+            break
+        c.clear(0)
+        for v in (0, 1):
+            m = Muka(c, pusat + (x - cx) * skala, pusat + (y - cy) * skala,
+                     radius * k * faktor, d["miring"], tebal=tebal, warna_kumis=d["kumis"])
+            lukis(nama, m, v)
+        tinta = sf.makeImageSnapshot().toarray()[..., 3] >= 64
+        if faktor == 1 and not (tinta & ~muka).any():
+            return x, y, k
+        # Korelasi menghitung luas tinta yang tetap di muka untuk setiap pergeseran.
+        masuk = correlate(muka.astype(float), tinta.astype(float), mode="same", method="fft")
+        luar = tinta.sum() - np.rint(masuk[pusat + dy, pusat + dx])
+        skor = biaya + susut + 30 * luar / max(1, tinta.sum())
+        i = np.unravel_index(skor.argmin(), skor.shape)
+        if skor[i] < terbaik:
+            terbaik = skor[i]
+            hasil = x + dx[i] / skala, y + dy[i] / skala, k * faktor
+    return hasil
+
 
 def kerja(nama):
     if nama in AKTING:
         pose, waktu, (gx, gy), k = AKTING[nama]
     else:
-        pose, ekspresi, v, waktu, (gx, gy), k = TETAP[nama]
+        pose, ekspresi, v, waktu, *letak = TETAP[nama]
+        raut = ekspresi.removesuffix(":tanpa_mata")
+        (gx, gy), k = letak or LETAK.get(raut, ((0., .08), .90))
 
     berkas = Path(lokasi.POLOS) / pose.replace(":", "_")
     d = json.loads(berkas.with_suffix(".json").read_text())
@@ -79,9 +142,11 @@ def kerja(nama):
     x += (gx * math.cos(a) - gy * math.sin(a)) * r
     y += (gx * math.sin(a) + gy * math.cos(a)) * r
     if nama in TETAP:
-        muka = Muka(c, x, y, r * k, d["miring"],
-                    tebal=1.30 if r < 150 else 1.12, warna_kumis=d["kumis"], tanpa_mata=polos)
-        lukis(ekspresi.removesuffix(":tanpa_mata"), muka, v)
+        tebal = 1.30 if r < 150 else 1.12
+        if not letak and raut in EKSPRESI:
+            x, y, k = pas_raut(im, d, raut, x, y, k, tebal)
+        muka = Muka(c, x, y, r * k, d["miring"], tebal=tebal, warna_kumis=d["kumis"], tanpa_mata=polos)
+        lukis(raut, muka, v)
         if polos: mata = dict(zip(("mata_kiri", "mata_kanan"), sorted(muka.mata)))
 
     b = sf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)

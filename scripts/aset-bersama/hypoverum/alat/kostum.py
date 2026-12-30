@@ -40,18 +40,18 @@ GAYA_RAMBUT["sisir"] = dict(
 
 GAYA_RAMBUT["ombak"] = dict(
     garis=[(-180,134),(-88,122),(-74,117),(-66,106),(-60,78),(-48,61),
-           (-34,66),(-23,54),(-14,70),(-2,78),(14,79),(28,74),(40,59),
+           (-34,66),(-23,54),(-14,65),(-2,71),(14,70),(28,65),(40,56),
            (48,73),(56,80),(61,87),(64,113),(75,108),(84,120),(120,132),(180,134)],
     jambul=.225, belah=9, tinggi=60, lebar=36,
-    gores=[[(-24,55),(-11,71),(9,75),(30,68),(42,54)],
-           [(-16,63),(-11,48),(7,42),(26,55),(31,69)],
-           [(-9,69),(-4,54),(8,53),(21,61),(23,72)],
-           [(7,75),(4,67),(11,58),(19,61)],
+    gores=[[(-24,55),(-11,64),(9,67),(30,61),(42,54)],
+           [(-16,60),(-11,43),(7,37),(26,48),(31,61)],
+           [(-9,62),(-4,47),(8,46),(21,54),(23,64)],
+           [(7,67),(4,59),(11,50),(19,53)],
            [(-23,46),(-41,39),(-57,55),(-66,76)],
            [(-35,55),(-53,52),(-66,71)],
            [(39,49),(50,61),(67,74)],[(49,34),(65,67),(76,95)]],
     kilat=[[(-55,47),(-25,31),(-14,28)],[(26,28),(47,38),(56,54)],[(48,43),(64,64),(72,94)]],
-    gelap=[[(-18,64),(-1,73),(17,75),(35,63)],
+    gelap=[[(-18,61),(-1,66),(17,66),(35,56)],
            [(-36,51),(-53,48),(-66,79)],[(39,49),(64,69),(72,89)]])
 
 
@@ -107,10 +107,10 @@ def topi_pet(L, c, r, f, u, w="#5c6343", pita="#3d4330"):
 def gelombang_depan(L, c, r, f, s, u, warna, terang):
     """Bentuk lengkung di atas pelipis, melipat masuk ke belahan rambut."""
     titik = [
-        (-.84, .59, .54, .155, .165),
-        (-.69, .73, .64, .222, .22),
-        (-.43, .76, .675, .21, .204),
-        (-.22, .62, .789, .153, .17),
+        (-.89, .59, .61, .155, .165),
+        (-.76, .73, .76, .238, .22),
+        (-.48, .76, .75, .23, .204),
+        (-.22, .62, .82, .17, .17),
         (.03, .32, .87, .132, .128),
         (.28, .18, .784, .050, .065),
     ]
@@ -119,7 +119,7 @@ def gelombang_depan(L, c, r, f, s, u, warna, terang):
     ob, _ = tabung(L, "jambul", simpul, m, f, 50, 58, bulat=(r*.17,r*.11),
                    garis=.78, dalam=.90)
     kilau = [c + r * (-x*s + y*f + z*u) for x,y,z in [
-        (-.715,.83,.515), (-.775,.88,.66), (-.64,.94,.77), (-.46,.95,.789)]]
+        (-.785,.83,.635), (-.845,.88,.78), (-.71,.94,.89), (-.51,.95,.865)]]
     pita(L,"kilau_jambul",ob,kilau,lambda t: r*.018*math.sin(t*math.pi),
          bahan("kilaujambul" + L.nama, None, terang, terang, -9), .0016, 44)
 
@@ -169,7 +169,7 @@ def rambut(L, c, r, depan, atas, gaya, w, terang):
 # Rambut memakai nama gaya, warna dasar dan kilap. Kumis memakai dua warna.
 def jas(nama, rambut, kumis=None):
     return dict(
-        kain=f"jas_{nama}", lengan=f"lengan_{nama}", kaki="celana_jas", sepatu="#7a4b35",
+        potongan="jas", kain=f"jas_{nama}", lengan=f"lengan_{nama}", kaki="celana_jas", sepatu="#7a4b35",
         manset="#f3debb", lipat="#263340", tali=None, kerah=None, tangan=.118, leher=.862,
         topi=None, rambut=rambut, kumis=kumis,
     )
@@ -179,8 +179,8 @@ KOSTUM = {
     "kurir": jas("kurir", ("sisir", "#71422d", "#c78954")),
     "kepala": jas("kepala", ("ombak", "#412e2a", "#7d5847"), ("#4a3029", "#936855")),
     # Rambut `None` menghasilkan kepala botak.
-    "perwira": dict(jas("kurir", None, ("#3a2a26", "#82604e")), kain="seragam", lengan="lengan_seragam", manset="#7d8558", lipat="#343a29", topi=topi_pet),
-    "ilmuwan": dict(jas("kurir", ("sanggul", "#4b3a3f", "#9a7f7c")), kain="lab", lengan="lengan_lab", manset="#fffdf6", lipat="#b9b0ad"),
-    "warga": dict(jas("kurir", ("panjang", "#8a5a34", "#d9a566")), kain="jubah", lengan="lengan_jubah", kaki="kaki_polos", manset="#fffdf8", lipat="#c4b49a", sepatu="#8a5a3c"),
-    "senator": dict(jas("kurir", None), kain="jubah", lengan="lengan_jubah", kaki="kaki_polos", manset="#fffdf8", lipat="#c4b49a", sepatu="#8a5a3c"),
+    "perwira": dict(jas("kurir", None, ("#3a2a26", "#82604e")), potongan="seragam", kain="seragam", lengan="lengan_seragam", manset="#7d8558", lipat="#343a29", topi=topi_pet),
+    "ilmuwan": dict(jas("kurir", ("sanggul", "#4b3a3f", "#9a7f7c")), potongan="lab", kain="lab", lengan="lengan_lab", manset="#fffdf6", lipat="#b9b0ad"),
+    "warga": dict(jas("kurir", ("panjang", "#8a5a34", "#d9a566")), potongan="jubah", kain="jubah", lengan="lengan_jubah", kaki="kaki_polos", manset="#fffdf8", lipat="#c4b49a", sepatu="#8a5a3c"),
+    "senator": dict(jas("kurir", None), potongan="jubah", kain="jubah", lengan="lengan_jubah", kaki="kaki_polos", manset="#fffdf8", lipat="#c4b49a", sepatu="#8a5a3c"),
 }

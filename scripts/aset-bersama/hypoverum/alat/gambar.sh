@@ -9,7 +9,7 @@ py() { uv run -q --no-project --python 3.12 --with skia-python --with numpy --wi
 tokoh() {
   local b=${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender} catatan=$(mktemp)
   if ! $b -b --factory-startup --python-exit-code 1 -P $alat/tokoh.py -- $@ > $catatan 2>&1; then tail -30 $catatan >&2; rm $catatan; return 1; fi
-  grep -E '^(TOKOH|PERINGATAN)' $catatan || true; rm $catatan
+  grep -E '^(TOKOH|PERINGATAN|LAPIS sambungan .*PERIKSA)' $catatan || true; rm $catatan
 }
 case $tahap in
   kain) py kain $@ ;;

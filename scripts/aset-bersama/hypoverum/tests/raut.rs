@@ -92,6 +92,39 @@ fn patokan_kepala_tidak_mengubah_patokan_kaki_asal() {
 }
 
 #[test]
+fn ganti_tumpuan_ke_tumit_mempertahankan_wajah_dan_ukuran() {
+    use hypoverum::{
+        Lembar,
+        wajah::{Kepala, Tokoh, Waktu},
+    };
+
+    let pemeran = Tokoh {
+        lembar: Lembar {
+            berkas: "langkah.png",
+            w: 400.,
+            h: 700.,
+            ax: 200.,
+            ay: 670.,
+            ppt: 680.,
+        },
+        kepala: Kepala {
+            pusat: [167., 105.],
+            r: 78.,
+            miring: 4.,
+            kumis: None,
+            waktu: Waktu::Netral,
+        },
+    };
+    let tumit = (128., 662.);
+    let langkah = pemeran.dari_titik(tumit);
+    assert_eq!(langkah.geser_kepala(), [39., -557.]);
+    assert_eq!(pemeran.geser_kepala(), [-33., -565.]);
+    assert_eq!(langkah.lembar.ppt, pemeran.lembar.ppt);
+    let diam = pemeran.lembar.dari_titik(tumit);
+    assert_eq!((diam.ax, diam.ay), tumit);
+}
+
+#[test]
 fn semua_raut_bisa_digambar_bersamaan() {
     use hypoverum::wajah::{Kepala, Waktu};
     let k = Kepala {
