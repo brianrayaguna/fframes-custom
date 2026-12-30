@@ -8,7 +8,7 @@ description: >-
 
 # Geoverum
 
-Geoverum menggunakan peta bergerak untuk menjelaskan lokasi, urutan kejadian, dan hubungan antartempat dalam video pendek berbahasa Indonesia.
+Geoverum memakai peta bergerak dalam video pendek berbahasa Indonesia. Pertahankan peta selama penonton bisa mengikuti kejadian di sana. Jika penyebabnya tersembunyi di bawah permukaan atau ukurannya sulit dibayangkan, tunjukkan detail itu dari sudut yang sesuai.
 
 Baca [aturan produksi bersama](../../bersama/produksi.md) terlebih dahulu. Ikuti [cakupan permintaan](../../bersama/produksi.md#cakupan-permintaan). Untuk analisis atau pemeliharaan profil, gunakan [aturan analisis](references/analisis.md).
 
@@ -17,19 +17,20 @@ Baca [aturan produksi bersama](../../bersama/produksi.md) terlebih dahulu. Ikuti
 | Kebutuhan | Berkas |
 |---|---|
 | Membuat atau merevisi video | [Panduan produksi](references/panduan.md) |
+| Memilih cara memperlihatkan perubahan di peta | [Contoh adegan](references/contoh.md) dan [gerak tiap lapisan](assets/gerak.rs) |
 | Mencari aset, model 3D, tokoh, musik, dan efek suara | [Aset bersama](../../bersama/produksi.md#aset) |
-| Memeriksa bukti sebuah aturan | [Laporan tiga video](../../../research/geoverum/README.md) dan [asal aturan](../../../research/geoverum/dasar-aturan.md) |
+| Mencari adegan pembanding atau memeriksa aturan | [Indeks video standar](../../../research/geoverum/README.md#video-standar) dan [asal aturan](../../../research/geoverum/dasar-aturan.md) |
 | Memakai API, merender, dan memeriksa hasil | [fframes-video](../../../skills/fframes-video/SKILL.md) |
 | Menilai susunan cerita dan potongan | [editing-decisions](../../../skills/editing-decisions/SKILL.md) |
 
 ## Urutan produksi video baru
 
 1. Jika rekaman narasi belum tersedia, minta rekamannya. Dengarkan seluruh narasi dan tandai waktu setiap kata.
-2. Catat pertanyaan pembuka, jawaban, dan penutup yang ada dalam rekaman.
+2. Catat pertanyaan pembuka dan dugaan yang mungkin muncul. Tandai kata yang mengungkap jawaban dan kalimat penutup.
 3. Cocokkan nama, tahun, satuan, dan status wilayah dengan sumber tepercaya. Periksa tahun data batas wilayah.
-4. Pilih [jenis latar](references/panduan.md#pilih-latar) untuk setiap bagian cerita.
-5. Gunakan [tabel gambar](references/panduan.md#pilih-gambar-dari-narasi) untuk menentukan kejadian yang menyertai setiap frasa.
+4. Tentukan [apa yang perlu dipahami penonton](references/panduan.md#susun-cerita) setelah tiap bagian narasi. Pilih gambar yang memperlihatkan buktinya.
+5. Catat [gerak tiap lapisan](references/panduan.md#atur-gerak-tiap-lapisan) sesuai rekaman. Jika perlu berpindah sudut, pilih [patokan untuk kembali ke peta](references/panduan.md#pilih-latar).
 6. Pilih aset sesuai dengan [aturan aset bersama](../../bersama/produksi.md#aset). Periksa ketajaman citra peta pada jarak kamera terdekat.
-7. Kerjakan bagian tersulit terlebih dahulu. Bandingkan hasilnya dengan adegan sejenis dari video standar.
+7. Uji bagian yang paling mudah disalahpahami lebih dulu. Bandingkan hasilnya dengan adegan sejenis dari video standar.
 8. Susun seluruh video dan jalankan [pemeriksaan akhir](references/panduan.md#periksa-hasil).
 9. Buat [sampul](references/panduan.md#buat-sampul) dan laporkan hasil pemeriksaan.
