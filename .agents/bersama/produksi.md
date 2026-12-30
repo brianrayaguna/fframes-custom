@@ -46,7 +46,7 @@ Jika gambar, label, atau angka mengungkap jawaban, tampilkan saat narator menyeb
 
 ## Caption
 
-- Ambil waktu kata dari rekaman narasi.
+- Ambil waktu kata dari rekaman narasi dengan `just transkrip <berkas> --lang id --pause-split 0.4 --hold-word -o <tujuan.json>`. Tambahkan `--max-words` sesuai batas kata profil, serta `--context` atau `--context-file` jika rekaman memuat nama atau istilah khusus. Periksa ulang angka, nama, dan singkatan sebelum render akhir.
 - Satukan angka dengan satuannya dalam satu caption. Hitung keduanya sebagai satu kata saat menerapkan batas jumlah kata profil. Contoh: "15 juta kilometer" dihitung satu kata.
 - Pertahankan kata pembatas seperti "hampir", "hanya", dan "belum".
 - Jika teks lebih lebar dari 860 px pada video tegak atau 1200 px pada video mendatar, pecah menjadi beberapa caption pada batas makna. Jangan kecilkan hurufnya.

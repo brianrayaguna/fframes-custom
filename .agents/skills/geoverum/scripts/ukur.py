@@ -1,16 +1,16 @@
 """Ukur satu video referensi Geoverum: ucapan, potongan, kamera, caption, dan suara.
 
-Pakai: python ukur.py KODE VIDEO DIREKTORI
+Pakai: python ukur.py KODE VIDEO DIREKTORI [--lang en|id]
 Hasil: KODE-kata.csv, KODE-frame.csv, KODE-potongan.csv, KODE-gerak.csv,
 KODE-caption.csv, dan KODE-ringkasan.json. Nomor frame dimulai dari F0.
 Skrip hanya memberi kandidat. Cocokkan dengan gambar asli sebelum menulis temuan.
 """
 
+import argparse
 import csv
 import json
 import re
 import subprocess
-import sys
 from pathlib import Path
 
 import cv2
@@ -79,12 +79,22 @@ def text_mask(img):
     return white, yellow
 
 
-def words(pcm):
-    from faster_whisper import WhisperModel
-
-    model = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=3)
-    parts, _ = model.transcribe(pcm, beam_size=3, word_timestamps=True)
-    return [(round(w.start, 2), round(w.end, 2), w.word.strip()) for p in parts for w in p.words]
+def words(pcm, lang="en"):
+    try:
+        proc = subprocess.run(
+            ["tinyasr", "--raw-f32-stdin", "--lang", lang, "--format", "csv"],
+            input=pcm.tobytes(),
+            capture_output=True,
+            check=True,
+        )
+    except FileNotFoundError as exc:
+        raise SystemExit("Perintah 'tinyasr' tidak ditemukan di PATH.") from exc
+    except subprocess.CalledProcessError as exc:
+        detail = exc.stderr.decode("utf-8", errors="replace").strip()
+        raise SystemExit(f"tinyasr gagal: {detail}") from exc
+    rows = csv.reader(proc.stdout.decode("utf-8").splitlines())
+    next(rows, None)
+    return [(round(float(a), 2), round(float(b), 2), k.strip()) for a, b, k in rows]
 
 
 def runs(flags, gap=0):
@@ -98,7 +108,7 @@ def runs(flags, gap=0):
     return out
 
 
-def main(code, video, folder):
+def main(code, video, folder, lang="en"):
     out = Path(folder)
     out.mkdir(parents=True, exist_ok=True)
     count = probe(video)
@@ -106,7 +116,7 @@ def main(code, video, folder):
         subprocess.check_output(["ffmpeg", "-v", "error", "-i", video, "-vn", "-ac", "1", "-ar", str(RATE), "-f", "f32le", "-"]),
         np.float32,
     )
-    spoken = words(pcm)
+    spoken = words(pcm, lang=lang)
     write(out / f"{code}-kata.csv", ["awal", "akhir", "kata"], spoken)
 
     mask = np.full((H, W), 255, np.uint8)
@@ -193,6 +203,10 @@ def main(code, video, folder):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
-        raise SystemExit(__doc__)
-    main(*sys.argv[1:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("code", metavar="KODE")
+    parser.add_argument("video", metavar="VIDEO")
+    parser.add_argument("folder", metavar="DIREKTORI")
+    parser.add_argument("--lang", default="en", choices=("en", "id"), help="Bahasa narasi video (bawaan: en)")
+    args = parser.parse_args()
+    main(args.code, args.video, args.folder, lang=args.lang)

@@ -23,6 +23,8 @@ Choose one profile before planning scenes. An explicit profile name takes priori
   image source and reuse terms. Keep Flofarana's own timing, captions and 30 fps timeline.
 - Read the [shared production rules](.agents/bersama/produksi.md) and the guide of the chosen
   profile. Do not apply the guides of the other profiles.
+- Use `just transkrip` (backed by global `tinyasr`, offline `id`/`en`) to generate word-level
+  timestamps (`CaptionTrack` JSON, CSV, SRT, or VTT) from narration audio.
 - All profiles share the asset collection in `projects/aset-bersama/` and the
   [3D library](scripts/aset-bersama/pustaka/README.md). Follow the
   [asset rules](.agents/bersama/produksi.md#aset).
@@ -48,6 +50,7 @@ fframes is a Rust-based video generation framework that renders videos from SVG-
 
 ```sh
 just new my-video --format portrait --fps 30 --backend skia-metal
+just transkrip projects/my-video/film/narasi.wav --lang id --pause-split 0.4 --hold-word -o projects/my-video/media/caption.json
 just preview my-video
 just render my-video
 just verify

@@ -78,6 +78,11 @@ new name *ARGS:
 aset *ARGS:
   @python3 scripts/aset-bersama/aset.py "$@"
 
+# Transkrip audio/video lokal dengan TinyASR (id/en) beserta timestamp per kata.
+[positional-arguments]
+transkrip *ARGS:
+  @tinyasr "$@"
+
 test *ARGS:
   cargo test {{ARGS}}
   cargo test -p fframes_test_utils --no-default-features {{ARGS}}

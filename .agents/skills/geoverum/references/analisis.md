@@ -31,7 +31,7 @@ Untuk analisis saja, laporkan temuan dan usulan perubahan setelah langkah 8. Sim
 
 ### Perintah
 
-`ukur.py` memerlukan FFmpeg, `opencv-python-headless`, `numpy`, dan `faster-whisper` dengan model `small`. Gunakan video vertikal 1080 × 1920 piksel dengan laju tetap 30 fps, jumlah frame yang tercatat, dan trek audio.
+`ukur.py` memerlukan FFmpeg, `opencv-python-headless`, `numpy`, dan perintah `tinyasr`. Pilih `--lang en` untuk narasi bahasa Inggris atau `--lang id` untuk bahasa Indonesia. Gunakan video tegak 1080 × 1920 piksel pada laju tetap 30 frame per detik. Pastikan jumlah frame tercatat dan video memiliki trek audio.
 
 Jika format sumber berbeda, simpan berkas asli beserta SHA-256 dan laju frame aslinya. Buat salinan kerja dengan rasio gambar yang sama tanpa meregangkan peta. Untuk sumber 9:16, gunakan perintah berikut.
 
@@ -44,7 +44,7 @@ Catat bahwa nomor frame hasil pengukuran mengacu pada salinan kerja. Cocokkan ke
 Jika transkripsi kosong atau durasi ucapan nol, `kata_per_menit` bernilai `null`. Periksa rekaman sebelum menafsirkan hasilnya. Untuk trek yang sepenuhnya senyap, `puncak_sejati_dbtp` juga bernilai `null`.
 
 ```bash
-python .agents/skills/geoverum/scripts/ukur.py KODE VIDEO DIREKTORI_HASIL
+python .agents/skills/geoverum/scripts/ukur.py KODE VIDEO DIREKTORI_HASIL --lang en
 ```
 
 ```bash
