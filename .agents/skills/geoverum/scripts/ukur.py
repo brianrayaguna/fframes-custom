@@ -1,4 +1,4 @@
-"""Ukur satu video referensi Geografi: ucapan, potongan, kamera, caption, dan suara.
+"""Ukur satu video referensi Geoverum: ucapan, potongan, kamera, caption, dan suara.
 
 Pakai: python ukur.py KODE VIDEO DIREKTORI
 Hasil: KODE-kata.csv, KODE-frame.csv, KODE-potongan.csv, KODE-gerak.csv,

@@ -77,7 +77,7 @@ Jika pengguna menyebut nama profil, ikuti pilihannya.
 | Profil | Kapan dipakai |
 | --- | --- |
 | [Flofarana](.agents/skills/flofarana/SKILL.md) | Video edukasi pendek bernarasi dalam format 9:16 dengan pose patah-patah dan mata goyang. Ini pilihan awal jika pengguna tidak menentukan gaya lain. |
-| [Geografi](.agents/skills/geografi/SKILL.md) | Video dengan peta bergerak. |
+| [Geoverum](.agents/skills/geoverum/SKILL.md) | Video dengan peta bergerak. |
 | [Hypoverum](.agents/skills/hypoverum/SKILL.md) | Video 9:16 atau 16:9 yang menonjolkan akting tokoh bertinta dengan kepala putih hampir bulat, pipi sedikit asimetris, dan dagu pendek. |
 
 Untuk memakai Flofarana, sebut `$flofarana` bersama rekaman narasi.

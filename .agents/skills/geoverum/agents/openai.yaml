@@ -1,0 +1,4 @@
+interface:
+  display_name: "Geoverum"
+  short_description: "Sutradarai video pendek dengan peta dan narasi."
+  default_prompt: "Gunakan $geoverum untuk menyusun video dengan peta berdasarkan rekaman narasi."

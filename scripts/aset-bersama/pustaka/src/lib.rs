@@ -1,4 +1,4 @@
-//! Pustaka model, bahan, gerak, dan bunyi untuk profil Geografi. Lihat `README.md`.
+//! Pustaka model, bahan, gerak, dan bunyi untuk profil Geoverum dan lintas profil. Lihat `README.md`.
 pub mod bahan;
 pub mod bentuk;
 pub mod cuaca;

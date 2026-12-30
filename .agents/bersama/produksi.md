@@ -1,6 +1,6 @@
 # Aturan produksi bersama
 
-Aturan ini berlaku untuk profil [Flofarana](../skills/flofarana/SKILL.md), [Geografi](../skills/geografi/SKILL.md), dan [Hypoverum](../skills/hypoverum/SKILL.md). Panduan tiap profil menambahkan aturan khasnya tanpa mengubah aturan di berkas ini.
+Aturan ini berlaku untuk profil [Flofarana](../skills/flofarana/SKILL.md), [Geoverum](../skills/geoverum/SKILL.md), dan [Hypoverum](../skills/hypoverum/SKILL.md). Panduan tiap profil menambahkan aturan khasnya tanpa mengubah aturan di berkas ini.
 
 ## Urutan prioritas
 
@@ -20,7 +20,7 @@ Jika dua arahan bertentangan, ikuti urutan ini:
 - **Kontak** adalah frame saat dua benda bersentuhan.
 - **Caption** adalah teks ucapan narator. **Label** adalah nama atau angka pada objek atau peta.
 - Ukuran memakai kanvas 1080 × 1920 piksel untuk video tegak dan 1920 × 1080 piksel untuk video mendatar. Kedua kanvas memakai satuan yang sama, sehingga ukuran huruf tidak perlu dikalikan. Ukuran file mengikuti bagian [Ekspor](#ekspor).
-- Laju video adalah 30 fps untuk Flofarana dan Geografi, serta 60 fps untuk Hypoverum. Angka dalam frame memakai laju profilnya dan dimulai dari F0. Jika proyek memakai laju lain, ubah angka itu ke detik lebih dahulu. Angka dalam detik berlaku pada semua laju.
+- Laju video adalah 30 fps untuk Flofarana dan Geoverum, serta 60 fps untuk Hypoverum. Angka dalam frame memakai laju profilnya dan dimulai dari F0. Jika proyek memakai laju lain, ubah angka itu ke detik lebih dahulu. Angka dalam detik berlaku pada semua laju.
 
 ## Cakupan permintaan
 
@@ -113,5 +113,5 @@ Dasar angka ini ada di [riset ekspor](../../research/ekspor/README.md).
 - Uji perubahan profil di direktori sementara dengan bahan uji, bukan proyek produksi.
 - Simpan video sumber di luar Git.
 - Tulis dengan bahasa Indonesia baku. Sebut kondisi sebelum tindakannya.
-- Di berkas ini, Geografi, dan Hypoverum, pakai kalimat perintah dengan satu tindakan. Di Flofarana, pakai kalimat pernyataan dengan sudut pandang orang ketiga.
+- Di berkas ini, Geoverum, dan Hypoverum, pakai kalimat perintah dengan satu tindakan. Di Flofarana, pakai kalimat pernyataan dengan sudut pandang orang ketiga.
 - Tulis panduan agar dapat dipahami tanpa mengetahui percakapan atau proyek asalnya. Jangan menyebut siapa yang meminta aturan, hasil uji lama, atau kesalahan video lain.

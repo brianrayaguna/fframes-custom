@@ -1,14 +1,14 @@
 ---
-name: geografi
+name: geoverum
 description: >-
-  Gunakan jika pengguna memilih profil Geografi, meminta video pendek bernarasi
+  Gunakan jika pengguna memilih profil Geoverum, meminta video pendek bernarasi
   dengan peta bergerak, atau meminta analisis maupun revisi profil ini.
   Topik geografi saja tidak cukup untuk memilih profil ini.
 ---
 
-# Geografi
+# Geoverum
 
-Geografi menggunakan peta bergerak untuk menjelaskan lokasi, urutan kejadian, dan hubungan antartempat dalam video pendek berbahasa Indonesia.
+Geoverum menggunakan peta bergerak untuk menjelaskan lokasi, urutan kejadian, dan hubungan antartempat dalam video pendek berbahasa Indonesia.
 
 Baca [aturan produksi bersama](../../bersama/produksi.md) terlebih dahulu. Ikuti [cakupan permintaan](../../bersama/produksi.md#cakupan-permintaan). Untuk analisis atau pemeliharaan profil, gunakan [aturan analisis](references/analisis.md).
 
@@ -18,7 +18,7 @@ Baca [aturan produksi bersama](../../bersama/produksi.md) terlebih dahulu. Ikuti
 |---|---|
 | Membuat atau merevisi video | [Panduan produksi](references/panduan.md) |
 | Mencari aset, model 3D, tokoh, musik, dan efek suara | [Aset bersama](../../bersama/produksi.md#aset) |
-| Memeriksa bukti sebuah aturan | [Laporan tiga video](../../../research/geografi/README.md) dan [asal aturan](../../../research/geografi/dasar-aturan.md) |
+| Memeriksa bukti sebuah aturan | [Laporan tiga video](../../../research/geoverum/README.md) dan [asal aturan](../../../research/geoverum/dasar-aturan.md) |
 | Memakai API, merender, dan memeriksa hasil | [fframes-video](../../../skills/fframes-video/SKILL.md) |
 | Menilai susunan cerita dan potongan | [editing-decisions](../../../skills/editing-decisions/SKILL.md) |
 

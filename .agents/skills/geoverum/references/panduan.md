@@ -1,6 +1,6 @@
-# Panduan produksi Geografi
+# Panduan produksi Geoverum
 
-Baca [aturan produksi bersama](../../../bersama/produksi.md) lebih dahulu. Berkas itu memuat urutan prioritas, satuan, waktu bunyi, dan pemeriksaan umum. Panduan ini hanya memuat aturan khas Geografi.
+Baca [aturan produksi bersama](../../../bersama/produksi.md) lebih dahulu. Berkas itu memuat urutan prioritas, satuan, waktu bunyi, dan pemeriksaan umum. Panduan ini hanya memuat aturan khas Geoverum.
 
 - **Kejadian** adalah satu perubahan di layar yang menambah informasi.
 - **Patokan** adalah bentuk yang tetap dikenali saat kamera berubah, misalnya tanjung atau kota.
@@ -233,7 +233,7 @@ Ikuti juga [aturan suara bersama](../../../bersama/produksi.md#suara).
 
 Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir). Lanjutkan dengan pemeriksaan khusus peta.
 
-1. Bandingkan setiap adegan utama dengan adegan sejenis dari [video standar](../../../../research/geografi/README.md) pada ukuran yang sama. Periksa kepadatan, detail benda, warna, dan keterbacaan.
+1. Bandingkan setiap adegan utama dengan adegan sejenis dari [video standar](../../../../research/geoverum/README.md) pada ukuran yang sama. Periksa kepadatan, detail benda, warna, dan keterbacaan.
 2. Ulangi pemutaran tanpa suara dengan caption disembunyikan. Tunjuk tempat, pelaku, tindakan, dan akibatnya. Jika salah satunya tidak terlihat, perbaiki gambar.
 3. Periksa tepi citra pada gerak kamera tercepat.
 4. Cocokkan lokasi, tahun, satuan, dan status wilayah dengan sumber.

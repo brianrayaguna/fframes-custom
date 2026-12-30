@@ -1,6 +1,6 @@
-# Asal aturan Geografi
+# Asal aturan Geoverum
 
-Daftar ini mencatat dasar setiap aturan di [panduan produksi](../../.agents/skills/geografi/references/panduan.md). Baca saat memeriksa bukti atau mengubah aturan. Produksi video tidak memerlukannya.
+Daftar ini mencatat dasar setiap aturan di [panduan produksi](../../.agents/skills/geoverum/references/panduan.md). Baca saat memeriksa bukti atau mengubah aturan. Produksi video tidak memerlukannya.
 
 | Kode | Arti |
 |---|---|
@@ -10,7 +10,7 @@ Daftar ini mencatat dasar setiap aturan di [panduan produksi](../../.agents/skil
 
 Aturan dengan satu kode F, D, atau H adalah pilihan. Pakai jika cocok dengan narasi.
 
-Daftar ini hanya memuat aturan khas Geografi. Aturan yang berlaku untuk semua profil, misalnya waktu aksen, puncak sejati, waktu gambar jawaban, dan lebar caption, ada di [aturan produksi bersama](../../.agents/bersama/produksi.md) dengan dasar T.
+Daftar ini hanya memuat aturan khas Geoverum. Aturan yang berlaku untuk semua profil, misalnya waktu aksen, puncak sejati, waktu gambar jawaban, dan lebar caption, ada di [aturan produksi bersama](../../.agents/bersama/produksi.md) dengan dasar T.
 
 ## Daftar
 

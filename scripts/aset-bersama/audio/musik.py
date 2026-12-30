@@ -81,7 +81,7 @@ PIECES = {
         80,
         "embun",
         "Teluk Pagi",
-        "documentary dokumenter calm tenang emotional refleksi alam geografi",
+        "documentary dokumenter calm tenang emotional refleksi alam geografi geoverum",
         [
             (34, 53, 60, 62, 69),
             (41, 57, 60, 64, 67),
@@ -94,7 +94,7 @@ PIECES = {
         108,
         "layar",
         "Lintang Timur",
-        "adventure perjalanan historical sejarah peta ekspedisi geografi",
+        "adventure perjalanan historical sejarah peta ekspedisi geografi geoverum",
         [
             (33, 52, 59, 60, 67),
             (36, 55, 60, 64, 71),
@@ -198,7 +198,7 @@ PIECES = {
         86,
         "layar",
         "Prasasti",
-        "historical sejarah peradaban arsip kronologi geografi",
+        "historical sejarah peradaban arsip kronologi geografi geoverum",
         [
             (40, 55, 59, 62, 66),
             (33, 55, 59, 61, 64),

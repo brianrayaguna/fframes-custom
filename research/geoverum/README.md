@@ -1,6 +1,6 @@
-# Analisis tiga video standar Geografi
+# Analisis tiga video standar Geoverum
 
-Laporan ini memuat temuan dari tiga video yang menjadi standar kualitas profil Geografi. Aturan produksi ada di [panduan](../../.agents/skills/geografi/references/panduan.md). Asal setiap aturan ada di [daftar asal aturan](dasar-aturan.md). Cara menambah temuan ada di [aturan analisis](../../.agents/skills/geografi/references/analisis.md).
+Laporan ini memuat temuan dari tiga video yang menjadi standar kualitas profil Geoverum. Aturan produksi ada di [panduan](../../.agents/skills/geoverum/references/panduan.md). Asal setiap aturan ada di [daftar asal aturan](dasar-aturan.md). Cara menambah temuan ada di [aturan analisis](../../.agents/skills/geoverum/references/analisis.md).
 
 | Kode | Video | Durasi | Cerita |
 |---|---|---|---|

@@ -1,11 +1,11 @@
 # Cara menganalisis video dan memperbarui profil
 
-Baca berkas ini saat menambah video standar, memeriksa ulang temuan, atau mengubah aturan Geografi.
+Baca berkas ini saat menambah video standar, memeriksa ulang temuan, atau mengubah aturan Geoverum.
 
 ## Kedudukan sumber
 
 1. **Video standar** menentukan kualitas dan menjadi sumber angka. Hanya pengguna yang menambah atau mengeluarkan video standar.
-2. **Laporan** di `research/geografi/` mencatat apa yang terlihat dan terukur.
+2. **Laporan** di `research/geoverum/` mencatat apa yang terlihat dan terukur.
 3. **Panduan** memuat aturan yang diambil dari laporan.
 4. **Hasil render sendiri** membuktikan bahwa suatu teknik dapat dibuat di fframes. Hasil itu tidak menjadi sumber angka atau target kualitas, meskipun pengguna menyetujuinya.
 
@@ -23,7 +23,7 @@ Pengukuran otomatis beberapa video dapat berjalan bersamaan di direktori terpisa
 6. **Isi daftar adegan**, lalu daftar kejadian. Tulis fungsi adegan sebelum tekniknya.
 7. **Periksa teknik penting per frame.** Catat awal, puncak, akhir, dan kata narator yang terkait.
 8. **Bandingkan dengan video standar lain.** Tulis persamaan, perbedaan, dan kondisi yang menjelaskan perbedaannya.
-9. **Tulis temuan dan batasnya** di `research/geografi/README.md`.
+9. **Tulis temuan dan batasnya** di `research/geoverum/README.md`.
 10. **Tentukan perubahan aturan** dengan tabel di bawah.
 11. **Uji aturan baru** pada adegan pendek di fframes. Bandingkan dengan adegan sejenis dari video standar pada ukuran yang sama.
 12. **Terapkan perubahan yang disetujui.** Jika usulan baru belum disetujui, minta persetujuan sebelum mengubah panduan.
@@ -45,18 +45,18 @@ Catat bahwa nomor frame hasil pengukuran mengacu pada salinan kerja. Cocokkan ke
 Jika transkripsi kosong atau durasi ucapan nol, `kata_per_menit` bernilai `null`. Periksa rekaman sebelum menafsirkan hasilnya. Untuk trek yang sepenuhnya senyap, `puncak_sejati_dbtp` juga bernilai `null`.
 
 ```bash
-python .agents/skills/geografi/scripts/ukur.py KODE VIDEO DIREKTORI_HASIL
+python .agents/skills/geoverum/scripts/ukur.py KODE VIDEO DIREKTORI_HASIL
 ```
 
 ```bash
-python .agents/skills/geografi/scripts/lembar.py VIDEO HASIL.jpg FRAME_AWAL FRAME_AKHIR LANGKAH KOLOM
+python .agents/skills/geoverum/scripts/lembar.py VIDEO HASIL.jpg FRAME_AWAL FRAME_AKHIR LANGKAH KOLOM
 ```
 
-Gabungkan hasil `potongan`, `gerak`, dan `caption` ke berkas bernama sama di `research/geografi/data/`. Tambahkan kolom `video` di depan. Simpan hasil per frame dan lembar gambar di luar Git.
+Gabungkan hasil `potongan`, `gerak`, dan `caption` ke berkas bernama sama di `research/geoverum/data/`. Tambahkan kolom `video` di depan. Simpan hasil per frame dan lembar gambar di luar Git.
 
 ## Kapan temuan menjadi aturan
 
-Panduan hanya memuat aturan. Asalnya dicatat di [daftar asal aturan](../../../../research/geografi/dasar-aturan.md) dengan kode F, D, H, T, atau P.
+Panduan hanya memuat aturan. Asalnya dicatat di [daftar asal aturan](../../../../research/geoverum/dasar-aturan.md) dengan kode F, D, H, T, atau P.
 
 | Bukti | Tulis di panduan sebagai |
 |---|---|
@@ -90,9 +90,9 @@ Jika pengguna meminta aturan tertentu, tulis aturannya dan catat dasar P. Arahan
 | Aturan dan nilai awal | `references/panduan.md` |
 | Cara menganalisis dan memperbarui profil | `references/analisis.md` |
 | Aturan yang berlaku untuk semua profil | `.agents/bersama/produksi.md` |
-| Asal setiap aturan | `research/geografi/dasar-aturan.md` |
-| Temuan, perbandingan, dan batas analisis | `research/geografi/README.md` |
-| Data | `research/geografi/data/*.csv` |
+| Asal setiap aturan | `research/geoverum/dasar-aturan.md` |
+| Temuan, perbandingan, dan batas analisis | `research/geoverum/README.md` |
+| Data | `research/geoverum/data/*.csv` |
 | Model, bahan, dan alat bunyi yang dipakai ulang | `scripts/aset-bersama/pustaka/` |
 
 Tulis setiap angka referensi beserta caranya diukur di laporan. Panduan hanya memuat nilai yang dipakai saat produksi. Ikuti juga [aturan pemeliharaan bersama](../../../bersama/produksi.md#pemeliharaan-profil).
@@ -146,4 +146,4 @@ Mulai nomor frame dari 0. Tulis selang sebagai awal sampai akhir, dengan frame a
 3. Tidak ada nama, angka, atau tautan dari video yang sudah dikeluarkan.
 4. Semua tautan relatif membuka berkas yang ada.
 5. Aturan baru tidak bertentangan dengan aturan lama. Gabungkan aturan yang isinya sama.
-6. Batasi perubahan khusus Geografi pada profil ini. Jika aturan bersama berubah, periksa dampaknya pada Geografi, Flofarana, dan Hypoverum.
+6. Batasi perubahan khusus Geoverum pada profil ini. Jika aturan bersama berubah, periksa dampaknya pada Geoverum, Flofarana, dan Hypoverum.

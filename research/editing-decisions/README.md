@@ -17,7 +17,7 @@ Nomor sumber mengikuti panduan `editing-decisions`. Paragraf pertama setiap bagi
 | `editing-decisions` | Sumber 19 membahas simbol. Sumber 20 menjelaskan susunan suara dan pencarian arsip. Keduanya belum membuktikan kesinambungan gerak dalam contoh lintas lokasi. | Gunakan uji 08 untuk mengikuti gerak. Gunakan 19 untuk menilai pengulangan simbol dan 20 untuk menilai perubahan irama. |
 | `fframes-video` | Dalam contoh 02, gambar wajah muncul sebelum aksen. Pada contoh 14, klik terakhir sengaja bergeser dari pergantian gambar. | Tandai awal gambar, puncak gerak dan aksen suara secara terpisah. Pilih titik yang perlu bertepatan dengan ketukan. |
 | fframes | Perintah `audio at` sebelumnya memeriksa awal frame sehingga dua waktu berbeda dalam satu frame memberi hasil yang sama. | Periksa sampel sebelum dan tepat saat trek mulai. Bandingkan posisi bunyi dalam berkas asli dan hasil ekspor. |
-| Geografi | Contoh 07 dan 16 memperlihatkan cara mempertahankan posisi objek dan kesan satu perjalanan saat sudut berganti. | Ikuti satu barang sampai berpindah tangan. Dengarkan lintasan tanpa gambar dan hitung berapa kali kendaraan terdengar lewat. |
+| [Geoverum](../../.agents/skills/geoverum/SKILL.md) | Contoh 07 dan 16 memperlihatkan cara mempertahankan posisi objek dan kesan satu perjalanan saat sudut berganti. | Ikuti satu barang sampai berpindah tangan. Dengarkan lintasan tanpa gambar dan hitung berapa kali kendaraan terdengar lewat. |
 | [Flofarana](../../.agents/skills/flofarana/SKILL.md) | Pada contoh 03 dan 04, reaksi mengubah makna ucapan. Pada contoh 22, waktu baca baru dimulai setelah angka berhenti bergulir. | Dengarkan perubahan nada bicara sebelum memotong jeda. Periksa waktu kontak, kemunculan teks, dan keterbacaan angka secara terpisah. |
 
 ## Irama dan cerita
@@ -168,7 +168,7 @@ Dua video uji berdurasi lima detik memakai gambar dan suara sintetis. Seluruh 15
 
 ### Perjalanan pada peta
 
-Kendaraan melintasi jembatan saat warna daratan berubah pada F36. Posisi horizontal pusat kendaraan pada F35, F36 dan F37 berturut-turut 175,5, 179,5 dan 183,5 piksel. Satu nada mengiringi perjalanan dari 0,225 sampai 2,175 detik. Puncaknya terjadi pada 1,200 detik. [Panduan Geografi](../../.agents/skills/geografi/references/panduan.md#gerakkan-kamera) menerapkan pemeriksaan ini saat sudut pandang berubah.
+Kendaraan melintasi jembatan saat warna daratan berubah pada F36. Posisi horizontal pusat kendaraan pada F35, F36 dan F37 berturut-turut 175,5, 179,5 dan 183,5 piksel. Satu nada mengiringi perjalanan dari 0,225 sampai 2,175 detik. Puncaknya terjadi pada 1,200 detik. [Panduan Geoverum](../../.agents/skills/geoverum/references/panduan.md#gerakkan-kamera) menerapkan pemeriksaan ini saat sudut pandang berubah.
 
 ### Bunyi stempel
 
