@@ -11,6 +11,7 @@ Untuk membuat video, ikuti [panduan produksi](../../.agents/skills/hypoverum/ref
 | Apa yang bergerak pada satu frame? | [Analisis akting, kamera dan narasi](bedah-akting.md), [tabel dan cara mengulang pengukuran](ukur-akting/README.md) |
 | Seberapa tebal garisnya? Bagaimana bentuk pipi, pakaian dan latar? | [Gaya tinta](gaya-tinta.md), [irisan piksel](ukur-akting/tinta.csv) |
 | Bagaimana waktu reaksi dan gerak kamera diterapkan? | [Akting dan proyeksi](sistem-akting.md), [pengukuran Kiriman Bersayap](hasil-wajah.md) |
+| Kapan kamera perlu bergerak, melambat atau berhenti? | [Gerak kamera pada lima video tegak](kamera.md), [posisi dan ukuran per frame](kamera.csv) |
 | Sudut kamera apa yang cocok dengan isi narasi? Bagaimana ruang dan cahaya disusun? | [Empat video pendek tentang ruang, cahaya dan kamera](empat-short.md) |
 | Bagaimana menyusun babak, peta dan potongan? | [Pengukuran video panjang](video-panjang.md) |
 | Bagaimana mengukur terang dan perubahan gambar? | [Metode pengukuran](pengukuran.md), [data lima video](referensi.csv) |

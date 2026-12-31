@@ -240,6 +240,33 @@ fn reaksi<'a>(ctx: &FFramesContext<'a, '_>, f: usize) -> Svgr<'a> {
 
 Lihat [modul panggung](src/panggung.rs) untuk `langit`, `bukit`, `lantai`, `bayangan` dan `taruh`. Untuk dua gambar tetap yang bergantian, gunakan `dua(t, gambar_a, gambar_b)`.
 
+### Bidik satu patokan
+
+Jika posisi kamera di ruang sudah diketahui, gunakan `Kam::campur`. Jika ukuran dan posisi sasaran di layar yang menentukan gerak, gunakan [`Kam::bidik`](src/panggung.rs). Tetapkan sudut dan panjang fokus pada kamera awal. Berikan titik ruang dalam T, posisi di kanvas dan jumlah piksel kanvas per T pada kedalaman titik itu. Metode ini menghitung ulang x, y dan z kamera.
+
+Pada [contoh amplop](../../../.agents/skills/hypoverum/references/panduan.md#buat-daftar-adegan), lebar lipatan sejajar layar adalah 0,20 T. Untuk mengubah lebarnya dari 160 menjadi 240 px, ubah skala dari 800 menjadi 1200 px per T. Gunakan waktu sejak awal video dalam detik.
+
+```rust
+use hypoverum::{Kam, Kanvas, gerak::{antara, halus}};
+
+fn kamera_amplop(t: f32) -> Option<Kam> {
+    let awal = Kam {
+        kanvas: Kanvas::TEGAK,
+        x: 0.0, y: 0.0, z: 0.0, f: 1600.0,
+        dongak: 0.0, toleh: 0.0, miring: 0.0,
+    };
+    let lipatan = [0.0, 1.0, 0.8];
+    let skala = antara(800.0, 1200.0, halus(t, 12.0, 12.8));
+    awal.bidik(lipatan, (480.0, 780.0), skala)
+}
+```
+
+Periksa lebar 200 px pada detik 12,40. Setelah detik 12,80, pertahankan lebar 240 px. Untuk gerak mundur, tukar skala awal dan akhir. Untuk bergeser sambil mengikuti benda, isi `lipatan` dengan titik ruang pada waktu berjalan. Jika kamera harus berhenti, ambil titik dan skala pada waktu tiba untuk semua frame sesudahnya.
+
+- Jika `bidik` mengembalikan `None`, pakai kamera cadangan yang sudah diperiksa. Periksa skala dan jarak sebelum merender. Pada jarak di bawah 0,08 T, `taruh` menyembunyikan lembaran.
+- Pakai koordinat `Kam::layar` sebelum `bingkai`. Jika memakai `bingkai`, perhitungkan pembesaran 1,04 kali terhadap pusat dan putaran sebesar `miring`. Periksa lagi posisi akhir pada hasil render.
+- Jika sasaran berada di dalam gambar tokoh, gunakan titik pijak yang sesuai, misalnya `dari_kepala()` untuk pusat wajah. Periksa benda depan pada jarak terdekat agar kamera tidak menembusnya.
+
 ### Susun ruangan
 
 Isi `RUANG` dan `BENDA` dengan nama yang dipakai. Konstanta ukuran dan titik pijaknya ada di [`benda.rs`](src/benda.rs). Gambar dari belakang ke depan.

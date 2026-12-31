@@ -54,6 +54,7 @@ impl Kanvas {
 /// Gambar di luar layar yang ikut digambar, supaya kabur dan kamera miring tidak
 /// memperlihatkan tepinya.
 const LEBIH: (f32, f32) = (300.0, 240.0);
+const JARAK_MIN_LEMBAR: f32 = 0.08;
 
 #[derive(Clone, Copy, Debug)]
 pub struct Kam {
@@ -96,6 +97,34 @@ impl Kam {
         let atas = dz * cp - maju * sp;
         let (cx, cy) = self.kanvas.tengah();
         (cx + self.f * kanan / d, cy - self.f * atas / d, d)
+    }
+
+    /// Geser kamera agar `titik` jatuh di `posisi` dengan skala `piksel_per_t`.
+    /// Pertahankan lensa dan sudut. Seperti [`Kam::layar`], gunakan koordinat
+    /// kanvas sebelum [`bingkai`] memutar dan memperbesar gambar.
+    ///
+    /// Kembalikan `None` jika skala tidak positif, sasaran terlalu dekat
+    /// untuk [`taruh`], atau koordinat hasil tidak berhingga.
+    pub fn bidik(self, titik: [f32; 3], posisi: (f32, f32), piksel_per_t: f32) -> Option<Self> {
+        let d = self.f / piksel_per_t;
+        if piksel_per_t <= 0.0 || !d.is_finite() || d < JARAK_MIN_LEMBAR {
+            return None;
+        }
+
+        // Balik proyeksi layar, lalu batalkan dongak dan toleh secara berurutan.
+        let (cx, cy) = self.kanvas.tengah();
+        let kanan = (posisi.0 - cx) / piksel_per_t;
+        let atas = (cy - posisi.1) / piksel_per_t;
+        let (sp, cp) = self.dongak.to_radians().sin_cos();
+        let (st, ct) = self.toleh.to_radians().sin_cos();
+        let maju = d * cp - atas * sp;
+        let x = titik[0] - (kanan * ct + maju * st);
+        let y = titik[1] - (maju * ct - kanan * st);
+        let z = titik[2] - (d * sp + atas * cp);
+        [x, y, z]
+            .into_iter()
+            .all(f32::is_finite)
+            .then_some(Self { x, y, z, ..self })
     }
 
     /// Tinggi garis cakrawala pada kanvas.
@@ -179,7 +208,7 @@ pub(crate) fn taruh_dengan<'a>(
         return Svgr::empty();
     };
     let (x, y, d) = kam.layar(p);
-    if d < 0.08 || o.pekat <= 0.0 || o.skala <= 0.0 {
+    if d < JARAK_MIN_LEMBAR || o.pekat <= 0.0 || o.skala <= 0.0 {
         return Svgr::empty();
     }
     let s = kam.f / d / l.ppt * o.skala;
@@ -511,6 +540,34 @@ mod uji {
         f: 1500.0,
         kanvas: Kanvas::DATAR,
     };
+
+    #[test]
+    fn bidik_menjaga_posisi_dan_skala_saat_sasaran_bergerak() {
+        for kanvas in [Kanvas::TEGAK, Kanvas::DATAR] {
+            let awal = Kam { kanvas, ..K };
+            for i in 0..=60 {
+                let t = i as f32 / 60.0;
+                let titik = [t, 1.0 + t, 0.7];
+                let skala = 800.0 + 800.0 * t;
+                let kamera = awal.bidik(titik, (360.0, 760.0), skala).unwrap();
+                let (x, y, d) = kamera.layar(titik);
+                assert!((x - 360.0).abs() < 0.001 && (y - 760.0).abs() < 0.001);
+                assert!((kamera.f / d - skala).abs() < 0.001);
+                assert_eq!(
+                    (kamera.f, kamera.toleh, kamera.dongak),
+                    (1500.0, 12.0, -20.0)
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn bidik_menolak_skala_dan_jarak_yang_tidak_bisa_digambar() {
+        for skala in [0.0, -100.0, f32::NAN, 20_000.0] {
+            assert!(K.bidik([0.0; 3], (360.0, 760.0), skala).is_none());
+        }
+        assert!(K.bidik([f32::NAN; 3], (360.0, 760.0), 800.0).is_none());
+    }
 
     #[test]
     fn titik_lantai_kembali_ke_tempatnya() {

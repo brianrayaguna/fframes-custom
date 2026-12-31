@@ -24,6 +24,7 @@ Video disimpan secara lokal di luar Git. Jika berkas belum tersedia, gunakan tab
 |---|---|
 | Menyusun video | [Format dan cerita](references/panduan.md#pilih-format). Untuk 16:9, lanjutkan ke [babak dan komposisi mendatar](references/panjang.md). |
 | Mengarahkan gambar | [Garis dan warna](references/panduan.md#pilih-gaya-gambar), [wajah](references/panduan.md#gambar-wajah), [ruang dan kamera](references/panduan.md#pilih-sudut-kamera) |
+| Menggerakkan kamera | [Pilih patokan dan laju](references/panduan.md#gerakkan-kamera), [atur posisi dan skala di layar](../../../scripts/aset-bersama/hypoverum/README.md#bidik-satu-patokan), [ukur gerak pada lima video](../../../research/hypoverum/kamera.md) |
 | Memakai aset yang tersedia | [Koleksi siap pakai](../../../scripts/aset-bersama/hypoverum/README.md#pakai-gambar-dari-koleksi), [isi pustaka](../../../scripts/aset-bersama/hypoverum/README.md#isi-yang-tersedia) dan [aset bersama](../../bersama/produksi.md#aset) |
 | Menggambar tubuh atau kostum | [Kaki penopang](references/panduan.md#tentukan-kaki-penopang), [tumpuan dan potongan pakaian](../../../scripts/aset-bersama/hypoverum/README.md#atur-tumpuan) dan [tambahan untuk episode](../../../scripts/aset-bersama/hypoverum/README.md#tambah-gambar-untuk-episode) |
 | Mengubah mimik pada satu pose | [Akting wajah](../../../scripts/aset-bersama/hypoverum/README.md#akting-wajah) |

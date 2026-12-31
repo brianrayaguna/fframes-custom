@@ -71,6 +71,7 @@ Contoh untuk kalimat "Tapi di dalamnya ada kupu-kupu."
 | Awal dan akhir | Detik 9,50 sampai 14,50. Mulai pada kata "Tapi". |
 | Tempat dan sumbu | Kurir di kanan loket, kepala kantor di kiri. Pertahankan arah pandang mereka saat berpindah sudut. |
 | Persiapan | Tahan senyum kurir. Arahkan matanya ke amplop. Letakkan jari di depan kertas dan lengan di belakangnya. |
+| Kamera | Bidik lipatan amplop di x = 480 dan y = 780. Mulai maju pada detik 12,00. Perbesar lipatan dari 160 menjadi 240 px. Hentikan kamera pada detik 12,80. Tahan sampai ujung sayap terlihat utuh. |
 | Kata penentu | Pada "kupu-kupu" di detik 12,80, perlihatkan ujung sayap di balik lipatan. |
 | Reaksi | Pindahkan fokus ke kepala kantor. Saat ia melihat sayap, ganti `Tegas` menjadi `Reda`. Tahan tubuhnya selama alis turun. |
 | Potongan | Setelah tangan mulai menunjuk, pindah ke bidikan yang memuat telunjuk dan sasaran. |
@@ -293,11 +294,29 @@ Tentukan dulu apa yang sudah dan belum diketahui penonton pada kalimat itu. Paka
 
 ### Gerakkan kamera
 
-Tahan kamera saat penonton membandingkan angka, mengikuti kontak, atau membaca reaksi. Selain itu, pilih satu gerak utama untuk setiap adegan.
+Tentukan apa yang perlu terlihat di akhir gerak. Jika gambar awal sudah memperlihatkannya, tahan kamera. Jika lintasan menjelaskan jarak atau hubungan dua benda, pertahankan satu patokan sepanjang gerak. Pilih satu gerak utama per bidikan.
+
+Tandai satu titik pada sasaran. Catat posisi dan ukuran sasaran di awal dan akhir gerak. Tentukan kapan kamera mulai bergerak, tiba dan boleh bergerak lagi. Jika sasaran bergerak, ikuti jalur utamanya. Misalnya, ikuti laju kendaraan sepanjang jalan. Biarkan roda naik turun terhadap badan kendaraan.
+
+Gunakan [pengukuran lima video](../../../../research/hypoverum/kamera.md) untuk memilih bentuk gerak. Pakai nilai berikut sebagai percobaan awal pada 9:16. Untuk 16:9, pertahankan laju di [tabel format](#pilih-format).
+
+| Yang perlu terlihat | Gerak kamera | Cara memeriksa |
+|---|---|---|
+| Perubahan kecil pada satu detail | Dekati detail selama 0,8 sampai 1,2 detik. Pertahankan posisinya dengan [`Kam::bidik`](../../../../scripts/aset-bersama/hypoverum/README.md#bidik-satu-patokan). Tahan kamera selama perubahan berlangsung. | Periksa titik yang dibidik terhadap tepi layar. Jika bagian yang berubah keluar layar, kurangi perbesaran. |
+| Benda kecil di antara banyak benda | Mulai dekat. Mundur selama 1,3 detik dengan `halus`. Pertahankan benda pertama di layar sampai susunannya terlihat. | Jika benda pertama tertutup sebelum hubungannya jelas, geser tujuan ke sisi yang lapang. |
+| Akibat di ujung lintasan | Ikuti arah perjalanan. Perlambat kamera menjelang tujuan. Saat benda tiba, tahan kamera pada tujuan. | Periksa apakah jarak benda ke tujuan masih tampak menyusut. Jika keduanya tampak diam, hentikan kamera lebih awal. |
+| Perpindahan perhatian dalam satu ruang | Geser pandangan selama sekitar 0,9 detik dengan `halus`. Sisakan satu patokan ruang di antara kedua sasaran. | Jika penonton perlu melihat sisi baru, ikuti [aturan sudut gambar](#siapkan-tokoh-dan-latar). |
+| Gerak relatif atau ukuran yang harus dibandingkan | Tetapkan posisi, sudut dan lensa selama perbandingan. Pertahankan patokan yang diam di ruang adegan. | Periksa patokan terhadap tepi layar. Jangan kunci kamera pada benda yang geraknya sedang diukur. |
+
+Untuk membedakan gerak pelan dari kamera diam, periksa juga tepi latar. Jika sasaran perlu tetap di tempat saat latar bergeser, hitung posisi kamera setiap frame dari patokan. Jika kamera harus berhenti, gunakan posisi sasaran pada waktu tiba meskipun benda terus bergerak.
+
+Jika kamera perlu melewati benda depan, tempatkan benda itu lebih dekat daripada sasaran. Majukan kamera dengan panjang fokus tetap. Periksa kapan tepi benda depan keluar layar. Jika benda itu melewati sasaran, geser lintasan kamera ke samping.
+
+Untuk gerak berikut, gunakan nilai sesuai format.
 
 | Tujuan | Gerak utama | Nilai awal |
 |---|---|---|
-| Mengikuti penjelasan | Maju pelan dengan `campur` dan `halus` | Laju maju di [tabel format](#pilih-format) |
+| Mendekati tokoh selama penjelasan | Maju pelan dengan `campur` dan `halus` | Laju maju di [tabel format](#pilih-format) |
 | Memunculkan grafik | Mundur perlahan sampai semua nilai muncul, lalu tahan | Laju mundur di [tabel format](#pilih-format) |
 | Memperlihatkan ukuran objek | Mundur dari detail ke tampilan utuh | 1 sampai 1,3 detik |
 | Mengungkap sebab di belakang tokoh | Mundur sambil bergeser ke samping, lalu tahan sampai sebabnya terbaca | 1,5 sampai 2 detik, menurut laju mengungkap di [tabel format](#pilih-format) |
@@ -306,6 +325,9 @@ Tahan kamera saat penonton membandingkan angka, mengikuti kontak, atau membaca r
 | Memindahkan perhatian antartokoh | Pindah fokus dengan `kabur` | 0,3 detik |
 | Memperlihatkan tempat | Menukik dari atas ke setinggi dada | 1,5 sampai 2 detik |
 
+- Jika kamera mulai dari diam dan berakhir diam, gunakan `halus`. Jika gerak sudah cepat saat bidikan dimulai, gunakan `cepat` untuk memperlambatnya. Jika gerak berlanjut dengan laju tetap, gunakan `u` tanpa mengulang percepatan di tengah lintasan.
+- Saat penonton membandingkan angka, membaca reaksi atau mengikuti kontak, tahan kamera. Untuk menguji waktu tahan, mulai dengan 0,6 detik pada 9:16. Perpanjang sampai perbandingan atau akibatnya jelas.
+- Jika jawaban tersembunyi, periksa frame pertama yang memperlihatkannya. Jika gerak membuka jawaban terlalu awal, tunda awal gerak atau ubah lintasannya.
 - Selesaikan perpindahan fokus sekitar 0,1 detik sebelum tokoh berikutnya bereaksi.
 - Saat memperlihatkan ukuran objek, mulai mundur pada kata yang menyebut ukurannya.
 - Batasi penggunaan `getar` sesuai dengan [tabel format](#pilih-format).
@@ -397,7 +419,8 @@ Kredit berada di dokumen ini. Jangan menambahkan layar kredit di akhir video.
 Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir). Periksa juga butir berikut sesuai dengan isi rekaman. Untuk video 16:9, lanjutkan dengan [pemeriksaan video panjang](panjang.md#periksa-video-panjang).
 
 - [ ] Jika pembuka memuat bantahan, reaksi tokoh mengikuti waktu bantahan dalam rekaman.
-- [ ] Gerak kamera memperjelas informasi. Saat kamera diam, perubahan ekspresi, objek, atau data tetap terbaca.
+- [ ] Periksa posisi dan ukuran patokan pada awal gerak, seperempat waktu, separuh waktu, tiga perempat waktu dan akhir gerak. Periksa frame sebelum dan sesudah kamera berhenti.
+- [ ] Bandingkan dengan kamera diam pada komposisi akhir. Jika gerak tidak memperjelas lintasan, letak atau perubahan ukuran, gunakan bidikan diam.
 - [ ] Gerak mulut sesuai dengan ucapan dan berhenti saat jeda atau saat tokoh hanya bereaksi.
 - [ ] Tangan, benda, dan pakaian tidak saling menembus saat tokoh bergerak maupun diam.
 - [ ] Jari mengelilingi gagang atau menahan tepi benda. Benda di tangan tidak menutupi mata dan mulut.
