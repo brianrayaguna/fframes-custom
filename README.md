@@ -48,6 +48,13 @@ just aset pakai video-saya musik-jejak-utuh sfx-baru-cangkir
 just aset kredit video-saya
 ```
 
+Periksa apakah proyek memakai media, tekstur, atau kode dari proyek lain. Lihat
+[aturan proyek mandiri](.agents/bersama/aset.md#proyek-mandiri).
+
+```sh
+just mandiri video-saya
+```
+
 Untuk video bernarasi, gunakan [campuran sesuai profil](scripts/aset-bersama/audio/README.md#campuran-episode)
 di `Video::audio`. Periksa narasi, musik, suasana dan efek tanpa merender gambar.
 Untuk profil lain, ganti `flofarana` dengan `geoverum` atau `hypoverum`.

@@ -51,6 +51,19 @@ Semua berkas fon baku berasal dari `projects/aset-bersama/fonts/` dan disalin ke
 
 Ikuti [panduan aset bersama](aset.md) untuk mencari, menyalin, mencatat sumber, dan memulihkan aset. Pilih aset sesuai gaya episode. Simpan berkas produksi di proyek lokal.
 
+Rancang setiap episode sebagai [proyek mandiri](aset.md#proyek-mandiri).
+
+## Contoh awal
+
+Buat contoh sebelum mengerjakan seluruh video.
+
+1. Pilih 5 sampai 8 detik yang memuat pembuka dan sedikitnya satu pergantian adegan.
+2. Lengkapi bagian itu dengan gambar, gerak kamera, peralihan, caption, musik, dan efek suara.
+3. Render pada ukuran ekspor. Tunjukkan hasilnya kepada pengguna bersama suasana musik dan rencana peralihan.
+4. Lanjutkan setelah pengguna menyetujui arahnya. Jika pengguna meminta video langsung diselesaikan, periksa contoh itu sendiri lalu lanjutkan.
+
+Lewati contoh untuk revisi pada video yang gayanya sudah disetujui.
+
 ## Gambar dan jawaban
 
 Jika gambar, label, atau angka mengungkap jawaban, tampilkan saat narator menyebut jawabannya. Pastikan jawaban juga tidak terlihat lebih awal pada latar atau selama peralihan.
@@ -116,7 +129,7 @@ Dasar angka ini ada di [riset ekspor](../../research/ekspor/README.md).
 2. Periksa frame sebelum, saat, dan sesudah setiap potongan, kontak, dan gerak cepat. Cari adegan yang tercampur, lompatan posisi, teks bertumpuk, dan jawaban yang terlihat lebih awal.
 3. Dengarkan tanpa gambar pada volume rendah, lalu dalam mono. Periksa nama, angka, dan akhir kata.
 4. Putar hasil ekspor pada kecepatan normal di layar ponsel. Pastikan tombol aplikasi tidak menutupi caption dan label.
-5. Jalankan `inspect`, `audio analyze`, `just audio NAMA PROFIL`, dan `just visual NAMA PROFIL`. Periksa [campuran dan ekspor AAC](audio.md#periksa-campuran). Pakai `audio at` untuk memeriksa trek yang aktif pada satu waktu.
+5. Jalankan `inspect`, `audio analyze`, `just audio NAMA PROFIL`, `just visual NAMA PROFIL`, dan `just mandiri NAMA`. Periksa [campuran dan ekspor AAC](audio.md#periksa-campuran). Pakai `audio at` untuk memeriksa trek yang aktif pada satu waktu.
 6. Cocokkan durasi gambar, durasi audio, dan jumlah frame. Periksa ukuran, warna, dan audio dengan `ffprobe`. Untuk skrip analisis video ber-B-frame, baca frame lewat pipa `ffmpeg` rawvideo, bukan `CAP_PROP_POS_FRAMES`.
 7. Untuk tokoh Blender dan Skia, pastikan sambungan lulus topologi 3D di Blender (`Euler = 2`, perpotongan manset dan genggaman) serta proyeksi 2D dari kamera adegan lewat `just visual` (komponen alpha utuh dan ketebalan tinta konsisten).
 8. Laporkan masalah beserta waktunya, perbaikannya, dan hal yang belum diperiksa.

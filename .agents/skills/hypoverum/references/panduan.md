@@ -17,6 +17,7 @@ Pilih format sebelum menyusun adegan. Jika pengguna tidak menyebut format, gunak
 | Laju kamera maju | Tokoh membesar 6 sampai 10% per detik | Tokoh membesar 1 sampai 3% per detik |
 | Laju kamera mundur saat menjelaskan | Tokoh mengecil 4% per detik | Tokoh mengecil 2% per detik |
 | Laju kamera mundur saat mengungkap | Tokoh mengecil 18 sampai 30% per detik | Tokoh mengecil 10 sampai 20% per detik |
+| Peralihan | Sambungan yang bervariasi, diselingi potongan langsung | Potongan langsung untuk sebagian besar peralihan |
 | Batas `getar` dan `putar` | `getar` dua kali dan `putar` sekali per video | `getar` dua kali dan `putar` sekali per babak |
 | Area judul dan bukti | y = 120 sampai 1200 px | x = 96 sampai 1824 px, y = 60 sampai 900 px |
 | Ucapan sebagai teks | [Caption](#tulis-caption) di dalam gambar | Berkas `.srt`. Tambahkan caption di dalam gambar hanya jika diminta. |
@@ -72,6 +73,7 @@ Contoh untuk kalimat "Tapi di dalamnya ada kupu-kupu."
 | Tempat dan sumbu | Kurir di kanan loket, kepala kantor di kiri. Pertahankan arah pandang mereka saat berpindah sudut. |
 | Persiapan | Tahan senyum kurir. Arahkan matanya ke amplop. Letakkan jari di depan kertas dan lengan di belakangnya. |
 | Kamera | Bidik lipatan amplop di x = 480 dan y = 780. Mulai maju pada detik 12,00. Perbesar lipatan dari 160 menjadi 240 px. Hentikan kamera pada detik 12,80. Tahan sampai ujung sayap terlihat utuh. |
+| Cara masuk | `Maju` dari halaman ke meja loket, karena kurir baru saja masuk. Sebelumnya `Kibas`. |
 | Kata penentu | Pada "kupu-kupu" di detik 12,80, perlihatkan ujung sayap di balik lipatan. |
 | Reaksi | Pindahkan fokus ke kepala kantor. Saat ia melihat sayap, ganti `Tegas` menjadi `Reda`. Tahan tubuhnya selama alis turun. |
 | Potongan | Setelah tangan mulai menunjuk, pindah ke bidikan yang memuat telunjuk dan sasaran. |
@@ -335,9 +337,25 @@ Untuk gerak berikut, gunakan nilai sesuai format.
 
 ### Peralihan
 
-- Gunakan potongan langsung sebagai pilihan awal, juga saat berpindah tempat.
+Baca [pengukuran gerak kamera](../../../../research/hypoverum/kamera.md) sebelum menyusun daftar adegan. Catat cara masuk setiap bidikan di daftar itu, termasuk alasannya. Ikuti perbandingan sambungan dan potongan langsung di [tabel format](#pilih-format).
+
+Di ruang 3D, gunakan [`Sambungan`](../../../../scripts/aset-bersama/hypoverum/README.md#sambungkan-bidikan-3d).
+
+| Hubungan dua bidikan | Cara masuk |
+|---|---|
+| Masuk ke ruang, celah, atau benda yang dituju | `Maju` |
+| Keluar dari ruang untuk memperlihatkan keseluruhan | `Mundur` |
+| Perhatian pindah ke kiri, kanan, atas, atau bawah | `Kibas` searah tujuan |
+| Kamera menembus awan, debu, asap, atau air | `Tutup` dengan warna bahan itu |
+| Cerita berbalik arah | `Putar` |
+| Hantaman, kejutan, atau jawaban mendadak | Potongan langsung |
+
+- Jangan memakai cara masuk yang sama pada tiga peralihan berturut-turut, kecuali pada rangkaian potongan langsung yang mengikuti ketukan.
+- Arah gerak di akhir bidikan harus sama dengan arah di awal bidikan berikutnya.
+- Periksa sambungan dalam keadaan bergerak. Lihat sedikitnya enam frame di sekitar setiap potongan.
+- Mulai bunyi angin atau desing sedikit sebelum gambar berganti, lalu redakan saat kamera tiba.
 - Gunakan benda dalam adegan sebagai penutup lensa jika ceritanya memungkinkan, misalnya air, debu, atau kertas. Pakai `asap` jika adegan memuat api atau ledakan. Pakai `tutup` untuk benda besar yang melintas.
-- Gunakan `geser` hanya jika arah geraknya menghubungkan dua tempat atau topik.
+- Pada lembaran 2D, gunakan `geser` hanya jika arah geraknya menghubungkan dua tempat atau topik.
 - Jika cerita memiliki titik balik, gunakan `putar` pada bagian itu. Ikuti batasnya di [tabel format](#pilih-format).
 - Jika tindakan berlanjut, cocokkan posisi tangan dan benda di kedua sisi potongan.
 - Jika bentuk yang sama muncul dalam dua adegan, sejajarkan pusat dan ukurannya saat memotong gambar.
@@ -389,7 +407,7 @@ Ikuti juga [aturan suara bersama](../../../bersama/produksi.md#suara).
 
 1. Gunakan [Profil::Hypoverum](../../../../scripts/aset-bersama/audio/README.md#campuran-episode) pada 60 fps. Jika proyek atau platform tidak menetapkan target, gunakan −15 LUFS terintegrasi untuk campuran akhir.
 2. Pertahankan gaya Hypoverum yang ekspresif dan sinematik. Saat emosi tokoh berubah, sesuaikan irama musik, pilihan instrumen atau bunyi tindakannya. Biarkan narator tetap berbicara wajar.
-3. Untuk cerita penyelidikan, konflik atau kecelakaan, coba musik dokumenter dengan ketukan teratur. Gunakan `offset` agar ketukan kuat jatuh tepat pada aksi pembuka. Jika lokasi tetap sama, coba ubah susunan instrumen sebelum mengganti lagu.
+3. Pilih lagu menurut [suasana cerita](../../../bersama/audio.md#pilih-suasana-musik). Gunakan `offset` agar ketukan kuat jatuh tepat pada aksi pembuka. Jika lokasi tetap sama, coba ubah susunan instrumen sebelum mengganti lagu.
 4. Saat tokoh menyadari sesuatu, biarkan penonton melihat perubahan wajahnya sebelum musik masuk kembali. Untuk adegan lucu, bandingkan dua versi reaksi itu. Putar satu versi tanpa efek dan satu lagi dengan aksen pendek saat ekspresi berubah. Gunakan efek kartun hanya pada bagian lucu.
 5. Saat narator membahas korban, kecilkan musik sesuai [aturan topik sensitif](../../../bersama/produksi.md#topik-sensitif-dan-korban), lalu kembalikan musik sesuai suasana adegan berikutnya.
 6. Jika ada jeda sebelum jawaban utama, kecilkan atau hentikan musik. Jika lokasi tetap sama dan hanya musik yang berhenti, pertahankan suara lingkungan.
@@ -419,6 +437,7 @@ Kredit berada di dokumen ini. Jangan menambahkan layar kredit di akhir video.
 Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir), `just audio NAMA hypoverum`, dan `just visual NAMA hypoverum`. Periksa juga butir penilaian cerita dan akting berikut pada ukuran tayang. Untuk video 16:9, lanjutkan dengan [pemeriksaan video panjang](panjang.md#periksa-video-panjang).
 
 - [ ] Jika pembuka memuat bantahan, reaksi tokoh mengikuti waktu bantahan dalam rekaman.
+- [ ] Setiap cara masuk sesuai dengan daftar adegan, dan arah gerak berlanjut melewati potongan.
 - [ ] Periksa posisi dan ukuran patokan sepanjang gerak kamera, lalu bandingkan dengan kamera diam. Jika gerak tidak memperjelas lintasan, letak, atau perbandingan, gunakan bidikan diam.
 - [ ] Tanpa suara, penonton mengenali siapa yang melihat apa, kapan reaksinya berubah, dan ke mana tatapannya mengarah.
 - [ ] Gerak mulut sesuai ucapan dan berhenti saat jeda atau saat tokoh hanya bereaksi. Pada tokoh berkumis, mata dan mulut tetap terlihat.

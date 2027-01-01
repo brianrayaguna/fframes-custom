@@ -301,9 +301,34 @@ let biasa = Taruh::default();
 | `judul` | Judul 3D yang muncul huruf demi huruf |
 | `caption` | Caption satu atau dua kata |
 | `tinta` | Gaya tinta untuk ruang 3D: tiga lapisan, garis, cahaya bertingkat, lensa dan warna |
+| `sambung` | Sambungan kamera antarbidikan di ruang 3D: maju, mundur, kibas, putar, dan gumpalan penutup lensa |
 | `tokoh3d` | Tokoh 3D berbadan menyatu, pose, jari, wajah dan lengan sudut pandang orang pertama |
 
-`tinta` dan `tokoh3d` tersedia bersama fitur `judul`. Buat satu `tinta::Lukis` di konstruktor video, lalu panggil `gambar(frame, &scene, &kamera, &rupa)` untuk tiap bidikan. Pilih `Rupa::siang()`, `badai()`, `senja()`, `dalam()` atau `laut_dalam()` sebagai titik awal cahaya. Isi `gerak` untuk kabur gerak dan `fokus` untuk kedalaman lensa. Buat `tokoh3d::Tokoh` dari satu tekstur kuas, lalu atur `Pose` pada tiap frame.
+`tinta`, `sambung`, dan `tokoh3d` tersedia bersama fitur `judul`. Buat satu `tinta::Lukis` di konstruktor video, lalu panggil `gambar(frame, &scene, &kamera, &rupa)` untuk tiap bidikan. Pilih `Rupa::siang()`, `badai()`, `senja()`, `dalam()` atau `laut_dalam()` sebagai titik awal cahaya. Isi `gerak` untuk kabur gerak dan `fokus` untuk kedalaman lensa. Buat `tokoh3d::Tokoh` dari satu tekstur kuas, lalu atur `Pose` pada tiap frame.
+
+## Sambungkan bidikan 3D
+
+Buat satu `Sambungan` di konstruktor video. Isi awal setiap bidikan, lama video, lalu cara masuk ke bidikan yang disambung. Bidikan yang tidak ditulis memakai potongan langsung.
+
+```rust
+use hypoverum::sambung::{Arah, Cara, Sambungan};
+
+let sambungan = Sambungan::new(&MULAI, LAMA, &[
+    (1, Cara::Tutup { warna: 0xfdf8ec, arah: Arah::Naik }), // menembus awan
+    (2, Cara::Kibas(34., 0.)),                              // menoleh ke kanan
+    (4, Cara::Maju),                                        // masuk lewat jendela
+])
+.ulang(Cara::Maju); // akhir video menyambung ke awal
+
+// Di render_frame, sebelum tinta::Lukis::gambar:
+let pudar = sambungan.terapkan(n, t, 9. / 16., &mut scene, &mut kamera, &mut rupa);
+```
+
+- `n` adalah nomor bidikan dan `t` adalah detik video. Gunakan `16. / 9.` untuk video mendatar.
+- Kalikan opasitas judul dengan `pudar`. Jangan mengalikan caption dengan nilai itu.
+- Gerak memakai 0,20 detik terakhir dan 0,30 detik pertama bidikan. Gumpalan memakai 0,30 detik di kedua sisi. Jauhkan angka dan kontak dari rentang itu.
+- `Maju` mendekati `target` kamera. Arahkan `target` ke celah atau benda yang dituju.
+- Panggil `hitung()` untuk mengetahui jumlah sambungan dan potongan langsung.
 
 ## Judul dan caption
 

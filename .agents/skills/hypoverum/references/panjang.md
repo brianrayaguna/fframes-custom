@@ -95,7 +95,7 @@ Ambil batas wilayah dari `projects/aset-bersama/maps/`. Di proyek episode, gamba
 ## Potong dan pindahkan adegan
 
 - Saat narator mengambil jeda, ikuti [waktu potongan](panduan.md#pilih-format). Untuk gambar yang mengungkap jawaban, tunggu kata penentunya.
-- Gunakan potongan langsung untuk sebagian besar peralihan.
+- Ikuti perbandingan peralihan di [tabel format](panduan.md#pilih-format).
 - Gunakan peralihan berikut hanya jika sesuai dengan tujuannya.
 
 | Tujuan | Peralihan | Lama |

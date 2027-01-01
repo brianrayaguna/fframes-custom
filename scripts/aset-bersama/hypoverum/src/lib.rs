@@ -8,6 +8,8 @@ pub mod judul;
 pub mod panggung;
 pub mod peralihan;
 #[cfg(feature = "judul")]
+pub mod sambung;
+#[cfg(feature = "judul")]
 pub mod tinta;
 #[cfg(feature = "judul")]
 pub mod tokoh3d;
@@ -18,3 +20,5 @@ pub use caption::Kata;
 pub use judul::{Judul, Letak};
 pub use panggung::{Dinding, Kam, Kanvas, Lantai, Lembar, Taruh};
 pub use peralihan::Peralihan;
+#[cfg(feature = "judul")]
+pub use sambung::Sambungan;

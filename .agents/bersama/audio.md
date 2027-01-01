@@ -25,6 +25,21 @@ Pilih satu profil untuk seluruh episode di [modul produksi](../../scripts/aset-b
 3. Saat dua benda bersentuhan, masukkan frame kontak, waktu aksen dalam berkas, laju putar dan durasi awal yang dilewati ke `p.kontak`. Pastikan aksen terdengar tepat saat benda bersentuhan. Jika kamera berganti sudut di tengah gerakan, teruskan bunyi yang sama.
 4. Jika efek menutupi kata penting dan waktunya bebas, coba geser efek itu 80 sampai 150 ms. Jika aksen harus tepat saat kontak, pendekkan bagian sebelum atau sesudah aksen.
 
+### Pilih suasana musik
+
+Tentukan suasana dari narasi dan reaksi tokoh sebelum mencari lagu. Tulis pilihannya di daftar adegan.
+
+| Cerita | Suasana | Ciri lagu untuk percobaan pertama |
+|---|---|---|
+| Sains jenaka, fakta unik, perbandingan lucu | Ceria dan seru | 120 sampai 150 BPM, nada mayor, petikan, perkusi ringan |
+| Penyelidikan, konflik, kecelakaan | Tegang | 80 sampai 110 BPM, ketukan teratur, bas rendah |
+| Misteri atau pertanyaan yang belum terjawab | Penasaran | 70 sampai 100 BPM, motif pendek berulang, banyak ruang kosong |
+| Kehilangan, perjuangan, kenangan | Haru | 60 sampai 80 BPM, piano atau gesek, tanpa perkusi keras |
+
+- Jika cerita berubah suasana, ganti lagu atau susunan instrumennya pada titik perubahan itu.
+- Jika topik berat disampaikan dengan gaya jenaka, pakai musik ceria pada penjelasan dan hentikan musik saat membahas korban.
+- Siapkan dua lagu calon. Bandingkan keduanya di bawah narasi pada [contoh awal](produksi.md#contoh-awal).
+
 ### Atur musik di sekitar ucapan
 
 1. Dengarkan narasi bersama suara lingkungan dan bunyi aksi sebelum memilih musik. Coba bas dan harmoni dahulu. Saat emosi tokoh berubah, coba tambahkan perkusi atau melodi.

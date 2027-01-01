@@ -28,6 +28,9 @@ Choose one profile before planning scenes. An explicit profile name takes priori
 - All profiles share the asset collection in `projects/aset-bersama/` and the
   [3D library](scripts/aset-bersama/pustaka/README.md). Follow the
   [asset rules](.agents/bersama/produksi.md#aset).
+- Build each episode from its own narration. Do not copy scenes, characters, textures or
+  sound choices from earlier projects. Run `just mandiri <name>` before the final render and
+  follow the [independence rules](.agents/bersama/aset.md#proyek-mandiri).
 - The user's chosen style has priority. Follow `fframes-video` for technical guidance.
 - Files in `research/` are evidence, not production rules.
 - When the user asks to keep a change for future videos, update the guide and its measurements

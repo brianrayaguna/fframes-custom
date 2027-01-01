@@ -16,6 +16,19 @@ Koleksi musik, bunyi, fon, dan peta berlaku untuk semua profil. Pilih model, gam
 5. Jika kamera mengitari objek, periksa sisi samping dan belakangnya sebelum memilih model.
 6. Jika aset baru dapat dipakai di episode lain, usulkan penambahannya ke koleksi atau pustaka.
 
+## Proyek mandiri
+
+Setiap episode memiliki adegan, tokoh, tekstur, musik, dan susunan bunyi yang dirancang dari narasinya sendiri.
+
+1. Mulai dengan `just new NAMA`. Jangan menggandakan folder episode lain.
+2. Ambil alat dari pustaka dan aset dari koleksi. Baca episode lain hanya untuk memahami cara kerjanya.
+3. Jika alat di episode lain dibutuhkan lagi, pindahkan dulu ke pustaka. Panggil modulnya dari episode baru.
+4. Pilih bunyi dan musik dari daftar adegan, bukan dari isi folder `media/` episode lain.
+5. Jalankan `just mandiri NAMA` setelah aset awal terkumpul dan sebelum render akhir. Ganti atau tulis ulang setiap berkas yang dilaporkan.
+6. Jika berkas yang sama memang diperlukan, tulis alasannya di `mandiri.json` pada folder proyek. Gunakan path berkas sebagai kunci, misalnya `{"media/logo.png": "Logo kanal."}`. Untuk susunan bunyi yang mirip, gunakan kunci `bunyi:NAMA-PROYEK`.
+
+Pemeriksa membandingkan isi berkas yang sama persis dan baris kode yang sama. Bandingkan sendiri gambar atau bunyi yang sudah diedit, dipotong, atau dienkode ulang.
+
 ## Memilih dan mencatat aset
 
 1. Buka katalog luring atau jalankan `just aset cari petikan` dari akar repositori. Periksa pratinjau dan halaman sumber masing-masing aset.

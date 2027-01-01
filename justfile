@@ -35,6 +35,7 @@ render project *ARGS:
   set -eu
   project=$1
   shift
+  python3 scripts/aset-bersama/mandiri.py "$project" || echo "Render tetap berjalan. Tangani temuan di atas sebelum publikasi." >&2
   (cd "projects/$project" && cargo run --release -- render "$@")
   if [[ $# == 0 ]]; then just play "$project"; fi
 
@@ -107,6 +108,11 @@ visual project profile *ARGS:
   if [[ ! -x "$python" ]]; then python=python3; fi
   "$python" scripts/aset-bersama/visual/periksa.py "$dir" "$profile" "$@"
 
+# Cari media, tekstur, dan kode yang sama dengan proyek lain. Alasan ditulis di mandiri.json.
+[positional-arguments]
+mandiri project *ARGS:
+  @python3 scripts/aset-bersama/mandiri.py "$@"
+
 test-visual:
   #!/usr/bin/env bash
   set -eu
@@ -146,6 +152,7 @@ upstream-sync:
 # Check the engine and the production sync workflow without pushing.
 verify:
   python3 scripts/cek_profil.py
+  python3 scripts/aset-bersama/tests/test_mandiri.py
   bash scripts/upstream-test.sh
   cargo fmt --all -- --check
   just clippy
