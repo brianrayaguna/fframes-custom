@@ -8,7 +8,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 for family, weights in [
-    ("Inter", [500, 600, 800]),
+    ("Inter", [500, 600, 700, 800]),
     ("Montserrat", [600, 700, 800, 900]),
     ("SourceSerif4", [400, 700]),
 ]:

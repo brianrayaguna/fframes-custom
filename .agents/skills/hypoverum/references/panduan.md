@@ -58,7 +58,7 @@ Jika rekaman langsung menyebut kejadian, tampilkan kejadian itu sejak frame pert
 - Untuk menjelaskan konsep abstrak, gunakan contoh visual. Balok air dapat menunjukkan kedalaman laut.
 - Sampaikan humor lewat ekspresi dan gerakan tokoh. Pertahankan gaya bicara narator yang wajar.
 - Untuk lelucon kedua, taruh satu benda yang janggal atau tulisan kecil di latar, misalnya papan nama di meja yang terbakar. Pastikan penonton tidak mengira benda itu fakta sejarah.
-- Saat membahas korban, hentikan humor. Gunakan ekspresi sedih atau biarkan tokoh diam.
+- Ikuti [aturan topik sensitif](../../../bersama/produksi.md#topik-sensitif-dan-korban) saat membahas korban.
 
 ## Buat daftar adegan
 
@@ -391,7 +391,7 @@ Ikuti juga [aturan suara bersama](../../../bersama/produksi.md#suara).
 2. Pertahankan gaya Hypoverum yang ekspresif dan sinematik. Saat emosi tokoh berubah, sesuaikan irama musik, pilihan instrumen atau bunyi tindakannya. Biarkan narator tetap berbicara wajar.
 3. Untuk cerita penyelidikan, konflik atau kecelakaan, coba musik dokumenter dengan ketukan teratur. Gunakan `offset` agar ketukan kuat jatuh tepat pada aksi pembuka. Jika lokasi tetap sama, coba ubah susunan instrumen sebelum mengganti lagu.
 4. Saat tokoh menyadari sesuatu, biarkan penonton melihat perubahan wajahnya sebelum musik masuk kembali. Untuk adegan lucu, bandingkan dua versi reaksi itu. Putar satu versi tanpa efek dan satu lagi dengan aksen pendek saat ekspresi berubah. Gunakan efek kartun hanya pada bagian lucu.
-5. Saat narator membahas korban, kecilkan musik. Hindari aksen komedi dan ketukan pada jumlah korban. Kembalikan musik sesuai suasana adegan berikutnya.
+5. Saat narator membahas korban, kecilkan musik sesuai [aturan topik sensitif](../../../bersama/produksi.md#topik-sensitif-dan-korban), lalu kembalikan musik sesuai suasana adegan berikutnya.
 6. Jika ada jeda sebelum jawaban utama, kecilkan atau hentikan musik. Jika lokasi tetap sama dan hanya musik yang berhenti, pertahankan suara lingkungan.
 7. Sesuaikan bunyi langkah dengan permukaan yang diinjak. Selaraskan bunyi dengan kontak, perubahan penting pada angka atau peralihan sudut pandang. Hindari efek pada setiap kata.
 8. Jalankan `just audio NAMA hypoverum`. Dengarkan bagian saat musik berganti sampai awal kalimat berikutnya. Periksa apakah musik masuk terlalu cepat saat tokoh bereaksi.
@@ -416,30 +416,15 @@ Kredit berada di dokumen ini. Jangan menambahkan layar kredit di akhir video.
 
 ## Periksa hasil
 
-Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir). Periksa juga butir berikut sesuai dengan isi rekaman. Untuk video 16:9, lanjutkan dengan [pemeriksaan video panjang](panjang.md#periksa-video-panjang).
+Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir), `just audio NAMA hypoverum`, dan `just visual NAMA hypoverum`. Periksa juga butir penilaian cerita dan akting berikut pada ukuran tayang. Untuk video 16:9, lanjutkan dengan [pemeriksaan video panjang](panjang.md#periksa-video-panjang).
 
 - [ ] Jika pembuka memuat bantahan, reaksi tokoh mengikuti waktu bantahan dalam rekaman.
-- [ ] Periksa posisi dan ukuran patokan pada awal gerak, seperempat waktu, separuh waktu, tiga perempat waktu dan akhir gerak. Periksa frame sebelum dan sesudah kamera berhenti.
-- [ ] Bandingkan dengan kamera diam pada komposisi akhir. Jika gerak tidak memperjelas lintasan, letak atau perubahan ukuran, gunakan bidikan diam.
-- [ ] Gerak mulut sesuai dengan ucapan dan berhenti saat jeda atau saat tokoh hanya bereaksi.
-- [ ] Tangan, benda, dan pakaian tidak saling menembus saat tokoh bergerak maupun diam.
-- [ ] Jari mengelilingi gagang atau menahan tepi benda. Benda di tangan tidak menutupi mata dan mulut.
-- [ ] Saat pose berganti, tumit dan ujung sepatu penopang tetap di atas bayangannya. Periksa sambungan panggul, paha, lutut, kelim dan sepatu pada ukuran tayang.
-- [ ] Label, angka, dan penggaris terlihat utuh sepanjang gerak kamera.
-- [ ] Objek yang dibandingkan memakai skala yang sama. Dimensi ilustratif diberi keterangan.
-- [ ] Jika ada caption di dalam gambar, caption tidak menutupi wajah tokoh atau mengulang judul 3D. Setiap kelompok memuat paling banyak dua kata.
-- [ ] Judul 3D terbaca pada adegan terang dan gelap serta tidak tertutup tokoh.
-- [ ] Dokumen deskripsi memuat sumber dan semua kredit yang diwajibkan.
-- [ ] Kostum dan tempat sesuai dengan topik. Warna pakaian tokoh mudah dibedakan dari latar.
-- [ ] Tatapan mengarah ke sasaran. Posisi tangan dan benda berlanjut saat sudut kamera berganti.
-- [ ] Saat kamera berpindah, pergeseran benda depan, tokoh dan latar sesuai dengan jaraknya.
-- [ ] Tanpa suara, penonton dapat mengenali siapa yang melihat apa dan kapan reaksinya berubah.
-- [ ] Siluet pipi berbeda tipis, dagu menyambung di depan kerah, dan rambut mengikuti putaran kepala. Cek juga pose tanpa kumis dan saat tangan menyentuh pipi.
-- [ ] Pada frame sebelum, saat dan sesudah raut berganti, mata dan kumis tetap menempel pada kepala.
-- [ ] Saat mulut terbuka penuh, bibir tidak menembus kerah. Periksa lagi saat alis berhenti dan tetes keringat jatuh.
-- [ ] Pada ukuran ekspor dan layar ponsel, garis alis masih terpisah. Wajah mengikuti tubuh saat dicerminkan, ditekan atau dikaburkan.
-- [ ] Kontur, lipatan, dan bayangan menyambung di bahu, siku, dan pergelangan. Tepi gambar tidak bergaris putih.
-- [ ] Arah cahaya sama pada tokoh, benda, dan tanah. Sisi terang tokoh menghadap api, lampu, atau jendela yang terlihat.
-- [ ] Pada bidikan yang mengungkap sebab, sebab itu tertutup sampai kata penentu.
-- [ ] Pada tokoh berkumis, mata dan mulut terlihat di atas dan di bawah kumis.
-- [ ] Gambar tidak pecah pada titik terdekat kamera.
+- [ ] Periksa posisi dan ukuran patokan sepanjang gerak kamera, lalu bandingkan dengan kamera diam. Jika gerak tidak memperjelas lintasan, letak, atau perbandingan, gunakan bidikan diam.
+- [ ] Tanpa suara, penonton mengenali siapa yang melihat apa, kapan reaksinya berubah, dan ke mana tatapannya mengarah.
+- [ ] Gerak mulut sesuai ucapan dan berhenti saat jeda atau saat tokoh hanya bereaksi. Pada tokoh berkumis, mata dan mulut tetap terlihat.
+- [ ] Tangan, benda, dan pakaian tidak saling menembus; jari mengelilingi gagang dan tidak menutupi mata atau mulut.
+- [ ] Saat pose berganti, tumit dan ujung sepatu penopang tetap di atas bayangannya. Posisi tangan dan benda berlanjut saat sudut kamera berganti.
+- [ ] Siluet pipi, dagu di depan kerah, dan rambut tetap sesuai sudut kepala; mata dan kumis tidak meloncat saat raut berganti.
+- [ ] Arah cahaya sama pada tokoh, benda, dan tanah; objek yang dibandingkan memakai skala yang sama.
+- [ ] Pada bidikan yang mengungkap sebab, sebab tertutup sampai kata penentu.
+- [ ] Judul 3D terbaca pada adegan terang dan gelap serta tidak diulang oleh caption; dokumen deskripsi memuat sumber dan kredit wajib.

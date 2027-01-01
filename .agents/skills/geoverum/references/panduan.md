@@ -64,7 +64,7 @@ Pilih gambar sesuai hal yang perlu dibuktikan. Jika dua cara sama jelasnya, pili
 | Konflik dua pihak | Bedakan warna dan nama pihak. Tunjukkan tindakan tiap pihak di wilayahnya. Jika dialog menjelaskan keputusan, boleh mempertemukan tokohnya di lokasi. |
 | Perubahan batas | Pertahankan garis pantai atau kota sebagai patokan. Jika narator membahas letak batas, tampilkan garis lama dan garis baru bersama. Jika wilayah terpecah, bedakan kedua sisinya. Jika narator membahas penyebabnya, tunjukkan tindakan pelaku sebelum hasilnya. Ganti nama atau warna sesuai tanggal berlakunya. |
 | Kejadian besar di satu kota | Dekati kota. Tampilkan bukti di lokasi. Jika akibatnya meluas, tarik kamera sampai jangkauannya terlihat. |
-| Korban | Boleh menampilkan angka satu per satu pada kartu gelap. Jangan pakai lelucon. |
+| Korban | Tampilkan angka pada kartu gelap sesuai [aturan topik sensitif](../../../bersama/produksi.md#topik-sensitif-dan-korban). |
 | Perubahan zaman | Tampilkan tahun atau rentang waktu. Perbarui batas, bendera, atau nama yang berubah saat itu. |
 
 Untuk dialog dan adegan rekaan, ikuti [aturan label bersama](../../../bersama/produksi.md#label-rekaan).
@@ -240,7 +240,7 @@ Pilih detail yang sesuai dengan tempat dan jarak kamera. Jika tekstur menutupi b
 
 Jika lelucon membantu menjelaskan masalah, pilih tindakan yang menimbulkan reaksi. Misalnya, biarkan salju menumpuk sampai tokoh harus mendongak untuk melihat jalan. Jika penonton perlu melihat penyebabnya lebih dulu, beri jeda sebelum tokoh bereaksi. Jika penonton ikut mencari, arahkan tatapan tokoh lebih dulu.
 
-Boleh memberi wajah pada wilayah atau memakai benda sebagai perumpamaan. Pertahankan bentuk geografis yang menjadi bukti. Jika benda menutupi batas, singkirkan sebelum penonton membandingkan kedua sisi. Lewati lelucon jika mengganggu penjelasan. Jangan gunakan humor saat membahas korban.
+Boleh memberi wajah pada wilayah atau memakai benda sebagai perumpamaan. Pertahankan bentuk geografis yang menjadi bukti. Jika benda menutupi batas, singkirkan sebelum penonton membandingkan kedua sisi. Lewati lelucon jika mengganggu penjelasan.
 
 ## Tulis teks
 

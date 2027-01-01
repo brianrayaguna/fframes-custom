@@ -8,6 +8,7 @@ Skrip hanya memberi kandidat. Cocokkan dengan gambar asli sebelum menulis temuan
 
 import argparse
 import csv
+from fractions import Fraction
 import json
 import re
 import subprocess
@@ -34,9 +35,10 @@ def probe(video):
          "stream=width,height,avg_frame_rate,nb_frames", "-of", "json", video]
     )
     s = json.loads(data)["streams"][0]
-    if (s["width"], s["height"], s["avg_frame_rate"]) != (1080, 1920, "30/1"):
-        raise SystemExit(f"Butuh 1080 x 1920 pada 30 fps, dapat {s}")
-    if not s.get("nb_frames", "").isdigit():
+    fps = Fraction(s["avg_frame_rate"])
+    if s["width"] * 16 != s["height"] * 9 or fps != 30:
+        raise SystemExit(f"Butuh rasio 9:16 pada 30 fps (mis. 1080x1920 atau 1440x2560), dapat {s}")
+    if not str(s.get("nb_frames", "")).isdigit():
         raise SystemExit("Jumlah frame tidak tersedia. Gunakan MP4 dengan jumlah frame yang diketahui.")
     return int(s["nb_frames"])
 
@@ -53,8 +55,8 @@ def frames(video):
         raise SystemExit("FFmpeg gagal membaca gambar")
 
 
-def camera(prev, gray, mask):
-    """Gerak kamera antarframe: geser (px ukuran asli), skala, porsi titik yang setuju."""
+def camera(prev, gray, mask, homografi=False):
+    """Gerak kamera antarframe: geser (px pada kanvas 1080x1920), skala, porsi titik yang setuju."""
     pts = cv2.goodFeaturesToTrack(prev, 300, 0.01, 12, mask=mask)
     if pts is None or len(pts) < 12:
         return None
@@ -63,6 +65,18 @@ def camera(prev, gray, mask):
     good = (ok & ok2).ravel().astype(bool) & (np.abs(back - pts).max(axis=(1, 2)) < 1)
     if good.sum() < 12:
         return None
+    if homografi:
+        hm, inl = cv2.findHomography(pts[good], new[good], cv2.RANSAC, 2.0)
+        if hm is None or inl is None:
+            return None
+        c = hm @ np.array([W / 2, H / 2, 1.0])
+        if abs(c[2]) < 1e-6:
+            return None
+        cx, cy = c[0] / c[2], c[1] / c[2]
+        shift = 2 * float(np.hypot(cx - W / 2, cy - H / 2))
+        det = float(np.linalg.det(hm[:2, :2]) / (c[2] ** 2))
+        scale = float(np.sqrt(max(det, 1e-6)))
+        return shift, scale, float(inl.sum()) / len(pts)
     m, inl = cv2.estimateAffinePartial2D(pts[good], new[good], ransacReprojThreshold=1.5)
     if m is None:
         return None
@@ -108,7 +122,7 @@ def runs(flags, gap=0):
     return out
 
 
-def main(code, video, folder, lang="en"):
+def main(code, video, folder, lang="en", homografi=False):
     out = Path(folder)
     out.mkdir(parents=True, exist_ok=True)
     count = probe(video)
@@ -137,7 +151,7 @@ def main(code, video, folder, lang="en"):
             corr = float(cv2.compareHist(prev_hist, hist, cv2.HISTCMP_BHATTACHARYYA))
             union = (text | prev_text).sum()
             same = float((text & prev_text).sum() / union) if union else 1.0
-            cam = camera(prev, gray, mask)
+            cam = camera(prev, gray, mask, homografi=homografi)
         part = pcm[i * RATE // 30 : (i + 1) * RATE // 30]
         level = 20 * np.log10(max(float(np.sqrt(np.mean(part**2))) if len(part) else 0, 1e-5))
         shift, scale, agree = cam or ("", "", 0)
@@ -208,5 +222,6 @@ if __name__ == "__main__":
     parser.add_argument("video", metavar="VIDEO")
     parser.add_argument("folder", metavar="DIREKTORI")
     parser.add_argument("--lang", default="en", choices=("en", "id"), help="Bahasa narasi video (bawaan: en)")
+    parser.add_argument("--homografi", action="store_true", help="Gunakan findHomography untuk kamera perspektif miring")
     args = parser.parse_args()
-    main(args.code, args.video, args.folder, lang=args.lang)
+    main(args.code, args.video, args.folder, lang=args.lang, homografi=args.homografi)

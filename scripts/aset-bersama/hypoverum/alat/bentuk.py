@@ -12,6 +12,7 @@ from kepala import bentuk_kepala
 
 KAM = np.array([0.0, 0.0, 0.85])
 CAHAYA = np.array([0.60, -0.45, 0.66]); CAHAYA /= np.linalg.norm(CAHAYA)
+SKALA_VOXEL = 1.0
 _g = {}
 
 
@@ -131,12 +132,32 @@ class Lapis:
         q = np.empty(N * 3); me.vertices.foreach_get("normal", q); q = q.reshape(-1, 3)
         # Lebih tebal di sisi yang membelakangi cahaya, sedikit goyah seperti tangan.
         berat = 1.0 + 0.42 * np.clip(-(q @ CAHAYA), -0.55, 1) + 0.07 * np.sin(v[:, 0] * 31 + v[:, 2] * 23 + v[:, 1] * 17)
-        luas = np.array([p.area for p in me.polygons]); batas = np.median(luas) * 0.35 if ob.name.startswith("lengan") else 0
-        f = [tuple(p.vertices)[::-1] for p, a in zip(me.polygons, luas) if a >= batas]  # lipat siku yang mampat tidak bergaris
-        for nama, t, d in (("luar", s.tebal * garis, s.dorong), ("dalam", s.tebal * s.dalam * garis * dalam, 1.0)):
-            if (nama == "luar" and not luar) or t <= 0: continue
-            w = v + q * (t * berat)[:, None]; w = KAM + (w - KAM) * d
-            m2 = bpy.data.meshes.new(ob.name + nama); m2.from_pydata([tuple(p) for p in w], [], f); m2.update()
+        luas = np.array([p.area for p in me.polygons])
+        lg_attr = me.attributes.get("lengan")
+        ck_attr = me.attributes.get("cekung")
+        if lg_attr is not None and ck_attr is not None:
+            lg = np.empty(N, np.float32); lg_attr.data.foreach_get("value", lg)
+            ck = np.empty(N, np.float32); ck_attr.data.foreach_get("value", ck)
+            lipat_dalam = np.clip(lg * ck, 0.0, 1.0)
+            f_luar = [tuple(p.vertices)[::-1] for p in me.polygons]
+            f_dalam = [
+                tuple(p.vertices)[::-1]
+                for p in me.polygons
+                if not (lg[list(p.vertices)].mean() > 0.5 and ck[list(p.vertices)].mean() > 0.45)
+            ]
+        else:
+            lipat_dalam = None
+            batas = np.median(luas) * 0.35 if ob.name.startswith("lengan") else 0
+            f_luar = [tuple(p.vertices)[::-1] for p, a in zip(me.polygons, luas) if a >= batas]
+            f_dalam = f_luar
+        for nama, t, d, faces in (
+            ("luar", s.tebal * garis, s.dorong, f_luar),
+            ("dalam", s.tebal * s.dalam * garis * dalam, 1.0, f_dalam),
+        ):
+            if (nama == "luar" and not luar) or t <= 0 or not faces: continue
+            b = berat * (1.0 - 0.75 * lipat_dalam) if (nama == "dalam" and lipat_dalam is not None) else berat
+            w = v + q * (t * b)[:, None]; w = KAM + (w - KAM) * d
+            m2 = bpy.data.meshes.new(ob.name + nama); m2.from_pydata([tuple(p) for p in w], [], faces); m2.update()
             m2.polygons.foreach_set("use_smooth", [True] * len(m2.polygons))
             m2.materials.append(bahan_tinta("tinta" + s.nama, s.hangat)); s.k.objects.link(bpy.data.objects.new(ob.name + nama, m2))
 
@@ -227,15 +248,32 @@ def bola(lap, nama, c, r, mat, nv=48, depan=None, muka=False, atas=(0, 0, 1), **
     ob = lap.mesh(nama, W, F, UV, mat, **kw); return ob
 
 
-def lebur(lap, nama, bagian, mat, voxel=0.0025, k=0.003, **kw):
+def lebur(lap, nama, bagian, mat, voxel=0.0025, k=0.003, k_antar=None, **kw):
     """Satukan kapsul (titik a, titik b, jari-jari a, jari-jari b) dengan smooth minimum, untuk tangan."""
     import openvdb as vdb
+    voxel = voxel * SKALA_VOXEL
     A, B = (np.array([b[i] for b in bagian], float) for i in (0, 1)); R = np.array([b[2:] for b in bagian]); m = R.max() + 5 * voxel + k
     lo = np.floor((np.minimum(A, B).min(0) - m) / voxel).astype(int); hi = np.ceil((np.maximum(A, B).max(0) + m) / voxel).astype(int)
-    G = np.stack(np.meshgrid(*[np.arange(a, b + 1) * voxel for a, b in zip(lo, hi)], indexing="ij"), -1); d = None
-    for a, b, (ra, rb) in zip(A, B, R):
-        s = b - a; t = np.clip((G - a) @ s / (s @ s), 0, 1); e = np.linalg.norm(G - a - s * t[..., None], axis=-1) - (ra + (rb - ra) * t)
-        d = e if d is None else np.minimum(d, e) - (1 - np.minimum(np.abs(d - e) / (4 * k), 1)) ** 2 * k
+    G = np.stack(np.meshgrid(*[np.arange(a, b + 1) * voxel for a, b in zip(lo, hi)], indexing="ij"), -1)
+
+    def kapsul(a, b, ra, rb):
+        s = b - a; t = np.clip((G - a) @ s / (s @ s), 0, 1)
+        return np.linalg.norm(G - a - s * t[..., None], axis=-1) - (ra + (rb - ra) * t)
+
+    def smin(p, q, kk):
+        if kk <= 1e-6:
+            return np.minimum(p, q)
+        return np.minimum(p, q) - (1 - np.minimum(np.abs(p - q) / (4 * kk), 1)) ** 2 * kk
+
+    d_telapak = kapsul(A[0], B[0], *R[0])
+    if len(A) == 1:
+        d = d_telapak
+    else:
+        kj = k * 0.25 if k_antar is None else k_antar
+        d_jari = kapsul(A[1], B[1], *R[1])
+        for a, b, (ra, rb) in zip(A[2:], B[2:], R[2:]):
+            d_jari = smin(d_jari, kapsul(a, b, ra, rb), kj)
+        d = smin(d_telapak, d_jari, k)
     g = vdb.FloatGrid(1.0); g.copyFromArray(d.astype(np.float32), ijk=tuple(int(x) for x in lo)); g.transform = vdb.createLinearTransform(voxel)
     V, T, Q = g.convertToPolygons(0.0, 0.0); F = [tuple(int(x) for x in q) for q in list(T) + list(Q)]
     e = np.array([(f[i], f[(i + 1) % len(f)]) for f in F for i in range(len(f))]); V = _haluskan(V.astype(float), e, np.bincount(e.ravel(), minlength=len(V)), 4)
@@ -303,6 +341,7 @@ def sambung(lap, nama, badan, lengan, mat, k=0.018, voxel=0.0034, kepala=None, j
     """
     import openvdb as vdb
     from mathutils.bvhtree import BVHTree
+    voxel = voxel * SKALA_VOXEL
     semua = np.vstack([badan[0]] + [l[0] for l in lengan]); m = 6 * voxel + k
     lo = np.floor((semua.min(0) - m) / voxel).astype(int); n3 = np.ceil((semua.max(0) + m) / voxel).astype(int) - lo + 1; lebar = 4 * k / voxel + 4
 
@@ -310,12 +349,31 @@ def sambung(lap, nama, badan, lengan, mat, k=0.018, voxel=0.0034, kepala=None, j
         t = np.array([(q[0], q[i], q[i + 1]) for q in b[1] for i in range(1, len(q) - 1)], np.uint32)
         g = vdb.FloatGrid.createLevelSetFromPolygons(b[0].astype(np.float32), triangles=t, transform=vdb.createLinearTransform(voxel), halfWidth=float(lebar))
         a = np.empty(n3, np.float32); g.copyToArray(a, ijk=tuple(int(x) for x in lo)); return a
-    da = jarak(badan); dl = [jarak(l) for l in lengan]; db = np.min(dl, 0)
-    if bahu is not None:  # hanya melebur di dekat bahu, jadi lengan bawah boleh menyilang dada
+    da = jarak(badan); dl = [jarak(l) for l in lengan]
+    if bahu is not None and len(bahu) == len(dl):  # tiap lengan hanya melebur di bahunya sendiri
         G = np.stack(np.meshgrid(*[(np.arange(m) + a) * voxel for m, a in zip(n3, lo)], indexing="ij"), -1)
-        r = np.min([np.linalg.norm(G - np.asarray(b), axis=-1) for b in bahu], 0); k = k * np.clip(1 - (r - .10) / .06, 0.02, 1)
-    h = 1 - np.minimum(np.abs(da - db) / (4 * k), 1); w = h * h
-    d = np.minimum(da, db) - w * k; bobot = np.where(da < db, w / 2, 1 - w / 2)
+        d = da.copy()
+        bobot = np.zeros_like(da)
+        for l_sdf, b_pt in zip(dl, bahu):
+            r = np.linalg.norm(G - np.asarray(b_pt), axis=-1)
+            km = k * np.clip(1.0 - (r - .10) / .06, 0.0, 1.0)
+            h = np.where(km > 1e-6, np.maximum(0.0, 1.0 - np.abs(d - l_sdf) / np.maximum(4.0 * km, 1e-6)), 0.0)
+            w = h * h
+            bobot = np.where(d < l_sdf, np.maximum(bobot, w / 2), 1.0 - w / 2)
+            d = np.minimum(d, l_sdf) - w * km
+    else:
+        db = np.min(dl, 0)
+        if bahu is not None:
+            G = np.stack(np.meshgrid(*[(np.arange(m) + a) * voxel for m, a in zip(n3, lo)], indexing="ij"), -1)
+            r = np.min([np.linalg.norm(G - np.asarray(b), axis=-1) for b in bahu], 0)
+            km = k * np.clip(1.0 - (r - .10) / .06, 0.0, 1.0)
+            h = np.where(km > 1e-6, np.maximum(0.0, 1.0 - np.abs(da - db) / np.maximum(4.0 * km, 1e-6)), 0.0)
+            w = h * h
+            d = np.minimum(da, db) - w * km
+            bobot = np.where(da < db, w / 2, 1.0 - w / 2)
+        else:
+            h = 1 - np.minimum(np.abs(da - db) / (4 * k), 1); w = h * h
+            d = np.minimum(da, db) - w * k; bobot = np.where(da < db, w / 2, 1 - w / 2)
     g = vdb.FloatGrid(float(lebar * voxel)); g.copyFromArray(d, ijk=tuple(int(x) for x in lo)); g.transform = vdb.createLinearTransform(voxel)
     V, T, Q = g.convertToPolygons(0.0, 0.0); V = V.astype(float); F = [tuple(int(x) for x in q) for q in T] + [tuple(int(x) for x in q) for q in Q]
 

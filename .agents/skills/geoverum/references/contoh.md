@@ -57,7 +57,7 @@ Jika narator membahas bagian gunung yang terendam, dekati pulau yang dimaksud. L
 
 ### Kapan reaksi lucu membantu?
 
-Jika tebal salju menjadi pertanyaan, boleh beri mata pada wilayah yang tertutup salju. Biarkan timbunan naik. Gerakkan mata ke atas saat timbunan hampir menutupinya. Singkirkan mata sebelum garis ukur masuk. Jika lelucon menutupi skala atau batas, cukup tampilkan benda pembanding. Hindari lelucon saat membahas korban.
+Jika tebal salju menjadi pertanyaan, boleh beri mata pada wilayah yang tertutup salju. Biarkan timbunan naik. Gerakkan mata ke atas saat timbunan hampir menutupinya. Singkirkan mata sebelum garis ukur masuk. Jika lelucon menutupi skala atau batas, cukup tampilkan benda pembanding.
 
 ## Pakai fungsi gerak
 

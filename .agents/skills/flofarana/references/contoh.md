@@ -2,7 +2,7 @@
 
 Seorang tamu hotel menduga durian dilarang karena durinya tajam. Ia mengayunkan buah itu seperti senjata. Begitu kulitnya terbuka, ia mencium aromanya dan menutup hidung.
 
-Contoh ini berdurasi 15 detik, terdiri atas 450 frame pada 30 fps. Audio memakai 15,12 detik pertama video acuan dengan tempo 0,8 persen lebih cepat agar kata "kubis" terdengar utuh. Nomor frame di bawah mengacu pada hasil render Flofarana.
+Contoh ini berdurasi 15 detik (450 frame pada 30 fps) untuk memperlihatkan susunan lapisan, genggaman, dan gerak patah-patah Flofarana.
 
 ## Urutan gambar pada 30 fps
 
@@ -17,37 +17,37 @@ Contoh ini berdurasi 15 detik, terdiri atas 450 frame pada 30 fps. Audio memakai
 | F383 sampai F429 | Telur busuk, bawang, dan kubis | Telur muncul pada F383. Tamu menutup hidung pada F388. Bawang menyusul pada F407 dan kubis pada F429. |
 | F430 sampai F449 | Reaksi terakhir | Tamu terjungkal ke kanan. Kelima gambar bahan tetap mengelilingi durian. |
 
-Di [video acuan](../../../../research/flofarana/animasi.md#mata-goyang-dan-kedipan), mata paling sempit pada F340 dan F349. Di versi Flofarana, kedua kedipan terjadi tiga frame lebih awal. Jarak antarkedipan tetap sembilan frame. Tamu juga menutup hidung tiga frame lebih awal, pada F388 dibandingkan dengan F391 di acuan.
+Untuk pola kedipan ganda dan jarak antarkedipan sembilan frame, lihat [analisis mata goyang](../../../../research/flofarana/animasi.md#mata-goyang-dan-kedipan).
 
 ## Pemilihan aset
 
-Ilustrator membuat tamu baru di Blender dengan alat Hypoverum. Rambut bergelombang, kemeja merah bermotif daun, dan tali tas hijau tetap terlihat saat kamera berganti sudut. Dari sepuluh pose yang dirender, lima dipakai untuk ayunan.
+Buat pemeran baru di Blender dengan alat Hypoverum. Pertahankan siluet rambut, kemeja bermotif daun, dan tali tas saat kamera berganti sudut. Dari sepuluh pose yang dirender, gunakan lima pose untuk siklus ayunan.
 
-Foto lobi menunjukkan tempat kejadian. Foto durian utuh memperlihatkan duri yang membuat dugaan tamu masuk akal. Foto belahan durian memperlihatkan sumber aroma. Tagihan dalam adegan ini rekaan. Kebijakan hotel yang tampak di foto tidak diketahui.
+Gunakan foto lobi untuk tempat kejadian, foto durian utuh untuk memperlihatkan duri, dan foto belahan durian untuk sumber aroma. Beri catatan bahwa tagihan dalam adegan ini rekaan.
 
-Caption episode ini memakai Inter ExtraBold 66 px dengan garis dasar y = 1565 agar jari dan buah tetap terlihat. Papan, tagihan, dan label memakai Montserrat Black. [Setelan awal untuk episode baru](panduan.md#gaya-caption) tetap mengikuti panduan produksi.
+Contoh ini memakai `Inter-ExtraBold.ttf` 66 px dengan garis dasar y = 1565 agar jari dan buah tetap terlihat, serta `Montserrat-Black.ttf` untuk papan, tagihan, dan label. Ikuti [setelan awal panduan produksi](panduan.md#gaya-caption) untuk episode baru.
 
 ## Genggaman dan ekspresi
 
 | Pose | Susunan gambar |
 | --- | --- |
-| Membawa durian dan melirik | Di fframes, foto buah berada di depan badan dan lengan. Jari hasil render terpisah berada di depan foto. Render tubuh dan jari memakai kamera Blender yang sama. |
-| Mengayun | Kedua tangan menggenggam satu tangkai di Blender. Foto mengikuti proyeksi pusat dan tepi buah. Saat tangkai berputar, jarak antara genggaman dan buah tetap mengikuti pose. |
-| Menutup hidung | Tinta wajah mengikuti posisi dan kemiringan kepala. Lapisan tangan menutupi sebagian pipi dan mulut. Garis jari masih terlihat ketika mata berkedip. |
+| Membawa durian dan melirik | Tempatkan foto buah di depan badan dan lengan. Render jari secara terpisah dengan kamera Blender yang sama lalu letakkan di depan foto. |
+| Mengayun | Genggam satu tangkai dengan kedua tangan di Blender. Ikuti proyeksi pusat dan tepi buah untuk menempatkan foto agar jarak genggaman dan buah tetap terjaga. |
+| Menutup hidung | Ikuti posisi dan kemiringan kepala untuk tinta wajah. Letakkan lapisan tangan di atas sebagian pipi dan mulut sehingga garis jari tetap terlihat saat mata berkedip. |
 
-[Uji sambungan](../../../../research/flofarana/sambungan.md) memeriksa kontak tangan dengan manset dan tangkai di Blender. Posisi jari terhadap foto dan ekspresi baru bisa dinilai setelah semua lapisan tersusun di fframes.
+Jalankan [uji sambungan](../../../../research/flofarana/sambungan.md) di Blender dan `just visual` sesudah komposisi fframes untuk memeriksa posisi jari terhadap foto dan ekspresi.
 
 ## Gerak yang dapat dipakai ulang
 
-Penyunting menyalin [gerak.rs](../assets/gerak.rs) ke proyek yang membutuhkan pola ini. Untuk episode lain, waktu mulai mengikuti kata atau tindakan yang baru. Kamera, jejak aroma, dan caption memakai waktu masing-masing.
+Salin [gerak.rs](../assets/gerak.rs) ke proyek yang membutuhkan pola ini. Sesuaikan waktu mulai dengan kata atau tindakan pada rekaman baru. Atur waktu kamera, jejak aroma, dan caption secara terpisah.
 
 | Fungsi | Hasil dan pemakaian |
 | --- | --- |
-| `pose(frame, mulai)` | Sebelum `mulai`, fungsi mengembalikan indeks 4. Mulai F101, pose dengan indeks 0, 1, 2, dan 3 masing-masing bertahan dua frame. Indeks 4 bertahan empat frame. Urutan berulang setiap 12 frame. |
-| `bukaan(frame, tutup)` | Nilai 1 berarti terbuka penuh. Nilai 0 berarti hanya garis kelopak yang terlihat. Untuk kedipan ganda, penyunting memakai nilai terkecil dari dua panggilan. |
-| `simpangan(frame, berhenti)` | Dalam satuan jari-jari mata, simpangan dari sasaran bernilai +0,18 selama dua frame, lalu −0,08 selama dua frame, lalu nol. Penyunting membatasi posisi pupil agar tetap di bidang putih. |
+| `pose(frame, mulai)` | Sebelum `mulai`, kembalikan indeks 4. Mulai frame acuan, tahan indeks 0, 1, 2, dan 3 masing-masing dua frame dan indeks 4 empat frame dalam putaran 12 frame. |
+| `bukaan(frame, tutup)` | Nilai 1 berarti terbuka penuh dan 0 berarti garis kelopak saja. Ambil nilai terkecil dari dua panggilan untuk kedipan ganda. |
+| `simpangan(frame, berhenti)` | Dalam satuan jari-jari mata, tambah +0,18 selama dua frame lalu −0,08 selama dua frame sebelum kembali ke nol. Batasi pupil agar tetap di bidang putih. |
 
-Uji Rust memakai waktu kedipan video acuan. Perintah berikut berjalan dari akar repositori tanpa foto, fon, atau rekaman.
+Jalankan uji Rust dari akar repositori tanpa aset media.
 
 ```sh
 uji=$(mktemp -d)

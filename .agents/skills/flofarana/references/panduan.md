@@ -1,36 +1,31 @@
 # Panduan produksi Flofarana
 
-Penyunting mengatur gerak sesuai dengan rekaman narasi. Di [Durian di Hotel](contoh.md), tamu melirik ke kanan saat caption "Kalian bakal didenda." muncul. Tiga frame kemudian, tagihan masuk dari kanan. Caption tetap terlihat selama tamu bereaksi.
-
-[Aturan bersama](../../../bersama/produksi.md) memuat prioritas, satuan kanvas, dan [setelan ekspor](../../../bersama/produksi.md#ekspor). Contoh di sini memakai format tegak 9:16 pada 30 fps. Rentang frame mencakup kedua ujung. F10 sampai F13 berarti empat frame.
+Atur gerak sesuai rekaman narasi. Baca [aturan bersama](../../../bersama/produksi.md) untuk prioritas, satuan kanvas, [topik sensitif](../../../bersama/produksi.md#topik-sensitif-dan-korban), dan [setelan ekspor](../../../bersama/produksi.md#ekspor). Semua contoh di sini memakai format tegak 9:16 pada 30 fps. Rentang frame mencakup kedua ujung. F10 sampai F13 berarti empat frame.
 
 ## Daftar adegan
 
-Adegan pembuka langsung memperlihatkan masalah yang disebut narator. Dalam contoh durian, tamu sudah membawa buah ketika narasi dimulai. Narator tetap di luar layar.
+Buka adegan dengan masalah yang langsung disebut narator. Pertahankan narator di luar layar.
 
-Untuk setiap frasa, penyunting mencatat waktu ucapan, gambar yang diperlukan, dan sumbernya. Ia menandai bagian yang bergerak, titik yang tetap, serta kapan penonton bisa melihat akibatnya.
+Untuk setiap frasa, catat waktu ucapan, gambar yang diperlukan, dan sumbernya. Tandai bagian yang bergerak, titik yang tetap, serta frame saat akibat terlihat.
 
 | Isi narasi | Gambar yang dibutuhkan | Waktu berpindah |
 | --- | --- | --- |
-| Reaksi tokoh | Mata melirik lebih dahulu. Tangan atau tubuh menyusul. | Setelah arah tatapan jelas, gambar beralih ke sasaran. |
-| Ciri khas benda atau hewan | Foto menunjukkan objek utuh beserta bagian yang disebut narator. | Setelah penonton tahu letak detail, kamera mendekat. |
-| Perpindahan | Benda, jalur, dan penghalang terlihat dalam satu bidang. | Kamera mengikuti benda bila jalurnya keluar dari bingkai. |
-| Perbandingan | Kedua keadaan memakai sudut, skala, cahaya, dan titik tumpu yang sama. | Gambar berganti saat narator menyebut perubahan. Hasilnya bertahan cukup lama untuk dibandingkan. |
-| Dugaan yang keliru | Tokoh bertindak sesuai dugaannya. Detail berikutnya menunjukkan letak kekeliruannya. | Tokoh bereaksi setelah detail itu terlihat. |
+| Reaksi tokoh | Arahkan mata lebih dahulu. Susulkan tangan atau tubuh. | Beralih ke sasaran setelah arah tatapan jelas. |
+| Ciri khas benda atau hewan | Tampilkan foto objek utuh beserta bagian yang disebut narator. | Dekatkan kamera setelah penonton tahu letak detailnya. |
+| Perpindahan | Perlihatkan benda, jalur, dan penghalang dalam satu bidang. | Ikuti benda dengan kamera bila jalurnya keluar bingkai. |
+| Perbandingan | Samakan sudut, skala, cahaya, dan titik tumpu pada kedua keadaan. | Ganti gambar saat narator menyebut perubahan. Tahan hasil cukup lama untuk dibandingkan. |
+| Dugaan yang keliru | Tampilkan tindakan tokoh sesuai dugaannya, lalu tunjukkan detail kekeliruannya. | Tampilkan reaksi tokoh setelah detail terlihat. |
+| Sebab yang belum diketahui tokoh | Tutupi sebab di balik kepala tokoh. Mundurkan kamera sambil menggeser ke samping sampai keduanya terlihat. | Perlihatkan sebab tepat saat narator menyebutnya. Susulkan reaksi tokoh sesudahnya. |
+| Ancaman yang bertambah | Munculkan sosok atau benda satu per satu di belakang tokoh sambil meredupkan ruangan. | Ikuti satu kata dalam narasi untuk setiap kemunculan. |
+| Daftar alasan | Tampilkan satu meja dari atas dan ganti bendanya. | Ganti benda saat narator memulai alasan berikutnya. |
 
-| Sebab yang belum diketahui tokoh | Kepala tokoh menutupi sebab itu. Kamera mundur sambil bergeser ke samping sampai keduanya terlihat. | Sebab terlihat tepat saat narator menyebutnya. Tokoh menyadarinya sesudah penonton. |
-| Ancaman yang bertambah | Sosok atau benda muncul satu per satu di belakang tokoh. Ruangan meredup. | Setiap kemunculan mengikuti satu kata dalam narasi. |
-| Daftar alasan | Satu meja terlihat dari atas dan bendanya berganti. | Benda berganti saat narator memulai alasan berikutnya. |
+Lihat [analisis empat video pendek](../../../../research/hypoverum/empat-short.md#narasi-dan-kamera) untuk contoh laju kamera. Gunakan 1,5 sampai 3,2 detik sebagai [perkiraan awal](../../../../research/flofarana/pengukuran.md#tempo-dan-bentuk-gambar-pada-sepuluh-video) lama adegan. Perpanjang adegan selama perubahan masih diikuti penonton.
 
-[Analisis empat video pendek](../../../../research/hypoverum/empat-short.md#narasi-dan-kamera) mencatat contoh dan laju kameranya.
-
-Sebagai [perkiraan awal](../../../../research/flofarana/pengukuran.md#tempo-dan-bentuk-gambar-pada-sepuluh-video), satu adegan berlangsung 1,5 sampai 3,2 detik. Adegan bisa lebih panjang selama penonton masih mengikuti perubahan, misalnya retakan yang melebar hingga bilah patah.
-
-Jika kalimat penutup sudah lengkap, gambar bertahan sampai reaksi terakhir terlihat. Jika kalimatnya menyambung ke awal video, penyunting memutar penutup dan pembuka secara berurutan untuk memeriksa sambungan ucapan dan gambar.
+Jika kalimat penutup sudah lengkap, tahan gambar sampai reaksi terakhir terlihat. Jika kalimat menyambung ke awal video, putar penutup dan pembuka secara berurutan untuk memeriksa sambungan ucapan dan gambar.
 
 ## Ilustrasi bertinta
 
-Ilustrator membentuk dan mengatur pose pemeran baru di Blender. Ia juga memodelkan benda yang ikut berputar atau berpindah dalam genggaman. Hypoverum menjadi acuan bentuk, warna, garis, dan bayangan. Tokoh siap pakai dari koleksi Hypoverum tidak digunakan sebagai pemeran Flofarana.
+Bentuk dan atur pose pemeran baru di Blender dengan alat Hypoverum. Modelkan juga benda yang ikut berputar atau berpindah dalam genggaman. Ikuti gaya bentuk, warna, garis, dan bayangan Hypoverum, tetapi jangan memakai tokoh siap pakai dari koleksi Hypoverum sebagai pemeran Flofarana.
 
 | Aset | Ciri gambar | Saat bergerak |
 | --- | --- | --- |
@@ -49,19 +44,19 @@ Satu gambar biasanya memuat tiga sampai lima lapisan, misalnya surat yang terpot
 
 ### Dari Blender ke fframes
 
-Untuk proyek baru di Mac, penyunting [menyiapkan alat gambar](../../../../scripts/aset-bersama/hypoverum/README.md#siapkan-alat). Contoh ini memakai nama proyek `video-saya`. Perintah dijalankan dari akar repositori.
+Untuk proyek baru di Mac, [siapkan alat gambar](../../../../scripts/aset-bersama/hypoverum/README.md#siapkan-alat). Jalankan perintah berikut dari akar repositori.
 
 ```sh
 just new video-saya --format portrait --fps 30 --backend skia-metal
 ```
 
-Penyunting menambahkan pustaka berikut ke bagian `[dependencies]` di `projects/video-saya/Cargo.toml`.
+Tambahkan pustaka berikut ke bagian `[dependencies]` di `projects/video-saya/Cargo.toml`.
 
 ```toml
 hypoverum = { path = "../../scripts/aset-bersama/hypoverum" }
 ```
 
-Ilustrator menyiapkan [aset episode](../../../../scripts/aset-bersama/hypoverum/README.md#tambah-gambar-untuk-episode) di dalam proyek.
+Siapkan [aset episode](../../../../scripts/aset-bersama/hypoverum/README.md#tambah-gambar-untuk-episode) di dalam proyek.
 
 | Berkas | Isi |
 | --- | --- |
@@ -71,41 +66,41 @@ Ilustrator menyiapkan [aset episode](../../../../scripts/aset-bersama/hypoverum/
 | `gambar/benda_baru.py` | Gambar Skia untuk properti, latar, dan efek. |
 | `gambar/daftar.py` | [Daftar kain, kamera, pose, dan keluaran](../../../../scripts/aset-bersama/hypoverum/README.md#daftar-gambar). `AKTING` menghasilkan kepala polos untuk ekspresi bergerak. `WAJAH` menghasilkan ekspresi tetap. |
 
-Sebelum membuat semua pose, ilustrator membandingkan gambar wajah dari dekat dan gambar seluruh tubuh dengan acuan gaya. Ia memeriksa bentuk pipi, letak mata, dagu, garis luar, lipatan pakaian, dan bayangan pada ukuran tayang.
+Sebelum membuat semua pose, bandingkan gambar wajah dari dekat dan gambar seluruh tubuh dengan acuan gaya. Periksa bentuk pipi, letak mata, dagu, garis luar, lipatan pakaian, dan bayangan pada ukuran tayang.
 
-Setelah daftar gambar terisi, perintah berikut menjalankan [tahap pembuatan gambar](../../../../scripts/aset-bersama/hypoverum/README.md#buat-gambar) dari akar repositori.
+Setelah daftar gambar terisi, jalankan [tahap pembuatan gambar](../../../../scripts/aset-bersama/hypoverum/README.md#buat-gambar) dari akar repositori.
 
 ```sh
 scripts/aset-bersama/hypoverum/alat/gambar.sh projects/video-saya semua
 ```
 
-Blender merender tubuh dengan latar transparan. Tahap `wajah` menulis gambar ke `film/` dan patokan kepala serta kaki ke `src/daftar.rs`. Jika mata bergerak terpisah, ilustrator mencantumkan `mata_goyang` di `BENDA`. Tahap `benda` lalu membuat bidang putih, pupil, dan garis kelopak. Pusat serta jari-jari kedua mata tercatat di `src/daftar.rs`. [Contoh kodenya](../../../../scripts/aset-bersama/hypoverum/README.md#pisahkan-mata) ada di README pustaka.
+Blender merender tubuh dengan latar transparan. Tahap `wajah` menulis gambar ke `film/` dan patokan kepala serta kaki ke `src/daftar.rs`. Jika mata bergerak terpisah, cantumkan `mata_goyang` di `BENDA`. Tahap `benda` lalu membuat bidang putih, pupil, dan garis kelopak. Pusat serta jari-jari kedua mata tercatat di `src/daftar.rs`. Lihat [contoh kodenya](../../../../scripts/aset-bersama/hypoverum/README.md#pisahkan-mata) di README pustaka.
 
-Jika proyek memakai templat fframes, penyunting [memuat gambar di `film/`](../../../../scripts/aset-bersama/hypoverum/README.md#susun-adegan) sekali di `src/main.rs`. Ia menggabungkan gambar dengan fon dan suara di `media/` melalui `CombinedMediaProvider`, lalu memakai gabungan itu sebagai `RenderOptions.media`. Di `src/lib.rs`, deklarasi `mod daftar;` memberi akses ke patokan tiap pose. Jika memakai kamera pustaka, penyunting memilih `Kanvas::TEGAK`. Laju video tetap 30 fps.
+Jika proyek memakai templat fframes, [muat gambar di `film/`](../../../../scripts/aset-bersama/hypoverum/README.md#susun-adegan) sekali di `src/main.rs`. Gabungkan gambar dengan fon dan suara di `media/` melalui `CombinedMediaProvider`, lalu pakai gabungan itu sebagai `RenderOptions.media`. Deklarasikan `mod daftar;` di `src/lib.rs` untuk mengakses patokan tiap pose. Pilih `Kanvas::TEGAK` jika memakai kamera pustaka, dan pertahankan laju 30 fps.
 
-Makro `svgr!` menyusun gambar dan teks. Ilustrator tidak menggambar ulang tubuh, tangan, atau wajah dengan bentuk SVG.
+Susun gambar dan teks lewat makro `svgr!`. Jangan menggambar ulang tubuh, tangan, atau wajah dengan bentuk SVG.
 
-Jika jari perlu menutupi foto atau wajah, ilustrator merender tangan secara terpisah dengan kamera dan resolusi yang sama. Karena tahap `wajah` memangkas tepi transparan tubuh, penyunting menyelaraskan lapisan tangan dengan patokan kaki pada kedua gambar. [Contoh genggaman](contoh.md#genggaman-dan-ekspresi) menunjukkan urutan lapisannya.
+Jika jari perlu menutupi foto atau wajah, render tangan secara terpisah dengan kamera dan resolusi yang sama. Selaraskan lapisan tangan dengan patokan kaki pada kedua gambar karena tahap `wajah` memangkas tepi transparan tubuh. Lihat [contoh genggaman](contoh.md#genggaman-dan-ekspresi) untuk urutan lapisannya.
 
 ### Sambungan tubuh
 
-| Bagian | Hal yang diperiksa ilustrator |
+| Bagian | Hal yang diperiksa |
 | --- | --- |
-| Bahu dan siku | Lengan baju menyatu dengan badan baju di bahu. Saat lengan menyilang, siku tetap berjarak dari dada. Jika lengan menyentuh baju, `silang=True` membatasi peleburan di bahu. Penampang sebelum dan sesudah siku menjaga bentuk tekukan. |
-| Pergelangan dan jari | Manset dan pangkal telapak bertemu di pergelangan. Pangkal jari menyatu dengan telapak. Saat tangan berputar, posisi ibu jari dan arah ruas sesuai dengan sisi telapak yang terlihat. |
-| Genggaman | Jika kedua tangan menggenggam satu gagang, fungsi `pegang` menghitung posisi pergelangan dari titik dan arah gagang. Kamera yang sama memproyeksikan pusat dan tepi benda serta letak telapak. Jari yang paling dekat dengan kamera menutupi bagian depan benda. |
-| Tumpuan | Kaki tetap menapak sampai tokoh mengangkatnya. Saat lutut menekuk, telapak tidak bergeser atau menembus lantai. |
+| Bahu dan siku | Lengan baju menyatu dengan badan baju di bahu. Saat lengan menyilang, jaga jarak siku dari dada dan aktifkan `silang=True` agar peleburan terbatas di bahu. Pertahankan penampang sebelum dan sesudah siku. |
+| Pergelangan dan jari | Temukan manset dan pangkal telapak di pergelangan. Satukan pangkal jari ke telapak. Pastikan posisi ibu jari dan arah ruas sesuai dengan sisi telapak yang terlihat. |
+| Genggaman | Jika kedua tangan menggenggam satu gagang, hitung posisi pergelangan lewat fungsi `pegang` dari titik dan arah gagang. Proyeksikan pusat dan tepi benda serta letak telapak dengan kamera yang sama. Letakkan jari yang terdekat dengan kamera di depan benda. |
+| Tumpuan | Tahan kaki tetap menapak sampai tokoh mengangkatnya. Pastikan telapak tidak bergeser atau menembus lantai saat lutut menekuk. |
 
-Pada tekukan paling tajam, ilustrator memeriksa model dari samping dan dari sudut kamera. Penyunting lalu membandingkan frame sebelum, saat, dan sesudah kontak. [Uji sambungan di Blender](../../../../research/flofarana/sambungan.md) membantu menemukan celah. Bentuk genggaman dan garis jari tetap perlu diperiksa pada gambar akhir.
+Pada tekukan paling tajam, periksa model dari samping dan dari sudut kamera. Bandingkan frame sebelum, saat, dan sesudah kontak. Jalankan [uji sambungan di Blender](../../../../research/flofarana/sambungan.md) dan `just visual NAMA flofarana` untuk memverifikasi topologi 3D serta proyeksi 2D pada gambar akhir.
 
 ## Foto asli
 
-Foto dipakai bila penonton perlu melihat ciri asli objek atau mengenali tempat dan peristiwa tertentu. Untuk reaksi tokoh, ilustrasi saja biasanya cukup.
+Gunakan foto bila penonton perlu melihat ciri asli objek atau mengenali tempat dan peristiwa tertentu. Untuk reaksi tokoh, gunakan ilustrasi.
 
-1. Penyunting menentukan ciri yang harus tampak. Untuk membahas pola di sisi atas sayap kupu-kupu, misalnya, ia mencari foto dengan sayap terbuka.
-2. Setelah memeriksa [koleksi bersama](../../../bersama/produksi.md#aset), penyunting menelusuri foto di internet. Kata pencarian bisa mencakup nama ilmiah, lokasi, waktu, dan sudut pengambilan gambar.
-3. Di halaman sumber, penyunting mencocokkan keterangan foto dengan narasi dan memeriksa izin pakai. Ia menyimpan berkas asli di proyek serta mencatat judul, pembuat, tautan sumber, lisensi, perubahan, dan kredit.
-4. Jika sumber atau izin pakai meragukan, penyunting mencari foto lain. Jika tidak ada foto yang dapat diverifikasi, ia memakai ilustrasi sesuai [aturan label rekaan](../../../bersama/produksi.md#label-rekaan). Gambar sintetis tidak dipakai sebagai bukti.
+1. Tentukan ciri yang harus tampak. Untuk membahas pola di sisi atas sayap kupu-kupu, misalnya, cari foto dengan sayap terbuka.
+2. Periksa [koleksi bersama](../../../bersama/produksi.md#aset) lebih dahulu, lalu telusuri foto di internet dengan kata kunci nama ilmiah, lokasi, waktu, atau sudut pengambilan gambar.
+3. Cocokkan keterangan foto dengan narasi dan periksa izin pakainya di halaman sumber. Simpan berkas asli di proyek serta catat judul, pembuat, tautan sumber, lisensi, perubahan, dan kredit.
+4. Jika sumber atau izin pakai meragukan, cari foto lain. Jika tidak ada foto yang dapat diverifikasi, pakai ilustrasi sesuai [aturan label rekaan](../../../bersama/produksi.md#label-rekaan). Jangan memakai gambar sintetis sebagai bukti.
 
 ### Perpaduan foto dan ilustrasi
 
@@ -119,11 +114,11 @@ Foto dipakai bila penonton perlu melihat ciri asli objek atau mengenali tempat d
 
 ## Gerak patah-patah
 
-Penyunting menahan satu pose, lalu menggantinya dengan pose yang siluetnya berbeda. Video tetap berjalan pada 30 fps. Ketika tubuh diam, kamera masih bisa mendekat, tetes air bisa jatuh, dan jejak aroma bisa naik. Setiap lapisan punya waktu sendiri.
+Tahan satu pose, lalu ganti dengan pose yang siluetnya berbeda. Pertahankan laju 30 fps. Saat tubuh diam, biarkan kamera mendekat, tetes air jatuh, atau jejak aroma naik dengan waktu masing-masing.
 
 ### Waktu aksi
 
-Penyunting menandai kata yang mendapat tekanan, lalu menentukan frame kontak. Dari sana ia menghitung mundur untuk menempatkan ancang-ancang. Dalam contoh ini, pengait kotak berbunyi pada F90.
+Tandai kata yang mendapat tekanan, lalu tentukan frame kontak. Hitung mundur dari sana untuk menempatkan ancang-ancang. Dalam contoh ini, pengait kotak berbunyi pada F90.
 
 | Frame | Yang terlihat |
 | --- | --- |
@@ -135,84 +130,81 @@ Penyunting menandai kata yang mendapat tekanan, lalu menentukan frame kontak. Da
 | F91 sampai F98 | Kedua tangan diam di atas kotak yang tertutup. |
 | Mulai F99 | Pengait bergerak dari dalam. Mata tokoh menyusul. |
 
-Dalam [contoh ayunan durian](contoh.md#gerak-yang-dapat-dipakai-ulang), empat pose pertama bertahan dua frame per pose. Pose kelima bertahan empat frame. Satu putaran memakan 12 frame atau 0,4 detik. Hitungan dimulai pada frame pertama ayunan, termasuk bila nomornya ganjil.
+Dalam [contoh ayunan durian](contoh.md#gerak-yang-dapat-dipakai-ulang), empat pose pertama bertahan dua frame per pose dan pose kelima bertahan empat frame (12 frame atau 0,4 detik per putaran). Mulai hitungan pada frame pertama ayunan, termasuk bila nomornya ganjil.
 
-Kejutan bisa terjadi dalam satu frame. Jika lintasan perlu terlihat jelas, posisi benda bisa berubah setiap frame. Saat kecepatan asli menjadi bukti, penyunting mempertahankan waktu rekaman. Kontak tetap terjadi pada frame yang ditentukan meskipun jatuh di tengah pose yang sedang ditahan.
+Untuk kejutan, ubah gambar dalam satu frame. Jika lintasan perlu terlihat jelas, ubah posisi benda setiap frame. Saat kecepatan asli menjadi bukti, pertahankan waktu rekaman. Tempatkan kontak tepat pada frame yang ditentukan meskipun jatuh di tengah pose yang ditahan.
 
 ### Mata goyang
 
-Mata goyang atau *googly eyes* mengarahkan perhatian ke benda yang dilihat tokoh. Ilustrator menempatkan mata, alis, dan mulut dalam satu kelompok yang mengikuti pusat, ukuran, dan kemiringan kepala.
+Gunakan mata goyang untuk mengarahkan perhatian ke sasaran. Kelompokkan mata, alis, dan mulut agar mengikuti pusat, ukuran, dan kemiringan kepala.
 
 | Bagian | Gerak dan bentuk |
 | --- | --- |
-| Mata terbuka | Kontur tinta mengelilingi bidang putih. Ada bayangan tipis di tepi bawah dan titik kilau pada pupil gelap. Diameter awal pupil sekitar 55 persen dari diameter mata. |
-| Tatapan | Kedua pupil mengarah ke sasaran yang sama. Jika kepala atau sasaran berhenti mendadak, pupil bisa melewati sasaran sedikit lalu kembali sekali. Pupil tetap di dalam bidang putih. |
-| Kedipan | Selama tujuh frame, tinggi bukaan berturut-turut 100, 70, 38, 0, 38, 70, dan 100 persen. Lebar mata tetap. Pada nol, garis kelopak menggantikan bidang putih dan pupil. |
-| Sudut dan kedalaman | Pada tampak samping, ilustrator hanya menggambar mata di sisi yang menghadap kamera. Tangan atau tetes air di depan mata tetap terlihat saat tokoh berkedip. |
-| Reaksi | Ketika tokoh menyadari sesuatu, benda bergerak lebih dahulu. Tatapan menyusul, lalu satu alis terangkat atau tangan berhenti. |
+| Mata terbuka | Kontur tinta mengelilingi bidang putih. Beri bayangan tipis di tepi bawah dan titik kilau pada pupil gelap. Gunakan diameter awal pupil sekitar 55 persen dari diameter mata. |
+| Tatapan | Arahkan kedua pupil ke sasaran yang sama. Saat kepala atau sasaran berhenti mendadak, biarkan pupil melewati sasaran sedikit lalu kembali sekali tanpa keluar bidang putih. |
+| Kedipan | Gunakan tujuh frame dengan tinggi bukaan berturut-turut 100, 70, 38, 0, 38, 70, dan 100 persen. Pertahankan lebar mata. Ganti bidang putih dan pupil dengan garis kelopak saat bukaan nol. |
+| Sudut dan kedalaman | Pada tampak samping, gambar hanya mata di sisi yang menghadap kamera. Pertahankan tangan atau tetes air di depan mata saat tokoh berkedip. |
+| Reaksi | Gerakkan benda lebih dahulu, susulkan tatapan, lalu naikkan satu alis atau hentikan tangan. |
 
-Jika narasi membahas mata hewan, bentuk dan letak mata mengikuti anatomi spesies itu. Tokoh pengamat bisa memberi reaksi lucu. Adegan tentang penderitaan atau korban berfokus pada kejadian dan bukti.
+Jika narasi membahas mata hewan, ikuti anatomi spesiesnya. Ikuti [aturan topik sensitif](../../../bersama/produksi.md#topik-sensitif-dan-korban) saat membahas penderitaan atau korban.
 
 ### Kamera dan potongan
 
-Penyunting biasanya langsung memotong ke gambar berikutnya. Jika letak detail belum jelas, kamera mengikuti tangan atau penunjuk lalu mendekat selama 6 sampai 10 frame. Untuk menunjukkan perbandingan ukuran atau jarak, kamera mundur hingga kedua objek terlihat. Untuk mengungkap sebab di belakang tokoh, kamera mundur selama 45 sampai 60 frame dan tokoh mengecil 18 sampai 30 persen per detik.
+Gunakan potongan langsung sebagai pilihan awal. Jika letak detail belum jelas, ikuti tangan atau penunjuk lalu dekatkan kamera selama 6 sampai 10 frame. Mundurkan kamera sampai kedua objek terlihat untuk perbandingan ukuran atau jarak. Untuk mengungkap sebab di belakang tokoh, mundurkan kamera selama 45 sampai 60 frame dengan tokoh mengecil 18 sampai 30 persen per detik.
 
-Saat sudut berganti, gerak berlanjut dari posisi terakhir. Misalnya, aliran udara yang keluar ke kanan tetap bergerak ke kanan di ruangan berikutnya. Jika bentuk benda berubah, penyunting memakai bagian yang tetap sebagai patokan. Kamera berhenti dan gambar kembali tajam sebelum penonton perlu membaca, membandingkan, atau melihat kontak.
+Saat sudut berganti, lanjutkan gerak dari posisi terakhir dan gunakan bagian yang tetap sebagai patokan. Hentikan kamera dan kembalikan ketajaman gambar sebelum penonton perlu membaca, membandingkan, atau melihat kontak.
 
 ## Caption dan label
 
 ### Gaya caption
 
-Posisi dan ukuran berikut memakai [kanvas tegak](../../../bersama/produksi.md#istilah-dan-satuan). Pilihan awalnya teks putih bergaris tepi. Jika pengguna atau seri menetapkan kotak hitam, penyunting memakai gaya itu sepanjang video.
+Posisi dan ukuran berikut memakai [kanvas tegak](../../../bersama/produksi.md#istilah-dan-satuan). Pilihan awalnya teks putih bergaris tepi. Jika pengguna atau seri menetapkan kotak hitam, pakai gaya itu sepanjang video. Salin berkas fon dari `projects/aset-bersama/fonts/` ke `media/`.
 
 | Pengaturan | Garis tepi | Kotak hitam |
 | --- | --- | --- |
-| Fon | Inter Bold 66 px, bobot 700 | Arial Bold 53 px atau Inter Bold 54 px, bobot 700 |
+| Fon | `Inter-Bold.ttf` (bobot 700) atau `Inter-ExtraBold.ttf` (bobot 800), 66 px | `Inter-Bold.ttf` (bobot 700), 54 px |
 | Titik tengah | x = 540 | x = 540 |
 | Garis dasar | y = 1396 | y = 1367 |
 | Latar huruf | Garis hitam setebal 10 px dengan sudut bulat | Kotak setinggi 84 px dengan ruang 18 px di kiri dan kanan |
 | Jika teks menutupi aksi | y = 1565 | y = 1467 atau 1550 |
 
-Nama `font-family` mengikuti metadata berkas fon. Jika posisi teks perlu bergeser, posisi baru bertahan selama satu kelompok frasa. Caption tetap tajam dan tidak ikut bergeser saat kamera bergerak.
+Samakan `font-family` dengan metadata berkas fon. Jika posisi teks bergeser, pertahankan posisi baru selama satu kelompok frasa. Jaga caption tetap tajam dan diam saat kamera bergerak.
 
 ### Pergantian caption
 
-Satu baris biasanya memuat dua atau tiga kata. Huruf kecil dipakai kecuali pada awal kalimat, nama, dan singkatan. Jika ucapan melewati potongan gambar, caption tetap tampil sampai frasa selesai. Penyunting menghilangkan caption yang seluruh isinya sudah muncul pada label atau balon ucapan. Tawa tanpa ucapan tidak memerlukan caption.
+Isi satu baris dengan dua atau tiga kata. Gunakan huruf kecil kecuali awal kalimat, nama, dan singkatan. Jika ucapan melewati potongan gambar, pertahankan caption sampai frasa selesai. Hilangkan caption yang seluruh isinya sudah tampil pada label atau balon ucapan. Jangan memberi caption untuk tawa tanpa ucapan.
 
-Sebelum waktu kata tersedia, [perkiraan durasi](../../../../research/flofarana/pengukuran.md#narasi-dan-caption) untuk satu sampai lima kata berturut-turut adalah 0,5, 0,8, 1,1, 1,4, dan 1,6 detik. Waktu akhir mengikuti [rekaman dan batas lebar teks](../../../bersama/produksi.md#caption).
+Sebelum waktu kata tersedia, gunakan [perkiraan durasi](../../../../research/flofarana/pengukuran.md#narasi-dan-caption) 0,5, 0,8, 1,1, 1,4, dan 1,6 detik untuk satu sampai lima kata. Ikuti [rekaman dan batas lebar teks](../../../bersama/produksi.md#caption) untuk waktu akhir.
 
 ### Label, angka, dan penunjuk
 
-Setelan awal label memakai huruf kapital putih Inter ExtraBold berbobot 800 di atas bidang merah `#FC0000`. Jarak antarhuruf berkurang 1 px. Tinggi huruf kapital sekitar 40 sampai 46 persen dari tinggi bidang. Dua label yang berdampingan memakai bidang sama tinggi. Label yang melekat pada benda mengikuti geraknya.
+Gunakan huruf kapital putih `Inter-ExtraBold.ttf` berbobot 800 di atas bidang merah `#FC0000` dengan jarak antarhuruf berkurang 1 px dan tinggi huruf kapital sekitar 40 sampai 46 persen dari tinggi bidang. Samakan tinggi bidang untuk dua label berdampingan. Gerakkan label mengikuti benda tempat ia melekat.
 
-Panah melengkung menunjuk satu detail. Garis putus-putus menunjukkan lintasan. Panah lurus merah menunjukkan arah gaya. Untuk menandai dugaan keliru, silang merah bisa terbentuk selama 10 sampai 18 frame dan selesai saat kata penolakan terdengar. Begitu angka berhenti berubah, nilai akhir dan satuannya tetap terlihat selama satu detik.
+Gunakan panah melengkung untuk menunjuk satu detail, garis putus-putus untuk lintasan, dan panah lurus merah untuk arah gaya. Bentuk silang merah selama 10 sampai 18 frame hingga selesai saat kata penolakan terdengar. Tahan nilai akhir dan satuannya selama satu detik setelah angka berhenti berubah.
 
 ## Suara
 
-Penyunting memakai [Profil::Flofarana](../../../../scripts/aset-bersama/audio/README.md#campuran-episode) pada 30 fps. Sejak menyunting narasi, ia mengikuti [panduan audio bersama](../../../bersama/audio.md). Sebelum memilih musik, ia mendengarkan narasi bersama bunyi tindakan. [Waktu aksen](../../../bersama/produksi.md#suara) mengikuti kejadian di layar. Jika proyek atau platform tidak menetapkan target lain, sasaran campuran akhir Flofarana adalah [−14 LUFS terintegrasi](../../../../skills/fframes-video/references/audio.md#check-the-mix).
+Gunakan [Profil::Flofarana](../../../../scripts/aset-bersama/audio/README.md#campuran-episode) pada 30 fps. Ikuti [panduan audio bersama](../../../bersama/audio.md) sejak menyunting narasi dan selaraskan [waktu aksen](../../../bersama/produksi.md#suara) dengan kejadian di layar. Gunakan target [−14 LUFS terintegrasi](../../../../skills/fframes-video/references/audio.md#check-the-mix) jika proyek atau platform tidak menetapkan target lain.
 
 | Kejadian | Bunyi |
 | --- | --- |
-| Satu ayunan terdiri atas beberapa pose. | Satu bunyi sapuan mencapai puncak saat gerak paling cepat. |
-| Benda bergesekan dengan permukaan. | Gesekan berakhir saat benda terangkat. |
-| Beberapa benda muncul berurutan. | Tiap kelompok bisa mendapat satu aksen untuk membedakan urutannya. |
-| Tokoh menyadari sesuatu. | Musik mereda selama jeda. Kedipan bisa berlangsung tanpa bunyi. |
-| Narator membandingkan bunyi dua bahan. | Kedua contoh terdengar sama nyaring, kecuali jika selisih kenyaringan menjadi bukti. |
+| Satu ayunan terdiri atas beberapa pose. | Arahkan puncak satu bunyi sapuan saat gerak paling cepat. |
+| Benda bergesekan dengan permukaan. | Hentikan gesekan tepat saat benda terangkat. |
+| Beberapa benda muncul berurutan. | Beri satu aksen per kelompok untuk membedakan urutan. |
+| Tokoh menyadari sesuatu. | Redakan musik selama jeda. Biarkan kedipan berjalan tanpa bunyi. |
+| Narator membandingkan bunyi dua bahan. | Samakan kenyaringan kedua contoh kecuali selisihnya menjadi bukti. |
 
-Penyunting menyesuaikan irama bunyi dengan pergantian pose dan reaksi tokoh. Jika ketukan kayu atau gesekan memberi petunjuk tentang bahan benda, ia mengecilkan efek pendukung. Ia memastikan bunyi bahan itu tetap bisa dikenali dan akhir kata narator masih terdengar.
-
-Penyunting menjalankan `just audio NAMA flofarana` untuk mencari bagian yang perlu didengar ulang. Ia memeriksa apakah ada letupan pada narasi, gesekan yang masih terdengar setelah benda terangkat atau ketukan yang menutupi kata.
+Sesuaikan irama bunyi dengan pergantian pose dan reaksi tokoh. Kecilkan efek pendukung jika ketukan atau gesekan menjadi petunjuk bahan benda. Jalankan `just audio NAMA flofarana` untuk mengecek letupan narasi, gesekan tersisa setelah benda terangkat, atau ketukan yang menutupi kata.
 
 ## Pemeriksaan hasil
 
-Sebelum ekspor, penyunting menerapkan [ukuran berkas dan setelan enkode](../../../bersama/produksi.md#ekspor) sambil mempertahankan ukuran kanvas. Saat menjalankan [pemeriksaan akhir](../../../bersama/produksi.md#pemeriksaan-akhir), ia meninjau bagian berikut pada ukuran tayang.
+Terapkan [ukuran berkas dan setelan enkode](../../../bersama/produksi.md#ekspor) sambil mempertahankan ukuran kanvas. Jalankan [pemeriksaan akhir](../../../bersama/produksi.md#pemeriksaan-akhir), `just audio NAMA flofarana`, dan `just visual NAMA flofarana`, lalu tinjau butir penilaian cerita berikut pada ukuran tayang.
 
-- [ ] Tanpa suara, penyebab kejadian, arah tatapan, dan reaksi tokoh masih bisa diikuti.
+- [ ] Tanpa suara, penyebab kejadian, arah tatapan, dan reaksi tokoh terbaca jelas.
 - [ ] Tokoh tetap dikenali saat ukuran atau sudut gambar berganti.
-- [ ] Bahu, siku, pergelangan, dan jari tampak tersambung. Tumpuan, engsel, dan genggaman tidak bergeser saat pose berganti.
-- [ ] Pupil mengikuti kepala, tetap di dalam mata, dan hilang saat kelopak tertutup.
+- [ ] Tumpuan, engsel, dan genggaman tidak bergeser saat pose berganti; pupil mengikuti kepala dan hilang saat kelopak tertutup.
 - [ ] Saat pose ditahan, kamera, tetesan, asap, dan rekaman asli tetap bergerak sesuai waktunya.
-- [ ] Ciri hewan dan benda sesuai dengan sumber. Saat gambar beralih ke foto, patokan yang sama langsung terlihat.
-- [ ] Sisi terang tokoh menghadap sumber cahaya di latar atau foto. Garis lantai dan dinding bertemu di titik hilang yang sama.
-- [ ] Foto, ilustrasi, dan rekonstruksi bisa dibedakan. Catatan proyek memuat sumber, lisensi, dan kredit foto.
-- [ ] Label dan caption tidak menutupi tindakan. Pergantian pose dalam satu ayunan tidak memicu bunyi sapuan tambahan.
+- [ ] Ciri hewan dan benda sesuai sumber; saat beralih ke foto, patokan yang sama langsung terlihat.
+- [ ] Sisi terang tokoh menghadap sumber cahaya di latar atau foto; garis lantai dan dinding bertemu di titik hilang yang sama.
+- [ ] Foto, ilustrasi, dan rekonstruksi mudah dibedakan; catatan proyek memuat sumber, lisensi, dan kredit foto.
+- [ ] Pergantian pose dalam satu ayunan tidak memicu bunyi sapuan tambahan.

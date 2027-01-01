@@ -416,7 +416,11 @@ def main():
     out = args.output or root / "tinjauan/audio"
     out.mkdir(parents=True, exist_ok=True)
     out = out.resolve()
-    caption = args.caption or root / "media/caption.json"
+    caption = args.caption or (
+        root / "media/caption.json"
+        if (root / "media/caption.json").is_file()
+        else root / "media/captions.json"
+    )
     cues = (
         json.loads(caption.read_text())["cues"]
         if args.caption or caption.is_file()

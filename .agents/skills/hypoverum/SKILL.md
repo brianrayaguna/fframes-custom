@@ -18,6 +18,13 @@ Untuk produksi rutin, gunakan panduan dan pustaka. Saat menilai garis, ekspresi,
 
 Video disimpan secara lokal di luar Git. Jika berkas belum tersedia, gunakan tabel pengukuran. Untuk mengukur ulang, periksa sidik berkas sebelum memilih salinan.
 
+## Pilih jalur gambar
+
+| Jalur | Pakai saat | Alat utama |
+|---|---|---|
+| Blender + Skia (2D lembaran) | Bidikan dengan pose tetap, detail lipatan pakaian tinggi, genggaman benda khusus, atau mata goyang Flofarana | `gambar.sh` (`tokoh`, `wajah`), `hypoverum::panggung` |
+| Rust 3D (`tokoh3d` + `tinta`) | Kamera mengitari tokoh di ruang 3D, transisi pose kontinu, atau sudut pandang orang pertama (`lengan_pov`) | `hypoverum::tokoh3d`, `hypoverum::tinta` (fitur `judul`) |
+
 ## Pilih pekerjaan
 
 | Pekerjaan | Mulai di sini |
@@ -41,4 +48,4 @@ Video disimpan secara lokal di luar Git. Jika berkas belum tersedia, gunakan tab
 5. [Siapkan proyek](../../../scripts/aset-bersama/hypoverum/README.md#pasang-di-proyek). Jika perlu menggambar aset baru, tulis pilihannya di `gambar/daftar.py`.
 6. Uji bidikan yang paling menentukan pemahaman penonton. Periksa siluet, tatapan, kontak tangan dan gerak kamera pada ukuran ekspor.
 7. Lengkapi adegan mengikuti rekaman. Atur [teks ucapan](references/panduan.md#tulis-caption) dan [suara](references/panduan.md#susun-suara) dengan Profil::Hypoverum. Jalankan `just audio NAMA hypoverum`.
-8. Tulis [deskripsi YouTube](references/panduan.md#buat-dokumen-deskripsi). Render video. Jalankan [pemeriksaan akhir](references/panduan.md#periksa-hasil).
+8. Tulis [deskripsi YouTube](references/panduan.md#buat-dokumen-deskripsi). Render video. Jalankan `just visual NAMA hypoverum` dan [pemeriksaan akhir](references/panduan.md#periksa-hasil).

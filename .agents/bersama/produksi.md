@@ -20,7 +20,23 @@ Jika dua arahan bertentangan, ikuti urutan ini:
 - **Kontak** adalah frame saat dua benda bersentuhan.
 - **Caption** adalah teks ucapan narator. **Label** adalah nama atau angka pada objek atau peta.
 - Ukuran memakai kanvas 1080 × 1920 piksel untuk video tegak dan 1920 × 1080 piksel untuk video mendatar. Kedua kanvas memakai satuan yang sama, sehingga ukuran huruf tidak perlu dikalikan. Ukuran file mengikuti bagian [Ekspor](#ekspor).
-- Laju video adalah 30 fps untuk Flofarana dan Geoverum, serta 60 fps untuk Hypoverum. Angka dalam frame memakai laju profilnya dan dimulai dari F0. Jika proyek memakai laju lain, ubah angka itu ke detik lebih dahulu. Angka dalam detik berlaku pada semua laju.
+- Laju video mengikuti tabel kontrak lintas profil di bawah. Angka dalam frame memakai laju profilnya dan dimulai dari F0. Jika proyek memakai laju lain, ubah angka itu ke detik lebih dahulu. Angka dalam detik berlaku pada semua laju.
+
+## Kontrak lintas profil
+
+| Profil | Laju | Batas `--max-words` | Fon caption baku | Target LUFS | Berkas caption |
+|---|---|---|---|---|---|
+| Flofarana | 30 fps | 3 | `Inter-Bold.ttf` (700) atau `Inter-ExtraBold.ttf` (800) | −14,0 LUFS | `media/caption.json` |
+| Geoverum | 30 fps | 2 | `Inter-SemiBold.ttf` (600) | −14,5 LUFS | `media/caption.json` |
+| Hypoverum | 60 fps | 2 | `Montserrat-Black.ttf` (900) | −15,0 LUFS | `media/caption.json` |
+
+Semua berkas fon baku berasal dari `projects/aset-bersama/fonts/` dan disalin ke `media/` proyek agar hasil render selalu sama di semua mesin.
+
+## Topik sensitif dan korban
+
+- Saat narator membahas korban atau kekerasan, hentikan humor, efek kartun, dan ketukan pada jumlah korban.
+- Tampilkan akibat tanpa darah atau tubuh terluka. Gunakan ruang kosong, benda yang tertinggal, siluet, atau angka beserta sumbernya.
+- Beri jarak minimal satu adegan antara lelucon dan pembahasan korban.
 
 ## Cakupan permintaan
 
@@ -100,9 +116,10 @@ Dasar angka ini ada di [riset ekspor](../../research/ekspor/README.md).
 2. Periksa frame sebelum, saat, dan sesudah setiap potongan, kontak, dan gerak cepat. Cari adegan yang tercampur, lompatan posisi, teks bertumpuk, dan jawaban yang terlihat lebih awal.
 3. Dengarkan tanpa gambar pada volume rendah, lalu dalam mono. Periksa nama, angka, dan akhir kata.
 4. Putar hasil ekspor pada kecepatan normal di layar ponsel. Pastikan tombol aplikasi tidak menutupi caption dan label.
-5. Jalankan `inspect` dan `audio analyze`. Periksa [campuran dan ekspor AAC](audio.md#periksa-campuran) dengan `just audio`. Pakai `audio at` untuk memeriksa trek yang aktif pada satu waktu.
-6. Cocokkan durasi gambar, durasi audio, dan jumlah frame. Periksa ukuran, warna, dan audio dengan `ffprobe`.
-7. Laporkan masalah beserta waktunya, perbaikannya, dan hal yang belum diperiksa.
+5. Jalankan `inspect`, `audio analyze`, `just audio NAMA PROFIL`, dan `just visual NAMA PROFIL`. Periksa [campuran dan ekspor AAC](audio.md#periksa-campuran). Pakai `audio at` untuk memeriksa trek yang aktif pada satu waktu.
+6. Cocokkan durasi gambar, durasi audio, dan jumlah frame. Periksa ukuran, warna, dan audio dengan `ffprobe`. Untuk skrip analisis video ber-B-frame, baca frame lewat pipa `ffmpeg` rawvideo, bukan `CAP_PROP_POS_FRAMES`.
+7. Untuk tokoh Blender dan Skia, pastikan sambungan lulus topologi 3D di Blender (`Euler = 2`, perpotongan manset dan genggaman) serta proyeksi 2D dari kamera adegan lewat `just visual` (komponen alpha utuh dan ketebalan tinta konsisten).
+8. Laporkan masalah beserta waktunya, perbaikannya, dan hal yang belum diperiksa.
 
 ## Pemeliharaan profil
 
@@ -113,5 +130,6 @@ Dasar angka ini ada di [riset ekspor](../../research/ekspor/README.md).
 - Uji perubahan profil di direktori sementara dengan bahan uji, bukan proyek produksi.
 - Simpan video sumber di luar Git.
 - Tulis dengan bahasa Indonesia baku. Sebut kondisi sebelum tindakannya.
-- Di berkas ini, Geoverum, dan Hypoverum, pakai kalimat perintah dengan satu tindakan. Di Flofarana, pakai kalimat pernyataan dengan sudut pandang orang ketiga.
+- Pakai kalimat perintah dengan satu tindakan pada semua panduan profil dan aturan bersama.
 - Tulis panduan agar dapat dipahami tanpa mengetahui percakapan atau proyek asalnya. Jangan menyebut siapa yang meminta aturan, hasil uji lama, atau kesalahan video lain.
+- Jalankan `python3 scripts/cek_profil.py` setelah menyunting panduan atau aset profil.

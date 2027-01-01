@@ -1,0 +1,134 @@
+"""Uji audit visual OpenCV, lembar.py, dan ukur.py pada bahan sintetis sementara."""
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import cv2
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "scripts/aset-bersama/visual"))
+import periksa
+
+
+def load_module(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def encode_mp4(path: Path, frames: list[np.ndarray], fps: int = 30):
+    h, w = frames[0].shape[:2]
+    proc = subprocess.Popen(
+        [
+            "ffmpeg",
+            "-y",
+            "-v",
+            "error",
+            "-f",
+            "rawvideo",
+            "-pix_fmt",
+            "bgr24",
+            "-s",
+            f"{w}x{h}",
+            "-r",
+            str(fps),
+            "-i",
+            "-",
+            "-c:v",
+            "libx264",
+            "-pix_fmt",
+            "yuv420p",
+            "-preset",
+            "ultrafast",
+            str(path),
+        ],
+        stdin=subprocess.PIPE,
+    )
+    for f in frames:
+        proc.stdin.write(np.ascontiguousarray(f).tobytes())
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError("FFmpeg gagal membuat video uji")
+
+
+class AuditVisualTest(unittest.TestCase):
+    def test_png_mendeteksi_komponen_terpisah_dan_meloloskan_tokoh_utuh(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            bersih = np.zeros((300, 200, 4), np.uint8)
+            cv2.circle(bersih, (100, 140), 50, (255, 255, 255, 255), -1)
+            cv2.circle(bersih, (100, 140), 50, (20, 16, 14, 255), 5)
+            f_bersih = p / "bersih.png"
+            cv2.imwrite(str(f_bersih), bersih)
+
+            res_ok = periksa.audit_png(f_bersih)
+            self.assertEqual(res_ok["masalah"], [])
+            self.assertEqual(res_ok["komponen_utama"], 1)
+
+            terpisah = bersih.copy()
+            cv2.circle(terpisah, (175, 260), 14, (255, 255, 255, 255), -1)
+            f_pisah = p / "pisah.png"
+            cv2.imwrite(str(f_pisah), terpisah)
+
+            res_bad = periksa.audit_png(f_pisah)
+            self.assertTrue(any(m.startswith("komponen_terpisah:") for m in res_bad["masalah"]))
+
+    def test_video_mendeteksi_flicker_zona_aman_dan_peta_beda(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            (p / "film").mkdir()
+            base_frames = []
+            for i in range(45):
+                img = np.full((640, 360, 3), (40, 60, 80), np.uint8)
+                cv2.circle(img, (180, 120 + i * 3), 26, (200, 180, 120), -1)
+                base_frames.append(img)
+
+            v_ok = p / "v01.mp4"
+            encode_mp4(v_ok, base_frames, fps=30)
+            lap_ok = periksa.audit_project(p, "flofarana", video=v_ok)
+            self.assertEqual(lap_ok["status"], "ok")
+            self.assertEqual(lap_ok["video"]["flicker"], [])
+
+            cacat = [f.copy() for f in base_frames]
+            cacat[12][:] = 240
+            for i in range(15, 35):
+                cv2.putText(cacat[i], "TERTUTUP TOMBOL", (30, 590), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (255, 255, 255), 3)
+            v_bad = p / "v02.mp4"
+            encode_mp4(v_bad, cacat, fps=30)
+
+            lap_bad = periksa.audit_project(p, "flofarana", video=v_bad, banding=v_ok)
+            self.assertEqual(lap_bad["status"], "periksa")
+            self.assertIn(12, lap_bad["video"]["flicker"])
+            self.assertTrue(any(z["zona"] == "bawah_9x16" for z in lap_bad["video"]["peringatan_zona_aman"]))
+            self.assertGreater(lap_bad["video"]["banding"]["jumlah_frame_berubah"], 15)
+            self.assertTrue(Path(lap_bad["video"]["banding"]["peta_beda"]).is_file())
+
+    def test_ukur_menerima_1440x2560_dan_lembar_jaga_rasio_16x9(self):
+        ukur = load_module("geoverum_ukur", ROOT / ".agents/skills/geoverum/scripts/ukur.py")
+        lembar = load_module("geoverum_lembar", ROOT / ".agents/skills/geoverum/scripts/lembar.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            tegak = [np.full((2560, 1440, 3), (30 + i * 20, 80, 120), np.uint8) for i in range(6)]
+            f_tegak = p / "ekspor_9x16.mp4"
+            encode_mp4(f_tegak, tegak, fps=30)
+            self.assertEqual(ukur.probe(str(f_tegak)), 6)
+
+            datar = [np.full((360, 640, 3), (50, 90 + i * 20, 60), np.uint8) for i in range(6)]
+            f_datar = p / "datar_16x9.mp4"
+            encode_mp4(f_datar, datar, fps=30)
+            out_jpg = p / "sheet.jpg"
+            lembar.main(str(f_datar), str(out_jpg), 1, 5, 1, 4)
+            sheet = cv2.imread(str(out_jpg))
+            self.assertIsNotNone(sheet)
+            # 4 kolom x (320 + 4) = 1296 lebar, 1 baris x (180 + 4) = 184 tinggi
+            self.assertEqual(sheet.shape[:2], (184, 1296))
+
+
+if __name__ == "__main__":
+    unittest.main()

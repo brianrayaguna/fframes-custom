@@ -7,6 +7,10 @@ import math
 from pathlib import Path
 import sys
 import numpy as np, skia
+try:
+    import cv2
+except ImportError:
+    cv2 = None
 import lokasi, daftar  # lokasi menambahkan folder daftar.py ke jalur impor
 from tinta import *
 from wajah import EKSPRESI, Muka, lukis
@@ -33,16 +37,24 @@ def warnai(im, waktu, tepi=6):
         p = np.clip((q.min(-1, keepdims=True) - .55) / .4, 0, 1); kali_ = np.array([.74, .76, .97]) * (1 - p) + np.array([.93, .97, 1.0]) * p; gr = q @ np.array([.3, .59, .11]); q = np.clip(gr[..., None] + (q - gr[..., None]) * 1.16, 0, 1) * kali_; h = np.linspace(0, 1, len(q))[:, None, None]; q *= 1 - h * .16
     elif waktu == "siang": q = np.clip(q * np.array([1.03, 1.01, .95]) + .01, 0, 1)
     elif (dasar := waktu.removesuffix(":balik")) in CAHAYA:
-        from scipy.ndimage import distance_transform_edt, gaussian_filter
         teduh, terang, garis, (dx, dy) = CAHAYA[dasar]; dx = -dx if waktu != dasar else dx; padat = al[..., 0] > .5; ys, xs = np.nonzero(padat)
         u = (np.arange(q.shape[1]) - xs.mean()) / max(np.ptp(xs), 1) * 2; v = (np.arange(q.shape[0]) - ys.mean()) / max(np.ptp(ys), 1) * 2
         d = math.hypot(dx, dy); t = (u[None] * dx + v[:, None] * dy) / d; t = np.clip((t + .22 + .05 * np.sin(v[:, None] * 5)) / .02 + .5, 0, 1)[..., None]  # dua nada bertepi tegas
         # Kulit putih hanya menerima sebagian warna teduh, jadi raut tetap terbaca.
         p = np.clip((q.min(-1, keepdims=True) - .55) / .4, 0, 1); k = np.array(teduh) * (1 - t) + np.array(terang) * t; k = k + (1 - (1 - np.minimum(k, 1)) * .34 - k) * p; q = np.clip(q * k, 0, 1)
         # Garis tepi: bidang di dalam kontur tinta yang hilang jika siluetnya digeser dari arah cahaya.
-        dalam = distance_transform_edt(np.pad(padat, 1))[1:-1, 1:-1]; gy, gx = np.gradient(gaussian_filter(dalam, tepi * .4))
-        hadap = np.clip((-(gx * dx + gy * dy) / d - .35) / .25, 0, 1); lum = q @ np.array([.3, .59, .11])
-        tinta = gaussian_filter((lum < .13).astype(np.float32), tepi * .25)
+        lum = q @ np.array([.3, .59, .11])
+        if cv2 is not None:
+            dalam = cv2.distanceTransform(np.pad(padat.astype(np.uint8), 1), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)[1:-1, 1:-1]
+            halus = cv2.GaussianBlur(dalam, (0, 0), sigmaX=tepi * .4, borderType=cv2.BORDER_REFLECT)
+            gx = cv2.Sobel(halus, cv2.CV_32F, 1, 0, ksize=1, scale=0.5)
+            gy = cv2.Sobel(halus, cv2.CV_32F, 0, 1, ksize=1, scale=0.5)
+            tinta = cv2.GaussianBlur((lum < .13).astype(np.float32), (0, 0), sigmaX=tepi * .25, borderType=cv2.BORDER_REFLECT)
+        else:
+            from scipy.ndimage import distance_transform_edt, gaussian_filter
+            dalam = distance_transform_edt(np.pad(padat, 1))[1:-1, 1:-1]; gy, gx = np.gradient(gaussian_filter(dalam, tepi * .4))
+            tinta = gaussian_filter((lum < .13).astype(np.float32), tepi * .25)
+        hadap = np.clip((-(gx * dx + gy * dy) / d - .35) / .25, 0, 1)
         g = hadap * np.clip((tepi * 3.6 - dalam) / 1.5 + .5, 0, 1) * np.clip((dalam - tepi * .7) / 1.5, 0, 1) * np.clip(1.2 - tinta * 1.4, 0, 1)
         q += (np.array(rgb(garis)) / 255 - q) * (g * .92)[..., None]
     a[..., :3] = np.clip(q, 0, 1) * 255 * al; return a.astype(np.uint8)
@@ -66,9 +78,6 @@ LETAK = {
 
 def pas_raut(im, d, nama, x, y, k, tebal):
     """Cari pergeseran terkecil di bawah poni. Pakai satu letak untuk kedua variasi raut."""
-    from scipy.ndimage import binary_erosion, label
-    from scipy.signal import correlate
-
     # Ukur hanya wilayah kepala pada resolusi tetap, juga untuk bidikan dekat.
     r = d["r"]
     cx, cy = d["kepala"]
@@ -84,11 +93,23 @@ def pas_raut(im, d, nama, x, y, k, tebal):
     c.drawImage(im, -cx, -cy)
     c.restore()
     b = sf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
-    bidang, _ = label((b[..., :3].min(2) >= 145) & (b[..., 3] >= 240))
-    tengah = bidang[pusat, pusat]
-    if not tengah:
-        return x, y, k
-    muka = binary_erosion(bidang == tengah, iterations=2)
+    terang_mask = (b[..., :3].min(2) >= 145) & (b[..., 3] >= 240)
+    if cv2 is not None:
+        _, bidang = cv2.connectedComponents(terang_mask.astype(np.uint8), connectivity=4)
+        tengah = bidang[pusat, pusat]
+        if not tengah:
+            return x, y, k
+        salib = cv2.getStructuringElement(cv2.MORPH_CROSS, (3, 3))
+        muka = cv2.erode((bidang == tengah).astype(np.uint8), salib, iterations=2).astype(bool)
+        muka_pad = np.pad(muka.astype(np.float32), 18)
+    else:
+        from scipy.ndimage import binary_erosion, label
+        from scipy.signal import correlate
+        bidang, _ = label(terang_mask)
+        tengah = bidang[pusat, pusat]
+        if not tengah:
+            return x, y, k
+        muka = binary_erosion(bidang == tengah, iterations=2)
     dy, dx = np.mgrid[-18:19, -18:19]
     biaya = (dx * dx + dy * dy) / radius ** 2
     terbaik = float("inf")
@@ -105,8 +126,12 @@ def pas_raut(im, d, nama, x, y, k, tebal):
         if faktor == 1 and not (tinta & ~muka).any():
             return x, y, k
         # Korelasi menghitung luas tinta yang tetap di muka untuk setiap pergeseran.
-        masuk = correlate(muka.astype(float), tinta.astype(float), mode="same", method="fft")
-        luar = tinta.sum() - np.rint(masuk[pusat + dy, pusat + dx])
+        if cv2 is not None:
+            masuk_grid = cv2.matchTemplate(muka_pad, tinta.astype(np.float32), cv2.TM_CCORR)
+            luar = tinta.sum() - np.rint(masuk_grid)
+        else:
+            masuk = correlate(muka.astype(float), tinta.astype(float), mode="same", method="fft")
+            luar = tinta.sum() - np.rint(masuk[pusat + dy, pusat + dx])
         skor = biaya + susut + 30 * luar / max(1, tinta.sum())
         i = np.unravel_index(skor.argmin(), skor.shape)
         if skor[i] < terbaik:
@@ -190,9 +215,10 @@ def tulis_daftar(ukuran):
             x, y, r, miring, kumis, waktu = q[6]
             x, y, r, miring = map(angka_kepala, (x, y, r, miring))
             warna = f"Some({json.dumps(kumis)})" if kumis else "None"
+            waktu_enum = waktu.removesuffix(":balik").title()
             baris.append(f"pub const {kode}: Tokoh = Tokoh {{ lembar: {lembar}, "
                          f"kepala: Kepala {{ pusat: [{x}, {y}], r: {r}, "
-                         f"miring: {miring}, kumis: {warna}, waktu: Waktu::{waktu.title()} }} }};")
+                         f"miring: {miring}, kumis: {warna}, waktu: Waktu::{waktu_enum} }} }};")
         else:
             baris.append(f"pub const {kode}: Lembar = {lembar};")
         for t, p in q[5].items():
@@ -218,8 +244,12 @@ if __name__ == "__main__":
     ukuran = {}
     if sys.argv[1:] and cache.exists():
         ukuran = {nama: data for nama, data in json.loads(cache.read_text()).items() if nama in aktif}
-    with Pool(3) as p:
-        for nama, *hasil in p.map(kerja, pilihan, 1):
-            ukuran[nama] = hasil
+    if len(pilihan) == 1:
+        nama, *hasil = kerja(pilihan[0])
+        ukuran[nama] = hasil
+    else:
+        with Pool(min(3, len(pilihan))) as p:
+            for nama, *hasil in p.map(kerja, pilihan, 1):
+                ukuran[nama] = hasil
     cache.write_text(json.dumps(ukuran))
     tulis_daftar(ukuran)

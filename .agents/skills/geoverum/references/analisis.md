@@ -31,7 +31,7 @@ Untuk analisis saja, laporkan temuan dan usulan perubahan setelah langkah 8. Sim
 
 ### Perintah
 
-`ukur.py` memerlukan FFmpeg, `opencv-python-headless`, `numpy`, dan perintah `tinyasr`. Pilih `--lang en` untuk narasi bahasa Inggris atau `--lang id` untuk bahasa Indonesia. Gunakan video tegak 1080 × 1920 piksel pada laju tetap 30 frame per detik. Pastikan jumlah frame tercatat dan video memiliki trek audio.
+`ukur.py` memerlukan FFmpeg, OpenCV (`cv2` di `projects/aset-bersama/.venv`), `numpy`, dan perintah `tinyasr`. Pilih `--lang en` untuk narasi bahasa Inggris atau `--lang id` untuk bahasa Indonesia. Gunakan video tegak 9:16 (misalnya `1080 × 1920` atau `1440 × 2560`) pada laju tetap 30 frame per detik. Pastikan jumlah frame tercatat dan video memiliki trek audio.
 
 Jika format sumber berbeda, simpan berkas asli beserta SHA-256 dan laju frame aslinya. Buat salinan kerja dengan rasio gambar yang sama tanpa meregangkan peta. Untuk sumber 9:16, gunakan perintah berikut.
 
@@ -116,35 +116,17 @@ Mulai nomor frame dari 0. Tulis selang sebagai awal sampai akhir, dengan frame a
 
 ## Tata bahasa
 
-### Panduan
+Ikuti [aturan pemeliharaan bersama](../../../bersama/produksi.md#pemeliharaan-profil). Untuk laporan riset Geoverum:
 
-- Tulis satu tindakan per kalimat. Misalnya, "Tahan kamera sampai angka terbaca."
-- Jika aturan hanya berlaku dalam kondisi tertentu, sebutkan kondisinya lebih dulu. Misalnya, "Jika dua luas dibandingkan, samakan skalanya."
-- Tulis hasil yang dapat diperiksa di layar. Ganti "buat lebih dinamis" dengan perubahan yang harus terlihat.
-- Tulis angka bersama satuannya. Tulis lama gerak dalam frame pada 30 fps.
-- Pakai satu istilah untuk satu hal. Daftar istilah ada di awal panduan.
-- Tulis panduan agar dapat dipahami secara mandiri. Simpan nama video dan asal aturan dalam laporan riset.
-- Gunakan nama teknik seperti "sorotan wilayah".
-
-### Laporan
-
-- Tulis apa yang terlihat. Misalnya, "Kapak mengenai pohon sekitar H96."
-- Pisahkan yang terlihat, yang terukur, dan yang ditafsirkan. Awali tafsiran dengan "Kemungkinan".
-- Sebut jumlah contoh untuk setiap median.
-- Sebutkan apa yang belum diperiksa. Nilai hubungan bunyi dengan gambar hanya jika audionya sudah didengarkan.
-- Cantumkan kode video dan nomor frame pada contoh adegan. Hindari rujukan yang hanya jelas jika pembaca tahu urutan pekerjaan.
-
-### Keduanya
-
-- Pakai bahasa Indonesia baku yang sederhana. Pertahankan istilah kode seperti `camera.project` apa adanya.
-- Hapus kalimat yang tidak mengubah tindakan atau pemahaman pembaca.
-- Pakai tabel untuk membandingkan dan daftar bernomor untuk urutan.
+- Tulis apa yang terlihat dan pisahkan dari tafsiran (awali tafsiran dengan "Kemungkinan").
+- Sebut jumlah contoh untuk setiap median dan catat hal yang belum diperiksa.
+- Cantumkan kode video dan nomor frame pada contoh adegan.
 
 | Jangan tulis | Tulis |
 |---|---|
 | "Transisi dibuat sinematik dan menarik." | "Kecilkan gambar lama sampai kabur, potong, lalu kecilkan gambar baru." |
 | "Biasanya sekitar 18 frame." | "Pudarkan ke warna pihak selama 18 frame. Rentang 11 sampai 26 frame." |
-| "Video ini memakai efek suara yang bagus." | "Suara naik pada H800, dua frame setelah ledakan terlihat." |
+| "Video ini memakai efek suara yang bagus." | "Suara naik pada F800, dua frame setelah ledakan terlihat." |
 
 ## Periksa sebelum selesai
 

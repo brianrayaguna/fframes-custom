@@ -47,14 +47,13 @@ Jika jumlah babak mengungkap jawaban, pakai nama babak tanpa kotak kosong.
 
 - Munculkan benda lucu 0,1 sampai 0,3 detik setelah kata pemicunya. Tahan sekitar 1 detik.
 - Buat lelucon dari keadaan, ekspresi, atau benda dalam cerita. Hindari meme, tokoh berhak cipta, dan karikatur agama, suku, atau gender.
-- Beri jarak minimal satu adegan antara lelucon dan pembahasan korban.
 
 ### Korban dan kekerasan
 
-- Tunjukkan akibat tanpa darah atau tubuh yang terluka. Pakai tempat kosong, benda yang tertinggal, siluet, atau nisan.
-- Sebut peristiwa kematian dengan tanggal dan tempat. Jangan memperagakan eksekusi.
-- Tahan gambar sampai kalimat selesai. Akhiri dengan memudar ke hitam selama 0,5 detik sebelum topik berikutnya.
-- Jika narator menyebut angka korban, tampilkan angkanya beserta sumber atau rentangnya.
+Ikuti [aturan topik sensitif bersama](../../../bersama/produksi.md#topik-sensitif-dan-korban). Untuk format 16:9:
+
+- Sebut peristiwa kematian dengan tanggal dan tempat tanpa memperagakan eksekusi.
+- Tahan gambar sampai kalimat selesai, lalu pudarkan ke hitam selama 0,5 detik sebelum topik berikutnya.
 
 ## Susun gambar mendatar
 

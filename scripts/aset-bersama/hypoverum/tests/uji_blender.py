@@ -116,9 +116,17 @@ class Tokoh(unittest.TestCase):
             with self.subTest(pose=nama):
                 periksa_kulit(self, obj["baju"])
                 for s in (-1, 1):
+                    periksa_kulit(self, obj[f"tangan{s}"])
                     manset = permukaan(obj[f"manset{s}"])
                     self.assertTrue(manset.overlap(permukaan(obj["baju"])))
                     self.assertTrue(manset.overlap(permukaan(obj[f"tangan{s}"])))
+
+    def test_tinta_dalam_menyaring_cekungan_siku_baju(self):
+        baju = self.pose["gigil"][0]["baju"]
+        kol = bpy.data.collections["kurir:gigil"]
+        luar = kol.objects[baju.name + "luar"]
+        dalam = kol.objects[baju.name + "dalam"]
+        self.assertLess(len(dalam.data.polygons), len(luar.data.polygons))
 
 
 if __name__ == "__main__":

@@ -38,5 +38,8 @@ def gambar(kerja, jenis):
     if not nama:
         return
     pilihan = pilih(kerja, nama, jenis)
+    if len(pilihan) == 1:
+        _kerja(kerja[pilihan[0]])
+        return
     with Pool(min(3, len(pilihan))) as pekerja:
         pekerja.map(_kerja, [kerja[n] for n in pilihan], 1)

@@ -95,6 +95,26 @@ audio project profile *ARGS:
   if [[ ! -x "$python" ]]; then python=python3; fi
   "$python" scripts/aset-bersama/audio/periksa.py "$dir" "$profile" "$@"
 
+# Audit sambungan 2D, tebal tinta, zona aman, flicker, dan perbandingan render.
+[positional-arguments]
+visual project profile *ARGS:
+  #!/usr/bin/env bash
+  set -eu
+  dir="projects/$1"
+  profile="$2"
+  shift 2
+  python=projects/aset-bersama/.venv/bin/python
+  if [[ ! -x "$python" ]]; then python=python3; fi
+  "$python" scripts/aset-bersama/visual/periksa.py "$dir" "$profile" "$@"
+
+test-visual:
+  #!/usr/bin/env bash
+  set -eu
+  python3 scripts/cek_profil.py
+  python=projects/aset-bersama/.venv/bin/python
+  if [[ ! -x "$python" ]]; then python=python3; fi
+  "$python" -m unittest discover -s scripts/aset-bersama/tests -p test_periksa_visual.py
+
 test-audio:
   #!/usr/bin/env bash
   set -eu
@@ -125,6 +145,7 @@ upstream-sync:
 
 # Check the engine and the production sync workflow without pushing.
 verify:
+  python3 scripts/cek_profil.py
   bash scripts/upstream-test.sh
   cargo fmt --all -- --check
   just clippy

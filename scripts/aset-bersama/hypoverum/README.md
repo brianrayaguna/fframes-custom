@@ -300,6 +300,10 @@ let biasa = Taruh::default();
 | `peralihan` | `geser`, `putar`, `asap` dan `tutup` di sekitar potongan, `kabur` satu layar, serta `nada` untuk kontras akhir |
 | `judul` | Judul 3D yang muncul huruf demi huruf |
 | `caption` | Caption satu atau dua kata |
+| `tinta` | Gaya tinta untuk ruang 3D: tiga lapisan, garis, cahaya bertingkat, lensa dan warna |
+| `tokoh3d` | Tokoh 3D berbadan menyatu, pose, jari, wajah dan lengan sudut pandang orang pertama |
+
+`tinta` dan `tokoh3d` tersedia bersama fitur `judul`. Buat satu `tinta::Lukis` di konstruktor video, lalu panggil `gambar(frame, &scene, &kamera, &rupa)` untuk tiap bidikan. Pilih `Rupa::siang()`, `badai()`, `senja()`, `dalam()` atau `laut_dalam()` sebagai titik awal cahaya. Isi `gerak` untuk kabur gerak dan `fokus` untuk kedalaman lensa. Buat `tokoh3d::Tokoh` dari satu tekstur kuas, lalu atur `Pose` pada tiap frame.
 
 ## Judul dan caption
 
@@ -308,7 +312,7 @@ Simpan `Judul`, `Kata` dan `Peralihan` di struct video. Salin fon yang dipakai k
 ```rust
 // Konstruktor
 judul: Judul::new(include_bytes!("../media/Montserrat-Black.ttf"), K, WIDTH, HEIGHT),
-kata: Kata::new(include_str!("../media/captions.json"), K),
+kata: Kata::new(include_str!("../media/caption.json"), K),
 peralihan: Peralihan::untuk(K),
 
 // render_frame
@@ -324,7 +328,7 @@ Gambar `nada` di atas adegan dan peralihan, tetapi di bawah judul dan caption. E
 
 `Letak::di` memakai satuan kanvas. `miring` menerima `yaw`, `pitch`, dan `roll` dalam derajat. Warna siap pakai adalah `PUTIH`, `KUNING`, dan `MERAH`.
 
-Waktu di `captions.json` memakai detik sejak awal video. Kolom `metadata` boleh dilewati.
+Waktu di `caption.json` memakai detik sejak awal video. Kolom `metadata` boleh dilewati.
 
 ```json
 {"cues": [
