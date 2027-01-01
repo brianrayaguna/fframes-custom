@@ -1,0 +1,58 @@
+// Lensa dan warna akhir: kedalaman fokus, kabur gerak, pijar, nada, vinyet, butiran.
+uniform shader uBackdrop; uniform shader iB;
+uniform float3 iResolution;
+uniform float S; uniform float iTime;
+uniform float4 uFokus;   // jarak fokus (0..1), kekuatan px, pijar, vinyet
+uniform float4 uGerak;   // x, y, radial, kejenuhan
+uniform float4 uNada;    // warna gelap rgb, kontras
+uniform float4 uHangat;  // warna terang rgb, kecerahan
+float lin(float c){ return c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4); }
+float jarak(float2 c){ half4 b = iB.eval(c * S); return min(1.0, lin(float(b.b)) + 1.0 - float(b.a)); }
+float lingkar(float d){ return min(uFokus.y, uFokus.y * abs(uFokus.x / max(d, 0.004) - 1.0)); }
+float acak(float2 p){ return fract(sin(dot(p, float2(12.9898, 78.233))) * 43758.547); }
+half4 main(float2 c) {
+  float d0 = jarak(c), r0 = uFokus.y > 0.01 ? lingkar(d0) : 0.0;
+  float R = uFokus.y > 0.01 ? uFokus.y : 0.0;
+  float2 uk = iResolution.xy;
+  float2 batas = uk - float2(1.0);
+  float2 g = uGerak.xy + (c - uk * 0.5) * uGerak.z;
+  float3 s = float3(uBackdrop.eval(c).rgb); float ws = 1.0; float3 pijar = float3(0.0);
+  bool perlu = R > 0.4 || dot(g, g) > 1.0;
+  float th = 6.283 * fract(52.9829189 * fract(dot(c * S, float2(0.06711056, 0.00583715))));
+  for (int i = 0; i < 40; i++) {
+    float k = (float(i) + 0.5) / 40.0; th += 2.39996;
+    float2 arah = float2(cos(th), sin(th));
+    if (perlu) {
+      float rr = sqrt(k) * R;
+      float2 q = clamp(c + arah * rr + g * (fract(k * 7.0) - 0.5), float2(1.0), batas);
+      float dq = jarak(q); float rq = lingkar(dq);
+      float w = dq > d0 * 1.03 ? smoothstep(rr - 1.0, rr + 0.5, min(rq, r0 + 0.01)) : smoothstep(rr - 1.0, rr + 0.5, rq);
+      if (R < 0.4) { w = 1.0; }
+      s += float3(uBackdrop.eval(q).rgb) * w; ws += w;
+    }
+    if (i < 20) {
+      float3 b = float3(uBackdrop.eval(clamp(c + arah * sqrt(k * 2.0) * 34.0, float2(1.0), batas)).rgb);
+      pijar += max(b - 0.80, 0.0);
+    }
+  }
+  float3 T = s / ws;
+  // Penajaman halus di bagian yang fokus dan diam.
+  if (r0 < 0.8 && dot(g, g) < 4.0) {
+    float e = 1.1;
+    float3 m = float3(uBackdrop.eval(c + float2(e, 0.0)).rgb) + float3(uBackdrop.eval(c - float2(e, 0.0)).rgb) + float3(uBackdrop.eval(c + float2(0.0, e)).rgb) + float3(uBackdrop.eval(c - float2(0.0, e)).rgb);
+    T = clamp(T + (float3(uBackdrop.eval(c).rgb) - m * 0.25) * 0.55, 0.0, 1.0);
+  }
+  float3 C = T + pijar / 20.0 * uFokus.z * 5.0;
+  float l = dot(C, float3(0.2126, 0.7152, 0.0722));
+  C = mix(float3(l), C, uGerak.w);
+  float y = clamp(l, 0.0, 1.0); float P = 0.40;
+  float y2 = y < P ? P * pow(max(y, 0.0001) / P, 1.0 + 0.6 * uNada.a) : 1.0 - (1.0 - P) * pow((1.0 - y) / (1.0 - P), 1.0 + 0.4 * uNada.a);
+  C *= y2 / max(y, 0.001);
+  // Bahu lembut: sorotan tidak terpotong menjadi kuning.
+  C = mix(C, 1.0 - exp(-(C - 0.72) / 0.30) * 0.28, step(0.72, C));
+  C = mix(C * (0.75 + 0.5 * uNada.rgb) + uNada.rgb * 0.035, C * uHangat.rgb, smoothstep(0.08, 0.62, y2)) * uHangat.a;
+  float2 v = (c - uk * float2(0.5, 0.46875)) / (uk * float2(0.833333, 0.703125));
+  C *= 1.0 - uFokus.w * smoothstep(0.25, 1.15, dot(v, v));
+  C += (acak(c + fract(iTime * 3.7) * 91.0) - 0.5) * 0.016;
+  return half4(half3(clamp(C, 0.0, 1.0)), 1.0);
+}

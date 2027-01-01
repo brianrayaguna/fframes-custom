@@ -7,6 +7,10 @@ pub mod gerak;
 pub mod judul;
 pub mod panggung;
 pub mod peralihan;
+#[cfg(feature = "judul")]
+pub mod tinta;
+#[cfg(feature = "judul")]
+pub mod tokoh3d;
 pub mod wajah;
 
 pub use caption::Kata;

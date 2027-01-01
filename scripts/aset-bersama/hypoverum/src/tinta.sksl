@@ -1,0 +1,58 @@
+// Tinta dan cat dari tiga lapisan 3D: warna, cahaya + jarak, dan arah permukaan.
+uniform shader iA; uniform shader iB; uniform shader iN;
+uniform float S; uniform float uGaris;
+uniform float4 uGelap; uniform float4 uTerang; uniform float4 uKabut; uniform float4 uLampu; uniform float4 uRim;
+float lin(float c){ return c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4); }
+float jarak(float2 q){ half4 b = iB.eval(q); return min(1.0, lin(float(b.b)) + 1.0 - float(b.a)); }
+float3 arah(float2 q){ half4 n = iN.eval(q); return float3(n.rgb) * 2.0 - 1.0 + (1.0 - float(n.a)) * float3(0.0, 0.0, 3.0); }
+float acak(float2 p){ return fract(sin(dot(p, float2(12.9898, 78.233))) * 43758.547); }
+float derau(float2 p){ float2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+  return mix(mix(acak(i), acak(i+float2(1,0)), f.x), mix(acak(i+float2(0,1)), acak(i+float2(1,1)), f.x), f.y); }
+half4 main(float2 c) {
+  float2 p = c * S;
+  half4 a4 = iA.eval(p); half4 b = iB.eval(p); half4 nn = iN.eval(p);
+  float3 A = float3(a4.rgb);
+  float d = jarak(p);
+  float ada = float(b.a);
+  float f = min(lin(float(b.b)), 0.97);
+  float L = lin(float(b.r)) / (1.0 - f);
+  L = mix(L, 1.0, smoothstep(0.55, 0.85, f));
+  float G = lin(float(b.g)) / (1.0 - f);
+  float3 n = float3(nn.rgb) * 2.0 - 1.0;
+  // Goyangan tepi bayangan. Arahnya miring dan kecil supaya bidang datar tidak berbercak kotak.
+  float2 cm = float2(c.x * 0.82 + c.y * 0.57, c.y * 0.82 - c.x * 0.57);
+  float g = (derau(cm * float2(0.012, 0.06)) - 0.5) * 0.022 + (derau(cm * 0.11 + 31.0) - 0.5) * 0.008;
+  float t1 = smoothstep(0.26, 0.31, L + g), t2 = smoothstep(0.58, 0.63, L + g), t3 = smoothstep(0.90, 0.94, L + g);
+  float3 gelap = uGelap.rgb * (0.86 + 0.20 * n.y);
+  float3 C = A * mix(gelap, uTerang.rgb * 0.86, t1);
+  C = mix(C, A * uTerang.rgb, t2) + A * uTerang.rgb * 0.10 * t3;
+  float l1 = smoothstep(0.10, 0.14, G + g * 0.6) * 0.35 + smoothstep(0.30, 0.35, G + g) * 0.35 + smoothstep(0.62, 0.68, G + g) * 0.4;
+  C += A * uLampu.rgb * l1 * mix(1.0, 0.16, t1);
+  // Garis terang di tepi yang menghadap cahaya.
+  float dr = jarak(p + uRim.xy * S);
+  C += (A * 0.5 + 0.3) * uTerang.rgb * uRim.z * smoothstep(0.12, 0.25, (dr - d) / max(d, 0.01)) * (1.0 - smoothstep(0.35, 0.8, d));
+  C = mix(C, uKabut.rgb, uKabut.a * smoothstep(0.02, 1.0, d));
+  // Langit: nada bertingkat bertepi tajam seperti sapuan cat.
+  float la = dot(A, float3(0.2126, 0.7152, 0.0722));
+  float q = la * 9.0 + (derau(c * 0.009) - 0.5) * 0.7 + (derau(c * 0.04) - 0.5) * 0.08;
+  float lb = (floor(q) + smoothstep(0.44, 0.56, fract(q))) / 9.0;
+  float3 langit = mix(float3(la), A, 1.45) * mix(1.0, (lb + 0.02) / max(la, 0.02), 0.85) * 1.08;
+  C = mix(langit, C, ada);
+  // Tinta: lompatan jarak dan lipatan permukaan.
+  float w = uGaris * S * mix(1.45, 0.55, smoothstep(0.0, 0.45, d)) * (0.8 + 0.45 * derau(c * 0.02 + 7.0));
+  float2 o0 = float2(w, 0.0), o1 = float2(0.0, w), o2 = float2(w, w) * 0.707, o3 = float2(w, -w) * 0.707;
+  float ed = 0.0, en = 0.0; float dm = d;
+  for (int i = 0; i < 4; i++) {
+    float2 o = i == 0 ? o0 : (i == 1 ? o1 : (i == 2 ? o2 : o3));
+    float da = jarak(p + o), db = jarak(p - o);
+    float m = min(min(da, db), d); dm = min(dm, m);
+    ed = max(ed, abs(da + db - 2.0 * d) / max(m, 0.004));
+    float3 na = arah(p + o), nb = arah(p - o);
+    en = max(en, 1.0 - dot(na, nb) / max(length(na) * length(nb), 0.001));
+  }
+  float e = max(smoothstep(0.15, 0.26, ed), smoothstep(0.38, 0.62, en) * 0.96);
+  e *= mix(1.0, 0.25, smoothstep(0.25, 0.95, dm)) * uKabut.a + (1.0 - uKabut.a);
+  float3 tinta = mix(float3(0.075, 0.05, 0.055), uKabut.rgb * 0.45, smoothstep(0.1, 0.9, dm) * uKabut.a);
+  C = mix(C, tinta, clamp(e, 0.0, 1.0) * uLampu.a);
+  return half4(half3(clamp(C, 0.0, 1.0)), 1.0);
+}
