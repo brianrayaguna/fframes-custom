@@ -1,6 +1,6 @@
 # Pemeriksaan Inverium
 
-Ikuti [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir). Setelah media dimuat, panggil `adegan.periksa_media(&media)?` untuk mengecek tekstur, berkas label, batas kanvas dan puncak efek. Periksa sendiri semua lapisan buatan episode dan durasi rekaman termasuk ekornya. Gunakan `adegan.batas()` sebagai acuan. Periksa awal, titik perubahan dan akhir setiap gerak, termasuk satu frame di kedua sisi potongan.
+Ikuti [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir). Setelah media dimuat, panggil `film.periksa(SEMUA)?` untuk mencari PNG yang hilang dan `adegan.periksa_media(&media)?` untuk mengecek tekstur, berkas label, batas kanvas dan puncak efek. Periksa sendiri semua lapisan buatan episode dan durasi rekaman termasuk ekornya. Gunakan `adegan.batas()` sebagai acuan. Periksa awal, titik perubahan dan akhir setiap gerak, termasuk satu frame di kedua sisi potongan.
 
 | Gejala | Periksa dan perbaiki |
 |---|---|
@@ -14,10 +14,10 @@ Ikuti [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir
 | Efek langsung terbuka atau warna datar | Periksa penyedia `derau.png`, backend Skia, pusat, radius, ID topeng dan urutan lapisan. |
 | Bunyi mendahului aksi atau tertinggal | Periksa laju proyek, frame global, posisi aksen sumber dan awal trek. Dengarkan dengan dan tanpa narasi. |
 
-Untuk tokoh Blender, jalankan perintah berikut. Periksa jumlah sendi terukur. Jaga selisih panjang lengan di bawah 5 persen. Periksa sendi yang tertutup secara terpisah dari sudut lain.
+Tahap `pose` di `gambar.sh` memeriksa sendi setiap pose baru. Perintah di bawah memeriksa ulang seluruh folder. Periksa jumlah sendi terukur. Jaga selisih panjang lengan di bawah 5 persen. Periksa sendi yang tertutup secara terpisah dari sudut lain.
 
 ```sh
-projects/aset-bersama/.venv/bin/python scripts/aset-bersama/inverium/kuas/periksa_tokoh.py FOLDER_UMPAN
+projects/aset-bersama/.venv/bin/python scripts/aset-bersama/inverium/kuas/periksa_tokoh.py projects/NAMA/gambar/umpan
 ```
 
 Ukur kepadatan gambar dengan [ukur_gaya.py](../../../../scripts/aset-bersama/inverium/kuas/ukur_gaya.py). Gambar harus sudah diratakan dengan latar.
@@ -37,7 +37,7 @@ Dari akar repositori, jalankan audit sebelum ekspor. Ganti `NAMA` dengan nama pr
 
 ```sh
 just audio NAMA inverium
-just visual NAMA inverium --video projects/NAMA/out.mp4
+just visual NAMA inverium --video projects/NAMA/output/NAMA-v01.mp4
 just mandiri NAMA
 ```
 

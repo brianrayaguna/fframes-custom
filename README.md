@@ -100,7 +100,7 @@ Jika pengguna menyebut nama profil, ikuti pilihannya.
 | [Hypoverum](.agents/skills/hypoverum/SKILL.md) | Video 9:16 atau 16:9 yang menonjolkan akting tokoh bertinta dengan kepala putih hampir bulat, pipi sedikit asimetris, dan dagu pendek. |
 | [Inverium](.agents/skills/inverium/SKILL.md) | Cerita panjang 16:9 dengan gouache, tinta dan cat air pada 24 fps. Pilih berdasarkan gaya lukisan atau nama profil. |
 
-Untuk Inverium, lihat [analisis tiga film](research/inverium/README.md). Jalankan
+Untuk Inverium, lihat [pustaka dan alatnya](scripts/aset-bersama/inverium/README.md) serta [analisis tiga film](research/inverium/README.md). Jalankan
 `just test-inverium` untuk menguji alat lukis, pengukuran, Skia, audio dan visual.
 
 Untuk memakai Flofarana, sebut `$flofarana` bersama rekaman narasi.

@@ -1,5 +1,5 @@
 """Periksa umpan tokoh: panjang lengan, sendi tanpa garis potong, dan beda siluet.
-python3 periksa_tokoh.py folder_umpan"""
+python3 periksa_tokoh.py folder_umpan [nama ...]"""
 import glob, itertools, json, math, os, sys
 import cv2, numpy as np
 SENDI = ("upperarm01.L", "upperarm01.R", "lowerarm01.L", "lowerarm01.R", "wrist.L", "wrist.R", "neck01")
@@ -26,7 +26,9 @@ def bentuk(umpan, n):
 if __name__ == "__main__":
     U = sys.argv[1]; gagal = 0; diperiksa = 0
     for f in sorted(glob.glob(U + "/*_id.png")):
-        n = os.path.basename(f)[:-7]; d = json.load(open(f"{U}/{n}.json"))
+        n = os.path.basename(f)[:-7]
+        if sys.argv[2:] and n not in sys.argv[2:]: continue
+        d = json.load(open(f"{U}/{n}.json"))
         if "lengan" not in d: continue
         a, p = lengan(d), potongan(U, n, d)
         if not p:

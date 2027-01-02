@@ -23,12 +23,15 @@ def tekstur(benih):
     return np.rint(np.clip(bgr, 0, 1) * 255).astype(np.uint8)
 
 
+def tulis(tujuan, benih):
+    if not cv2.imwrite(str(tujuan), tekstur(benih)):
+        raise OSError(tujuan)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--benih", type=int, required=True)
     args = parser.parse_args()
     args.folder.mkdir(parents=True, exist_ok=True)
-    tujuan = args.folder / "derau.png"
-    if not cv2.imwrite(str(tujuan), tekstur(args.benih)):
-        raise OSError(tujuan)
+    tulis(args.folder / "derau.png", args.benih)

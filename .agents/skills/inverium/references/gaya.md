@@ -1,16 +1,6 @@
 # Gaya gambar dan tulisan
 
-## Siapkan alat
-
-Tambahkan `inverium = { path = "../../scripts/aset-bersama/inverium" }` ke bagian `[dependencies]` proyek. Gunakan Skia untuk shader. Dari akar repositori, buat tekstur dengan bilangan benih khusus episode. Simpan benih di catatan proyek.
-
-```sh
-projects/aset-bersama/.venv/bin/python scripts/aset-bersama/inverium/kuas/derau.py projects/NAMA/media --benih 397
-```
-
-Ganti 397 untuk setiap episode. Pastikan penyedia media memuat `derau.png`. Jika berkas hilang, `Kuas::rembes` langsung menampilkan isi dan `Kuas::penyatu` tidak memberi efek. Buat tekstur sekali sebelum kompilasi. Simpan pose dan latar terpisah. Pakai `INVERIUM_OUT` untuk memilih folder keluaran [kuas.py](../../../../scripts/aset-bersama/inverium/kuas/kuas.py).
-
-Lihat hasil yang dituju pada [pasar pelabuhan](../../../../scripts/aset-bersama/inverium/contoh/pelabuhan.py) serta [malam, tinta dan reaksi](../../../../scripts/aset-bersama/inverium/contoh/adegan_lain.py). [Langkah Blender](bengkel.md#blender-untuk-pose-dan-kuas-untuk-hasil-akhir) memuat perintahnya. Buat pemeran, tempat dan palet baru untuk setiap episode.
+Lihat hasil yang dituju pada [pasar pelabuhan](../../../../scripts/aset-bersama/inverium/contoh/pelabuhan.py) serta [malam, tinta dan reaksi](../../../../scripts/aset-bersama/inverium/contoh/adegan_lain.py). Perintahnya ada di [README pustaka](../../../../scripts/aset-bersama/inverium/README.md#contoh-gaya). Buat pemeran, tempat dan palet baru untuk setiap episode.
 
 ## Kenali tata gambarnya
 
@@ -40,7 +30,7 @@ Angka di bawah berasal dari [pengukuran tiga film](../../../../research/inverium
 
 Gabungkan teknik bila fungsi berubah di dalam bidikan. Jika penonton masih mengikuti orang yang sama, pertahankan bentuk kepala, proporsi, arah hadap, rambut, pakaian dan satu aksen warna. Bedakan pemeran lewat siluet dan cara membawa beban. Pilih atau campur `EKSPRESI` di [manusia.py](../../../../scripts/aset-bersama/inverium/blender/manusia.py). Ubah alis, kelopak, pipi, rahang dan mulut bersama. Kurangi rincian menurut ukuran di layar.
 
-Susun tubuh, kain dan kontak di Blender supaya bahu, pergelangan dan jari mengikuti sudut kamera. Gunakan [lukis_tokoh.py](../../../../scripts/aset-bersama/inverium/kuas/lukis_tokoh.py) untuk bidang cahaya dan gambar wajah secara 2D. Letakkan gagang di antara telapak dan jari depan. Tandai PNG utuh satu tokoh dengan awalan `tokoh_` di `film/` agar pemeriksa menguji sambungannya.
+Susun tubuh, kain dan kontak di Blender supaya bahu, pergelangan dan jari mengikuti sudut kamera. Gunakan [lukis_tokoh.py](../../../../scripts/aset-bersama/inverium/kuas/lukis_tokoh.py) untuk bidang cahaya dan gambar wajah secara 2D. Letakkan gagang di antara telapak dan jari depan. Nama PNG utuh satu tokoh berawalan `tokoh_` di `film/` supaya pemeriksa menguji sambungannya. `gambar.sh` sudah memberi nama ini.
 
 ## Cahaya dan emosi
 

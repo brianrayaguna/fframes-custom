@@ -120,7 +120,7 @@ test-inverium: test-visual test-audio
   python=projects/aset-bersama/.venv/bin/python
   if [[ ! -x "$python" ]]; then python=python3; fi
   dir=scripts/aset-bersama/inverium
-  "$python" -m unittest discover -s "$dir/tests" -p test_alat.py
+  "$python" -m unittest discover -s "$dir/tests" -p "test_*.py"
   cargo test --manifest-path "$dir/Cargo.toml"
 
 test-visual:

@@ -44,7 +44,7 @@ Ambil t = F − 66662. Pakai 40 frame pertama untuk menaksir dua model. Model du
 
 ## Cara memeriksa ulang
 
-[Skrip ukur akting](../../../.agents/skills/hypoverum/scripts/ukur_akting.py) memerlukan Python dengan NumPy dan OpenCV. Jalankan dari akar repositori dengan [video acuan lokal](../../../.agents/skills/hypoverum/references/video/acuan-utama.mp4) di profil Hypoverum.
+[Skrip ukur akting](../../../.agents/skills/hypoverum/scripts/ukur_akting.py) memerlukan Python dengan NumPy dan OpenCV. Jalankan dari akar repositori dengan video acuan di profil Hypoverum. Video itu hanya disimpan secara lokal.
 
 ```sh
 hasil=$(mktemp -d)

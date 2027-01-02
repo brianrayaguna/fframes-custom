@@ -1,7 +1,8 @@
 //! Pustaka gambar Inverium: panggung berlapis, pose tokoh yang dilukis utuh, rembesan tinta, label, dan penyatu warna.
 //!
-//! Semua ukuran memakai kanvas 1920 × 1080. Gambar PNG dari mesin kuas berukuran 4/3 kali kanvas.
+//! `README.md` menunjukkan cara memakainya di proyek. Semua ukuran memakai kanvas 1920 × 1080. Gambar PNG dari mesin kuas berukuran 4/3 kali kanvas.
 mod adegan;
+mod film;
 mod gerak;
 mod label;
 mod panggung;
@@ -9,6 +10,7 @@ mod tokoh;
 mod warna;
 
 pub use adegan::{Aksen, Arahan, FPS, Label, Rangkaian, Saat, Sambung, Tampilan};
+pub use film::{Dalam, Film, Lukisan, pose_pada};
 pub use gerak::{Kunci, acak, antara, halus, keluar, melambat, membal, napas};
 pub use label::{judul, pita};
 pub use panggung::{Kamera, Panggung, gambar, tegak};

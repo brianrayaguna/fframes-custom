@@ -1,0 +1,125 @@
+# Pustaka Inverium
+
+Alat Blender, lukis dan Rust untuk membuat satu episode Inverium. Keputusan gaya, akting dan kamera ada di [panduan profil](../../../.agents/skills/inverium/SKILL.md).
+
+## Siapkan sekali
+
+- Lingkungan Python di `projects/aset-bersama/.venv`, dibuat oleh [restore.sh](../restore.sh).
+- Blender. Alat mencari `blender` di `PATH`, lalu `/Applications/Blender.app`. Isi `BLENDER` untuk lokasi lain.
+- Manusia dasar CC0, diambil sekali dengan [ambil_manusia.py](blender/ambil_manusia.py).
+- `ffmpeg` dan `ffprobe` untuk merakit film panjang.
+
+## Mulai episode
+
+Jalankan dari akar repositori.
+
+```sh
+just new NAMA --format landscape --fps 24 --backend skia-metal
+scripts/aset-bersama/inverium/alat/gambar.sh projects/NAMA mulai
+scripts/aset-bersama/inverium/alat/gambar.sh projects/NAMA semua
+just preview NAMA
+```
+
+Tahap `mulai` menambahkan dependensi `inverium` dan menyalin [contoh awal](contoh/mulai/daftar.py): satu tempat, tiga pose dan satu gerak kamera selama tiga detik. Ganti tokoh, tempat, pose dan arahannya dengan rancangan dari narasi. Tahap ini menimpa `src/lib.rs` dan `src/main.rs`, jadi alat menolaknya bila proyek sudah memakai Inverium.
+
+## Tahap gambar
+
+`gambar.sh <proyek> <tahap> [nama ...]` membaca `gambar/daftar.py`. Nama boleh berupa pose, adegan atau lapisan, misalnya `halaman_langit`. Tanpa nama, semuanya dikerjakan.
+
+| Tahap | Hasil |
+|---|---|
+| `cek` | Memeriksa isi daftar tanpa Blender. Semua tahap lain juga menjalankannya. |
+| `pose` | Umpan Blender di `gambar/umpan/`, lalu pemeriksaan sendi. |
+| `tokoh` | `film/tokoh_<pose>.png`. |
+| `latar` | `film/<adegan>_<lapisan>.png`, serta `media/derau.png` bila belum ada. |
+| `semua` | Ketiga tahap di atas. |
+
+- Alat melewati pose yang masukannya tidak berubah. Mengubah warna hanya mengulang lukisan. Mengubah pose, kamera atau `manusia.py` mengulang Blender.
+- Lapisan latar selalu dilukis ulang. Sebutkan namanya supaya hanya lapisan itu yang dikerjakan.
+- Dua Blender berjalan bersamaan. Isi `INVERIUM_BLENDER=1` bila memori kurang.
+- Bila Blender gagal, log lengkap ada di `gambar/umpan/blender_0.log` dan `blender_1.log`.
+
+## Isi daftar.py
+
+| Nama | Isi |
+|---|---|
+| `TOKOH` | Bentuk kepala, rambut dan pakaian setiap pemeran. Lihat [pilihan pemeran](../../../.agents/skills/inverium/references/bengkel.md#rancang-pemeran-yang-berbeda). |
+| `WARNA` | Masukan `Cat` per pemeran. Boleh kosong. |
+| `ADEGAN` | `Adegan(kamera, matahari, cat, latar, lebar, lapis)`. Semua pose dan lapisan di satu adegan memakai kamera yang sama. |
+| `POSE` | `Pose(adegan, tokoh, letak, hadap, pose, ekspresi, lirik, kedip, ...)`. |
+
+- `Lapis(fungsi, z=-30)` menghitung kedalaman dari jarak dunia. Pakai `tanah=True` untuk lantai atau laut. Tanpa `z`, isi `dalam`, misalnya 0 untuk langit.
+- `Pose(..., wajah_dari="penjaga_diam")` mengambil badan dari pose lain dan hanya mengganti wajah. Badan, letak dan arah hadapnya harus sama.
+- `titik={"telunjuk": "ujung2.L"}` mencatat koordinat telunjuk kiri sebagai konstanta Rust, misalnya untuk pusat rembesan. Nama sendi lain ada di `sendi2d` pada JSON umpan.
+- Untuk episode panjang, pecah daftar per bab. Berkas lain di `gambar/` dapat diimpor langsung, misalnya `from bab1 import ADEGAN as A1`. Nama pose dan adegan harus unik di seluruh episode.
+
+Bentuk lengkapnya ada di [episode.py](kuas/episode.py).
+
+## Pakai di Rust
+
+Alat menulis `src/daftar.rs`. Jangan menyuntingnya. Setiap PNG menjadi satu konstanta `Lukisan` berisi nama berkas, letak dan kedalaman.
+
+```rust
+const PENJAGA: &[(usize, Lukisan)] = &[(0, PENJAGA_DIAM), (30, PENJAGA_TUNJUK)];
+
+svgr!(<g>
+    {p.lukisan(ctx, HALAMAN_LANGIT)}
+    {p.lukisan(ctx, HALAMAN_TANAH)}
+    {p.lukisan(ctx, pose_pada(PENJAGA, lokal))}
+</g>)
+```
+
+| Bagian | Fungsi |
+|---|---|
+| [film.rs](src/film.rs) | `Film` memuat PNG saat pertama tampil. `Lukisan` dan `pose_pada` memasang letak serta pose. |
+| [adegan.rs](src/adegan.rs) | `Arahan` dan `Rangkaian` menghubungkan kata, kamera, transisi, label dan aksen. |
+| [panggung.rs](src/panggung.rs) | Kamera, paralaks dan tanah. |
+| [gerak.rs](src/gerak.rs) | Kurva dan lintasan bebas. |
+| [warna.rs](src/warna.rs) | `Nada` per suasana. |
+
+Simpan lukisan di `film/`. Simpan suara, fon, label dan `derau.png` di `media/`. Isi `media/` dimuat seluruhnya saat program mulai.
+
+## Rakit film panjang
+
+```sh
+python3 scripts/aset-bersama/inverium/alat/rakit.py projects/NAMA -o output/NAMA-v01.mp4
+```
+
+[rakit.py](alat/rakit.py) merender potongan 60 detik di proses terpisah, menyambung gambarnya tanpa enkode ulang, lalu mencampur suara sekali untuk seluruh film. Tambahkan `--lanjut` sesudah render terputus. Pakai hanya bila gambar dan kode tidak berubah, karena potongan lama tidak diperiksa isinya.
+
+Untuk meninjau satu bab, `cargo run --release -- render 60s..90s -o bab.mp4` di folder proyek sudah cukup.
+
+## Contoh gaya
+
+[Pasar pelabuhan](contoh/pelabuhan.py), [malam, tinta dan reaksi](contoh/adegan_lain.py) serta [empat pemeran](contoh/pemeran.py) adalah acuan gambar. Dua berkas pertama punya tahap `bidikan` dan `lukis` sendiri.
+
+```sh
+alat=scripts/aset-bersama/inverium
+py=projects/aset-bersama/.venv/bin/python
+uji=$(mktemp -d)
+"$py" "$alat/contoh/adegan_lain.py" bidikan "$uji/bidikan.json"
+blender -b -t 4 --factory-startup --python-exit-code 1 -P "$alat/blender/manusia.py" -- "$uji/bidikan.json" "$uji/umpan"
+mkdir "$uji/gambar"
+"$py" "$alat/contoh/adegan_lain.py" lukis "$uji/umpan" "$uji/gambar"
+```
+
+Untuk mencoba warna lain pada umpan yang sama, tulis pilihan `Cat` di JSON.
+
+```sh
+echo '{"gaya":"tinta","basuh":{"atasan":"#d8504a"}}' > "$uji/cat.json"
+"$py" "$alat/kuas/lukis_tokoh.py" "$uji/umpan" "$uji/gambar" NAMA_POSE --cat "$uji/cat.json"
+```
+
+[Contoh reaksi](contoh/reaksi.rs) menguji dua sambungan dengan waktu kata simulasi, tanpa suara.
+
+```sh
+"$py" "$alat/kuas/derau.py" "$uji/gambar" --benih 397
+cargo run --manifest-path "$alat/Cargo.toml" --example reaksi -- "$uji/gambar"
+echo "$uji/gambar/tinjauan"
+```
+
+Berikan JSON `CaptionTrack` sebagai argumen kedua untuk menguji penggantian rekaman. Contoh memerlukan kata "api" dan "takut" dalam enam detik.
+
+## Uji pustaka
+
+`just test-inverium` menjalankan uji lukis, pengukuran, Skia, audio dan visual.

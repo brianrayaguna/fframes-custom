@@ -51,32 +51,17 @@ Arahkan `jari` dan `telapak` dalam kerangka tokoh, sebelum `hadap`. Perbesar has
 
 ## Blender untuk pose dan kuas untuk hasil akhir
 
-Gunakan manusia dasar CC0 lokal. Jika belum tersedia, lihat [pengambil aset](../../../../scripts/aset-bersama/inverium/blender/ambil_manusia.py). Satu bidikan memerlukan sekitar 20 sampai 40 detik di M1 karena kain disimulasikan. Jalankan paling banyak dua Blender bersamaan pada memori 8 GB. Pengecatan ulang dari umpan yang sama hanya beberapa detik.
-
-```sh
-alat=scripts/aset-bersama/inverium
-py=projects/aset-bersama/.venv/bin/python
-uji=$(mktemp -d)
-"$py" "$alat/contoh/pelabuhan.py" bidikan "$uji/bidikan.json"
-blender -b -t 4 --factory-startup --python-exit-code 1 -P "$alat/blender/manusia.py" -- "$uji/bidikan.json" "$uji/umpan"
-"$py" "$alat/kuas/periksa_tokoh.py" "$uji/umpan"
-"$py" "$alat/contoh/pelabuhan.py" lukis "$uji/umpan" "$uji/hasil"
-echo '{"gaya":"tinta","basuh":{"atasan":"#d8504a"}}' > "$uji/cat.json"
-"$py" "$alat/kuas/lukis_tokoh.py" "$uji/umpan" "$uji/hasil" pel_saudagar --cat "$uji/cat.json"
-echo "$uji/hasil"
-```
-
-Ganti `pelabuhan.py` dengan `adegan_lain.py` untuk malam, tinta dan tiga reaksi. Untuk gerak, pelajari [contoh klip](../../../../scripts/aset-bersama/inverium/contoh/klip_gerak.py) dan [rangka](../../../../scripts/aset-bersama/inverium/blender/rangka.py).
+Tulis pose, pemeran dan latar di `gambar/daftar.py`, lalu jalankan [tahap gambar](../../../../scripts/aset-bersama/inverium/README.md#tahap-gambar). Satu pose memerlukan sekitar 40 detik di M1 karena kain disimulasikan. Melukis ulang dari umpan yang sama hanya beberapa detik, jadi pastikan pose dan kamera benar sebelum mengatur warna.
 
 - Di [manusia.py](../../../../scripts/aset-bersama/inverium/blender/manusia.py), `tuju` adalah sasaran, `dongak` positif menaikkan kamera, `jarak` mengatur perspektif, `skala` menentukan piksel per satuan di bidang sasaran. Sensor horizontal 36 mm memberi `lensa = 36 × jarak × skala / lebar`. Untuk tangan lebih besar di depan wajah, kurangi jarak sambil menjaga skala. Atur `lirik` dalam sumbu layar, `kedip` untuk kelopak dan `matahari` untuk arah sumber.
 - Simpan empat PNG RGBA 16 bit Raw dan JSON proyeksi. ID memisahkan bahan, normal memberi arah permukaan, jarak memisahkan lengan dari tubuh, cahaya membawa bayangan. Lindungi data ini dari kurva warna dan kompresi JPEG.
 - Ubah isi [Cat](../../../../scripts/aset-bersama/inverium/kuas/lukis_tokoh.py) untuk mengecat ulang umpan yang sama. `batas` menggeser luas teduh dan terang. `hitam` menyatukan sisi teduh menjadi satu massa. `titik` memberi titik cetak di batas teduh. `tepi` menyalakan cahaya belakang. `rinci` di bawah 0,6 membuang lipatan kecil untuk tokoh yang tampil kecil. Render ulang Blender bila bentuk, kamera, pose atau bayangan berubah.
-- Simpan satu PNG per pose unik dan tahan dengan `Urutan`. Kain disimulasikan ulang setiap pose, jadi lipatan berubah di antara pose yang berbeda. Untuk kedipan dan lirikan, ambil hanya wajahnya dengan `ganti_wajah`. Pakai `potong=True` hanya untuk gambar tetap.
+- Kain disimulasikan ulang setiap pose, jadi lipatan berubah di antara pose yang berbeda. Untuk kedipan dan lirikan, isi `wajah_dari` supaya badannya tetap.
 - Sesudah tes sendi, periksa apakah iris keluar kelopak, gagang menembus telapak, atau tutup kepala menutupi mata.
 
 ## Bangun latar
 
-Gunakan satu [Kamera](../../../../scripts/aset-bersama/inverium/kuas/latar.py) untuk latar dan tokoh. `Kamera.bidikan(nama, tokoh, letak)` menulis masukan Blender dengan perspektif yang sama, lalu `Latar.tempel` meletakkan hasilnya tanpa digeser.
+Gunakan satu [Kamera](../../../../scripts/aset-bersama/inverium/kuas/latar.py) untuk latar dan tokoh. `Kamera.bidikan(nama, tokoh, letak)` menulis masukan Blender dengan perspektif yang sama, lalu `gambar.sh` meletakkan hasilnya tanpa digeser. Untuk satu gambar tetap, pakai `Latar.tempel`.
 
 1. Pilih tinggi kamera dari hubungan kuasa. Turunkan `dongak` ke bawah nol untuk orang yang menjulang. Naikkan untuk tempat yang sempit atau kerumunan. Dekatkan `jarak` bila benda depan harus terasa besar.
 2. Tentukan `matahari`, `teduh` dan `hangat` sekali. Nada setiap bidang mengikuti arahnya.
@@ -84,7 +69,7 @@ Gunakan satu [Kamera](../../../../scripts/aset-bersama/inverium/kuas/latar.py) u
 4. Isi `udara` dan `kabut` supaya kerumunan dan rumah lebih pucat daripada pelaku. Jika latar masih bersaing, mulai kabut lebih dekat.
 5. Bingkai gambar dengan `depan`. Fungsi ini mengambil bentuk luar tenda, guci atau orang dekat lalu menghitamkannya. Pilih benda yang dikenali dari siluetnya. Jauhkan dari wajah dan tangan.
 6. Beri setiap tempat tiga ukuran benda: satu massa besar, beberapa perabot dan segelintir barang kecil yang dipakai pelaku. Cari bentuk bangunan, perahu, pakaian dan barang dari tempat serta zaman cerita. Tambahkan fungsi baru dari `isi`, `bidang` dan `putaran` bila bentuknya belum tersedia.
-7. Untuk paralaks, buat satu `Latar` tanpa `warna` per kedalaman dan simpan masing-masing sebagai PNG transparan. Lebarkan `ukuran` kamera sesuai lintasan dan pertahankan `skala`.
+7. Untuk paralaks, buat satu `Lapis` per kedalaman dan isi `z` menurut letak bendanya. Isi `lebar` adegan sesuai lintasan kamera.
 
 ## Kuas, lapisan dan warna
 

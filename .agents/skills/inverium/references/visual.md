@@ -30,7 +30,7 @@ Siapkan konteks sebelum kata penting. Jika sebuah detail menjawab pertanyaan, ta
 
 ## Jalankan daftar adegan
 
-Baca [contoh utuh](../../../../scripts/aset-bersama/inverium/examples/reaksi.rs) dan [API rangkaian](../../../../scripts/aset-bersama/inverium/src/adegan.rs). Susun satu `Arahan` setiap kali penonton perlu melihat perubahan. Isi dapat berupa nama PNG atau kunci untuk fungsi yang menggambar beberapa lapisan dan pose. Pilih isi berdasarkan makna kalimat. Kata hanya menentukan waktu.
+Baca [contoh utuh](../../../../scripts/aset-bersama/inverium/contoh/reaksi.rs) dan [API rangkaian](../../../../scripts/aset-bersama/inverium/src/adegan.rs). Susun satu `Arahan` setiap kali penonton perlu melihat perubahan. Isi dapat berupa nama PNG atau kunci untuk fungsi yang menggambar beberapa lapisan dan pose, seperti di [contoh awal](../../../../scripts/aset-bersama/inverium/contoh/mulai/lib.rs). Pilih isi berdasarkan makna kalimat. Kata hanya menentukan waktu.
 
 | Yang perlu dilihat | Keputusan di kode |
 |---|---|

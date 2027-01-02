@@ -31,7 +31,8 @@ BUNYI_MIRIP = 0.5
 BUNYI_MINIMUM = 8
 # Kode yang memang dibuat untuk disalin ke setiap proyek.
 SAH = (ROOT / "cargo-fframes/templates", *sorted((ROOT / ".agents/skills").glob("*/assets")),
-       ROOT / "scripts/aset-bersama/hypoverum/contoh")
+       ROOT / "scripts/aset-bersama/hypoverum/contoh",
+       ROOT / "scripts/aset-bersama/inverium/contoh/mulai")
 
 
 def berkas(folder: Path, akhiran: set[str], lewati: tuple[Path, ...] = ()) -> list[Path]:

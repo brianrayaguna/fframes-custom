@@ -14,7 +14,7 @@ Baca [aturan produksi bersama](../../bersama/produksi.md). Tentukan berkas yang 
 
 ## Video acuan
 
-Untuk produksi rutin, gunakan panduan dan pustaka. Saat menilai garis, ekspresi, perspektif atau gerak kamera, buka bagian yang relevan dari [video acuan utama](references/video/acuan-utama.mp4). Cocokkan nomor frame dengan [pengukuran 60 fps](../../../research/hypoverum/ukur-akting/README.md).
+Untuk produksi rutin, gunakan panduan dan pustaka. Saat menilai garis, ekspresi, perspektif atau gerak kamera, buka bagian yang relevan dari video acuan utama, `references/video/acuan-utama.mp4` di folder profil ini. Cocokkan nomor frame dengan [pengukuran 60 fps](../../../research/hypoverum/ukur-akting/README.md).
 
 Video disimpan secara lokal di luar Git. Jika berkas belum tersedia, gunakan tabel pengukuran. Untuk mengukur ulang, periksa sidik berkas sebelum memilih salinan.
 
