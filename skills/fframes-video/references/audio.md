@@ -161,6 +161,8 @@ limiting, the final master and a track manifest. Actions and accents share the
 effects stem. All groups retain speech triggers and master gain. Choose a fresh
 directory on each export. For untagged files use `--ambience room.wav,sea.wav`
 or `--music bed.wav`. Untagged ducked tracks default to music.
+The mix and stem writers stream blocks and switch to RF64 when the WAV size
+exceeds the RIFF limit. Check RF64 support in the application receiving long takes.
 
 ```bash
 F timeline                         # every track with its seconds, gain, fades, voice/ducked
@@ -171,7 +173,9 @@ F audio render Intro -o intro.wav  # audition one scene
 ```
 
 In builds that report `sample`, clock times select the nearest mix sample.
-Frame numbers, scene names and percentages select frame positions. At 30 fps,
+Frame numbers, review timecodes, scene names and percentages select the first
+sample of the resolved frame. At 24 fps and 44.1 kHz, frame 1 starts at sample
+1837. At 30 fps,
 `224ms` and `225ms` both fall in frame 6. At 48 kHz they select samples 10752 and
 10800. Older builds report the frame start for both. Inspect the rendered WAV when
 the CLI cannot distinguish those times.

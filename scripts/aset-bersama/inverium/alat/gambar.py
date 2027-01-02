@@ -63,8 +63,11 @@ def mulai(proyek):
     if not paket or "[dependencies]\n" not in isi:
         sys.exit("Periksa nama paket dan bagian [dependencies] di Cargo.toml.")
     skia = manifest["dependencies"].get("fframes_skia_renderer")
-    if templat and (not isinstance(skia, dict) or "metal" not in skia.get("features", [])):
-        sys.exit("Templat Inverium memakai Skia Metal. Buat proyek dengan --backend skia-metal.")
+    fitur = skia.get("features", []) if isinstance(skia, dict) else []
+    if not {"metal", "vulkan"}.intersection(fitur):
+        sys.exit("Templat Inverium memerlukan Skia. Gunakan --backend skia-metal atau --backend skia-vulkan.")
+    if "cli" not in fitur:
+        sys.exit('Tambahkan "cli" ke features fframes_skia_renderer di Cargo.toml sebelum menjalankan mulai.')
     krat = paket.replace("-", "_")
     pustaka = os.path.relpath(ALAT, proyek)
     for x in ("src", "gambar", "film", "media", "output"):

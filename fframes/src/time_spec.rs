@@ -4,6 +4,7 @@
 //! |-------------------|--------------------------------------------------------------|
 //! | `120`, `120f`     | frame 120                                                    |
 //! | `3.2s`, `1:05.5`  | a timestamp (`m:ss`, `h:mm:ss` work too)                     |
+//! | `00:00:12:26`     | a review timecode (`hh:mm:ss:ff` at the video's fps)         |
 //! | `50%`             | a fraction of the whole video                                |
 //! | `start`, `end`    | the first / last frame of the video                          |
 //! | `Intro`           | the first frame of the scene named `Intro` (case-insensitive)|
@@ -77,6 +78,9 @@ pub struct TimelineScene {
 }
 
 /// Everything needed to resolve time specs of one video.
+///
+/// Scene percentages and `@end` use the part of the scene inside the video.
+/// Offsets in frames or seconds still count from the scene's start.
 #[derive(Debug, Clone)]
 pub struct TimelineIndex {
     pub fps: usize,
@@ -210,6 +214,18 @@ impl TimelineIndex {
         Ok(frame)
     }
 
+    /// First sample in a frame, using the same boundaries as rendered audio slices.
+    #[cfg(all(feature = "cli", not(target_arch = "wasm32")))]
+    pub(crate) fn frame_start_sample(&self, frame: usize, sample_rate: usize) -> usize {
+        use crate::{AudioTimelineSamples, AudioTimelineUnit, TimeBase};
+
+        let tb = TimeBase {
+            fps: self.fps,
+            sample_rate,
+        };
+        AudioTimelineSamples::from_frames(frame, &tb).as_usize()
+    }
+
     /// Keep clock times between frames when inspecting the mix. A scene starts
     /// at the same sample as its tracks in `AudioMap::resolve_with_scenes`.
     #[cfg(all(feature = "cli", not(target_arch = "wasm32")))]
@@ -232,8 +248,7 @@ impl TimelineIndex {
             });
         let Some(seconds) = parse_seconds(offset) else {
             let frame = self.resolve_frame(spec)?;
-            let sample = AudioTimelineSamples::from_seconds(frame as f64 / self.fps as f64, &tb);
-            return Ok((frame, sample.as_usize()));
+            return Ok((frame, self.frame_start_sample(frame, sample_rate)));
         };
         if !seconds.is_finite() || seconds < 0. {
             return Err(TimeSpecError::Invalid(spec.to_owned()));
@@ -242,11 +257,11 @@ impl TimelineIndex {
             Some(name) => self.find_scene(name)?.frames.start,
             None => 0,
         };
-        let sample = AudioTimelineSamples::from_frames(start, &tb)
-            .as_usize()
+        let sample = self
+            .frame_start_sample(start, sample_rate)
             .saturating_add(AudioTimelineSamples::from_seconds(seconds, &tb).as_usize());
         let frame = start.saturating_add(tb.seconds_to_frames(seconds));
-        if sample >= AudioTimelineSamples::from_frames(self.duration_in_frames, &tb).as_usize() {
+        if sample >= self.frame_start_sample(self.duration_in_frames, sample_rate) {
             return Err(TimeSpecError::OutOfRange {
                 frame,
                 duration: self.duration_in_frames,
@@ -303,7 +318,11 @@ impl TimelineIndex {
 
         if let Some((scene, offset)) = spec.split_once('@') {
             let scene = self.find_scene(scene.trim())?;
-            let length = scene.frames.len();
+            let length = scene
+                .frames
+                .end
+                .min(self.duration_in_frames)
+                .saturating_sub(scene.frames.start);
             let offset = match offset.trim() {
                 "start" => 0,
                 "end" => match side {
@@ -338,8 +357,28 @@ impl TimelineIndex {
             .ok_or_else(|| TimeSpecError::Invalid(spec.to_owned()))
     }
 
-    /// Frames, seconds, clock time or a percentage of `length` frames.
+    /// The `hh:mm:ss:ff` timecode of the native player's review comments.
+    fn timecode_frames(&self, spec: &str) -> Option<usize> {
+        let fields: Option<Vec<usize>> = spec.split(':').map(|f| f.trim().parse().ok()).collect();
+        let [hours, minutes, seconds, frame] = fields?[..] else {
+            return None;
+        };
+        if minutes >= 60 || seconds >= 60 || frame >= self.fps {
+            return None;
+        }
+        hours
+            .checked_mul(3600 * self.fps)?
+            .checked_add((minutes * 60 + seconds) * self.fps + frame)
+    }
+
+    /// Frames, seconds, clock time, review timecode or a percentage of `length` frames.
     fn try_parse_offset(&self, spec: &str, length: usize, side: Side) -> Option<usize> {
+        // Never reinterpret an invalid frame field as seconds.
+        if spec.matches(':').count() >= 3 {
+            return self.timecode_frames(spec);
+        }
+        let to_frames = |seconds: f64| crate::time_base::seconds_to_frames(seconds, self.fps);
+
         if let Some(percent) = spec.strip_suffix('%') {
             let percent: f64 = percent.trim().parse().ok()?;
             let frame = (length as f64 * percent / 100.).floor() as usize;
@@ -351,14 +390,13 @@ impl TimelineIndex {
             });
         }
 
-        if let Some(seconds) = parse_seconds(spec) {
-            return Some(crate::time_base::seconds_to_frames(seconds, self.fps));
-        }
-
-        spec.strip_suffix('f').unwrap_or(spec).parse().ok()
+        parse_seconds(spec)
+            .map(to_frames)
+            .or_else(|| spec.strip_suffix('f').unwrap_or(spec).parse().ok())
     }
 }
 
+/// Seconds (`3.2s`, `500ms`) or clock time. A four-field review timecode selects a frame.
 fn parse_seconds(spec: &str) -> Option<f64> {
     if let Some(ms) = spec.strip_suffix("ms") {
         return Some(ms.trim().parse::<f64>().ok()? / 1000.);
@@ -366,10 +404,12 @@ fn parse_seconds(spec: &str) -> Option<f64> {
     if let Some(seconds) = spec.strip_suffix('s') {
         return seconds.trim().parse().ok();
     }
-    if spec.contains(':') {
-        return spec.split(':').try_fold(0., |seconds, part| {
-            Some(seconds * 60. + part.trim().parse::<f64>().ok()?)
-        });
+    if matches!(spec.matches(':').count(), 1 | 2) {
+        let mut seconds = 0.;
+        for part in spec.split(':') {
+            seconds = seconds * 60. + part.trim().parse::<f64>().ok()?;
+        }
+        return Some(seconds);
     }
     None
 }
@@ -427,29 +467,6 @@ mod tests {
     }
 
     #[test]
-    #[cfg(all(feature = "cli", not(target_arch = "wasm32")))]
-    fn audio_points_keep_subframe_offsets() {
-        let t = index();
-        for spec in ["225ms", "0.225s", "0:00.225"] {
-            assert_eq!(t.resolve_audio_point(spec, 48_000), Ok((6, 10_800)));
-        }
-        assert_eq!(t.resolve_audio_point("224ms", 48_000), Ok((6, 10_752)));
-        assert_eq!(t.resolve_audio_point("#1@10ms", 44_100), Ok((90, 132_741)));
-        assert_eq!(
-            t.resolve_audio_point("Intro@end", 48_000),
-            Ok((99, 158_400))
-        );
-        assert_eq!(t.resolve_audio_point("50%", 48_000), Ok((150, 240_000)));
-        assert_eq!(
-            t.resolve_audio_point("9.99998s", 48_000),
-            Ok((299, 479_999))
-        );
-        for spec in ["10s", "Speaker@1ms", "-1ms", "NaNs", "bad:time"] {
-            assert!(t.resolve_audio_point(spec, 48_000).is_err(), "{spec}");
-        }
-    }
-
-    #[test]
     fn points() {
         let t = index();
         assert_eq!(t.resolve_frame("120"), Ok(120));
@@ -483,6 +500,41 @@ mod tests {
     }
 
     #[test]
+    #[cfg(all(feature = "cli", not(target_arch = "wasm32")))]
+    fn audio_points_keep_subframe_offsets() {
+        let t = index();
+        for spec in ["225ms", "0.225s", "0:00.225"] {
+            assert_eq!(t.resolve_audio_point(spec, 48_000), Ok((6, 10_800)));
+        }
+        assert_eq!(t.resolve_audio_point("224ms", 48_000), Ok((6, 10_752)));
+        assert_eq!(t.resolve_audio_point("#1@10ms", 44_100), Ok((90, 132_741)));
+        assert_eq!(
+            t.resolve_audio_point("Intro@end", 48_000),
+            Ok((99, 158_400))
+        );
+        assert_eq!(t.resolve_audio_point("50%", 48_000), Ok((150, 240_000)));
+        assert_eq!(
+            t.resolve_audio_point("9.99998s", 48_000),
+            Ok((299, 479_999))
+        );
+        for spec in ["10s", "Speaker@1ms", "-1ms", "NaNs", "bad:time"] {
+            assert!(t.resolve_audio_point(spec, 48_000).is_err(), "{spec}");
+        }
+    }
+
+    #[test]
+    #[cfg(all(feature = "cli", not(target_arch = "wasm32")))]
+    fn audio_time_uses_the_first_sample_of_a_review_frame() {
+        let mut t = index();
+        t.fps = 24;
+        // A frame spans 1837.5 samples at 44.1 kHz. Both selectors use the slice boundary.
+        for spec in ["1", "00:00:00:01", "Intro@00:00:00:01"] {
+            assert_eq!(t.resolve_audio_point(spec, 44_100), Ok((1, 1837)));
+        }
+        assert!(t.resolve_audio_point("00:00:00:24", 44_100).is_err());
+    }
+
+    #[test]
     fn ranges() {
         let t = index();
         assert_eq!(t.resolve_range("1s..2s"), Ok(30..60));
@@ -508,8 +560,43 @@ mod tests {
     }
 
     #[test]
+    fn scene_end_and_percentages_use_the_part_inside_the_video() {
+        let mut t = index();
+        t.duration_in_frames = 250;
+        assert_eq!(t.resolve_frame("Speaker[1]@end"), Ok(249));
+        assert_eq!(t.resolve_frame("#2@50%"), Ok(225));
+        assert_eq!(t.resolve_range("#2@50%..#2@end"), Ok(225..250));
+        // An offset in seconds still counts from the start of the scene.
+        assert_eq!(t.resolve_frame("#2@1s"), Ok(230));
+
+        // Nothing of the scene is inside the video.
+        t.duration_in_frames = 180;
+        assert!(t.resolve_frame("#2@end").is_err());
+    }
+
+    #[test]
     fn short_names() {
         assert_eq!(short_scene_name("a::b::Intro<'_>"), "Intro");
         assert_eq!(short_scene_name("Intro"), "Intro");
+    }
+
+    #[test]
+    fn review_timecodes_select_the_frame_in_the_comment() {
+        let t = TimelineIndex::new(30, 900, None);
+        assert_eq!(t.resolve_frame("00:00:12:26"), Ok(386));
+        assert_eq!(t.resolve_range("00:00:12:26..00:00:13:00"), Ok(386..390));
+        assert_eq!(t.resolve_frame("00:00:12.26"), Ok(367));
+        assert_eq!(index().resolve_frame("Speaker[1]@00:00:01:26"), Ok(256));
+        for invalid in [
+            "00:00:00:30",
+            "00:00:60:00",
+            "00:00:01:1.5",
+            "0:00:00:01:00",
+        ] {
+            assert_eq!(
+                t.resolve_frame(invalid),
+                Err(TimeSpecError::Invalid(invalid.to_owned()))
+            );
+        }
     }
 }

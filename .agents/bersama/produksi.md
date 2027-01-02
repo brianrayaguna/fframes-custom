@@ -21,7 +21,7 @@ Jika dua arahan bertentangan, gunakan urutan berikut.
 - **Caption** adalah teks ucapan narator. **Label** adalah nama atau angka pada objek atau peta.
 - Rancang video tegak pada kanvas 1080 × 1920 dan video mendatar pada kanvas 1920 × 1080. Nyatakan posisi, ukuran huruf, dan batas teks dalam satuan kanvas. Ikuti [ukuran ekspor](#ekspor) saat membuat berkas video.
 - Hitung frame dari F0 pada laju profil. Untuk memindahkan waktu antarprofil, ubah nomor frame ke detik dahulu. Pada 30 fps, F15 terjadi pada 0,5 detik. Pada 60 fps, waktu yang sama jatuh pada F30.
-- Di CLI, tulis `10..14` untuk empat frame dari F10 sampai F13. Di dalam `Scene`, hitung frame dari awal adegan. Saat memasang bunyi pada film, tambahkan posisi awal adegan satu kali.
+- Di CLI, tulis `10..14` untuk empat frame dari F10 sampai F13. Kode waktu pemutar memakai `jam:menit:detik:frame`. Pada 30 fps, `00:00:02:12` berarti F72. Di dalam `Scene`, hitung frame dari awal adegan. Jika adegan yang sama muncul beberapa kali, gunakan `frame.scene_info(ctx)` untuk menemukan kemunculan yang sedang digambar. Saat memasang bunyi pada film, tambahkan posisi awal adegan satu kali.
 - Untuk tiap bidikan, catat ucapan pemicu, bukti yang terlihat, waktu aksi, serta kapan hasilnya terbaca. Jika aksi harus terlihat utuh agar dapat dipercaya, pertahankan bidikan sampai akibatnya terlihat. Jika suara menjadi bukti, tenangkan gerak gambar selama bunyi itu terdengar.
 
 ## Kontrak lintas profil
@@ -142,6 +142,8 @@ Dasar angka ini ada di [riset ekspor](../../research/ekspor/README.md).
 ## Pemeriksaan akhir
 
 Sebelum merender seluruh film, jalankan `timeline`, `inspect`, dan `audio analyze` lewat CLI proyek. Dari akar repositori, jalankan `just audio NAMA PROFIL` dan `just mandiri NAMA`. Tuntaskan temuan sebelum ekspor. Untuk memeriksa draf, berikan berkas uji secara langsung, misalnya `just visual NAMA PROFIL --video projects/NAMA/uji.mp4`.
+
+Bila ada tulisan di layar, jalankan `cargo run --release -- fonts --json` dari folder proyek. Cocokkan keluarga, bobot, dan sumber fon dengan berkas yang disertakan. Untuk bagian padat teks, gunakan `cargo run --release -- inspect 2s..4s --text-overlap` dengan rentang yang sesuai. Pemeriksa mencari dua teks berbeda yang bertumpuk hampir tanpa bergerak selama setidaknya 0,2 detik. Periksa juga label bergerak, teks dalam gambar, dan efek GPU pada hasil render.
 
 Pilih nomor ekspor yang belum dipakai. Untuk film panjang Inverium, gunakan [alat perakitan](../../scripts/aset-bersama/inverium/README.md#rakit-film-panjang) sebagai pengganti baris render. Periksa MP4 yang sama dengan kedua alat berikut.
 

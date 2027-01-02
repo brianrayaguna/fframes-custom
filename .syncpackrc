@@ -30,7 +30,7 @@
     },
     {
       "label": "Use workspace protocol when developing local packages",
-      "packages": ["!fframes-editor"],
+      "packages": ["!@fframes/editor"],
       "dependencies": ["@fframes/editor"],
       "pinVersion": "workspace:*"
     }

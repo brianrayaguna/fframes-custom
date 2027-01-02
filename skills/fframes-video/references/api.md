@@ -66,7 +66,8 @@ impl Scene for Intro<'_> {
   `fn name(&self) -> &'static str` to name scenes yourself, e.g. one `Shot { kind }` struct
   used for every scene and still addressed as `Smooch@2s` in the CLI.
 - `Overlap::Previous` starts the incoming scene early. Keep the overlap within the
-  available preceding time. At 30 fps, two 30-frame scenes with `Previous(0.4)` on
+  available preceding time. The first scene cannot overlap a previous one.
+  At 30 fps, two 30-frame scenes with `Previous(0.4)` on
   the second occupy `0..30` and `18..60`. Local frame 0 of the second is global
   frame 18. Check the resolved ranges with `F timeline`.
 - `ctx.render_scenes(&frame)` draws active scenes in order. An opaque incoming
@@ -77,11 +78,35 @@ impl Scene for Intro<'_> {
   picture. Fading both groups exposes the background. Draw shared captions once
   above the scenes. Schedule [audio fades](audio.md#pauses-and-transitions) separately.
 - `frame.index` / `frame.seconds()` are scene relative inside a scene; `frame.global_index`
-  is the video frame. `ctx.get_scene_info(&self.intro)` gives a scene's resolved range.
+  is the video frame. `frame.scene_info(ctx)` gives the resolved range and index of the scene
+  being rendered. `ctx.get_scene_info(&self.intro)` finds a scene by its address: for a scene
+  that is used twice, or a zero-sized one, it can give the info of another entry.
 - `ctx.current_video_size` is the output size (scaled by `--scale`); trees drawn at
   `WIDTH`x`HEIGHT` are scaled automatically.
 
 ## Animation
+
+For a 2D map, call `Camera2D::fit_rect((x, y, w, h), (1080., 1920.), 0.)`
+with a world rectangle and the portrait canvas size. Handle `None` for invalid
+dimensions. Animate the camera first, then pass `camera.transform_at((540., 960.))`
+to the map group's `transform`. Keep captions outside that group. For an inset,
+use the inset size and center and clip the group to its viewport.
+
+To repeat a whole visual group, give all its drawing functions the same local
+`Frame`. Here a title plays at twice the speed in frames 30 through 119 of
+the current scene.
+
+```rust
+let title = fframes::FrameSequence::new(30..120, 10..40).rate(2, 1).looping();
+let overlay = title.frame(&frame).map(|local| self.title.render_frame(local, ctx));
+// Insert {overlay} in the parent svgr! tree.
+```
+
+Both ranges include their start and exclude their end. The title samples
+frames 10, 12, …, 38, then 10 again. Omit `.looping()` to stop at the end
+of the source. The local frame keeps `global_index` and `fps`. Its `index`
+can exceed `global_index`. Inside a scene, use `local.scene_info(ctx)`
+for the start of the current occurrence. Schedule any audio separately.
 
 For motion with fixed values, put `frame.animate(fframes::timeline!(...))` directly in the
 `svgr!` attribute. The SVG macro lifts the timeline into a `lazy_static` animation, resolving
@@ -112,6 +137,8 @@ fframes::svgr!(
 )
 ```
 
+- Each keyframe can use an end time or a duration. Omit both to use the next
+  keyframe's start or to let a final spring settle naturally.
 - The optimizer recognizes an attribute block whose sole expression is
   `frame.animate(timeline!(...))` (also with `&timeline!(...)`). Use `i32`, `i64`, or `f32` literals or
   imported `Color` / `Transform` constructors for the animated values; the cached timeline
@@ -122,7 +149,7 @@ fframes::svgr!(
   `frame.animate(&self.animation)` / `frame.animate_loop(&self.animation)`. Data-dependent
   staggering can also build one timeline per item in the constructor. Camera parameters,
   shader uniforms and custom projection can consume these cached animations.
-- Before the first keyframe the value is `from`, after the last it stays at `to`.
+- Before the first keyframe the value is `from` (a rotation already has the pivot of `to`), after the last it stays at `to`.
 - Prefer integer timelines when a coordinate should snap to whole pixels. Start with
   `animate 0_i64 => 1000` or `animate -24_i32 => 0`. An open final spring ends once the
   remaining motion always rounds to the target integer. This can shorten a loop without
@@ -158,8 +185,10 @@ timestamps relative to the chosen origin.
 At 24000/1001 fps, source frame 24000 occurs at 1001 s. At 24 fps that instant
 falls on frame 24024. Keeping the same frame number would put the cue one second
 early. Inspect the first and last sync points and any repeated or skipped poses.
-If delivery requires the exact fractional rate, report the limitation before
-choosing an integer rate. Keep the render on the project clock.
+Keep profile videos on their integer project clock. When supplying frames directly
+to `Encoder::new_with_frame_rate`, use `FrameRate::new(24_000, 1_001)` for this
+rate. Cut audio at `rate.sample_at(n, 48_000)..rate.sample_at(n + 1, 48_000)`.
+This low-level API leaves the `Video` timeline and CLI clock unchanged.
 
 ## Text
 
@@ -183,6 +212,11 @@ let paragraph: Svgr = frame
 The helpers take `&mut frame` and return `None` when the font is not loaded; use the same
 family, size and weight in the `<text>` attributes. `text-anchor="middle"` centers on `x`.
 
+Use `F fonts --json` to confirm the registered family, nominal weight and source.
+To animate visible glyphs, apply `.map_letters(ctx, |fragment, outline| ...)` to a
+single SVG text element. A ligature can occupy one fragment. Use the original
+word times for captions. Inspect the final image when text is converted to paths.
+
 ## Media
 
 - `include_media_dir!(pub struct MyMedia, "media")` embeds a folder; the path is relative to
@@ -194,9 +228,11 @@ family, size and weight in the `<text>` attributes. `text-anchor="middle"` cente
 - Video frames: `frame.get_synced_video_frame(ctx, "clip.mp4", &SyncVideoFrameInput { start_from, looping, speed, editor_fallback_image })`
   (`speed: 2.0` plays twice as fast, `..Default::default()` keeps 1.0)
   returns an `Option`: `let Some(video_frame) = .. else { return Svgr::empty() };` then
-  `let image = video_frame.into_image();` and `<image href={image.href()} .../>` (needs the
-  `compile-time-svgtree` feature). The video frame itself has no `href()`, and its methods
-  need `use fframes::FFramesSyncedVideoFrame;`.
+  `let image = video_frame.into_image();` and `<image href={image.href()} .../>`.
+  Bring the frame methods into scope with `use fframes::FFramesSyncedVideoFrame;`.
+  The default CPU renderer and previewer resolve these images during `render_frame`.
+  To reuse an image, keep its `ImageData` and build the `<image>` each frame. Keep
+  `compile-time-svgtree` enabled for projects that retain SVG trees or use Skia.
   `start_from` is when the video starts on the timeline, not a position in the file.
 - Footage: `Clip::new("IMG_0926.mov", 19.2..24.7)` is seconds 19.2 to 24.7 of the file,
   `Clip::new("cam.mp4", 0.0..)` the whole file (`.at(1.2)` starts it at 1.2 s of the scene, `.speed(1.5)`, `.reverse()`, `.looping()`).
@@ -336,14 +372,19 @@ color edges. Unsupported formats and frames over budget still use CPU conversion
 
 ## The project's command line
 
-`main.rs` builds it with `fframes::cli::new`; everything after it is optional:
+For a Skia project, enable `cli` and the platform feature (`metal` or `vulkan`)
+on `fframes_skia_renderer`. Register the renderers before opening a GPU context.
+The generated CLI then accepts `--renderer gpu`, `--renderer skia-cpu` and
+`--renderer cpu` (tiny-skia). Use the Skia CPU mode to check Skia effects offline.
 
 ```rust
+use fframes_skia_renderer::{SkiaPipelineConfig, cli::SkiaRenderers};
+
 let args = fframes::cli::parse::<MyArgs>();   // only when the video uses flags of its own
 let video = MyVideo::new(&media, &args.app.title);
 fframes::cli::new(&video, options)
     .args(args)
-    .backend(SkiaFFramesRenderer::new_metal(&gpu, SkiaPipelineConfig::default())?)
+    .renderers(SkiaRenderers::gpu(SkiaPipelineConfig::default()))
     .preview(fframes_native_player::cli_preview)
     .default_output("out.webm")
     .run()
@@ -366,8 +407,9 @@ fframes::cli::new(&video, options)
 
 ## Custom wgpu passes
 
-With `fframes = { features = ["wgpu"] }` and the Skia Vulkan backend's `wgpu` feature,
-anything rendered with wgpu goes into a frame the way fframes_three_d does:
+Enable `wgpu` on `fframes`. On `fframes_skia_renderer`, enable `metal-wgpu` on
+macOS or `wgpu` for Vulkan. Check for a shared device before drawing a layer.
+When the device is unavailable, return pixels from the CPU path.
 
 ```rust
 use fframes::wgpu;
@@ -396,8 +438,7 @@ svgr!(<image href={layer.href()} x="0" y="0" width="1920" height="1080" />)
   may outlive the backend context (`SkiaVulkanCtx`); they hold the GPU memory until then.
 - Every Skia context then submits to the wgpu queue. The queue orders a layer before the
   frame that samples it. Submit only with `gpu.submit`, which holds the backend's queue lock.
-- The tiny-skia CPU backend draws no layers. Do not keep a shared `SkiaVulkanCtx` alive
-  while it renders.
+- The tiny-skia CPU backend draws no wgpu layers. Test the CPU fallback separately.
 
 ## Editor bridge
 
@@ -421,7 +462,11 @@ pub fn create_wasm_bridge() -> WasmBridge {
 }
 ```
 
-- If the project includes a bridge, run `cargo check --lib --target wasm32-unknown-unknown` from the bridge crate.
+- Run `cargo check --lib --target wasm32-unknown-unknown` from the bridge crate.
+- To expose the same arguments to the CLI and editor, enable `params` on both
+  `fframes` and `fframes-editor-controller`. Pass `; params = VideoArgs, build = build_video`
+  after the types in the macro, then return `WasmBridge::from_params(&MEDIA)`
+  as a `Result<WasmBridge, JsValue>`. See the [editor inputs](../../../fframes-editor/README.md#define-editable-inputs).
 - Anything renderer-only (`MediaDirectory`, `RenderOptions`, the Skia backend) must be behind
   `#[cfg(not(target_arch = "wasm32"))]`; the bridge builds the library with `default-features = false`.
 - The editor cannot measure system fonts and decodes video frames through WebCodecs, so text

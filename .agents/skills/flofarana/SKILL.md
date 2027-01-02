@@ -26,7 +26,7 @@ Baca [aturan bersama](../../bersama/produksi.md) untuk prioritas, [kontrak linta
 | --- | --- |
 | Narasi | Minta rekaman jika belum tersedia. Dengarkan seluruh rekaman, lalu tandai pembuka, kata penekanan, jeda, perubahan nada, dan penutup dalam [daftar adegan](references/panduan.md#daftar-adegan). |
 | Gambar | Buat [pemeran baru di Blender](references/panduan.md#ilustrasi-bertinta) dengan alat Hypoverum. Periksa [sambungan tubuh](references/panduan.md#sambungan-tubuh) dan siapkan tinta wajah di Skia. Jika penonton perlu melihat detail asli, [telusuri sumber foto](references/panduan.md#foto-asli). |
-| Animasi | Atur [pergantian pose](references/panduan.md#gerak-patah-patah) dan [arah tatapan](references/panduan.md#mata-goyang) di fframes. Tentukan waktu [caption](references/panduan.md#caption-dan-label) dan [aksen suara](references/panduan.md#suara) secara terpisah. |
+| Animasi | Atur [pergantian pose](references/panduan.md#gerak-patah-patah) dan [arah tatapan](references/panduan.md#mata-goyang) di fframes. Untuk pose yang berulang, gunakan [FrameSequence](../../../skills/fframes-video/references/api.md#animation) hanya pada lapisan yang mengulang. Pertahankan waktu tatapan dan ucapan pada jalur narasi. Tentukan waktu [caption](references/panduan.md#caption-dan-label) dan [aksen suara](references/panduan.md#suara) secara terpisah. |
 | Suara | Gunakan [Profil::Flofarana](references/panduan.md#suara) dan jalankan `just audio NAMA flofarana`. |
 | Pemeriksaan | Putar video tanpa suara untuk menilai kejelasan aksi. Ikuti [pemeriksaan ekspor](../../bersama/produksi.md#pemeriksaan-akhir). Periksa [hasil render](references/panduan.md#pemeriksaan-hasil), terutama saat tangan menyentuh benda, ekspresi berganti, atau ilustrasi beralih ke foto. |
 

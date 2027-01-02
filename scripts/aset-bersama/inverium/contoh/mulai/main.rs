@@ -1,11 +1,11 @@
 #[cfg(feature = "dynamic-linking")]
 use fframes_dylib as _;
-use NAMA_KRAT::{Episode, HEIGHT, WIDTH};
+use NAMA_KRAT::Episode;
 use fframes::{
     CombinedMediaProvider, EncoderOptions, MediaDirectory, MediaProvider, RenderOptions, cli,
     pix_fmt::YuvMatrix,
 };
-use fframes_skia_renderer::{SkiaFFramesRenderer, metal::SkiaMetalCtx};
+use fframes_skia_renderer::{SkiaPipelineConfig, cli::SkiaRenderers};
 use inverium::Film;
 use std::process::ExitCode;
 
@@ -18,7 +18,6 @@ fn main() -> Result<ExitCode, Box<dyn std::error::Error>> {
     let media = CombinedMediaProvider::from([&umum as &dyn MediaProvider, &film]);
     let video = Episode::new(&film)?;
     video.adegan.periksa_media(&media)?;
-    let gpu = SkiaMetalCtx::new(WIDTH, HEIGHT)?;
     Ok(cli::new(
         &video,
         RenderOptions {
@@ -38,7 +37,7 @@ fn main() -> Result<ExitCode, Box<dyn std::error::Error>> {
             ..Default::default()
         },
     )
-    .backend(SkiaFFramesRenderer::new_metal(&gpu, Default::default())?)
+    .renderers(SkiaRenderers::gpu(SkiaPipelineConfig::default()))
     .preview(fframes_native_player::cli_preview)
     .run())
 }

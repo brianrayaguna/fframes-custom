@@ -22,6 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: extractions/setup-just@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -31,10 +34,14 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
       - run: |
           sudo apt-get update
           sudo apt-get install -y clang libclang-dev ninja-build libgl1-mesa-dev libgles2-mesa-dev libfontconfig1-dev libwayland-dev libvulkan-dev nasm yasm ffmpeg libx264-dev libx265-dev libopus-dev libvpx-dev libasound2-dev
       - run: just verify
+      - run: cargo check -p fframes-editor-controller --lib --features params --target wasm32-unknown-unknown
+      - run: just e2e-scaffold
+      - run: node scripts/test-skill.mjs
   editor:
     runs-on: ubuntu-latest
     steps:
@@ -45,5 +52,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm syncpack lint
       - run: pnpm --dir fframes-editor build
+      - run: pnpm --dir fframes-editor test:types
       - run: node --test fframes-editor/tests/media-loader.test.mjs

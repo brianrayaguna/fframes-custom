@@ -9,6 +9,9 @@ syncpack:
 
 build:
   cargo build
+  just build-editor
+
+build-editor:
   cd fframes-editor && pnpm build
 
 init-repo:
@@ -146,6 +149,20 @@ test-produksi:
 test *ARGS:
   cargo test {{ARGS}}
   cargo test -p fframes_test_utils --no-default-features {{ARGS}}
+
+# Jalankan proyek Skia tanpa membuka GPU atau membuat episode di projects/.
+e2e-scaffold:
+  #!/usr/bin/env bash
+  set -eu
+  work=$(mktemp -d "${TMPDIR:-/tmp}/fframes-scaffold.XXXXXXXX")
+  trap 'rm -rf "$work"' EXIT
+  cargo run --locked -p cargo-fframes -- new demo --yes --dir "$work/demo" --fframes-path "$PWD"
+  cp Cargo.lock "$work/demo/"
+  export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$PWD/target}"
+  cd "$work/demo"
+  cargo run --release -- --renderer skia-cpu frame 1s
+  test -s frames/*.png
+  cargo run --release -- --renderer skia-cpu inspect 0..12 --text-overlap --fail-on warning
 
 # Render a markdown file in the terminal (defaults to the agent guidelines)
 md file="AGENTS.md":

@@ -62,6 +62,8 @@ class Episode(unittest.TestCase):
             main.write_bytes(asli)
             subprocess.run(mulai, check=True)
             self.assertTrue((path / "gambar/daftar.py").is_file())
+            self.assertIn("SkiaRenderers::gpu", main.read_text())
+            self.assertNotIn("SkiaMetalCtx::new", main.read_text())
 
     def test_mulai_memeriksa_backend_sebelum_mengubah_proyek(self):
         with tempfile.TemporaryDirectory() as tmp:

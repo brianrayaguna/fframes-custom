@@ -9,7 +9,7 @@ use usvgr::tiny_skia_path::PathSegment;
 /// More labels than this make the picture unreadable; the rest are listed, not drawn.
 const MAX_LABELS: usize = 400;
 
-/// An element with an `id` and its bounding box in the video's coordinates.
+/// An element with an `id` and its bounding box in the requested viewport.
 #[derive(Debug, Clone, Serialize)]
 pub struct LabelledElement {
     pub id: String,
@@ -19,13 +19,14 @@ pub struct LabelledElement {
     pub y: f32,
     pub width: f32,
     pub height: f32,
-    /// The outline as SVG path data in the video's coordinates (paths only).
+    /// The outline as SVG path data in the same coordinates (paths only).
     #[serde(skip)]
     outline: Option<String>,
 }
 
-fn path_data(path: &usvgr::tiny_skia_path::Path, transform: usvgr::Transform) -> Option<String> {
-    let path = path.clone().transform(transform)?;
+fn path_data(path: &usvgr::Path, root: usvgr::Transform) -> Option<String> {
+    let transform = root.pre_concat(path.abs_transform());
+    let path = path.data().clone().transform(transform)?;
     let mut data = String::new();
     for segment in path.segments() {
         let _ = match segment {
@@ -41,7 +42,7 @@ fn path_data(path: &usvgr::tiny_skia_path::Path, transform: usvgr::Transform) ->
     Some(data)
 }
 
-fn collect(group: &usvgr::Group, out: &mut Vec<LabelledElement>) {
+fn collect(group: &usvgr::Group, root: usvgr::Transform, out: &mut Vec<LabelledElement>) {
     for node in group.children() {
         if let usvgr::Node::Group(child) = node
             && child.opacity().get() == 0.
@@ -49,52 +50,53 @@ fn collect(group: &usvgr::Group, out: &mut Vec<LabelledElement>) {
             continue;
         }
         let id = node.id();
-        if !id.is_empty() {
-            let bbox = node.abs_bounding_box();
-            if bbox.width().is_finite() && bbox.height().is_finite() {
-                let (kind, outline) = match node {
-                    usvgr::Node::Path(path) => {
-                        ("path", path_data(path.data(), path.abs_transform()))
-                    }
-                    usvgr::Node::FastShape(shape) => (
-                        "path",
-                        shape
-                            .to_path()
-                            .and_then(|path| path_data(path.data(), path.abs_transform())),
-                    ),
-                    usvgr::Node::Group(_) => ("group", None),
-                    usvgr::Node::Image(_) => ("image", None),
-                    usvgr::Node::Text(_) => ("text", None),
-                };
-                out.push(LabelledElement {
-                    id: id.to_owned(),
-                    kind,
-                    x: bbox.x(),
-                    y: bbox.y(),
-                    width: bbox.width(),
-                    height: bbox.height(),
-                    outline,
-                });
-            }
+        if !id.is_empty()
+            && let Some(bbox) = node.abs_bounding_box().transform(root)
+        {
+            let (kind, outline) = match node {
+                usvgr::Node::Path(path) => ("path", path_data(path, root)),
+                usvgr::Node::FastShape(shape) => (
+                    "path",
+                    shape.to_path().and_then(|path| path_data(&path, root)),
+                ),
+                usvgr::Node::Group(_) => ("group", None),
+                usvgr::Node::Image(_) => ("image", None),
+                usvgr::Node::Text(_) => ("text", None),
+            };
+            out.push(LabelledElement {
+                id: id.to_owned(),
+                kind,
+                x: bbox.x(),
+                y: bbox.y(),
+                width: bbox.width(),
+                height: bbox.height(),
+                outline,
+            });
         }
         if let usvgr::Node::Group(child) = node {
-            collect(child, out);
+            collect(child, root, out);
         }
     }
 }
 
-/// Every element of `tree` with a non-empty `id`, in drawing order.
+/// Every element with a non-empty `id`, in drawing order. Coordinates are
+/// pixels of the SVG viewport after applying the root `viewBox`.
 pub fn labelled_elements(tree: &usvgr::Tree) -> Vec<LabelledElement> {
-    let mut elements = Vec::new();
-    collect(tree.root(), &mut elements);
-    elements
+    labelled_elements_in(tree, tree.size())
 }
 
-fn escape_xml(text: &str) -> String {
-    text.replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;")
-        .replace('"', "&quot;")
+pub(super) fn labelled_elements_in(tree: &usvgr::Tree, size: usvgr::Size) -> Vec<LabelledElement> {
+    // Node bounds already include group transforms. The renderer applies the
+    // root viewBox at paint time, then fits that viewport to the output.
+    let viewport = tree.size();
+    let root = usvgr::Transform::from_scale(
+        size.width() / viewport.width(),
+        size.height() / viewport.height(),
+    )
+    .pre_concat(tree.view_box().to_transform(viewport));
+    let mut elements = Vec::new();
+    collect(tree.root(), root, &mut elements);
+    elements
 }
 
 /// Draws `elements` of `tree` over `frame` (a render of the same tree): path outlines, boxes
@@ -102,6 +104,16 @@ fn escape_xml(text: &str) -> String {
 pub fn draw_labels(
     frame: &RgbaFrame,
     tree: &usvgr::Tree,
+    elements: &[LabelledElement],
+    fontdb: &usvgr::fontdb::Database,
+    font_family: &str,
+) -> FFramesRendererResult<RgbaFrame> {
+    draw_labels_in(frame, tree.size(), elements, fontdb, font_family)
+}
+
+pub(super) fn draw_labels_in(
+    frame: &RgbaFrame,
+    size: usvgr::Size,
     elements: &[LabelledElement],
     fontdb: &usvgr::fontdb::Database,
     font_family: &str,
@@ -116,11 +128,9 @@ pub fn draw_labels(
         system = db;
         &system
     };
-    let size = tree.size();
     // Lines and type keep the same size in pixels however large the frame is rendered.
     let unit = size.width() / frame.width as f32;
     let font_size = 12. * unit;
-    let family = escape_xml(&sheet::label_font_family(fontdb, font_family));
 
     let mut shapes = String::new();
     let mut labels = String::new();
@@ -161,7 +171,7 @@ pub fn draw_labels(
         } else {
             (element.x + 2. * unit, element.y + font_size)
         };
-        let text = escape_xml(&element.id);
+        let text = sheet::escape_xml(&element.id);
         let width = text.chars().count() as f32 * font_size * 0.6 + 6. * unit;
         let anchor_x = if element.kind == "path" {
             x - width / 2.
@@ -170,7 +180,7 @@ pub fn draw_labels(
         };
         let _ = write!(
             labels,
-            r##"<rect x="{}" y="{}" width="{width}" height="{}" rx="{}" fill="#000000" fill-opacity="0.7" /><text x="{}" y="{}" font-size="{font_size}" font-family="{family}" fill="#ffffff">{text}</text>"##,
+            r##"<rect x="{}" y="{}" width="{width}" height="{}" rx="{}" fill="#000000" fill-opacity="0.7" /><text x="{}" y="{}" font-size="{font_size}" fill="#ffffff">{text}</text>"##,
             anchor_x,
             y - font_size * 0.95,
             font_size * 1.3,
@@ -181,13 +191,13 @@ pub fn draw_labels(
     }
 
     let svg = format!(
-        r#"<svg xmlns="http://www.w3.org/2000/svg" width="{}" height="{}" viewBox="0 0 {} {}">{shapes}{labels}</svg>"#,
+        r#"<svg xmlns="http://www.w3.org/2000/svg" width="{}" height="{}" viewBox="0 0 {} {}" preserveAspectRatio="none">{shapes}{labels}</svg>"#,
         frame.width,
         frame.height,
         size.width(),
         size.height()
     );
-    let overlay = usvgr::Tree::from_str(&svg, &usvgr::Options::default(), fontdb)
+    let overlay = sheet::label_tree(&svg, fontdb, font_family)
         .map_err(|err| FFramesRendererError::Internal(format!("element labels: {err}")))?;
     let mut pixmap = sheet::to_pixmap(frame)?;
     let ctx = svgr::Context::new_from_pixmap_unsafe(&pixmap);

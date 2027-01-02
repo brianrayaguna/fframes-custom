@@ -20,7 +20,14 @@ scripts/aset-bersama/inverium/alat/gambar.sh projects/NAMA semua
 just preview NAMA
 ```
 
-Jalankan `mulai` sebelum menyunting kode. Templat ini memerlukan Skia Metal. Alat mencocokkan `src/main.rs` dan `src/lib.rs` dengan sidik berkas di `.templat.json` yang dibuat oleh `just new`. Jika keduanya masih utuh, alat menambahkan dependensi `inverium` dan memasang [contoh tiga detik](contoh/mulai/daftar.py) berisi satu tempat, tiga pose, dan satu gerak kamera.
+Jalankan `mulai` sebelum menyunting kode. Pilih `skia-metal` di Mac atau `skia-vulkan` pada mesin Vulkan. Templat baru mengaktifkan fitur `cli` pada `fframes_skia_renderer`. Alat mencocokkan `src/main.rs` dan `src/lib.rs` dengan sidik berkas di `.templat.json` yang dibuat oleh `just new`. Jika keduanya masih utuh, alat menambahkan dependensi `inverium` dan memasang [contoh tiga detik](contoh/mulai/daftar.py) berisi satu tempat, tiga pose, dan satu gerak kamera.
+
+Sesudah tahap `semua`, bandingkan frame yang sama dari folder proyek. Periksa tepian tinta, butiran cat, dan urutan lapisan. Pada 24 fps, F12 berada di setengah detik.
+
+```sh
+cargo run --release -- --renderer skia-cpu frame 12 -o tinjauan/cpu
+cargo run --release -- --renderer gpu frame 12 -o tinjauan/gpu
+```
 
 Untuk revisi, langsung sunting `gambar/daftar.py` dan kode episode. Biarkan alat menghasilkan `src/daftar.rs`. Jika alat mendeteksi perubahan manual pada daftar yang memiliki sidik, pindahkan perubahan itu ke sumbernya sebelum membuat ulang daftar.
 

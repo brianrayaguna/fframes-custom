@@ -33,7 +33,7 @@ Flofarana meminjam [alat gambar Hypoverum](scripts/aset-bersama/hypoverum/README
 3. Susun episode dari narasinya sendiri. Setelah tempo tetap, ambil waktu kata dengan [just transkrip](.agents/bersama/produksi.md#caption) melalui TinyASR lokal. Simpan jeda sumber untuk aksi, suara, dan pergantian adegan.
 4. Pilih [aset bersama](.agents/bersama/aset.md) dan [pustaka 3D](scripts/aset-bersama/pustaka/README.md) sesuai kebutuhan. Catat sumber, hak pakai, dan kredit. Jangan menyalin adegan, pemeran, tekstur, atau pilihan suara dari episode lama.
 5. Tentukan apa yang perlu terlihat saat narator mengucapkan kata kunci. Ikuti [aturan contoh awal](.agents/bersama/produksi.md#contoh-awal). Gunakan [editing-decisions](skills/editing-decisions/SKILL.md) untuk potongan dan [fframes-video](skills/fframes-video/SKILL.md) untuk implementasi. Ikuti gaya yang dipilih pengguna.
-6. Gunakan `just preview NAMA` untuk pratinjau dengan Skia. Gunakan `just render NAMA 2s..3s -o uji.mp4` untuk menguji sebagian video. Rentang CLI menyertakan awal dan mengecualikan akhir. Frame di dalam `Scene` dihitung dari awal adegan.
+6. Gunakan `just preview NAMA` untuk pratinjau dengan Skia. Pada proyek Skia baru, jalankan `cargo run --release -- --renderer skia-cpu frame 1s` dari folder proyek untuk memeriksa satu frame tanpa membuka GPU Skia. Gunakan `just render NAMA 2s..3s -o uji.mp4` untuk menguji sebagian video. Rentang CLI menyertakan awal dan mengecualikan akhir. Frame di dalam `Scene` dihitung dari awal adegan.
 7. Sebelum ekspor akhir, jalankan `just mandiri NAMA`. Tuntaskan temuan menurut [aturan proyek mandiri](.agents/bersama/aset.md#proyek-mandiri). Perintah `just render` tetap berjalan jika pemeriksaan itu memberi peringatan.
 8. Simpan ekspor baru di `projects/NAMA/output/NAMA-vNN.mp4`. Jalankan [pemeriksaan akhir](.agents/bersama/produksi.md#pemeriksaan-akhir) pada berkas yang akan diserahkan. Tautkan hasilnya dari katalog lokal `PROJECTS.md`. Simpan berkas media, takarir, pemutar, dan gambar tinjauan di luar Git.
 
@@ -53,14 +53,14 @@ Flofarana meminjam [alat gambar Hypoverum](scripts/aset-bersama/hypoverum/README
 
 - Untuk komposisi, peta, dan gerak, mulai dengan raster. Bayangan dari peta bayangan memerlukan cahaya terarah, melalui `Light::sun` atau `Light::directional(...).with_shadow(...)`. Lampu titik dan sorot menerangi tanpa memeriksa penghalang di jalur ini.
 - Jika warna yang memantul antarbenda, kaca, atau bayangan lampu setempat menjadi bukti penting, uji `Renderer::ray_traced()`. Periksa derau pada beberapa frame berturut-turut. Pertahankan gaya tinta atau lukisan yang diminta.
-- Fitur `3d` menyediakan dua metode di CPU. Tambahkan `wgpu` untuk GPU. Skia Metal mengatur komposisi. Periksa perangkat 3D secara terpisah. Lihat [pilihan perender](skills/fframes-video/references/3d.md#choose-a-renderer) dan [metode ukur](research/perender/README.md).
+- Fitur `3d` menyediakan dua metode di CPU. Tambahkan `wgpu` pada `fframes` untuk 3D di GPU. Agar Skia dapat langsung membaca tekstur raster, aktifkan `metal-wgpu` pada `fframes_skia_renderer` untuk Metal atau `wgpu` untuk Vulkan. Periksa perangkat 3D dan hasil komposisi secara terpisah. Lihat [pilihan perender](skills/fframes-video/references/3d.md#choose-a-renderer) dan [metode ukur](research/perender/README.md).
 
 ### Implementasi video
 
 - Gunakan [API Rust](skills/fframes-video/references/api.md) untuk `svgr!`, `timeline!`, media, teks, adegan, Lottie, shader, dan CLI. Lihat [audio](skills/fframes-video/references/audio.md), [caption](skills/fframes-video/references/captions.md), atau [lapisan wgpu](skills/fframes-video/references/api.md#custom-wgpu-passes) saat diperlukan.
 - Siapkan aset, geometri, dan animasi yang berulang di konstruktor. Beberapa utas dapat memanggil `render_frame` di luar urutan. Hindari operasi berkas, alokasi besar, dan kepanikan di sana. Tangani media yang hilang. Simpan pengukuran yang berhasil dalam `OnceLock` milik video.
 - Pertahankan geometri statis sebagai literal agar perender dapat memakainya kembali. Ukur teks dengan fon dan bobot yang sama seperti yang digambar. Sertakan berkas fon dalam proyek. Gunakan `stereo` saat menanam audio dua kanal melalui `include_media_dir!`.
-- Periksa gerak dan waktu dengan `timeline`, `inspect`, `strip`, dan `frame`. Periksa isi gambar 3D dari hasil render. Gunakan `audio analyze` dan `audio at` untuk memeriksa campuran.
+- Periksa gerak dan waktu dengan `timeline`, `inspect`, `strip`, dan `frame`. Untuk adegan padat teks, cocokkan `fonts --json` dengan fon proyek dan tinjau temuan `inspect RENTANG --text-overlap` pada hasil render. Periksa isi gambar 3D dari hasil render. Gunakan `audio analyze` dan `audio at` untuk memeriksa campuran.
 
 ## Konvensi kode
 
@@ -82,5 +82,5 @@ Flofarana meminjam [alat gambar Hypoverum](scripts/aset-bersama/hypoverum/README
 
 - Tempatkan uji unit Rust di `#[cfg(test)] mod tests`. Untuk perubahan terbatas, jalankan `cargo test -p PAKET NAMA_UJI`. Gunakan `cargo build` atau `cargo build --release` sesuai sasaran.
 - Untuk perubahan produksi, uji dengan bahan sementara. Periksa potongan proyek lokal yang mewakili fitur terdampak bila sesuai. Simpan hasil uji di luar Git.
-- Jalankan `cargo fmt --all -- --check`, `just clippy`, dan `just test` untuk workspace. Jalankan `just verify` sebelum menyerahkan perubahan sistem. Periksa peringatan dan laporkan bagian yang belum teruji.
+- Jalankan `cargo fmt --all -- --check`, `just clippy`, dan `just test` untuk workspace. Jalankan `just verify` sebelum menyerahkan perubahan sistem. Bila generator atau contoh panduan berubah, uji juga `just e2e-scaffold` dan `node scripts/test-skill.mjs`. Periksa peringatan dan laporkan bagian yang belum teruji.
 - Di `fframes-editor/`, gunakan `pnpm dev`, `pnpm build`, atau `pnpm rescript:clean`. Gunakan `pnpm syncpack lint` untuk konsistensi paket dan Prettier untuk berkas yang disunting. Jika penghubung editor berubah, jalankan `cargo check --lib --target wasm32-unknown-unknown` di crate penghubung.

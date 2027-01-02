@@ -90,14 +90,18 @@ is downloaded. For other codecs set `FFMPEG_DIR` to an FFmpeg 9 shared build and
 
 ## 2. Create a project
 
-For a local production, run `just new my-video --profil flofarana` with the chosen
-profile. Hypoverum accepts `--format landscape` for long videos. The profile option
-belongs to the repository wrapper. For a generic project, use `just new my-video`.
-Work inside
-`projects/my-video/`. Run Cargo there. Save versioned exports in the project output folder
-and link them in the local project catalog. Skip setup for existing projects.
+Keep an existing project's renderer and player. In this repository, run
+`just new my-video --profil flofarana --backend skia-metal` with the selected profile
+on macOS. For long Hypoverum videos, add `--format landscape`. Run Cargo inside
+`projects/my-video/`. Keep versioned exports in `output/` and link them from the
+local project catalog. For a generic project, use `just new my-video`.
 
-For a standalone installation outside the repository, install or update `cargo-fframes`.
+The Skia template uses Metal on macOS and Vulkan on Linux or Windows. To check
+a frame without opening the GPU, run `cargo run --release -- --renderer skia-cpu frame 1s`.
+For a single scene without a player, use the [CPU starter](references/cpu-workflow.md)
+or pass `--backend cpu`. Use `--fframes-path` to select a local checkout.
+
+Outside this repository, install or update `cargo-fframes` for a new project.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/dmtrKovalenko/fframes/main/scripts/new-video.sh | FFRAMES_REINSTALL=1 bash -s -- my-video --yes
@@ -122,9 +126,8 @@ Templates:
 
 Replace the template artwork and text with the project's assets.
 
-The default Skia backend supports native preview on Metal (macOS) and Vulkan
-(Linux and Windows). Use `--backend cpu` for a headless project without Skia.
-Start `cargo build --release` early so dependencies compile while you work.
+Enter the project directory (`cd my-video` in these examples). Start
+`cargo build --release` early so dependencies compile while you work.
 
 Use `cargo run --release -- <command>` for CPU and GPU work, including frame checks.
 The generated project already configures fast release rebuilds. For repeated commands, use
@@ -137,11 +140,16 @@ F() { cargo run --release -- "$@"; }
 Invoke the function as `F frame 2s`. In a workspace, select the video with `-p <package>`;
 add `--bin <name>` if it has several binaries. After building an edit, reuse the binary in
 `target/release/` for further checks or runtime argument changes. Run Cargo again after source
-or embedded-media edits. Use only the requested checks for a narrow text/layout change.
-Broaden the review when timing, scenes or audio change.
+or embedded-media edits. For direct launches, keep separate target directories for
+standalone projects. Dynamically linked CPU and Skia builds sharing `CARGO_TARGET_DIR`
+can replace each other's engine library. If you share that directory, run `F timeline`
+after switching projects to restore the matching library.
 
-To try title text in a generated project, run `./target/release/my-video frame 2s --title "Take two"`
-with the project's binary name. Save the chosen title as the default in `src/main.rs` once.
+Use only the requested checks for a narrow text or layout change. Broaden the
+review when timing, scenes or audio change.
+
+To try title text in a generated project, run `F frame 2s --title "Take two"`.
+Save the chosen title as the default in `src/main.rs` once.
 
 ## 3. Review the video
 
@@ -156,8 +164,8 @@ Report exactly which checks ran when playback is unavailable.
 ### Follow live preview comments
 
 For live review, open the first cut with `F preview --json`. Start revisions
-just before the change, for example `F preview 8.5s --json`. If a window cannot open,
-show a strip. In the player, right-click to comment, right-drag to draw and press
+just before the change, for example `F preview 8.5s --json`. Without a player or display,
+[review frames](#check-the-revision) and share a strip. In the player, right-click to comment, right-drag to draw and press
 Enter to submit.
 
 During review, read stdout until the window closes. Include the final lines on exit. Each `fframes.review` line is a separate
@@ -170,21 +178,31 @@ review, then verify and reopen the revised cut.
 
 ### Check the revision
 
-Match checks to the edit. Inspect the resulting PNGs.
+Match checks to the edit. Inspect the resulting PNGs. Run `F timeline` to find scene
+names before using one in a command. The single-scene starter has no named scenes.
 
-- Use `F strip Intro -n 12` for pacing and layout. Set cell size with `--width`.
-- Check details at full size with `F frame Intro@end`. Use `--crop x,y,w,h` for a close
-  look and `--ids` to identify elements. Use `F onion "Intro@0..Intro@1s" -n 6` for motion.
+- Use `F strip -n 8 --width 400 -o proof.png` for pacing and layout.
+- Check details at full size with `F frame start,50%,end`. Use `--crop x,y,w,h` for a close
+  look and `--ids` to identify elements. Use `F onion "0..1s" -n 6` for motion.
 - Run `F inspect` for layout and media errors. Before delivery, use `F inspect --pops`
   to find sudden changes. Check flagged regions against the intended cuts and entrances.
+- For crowded layouts, `F inspect Intro --text-overlap` checks every frame in the range.
+  It warns when two plain, opaque, solid-fill text elements with different content
+  share painted pixels for at least 0.2s while their bounds stay within one pixel of
+  the initial position. Review the location in unscaled video pixels with `F frame`.
+  The check uses CPU rendering, so it misses GPU-only effects. It skips labels inside
+  isolated groups. Large images, patterns and filtered groups can hide overlaps
+  anywhere in their bounds.
 - Check stderr for shader errors, decode failures and backend fallbacks that `inspect`
   can miss. Use `-v` for encoder details or `-vv` for libav logs. Keep stdout available
   for `--json` by logging with `fframes::log`.
-- For an encoded sample, `F render Intro --draft` renders one scene at half resolution by default.
+- For an encoded sample, `F render 0..2s --draft -o sample.mp4` renders the first
+  two seconds at half resolution. Adjust the range to the edit and choose a fresh output path.
 
 ### Addressing time
 
-`120` (frame), `3.2s`, `500ms`, `1:05.5`, `50%`, `start`, `end`; scenes by struct name, `Intro`
+Use `120` (frame), `3.2s`, `500ms`, `1:05.5`, `50%`, `start` or `end`. A review timecode
+like `00:00:02:12` selects frame 72 at 30 fps. Select scenes by struct name, `Intro`
 (also matches `IntroScene`, case-insensitive), `#3` (scene index), `Intro[1]` (second scene of
 that type); inside a scene `Intro@1.2s`, `Intro@12`, `Intro@50%`, `Intro@end`. Ranges: `a..b`
 (end exclusive), `a..`, `..b`, `all`, or a scene name for the whole scene. Separate several
@@ -195,7 +213,9 @@ times with commas.
 | command | use it to |
 | --- | --- |
 | `timeline` | see scenes, durations, audio tracks and their mix settings |
+| `fonts [--json]` | find registered family names, nominal weights and which fonts come from the system |
 | `inspect [RANGE] [--every 0.1s \| --all-frames] [--fail-on warning] [--pops]` | find problems without rendering pixels. `--pops` also finds elements that pop in or out |
+| `inspect [RANGE] --text-overlap [--fail-on warning]` | check every frame for sustained contact between text labels |
 | `strip [RANGE \| TIMES] -n N [--columns 4] [--width 480] [--crop x,y,w,h]` | review flow and motion in one image |
 | `frame TIMES [-o dir] [--svg] [--crop x,y,w,h] [--zoom N] [--ids]` | full-size PNGs (and the laid-out SVG) of chosen frames, sharp crops, labelled elements |
 | `onion RANGE -n N` | see a movement's trajectory and easing |
@@ -204,7 +224,8 @@ times with commas.
 | `render [RANGE] [-o out.mp4] [--draft]` | encode the video or a part of it (audio cut to match) |
 | `audio analyze [RANGE] [--waveform w.png]` | loudness (LUFS), true peak, clipping, silence, per scene |
 | `audio at TIMES` | inspect active tracks, source positions and gain at a sample |
-| `audio render [RANGE] -o a.wav` | the mix as a WAV file |
+| `audio render [RANGE] -o a.wav` | stream the mix to WAV or RF64 |
+| `audio stems -o review` | export the four production groups and master to a fresh directory in this checkout |
 
 ### Browser editor
 
@@ -307,5 +328,5 @@ Report the output path and duration.
 - ``can't find crate for `fframes_media_dir_macro` `` on macOS 27 while the file exists: the
   proc macro was linked by an older Rust whose output the macOS 27 loader rejects (a "LINKEDIT
   string pool" error). Update Rust (`rustup update`; 1.98 works) and rebuild.
-- Text renders in the wrong font or not at all: `inspect` shows "No match for ... font-family";
-  add the font file to `media/` and use its exact family name.
+- If `F inspect` reports "No match for ... font-family", run `F fonts` to check the exact
+  family name. Compare `F fonts --json` across machines and ship required fonts in `media/`.

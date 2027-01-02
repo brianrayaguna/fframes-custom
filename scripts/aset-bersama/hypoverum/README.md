@@ -24,7 +24,7 @@ Di bagian `[dependencies]` pada `projects/loket/Cargo.toml`, tambahkan satu bari
 hypoverum = { path = "../../scripts/aset-bersama/hypoverum" }
 ```
 
-Untuk [judul 3D](#judul-dan-caption) atau [latar 3D](#padukan-lembaran-dan-latar-3d), tambahkan `features = ["judul"]` ke entri `hypoverum`. Tambahkan `"3d"` dan `"wgpu"` ke daftar fitur `fframes` yang sudah ada. Pakai [ukuran ekspor](../../../.agents/bersama/produksi.md#ekspor) saat menyiapkan video akhir.
+Untuk [judul 3D](#judul-dan-caption) atau [latar 3D](#padukan-lembaran-dan-latar-3d), tambahkan `features = ["judul"]` ke entri `hypoverum`. Tambahkan `"3d"` dan `"wgpu"` ke daftar fitur `fframes` yang sudah ada. Untuk berbagi tekstur raster dengan Skia di Mac, tambahkan `"metal-wgpu"` pada `fframes_skia_renderer`. Periksa [jalur GPU](../../../skills/fframes-video/references/3d.md#choose-a-renderer) dan pakai [ukuran ekspor](../../../.agents/bersama/produksi.md#ekspor) saat menyiapkan video akhir.
 
 ## Pakai gambar dari koleksi
 

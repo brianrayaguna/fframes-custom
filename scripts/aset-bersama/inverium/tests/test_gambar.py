@@ -120,7 +120,10 @@ class Tahap(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             p = Path(t)
             (p / "src").mkdir()
-            (p / "Cargo.toml").write_text('[package]\nname = "uji-inverium"\n\n[dependencies]\nfframes = "1"\n')
+            (p / "Cargo.toml").write_text(
+                '[package]\nname = "uji-inverium"\n\n[dependencies]\nfframes = "1"\n'
+                'fframes_skia_renderer = { version = "1", features = ["vulkan", "cli"] }\n'
+            )
             gambar.mulai(p)
             self.assertIn("use uji_inverium::", (p / "src/main.rs").read_text())
             self.assertIn("\ninverium = { path", (p / "Cargo.toml").read_text())
@@ -128,6 +131,17 @@ class Tahap(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 gambar.mulai(p)
             self.assertEqual((p / "src/lib.rs").read_text(), "milik saya")
+
+    def test_mulai_melindungi_templat_sebelum_pemilihan_perender(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t)
+            lama = ('[package]\nname = "lukis"\n\n[dependencies]\n'
+                    'fframes_skia_renderer = { version = "1", features = ["metal"] }\n')
+            (p / "Cargo.toml").write_text(lama)
+            with self.assertRaisesRegex(SystemExit, "cli"):
+                gambar.mulai(p)
+            self.assertEqual((p / "Cargo.toml").read_text(), lama)
+            self.assertFalse((p / "src").exists())
 
 
 class Rakit(unittest.TestCase):

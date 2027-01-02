@@ -88,7 +88,9 @@ Untuk memeriksa adegan dan menyimpan ekspor berversi, jalankan dari akar repo.
 ```sh
 cd projects/video-saya
 cargo run --release -- timeline
+cargo run --release -- fonts --json
 cargo run --release -- inspect
+cargo run --release -- inspect 2s..4s --text-overlap
 cargo run --release -- strip -n 12
 cargo run --release -- audio analyze
 mkdir -p output
@@ -98,6 +100,16 @@ cargo run --release -- render -o output/video-saya-v01.mp4
 Naikkan nomor versi untuk setiap ekspor. Tautkan hasilnya dari katalog lokal
 `PROJECTS.md` di akar repo. Simpan laporan Markdown dan data CSV yang dapat
 dipakai ulang di `research/`.
+
+Sesuaikan rentang pemeriksaan dengan adegan. `--text-overlap` mencari teks
+yang bertumpuk cukup lama saat posisinya hampir tetap. Untuk label bergerak,
+lihat frame sebelum dan sesudahnya. Salin kode waktu dari pemutar ke
+`cargo run --release -- frame 00:00:02:12`. Pada 30 fps, perintah ini mengambil F72.
+
+Pada proyek Skia baru, pilih `--renderer skia-cpu` untuk memeriksa gambar
+tanpa membuka GPU Skia. Gunakan `--renderer gpu` untuk memeriksa hasil di
+Metal atau Vulkan. Pada proyek lama, periksa [cara mendaftarkan perender](skills/fframes-video/references/api.md#the-projects-command-line)
+sebelum memakai kedua opsi itu.
 
 ## Panduan tim
 
@@ -141,6 +153,9 @@ just test-produksi
 
 `just test-produksi` memeriksa panduan, proyek sementara, aset, suara, dan perender.
 `just verify` juga menjalankan uji sinkronisasi lokal, pemformatan, Clippy, dan tes workspace.
+Untuk menguji templat Skia dan contoh CPU dalam direktori sementara, jalankan
+`just e2e-scaffold` dan `node scripts/test-skill.mjs`. Lihat [uji editor](fframes-editor/README.md#verification)
+untuk memeriksa penghubung WASM, pemutar, serta ekspor di peramban.
 Untuk mengubah angka baku, sunting [profil.json](scripts/aset-bersama/profil.json),
 jalankan `python3 scripts/aset-bersama/kontrak.py`, lalu cocokkan tabel panduan.
 Periksa [aturan pemeliharaan](.agents/bersama/produksi.md#pemeliharaan-profil).
@@ -166,6 +181,9 @@ git config remote.pushDefault custom
 Cocokkan versi di [manifest mesin](fframes/Cargo.toml) dengan `git describe --tags --always`
 dan commit yang dipakai proyek. Sebelum mengubah panduan API, periksa fitur di kode
 lokal serta dependensi proyek. Nomor versi dapat tetap sama setelah penambahan fitur.
+Untuk mengetahui apakah suatu perubahan sudah masuk, gunakan
+`git merge-base --is-ancestor origin/main HEAD` setelah mengambil data terbaru.
+Kode keluar 0 berarti semua commit pada `origin/main` sudah menjadi bagian riwayat lokal.
 
 Ikuti urutan berikut jika pengguna meminta sinkronisasi.
 

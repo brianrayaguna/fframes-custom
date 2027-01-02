@@ -50,6 +50,8 @@ Tentukan suasana dari narasi dan reaksi tokoh sebelum mencari lagu. Tulis piliha
 
 ## Periksa campuran
 
+Untuk memeriksa kontak di antara dua frame, jalankan `cargo run --release -- audio at 224ms,225ms --json` dari proyek. Pada 48 kHz, kedua waktu itu memilih sampel 10.752 dan 10.800. Nomor frame atau kode waktu pemutar memilih sampel pertama frame. Gunakan `audio stems -o DIREKTORI_BARU` untuk membandingkan empat kelompok suara sebelum pembatas puncak dengan campuran akhir. Pada berkas di atas batas WAV 4 GiB, periksa dukungan RF64 di alat penerima.
+
 1. Sebelum merender gambar, jalankan `just audio NAMA PROFIL` dari akar repositori. Jika waktu kata tersimpan di luar `media/caption.json`, tambahkan `--caption BERKAS`. Jika latar sengaja dihentikan, tandai rentangnya dengan `--hening AWAL..AKHIR`.
 2. Buka `tinjauan/audio/laporan.json`. Dengarkan frasa penting dan hingga lima bagian yang paling berisiko tertutup latar. Periksa apakah efek bertumpuk atau seluruh campuran mendadak melemah. Bedakan jeda latar dari hening pada seluruh campuran. Pertahankan jeda yang membantu penonton mengikuti cerita.
 3. Buat cuplikan mono dengan `--dengar AWAL..AKHIR`. Pada volume tetap, bandingkan bagian yang sama dari rekaman sumber, narasi olahan dan campuran akhir. Dengarkan juga campuran stereo dan hasilnya di pengeras suara kecil.

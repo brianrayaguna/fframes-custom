@@ -34,7 +34,7 @@ Buat proyek dengan `just new NAMA --profil geoverum`. Gunakan peta tegak 9:16 pa
 3. Cocokkan nama, tahun, satuan, dan status wilayah dengan sumber tepercaya. Periksa tahun data batas wilayah.
 4. Tentukan [apa yang perlu dipahami penonton](references/panduan.md#susun-cerita) setelah tiap bagian narasi. Pilih gambar yang memperlihatkan buktinya.
 5. Catat [gerak tiap lapisan](references/panduan.md#atur-gerak-tiap-lapisan) sesuai rekaman. Jika perlu berpindah sudut, pilih [patokan untuk kembali ke peta](references/panduan.md#pilih-latar).
-6. Pilih aset sesuai dengan [aturan aset bersama](../../bersama/produksi.md#aset). Periksa ketajaman citra peta pada jarak kamera terdekat.
+6. Pilih aset sesuai dengan [aturan aset bersama](../../bersama/produksi.md#aset). Periksa ketajaman citra peta pada jarak kamera terdekat. Untuk peta SVG, gunakan [Camera2D](../../../skills/fframes-video/references/api.md#animation) pada kelompok peta. Letakkan caption di luar kelompok itu. Periksa tabrakan nama tempat saat kamera berhenti dan selama perpindahan.
 7. Uji bagian yang paling mudah disalahpahami lebih dulu. Bandingkan hasilnya dengan adegan sejenis dari video standar.
 8. Susun [suara](references/panduan.md#atur-suara) dengan `Profil::Geoverum`. Jalankan `just audio NAMA geoverum`. Periksa [keterbacaan peta](references/panduan.md#periksa-hasil) dan [berkas ekspor](../../bersama/produksi.md#pemeriksaan-akhir).
 9. Buat [sampul](references/panduan.md#buat-sampul) dan laporkan hasil pemeriksaan.
