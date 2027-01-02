@@ -6,6 +6,7 @@ publish = false
 
 [dependencies]
 fframes = { path = "../../../fframes", features = ["compile-time-svgtree", "captions"] }
+rayon = { version = "1.10", optional = true }
 
 [dev-dependencies]
 fframes_skia_renderer = { path = "../../../fframes-skia-renderer", features = ["metal"] }
@@ -13,6 +14,8 @@ fframes_skia_renderer = { path = "../../../fframes-skia-renderer", features = ["
 [features]
 # Judul 3D. Proyek juga menyalakan `wgpu` pada fframes agar huruf dirender di GPU.
 judul = ["fframes/3d"]
+# Latar berbahan nyata dengan cahaya yang dihitung sekali. Proyek juga menyalakan `wgpu`.
+latar = ["judul", "dep:rayon"]
 
 [workspace]
 

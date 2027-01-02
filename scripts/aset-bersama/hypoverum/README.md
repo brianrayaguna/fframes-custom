@@ -24,7 +24,7 @@ Di bagian `[dependencies]` pada `projects/loket/Cargo.toml`, tambahkan satu bari
 hypoverum = { path = "../../scripts/aset-bersama/hypoverum" }
 ```
 
-Untuk [judul 3D](#judul-dan-caption) atau [latar 3D](#padukan-lembaran-dan-latar-3d), tambahkan `features = ["judul"]` ke entri `hypoverum`. Tambahkan `"3d"` dan `"wgpu"` ke daftar fitur `fframes` yang sudah ada. Untuk berbagi tekstur raster dengan Skia di Mac, tambahkan `"metal-wgpu"` pada `fframes_skia_renderer`. Periksa [jalur GPU](../../../skills/fframes-video/references/3d.md#choose-a-renderer) dan pakai [ukuran ekspor](../../../.agents/bersama/produksi.md#ekspor) saat menyiapkan video akhir.
+Untuk [latar dan benda nyata](#latar-dan-benda-nyata), tambahkan `features = ["latar"]` ke entri `hypoverum`. Fitur ini sudah mencakup `judul`. Untuk [judul 3D](#judul-dan-caption) saja, cukup `features = ["judul"]`. Tambahkan `"3d"` dan `"wgpu"` ke daftar fitur `fframes` yang sudah ada. Untuk berbagi tekstur raster dengan Skia di Mac, tambahkan `"metal-wgpu"` pada `fframes_skia_renderer`. Periksa [jalur GPU](../../../skills/fframes-video/references/3d.md#choose-a-renderer) dan pakai [ukuran ekspor](../../../.agents/bersama/produksi.md#ekspor) saat menyiapkan video akhir.
 
 ## Pakai gambar dari koleksi
 
@@ -261,11 +261,66 @@ let pusat = titik_3d(titik, 1.7);
 
 - Gunakan `kamera` saat merender latar. Ubah setiap patokan dengan `titik_3d`. Pemetaan sumbu panggung ke ruang 3D adalah (x, z, −y). `kamera.project(pusat, 1080., 1920.)` dan `kam.layar(titik)` memberi posisi yang sama sebelum `bingkai`. Kedalaman `project` memakai meter.
 - Gunakan `tinta::Lukis` untuk bayangan bertingkat dan kontur. Lapisan warna `Lukis` memakai `Unlit`. Untuk spion, render pandangan pantul dengan kamera terpisah dan batasi dengan bentuk kaca.
-- Untuk latar dengan material yang bereaksi terhadap cahaya, pilih [metode render](../../../skills/fframes-video/references/3d.md#choose-a-renderer) sesuai bidikan. Gunakan raster untuk bayangan cahaya terarah dan pantulan pada satu bidang. Uji `Renderer::ray_traced()` bila warna pantulan antarbenda atau bayangan lampu titik menjelaskan adegan. Periksa arah cahaya pada tubuh, bayangan kaki, dan lantai dari kamera yang sama. Periksa orientasi kiri dan kanan serta pantulan sebelum kata penentu. Siapkan renderer, tekstur dan model di konstruktor. Jika kamera dan cahaya diam, pakai kembali latar yang dirender sekali.
+- Untuk latar dengan material yang bereaksi terhadap cahaya, gunakan [modul `latar`](#latar-dan-benda-nyata). Modul ini menghitung bayangan dan pantulan sekali, lalu merender tiap frame dengan raster. Periksa arah cahaya pada tubuh, bayangan kaki, dan lantai dari kamera yang sama. Periksa orientasi kiri dan kanan serta pantulan sebelum kata penentu. Siapkan renderer, tekstur dan model di konstruktor. Jika kamera dan cahaya diam, pakai kembali latar yang dirender sekali.
 - Gambar lembaran sesuai sudut bidikan. Untuk titik di kepala seperti contoh di atas, gunakan `tokoh.dari_kepala().taruh(...)`. Jika gambar tubuh hanya sampai dada, pastikan potongannya berada di luar bingkai atau di balik meja.
 - Pada pose netral, gunakan `rupa.cahaya_lembar(tubuh_dan_mimik, 1)` agar warna cahaya utama mengenai pakaian dan wajah bersama. Gunakan ID unik. Lewati langkah ini jika warna lampu sudah menyatu dengan pose. Warna ini tidak membuat bayangan jatuh. Gambar bayangan pada lantai sesuai arah lampu. Gunakan `bayangan` hanya untuk kontak di tanah.
 - Susun latar, bayangan, tokoh dan benda depan berurutan. Gabungkan dengan `bingkai` sekali. Lembaran tidak membaca kedalaman mesh. Jika tangan bertukar sisi dengan benda, pisahkan bagian depan dan belakang atau gunakan `tokoh3d`. Untuk kemiringan kamera, sediakan gambar berlebih di tepi latar. Periksa sudut kanvas setelah rotasi.
 - Periksa proyeksi patokan di awal dan akhir. Jika arah muka atau sisi benda berubah, ganti pose sesuai sudut. Jangan memutar lembaran datar untuk meniru perubahan perspektif.
+
+### Latar dan benda nyata
+
+Modul `latar` merender ruangan, perabot, alam, dan benda dengan bahan nyata di fframes, tanpa Blender. Bayangan dan pantulan antarbenda dihitung sekali per titik jaring, lalu disimpan di folder proyek. Perubahan kamera, tokoh, atau terang lampu tidak memerlukan hitung ulang. Perubahan jaring, bahan, letak benda, atau sumber cahaya memicu hitung ulang secara otomatis.
+
+Mulai dari dua contoh. [`latar.rs`](contoh/latar.rs) berisi ruang siang dengan jendela, lampu, dan meja di depan tokoh. [`unsur.rs`](contoh/unsur.rs) berisi tepi danau dengan api, asap, air, ikan, dan lentera di tangan. Susun ruangan episode dari ceritanya sendiri. Jalankan perintah berikut dari akar repositori pada proyek baru.
+
+```sh
+pustaka=scripts/aset-bersama/hypoverum
+proyek=projects/loket
+mkdir -p "$proyek/gambar" "$proyek/examples"
+cp "$pustaka/contoh/utuh.py" "$proyek/gambar/daftar.py"
+cp "$pustaka/contoh/bawa.py" "$proyek/gambar/tokoh_baru.py"
+cp "$pustaka/contoh/latar.rs" "$pustaka/contoh/unsur.rs" "$proyek/examples/"
+"$pustaka/alat/gambar.sh" "$proyek" semua
+(cd "$proyek" && cargo run --release --example latar -- frame 0.5s -o gambar/uji)
+```
+
+Di `Cargo.toml` proyek, tambahkan `"3d"` dan `"wgpu"` pada `fframes`, `"metal-wgpu"` pada `fframes_skia_renderer`, serta `pustaka_bersama = { path = "../../scripts/aset-bersama/pustaka" }`.
+
+| Yang dibuat | Cara |
+|---|---|
+| Dinding dengan jendela atau pintu | `Susun::dinding` dengan daftar lubang. Jangan menyusun satu dinding dari beberapa balok karena sambungannya terlihat. |
+| Perabot, tanaman, kendaraan, makanan, hewan di lingkungan | `isi_model(&muat::glb(...), warna)`, lalu `Susun::model` |
+| Benda yang menutupi tokoh | Isi `depan` dengan `true`. Pasang topeng kedua dari `gambar` sebagai `<mask>` di sekeliling lembaran. |
+| Pintu, tutup, atau roda yang bergerak | `Susun::bergerak`. Daftarkan posisi awal dan akhirnya di `Setelan::keadaan`, lalu campur dengan bobot di `Saat::keadaan`. |
+| Lampu yang berkedip atau padam | Masukkan ke kelompok cahaya 1 atau 2, lalu ubah `Saat::terang`. |
+| Matahari, lampu, layar, langit | `Sumber::Matahari`, `Titik`, `Sorot`, `Panel`, dan `Setelan::langit` dari [HDRI](../pustaka/README.md#cahaya-hdri) |
+| Api, bara, asap, air | `efek::api`, `bara`, `asap`, dan `air`, dipasang di `Saat::isi`. Kalikan kelompok cahaya api dengan `efek::kedip`. |
+| Hujan dan percikan | `cuaca::hujan` dan `percik` dari [pustaka bersama](../pustaka/README.md#isi). Salin simpulnya ke `Saat::isi` dengan `scene.nodes().map(\|(_, n)\| n.clone())`. |
+| Bayangan tokoh pada lantai | Kapsul dan dua sepatu `Jenis::Hantu` di tempat tokoh berdiri. Bentuk ini tidak ikut tergambar. |
+
+- Kecilkan `Susun::batas` di tempat bayangan harus tajam. Gunakan 0,1 m untuk dinding, 0,05 m untuk lantai di sekitar kaki, dan 0,025 m untuk daun meja. Gunakan `arah: 32` saat menata dan 192 untuk hasil akhir.
+- Benda di `Saat::isi` diterangi cahaya di sekitar `Setelan::pantul_di` dan tidak membayangi ruangan. Letakkan titik itu di dekat benda tersebut. Pasang benda yang menetap di `Susun`.
+- Atur terang keseluruhan dengan `Film::exposure`, bukan dengan mengubah semua lampu.
+- Hindari bintang atau titik kecil yang sangat terang di luar fokus karena kaburnya pecah menjadi serpihan. Lukis titik itu pada langit.
+- Simpan berkas `cahaya-*.bin` di luar Git. Berkas dibuat ulang saat hilang.
+
+#### Siapkan benda sesuai narasi
+
+Tentukan benda dan hewan dari daftar adegan. Jangan mengunduh model untuk persediaan karena ruang penyimpanan terbatas.
+
+1. Pakai model dari koleksi jika sudah ada.
+2. Jika belum ada, buat bentuknya di kode dengan bahan dari koleksi. Cara ini cocok untuk bangunan, perabot, alat, dan kendaraan sederhana.
+3. Untuk bentuk yang sulit dibuat nyata, misalnya hewan berbulu, cari satu foto, video, atau model dengan izin pakai yang jelas. Sebutkan ukuran berkasnya dan minta izin pengguna sebelum mengunduh.
+4. Ringankan model dan tekstur sesuai ukurannya di layar. Simpan hanya di folder episode, catat sumbernya, lalu hapus berkas unduhan mentah.
+
+#### Benda di tangan
+
+Kepalan tokoh bertinta dapat memegang benda nyata tanpa pemotongan manual.
+
+1. Di `gambar/tokoh_baru.py`, tentukan titik gagang dalam T dan hitung pergelangan dengan `pegang`. [`bawa.py`](contoh/bawa.py) memakai gagang mendatar di `GAGANG`.
+2. Di Rust, letakkan gagang benda pada `titik_3d(GAGANG, T)`. Render dengan `Latar::benda`.
+3. Susun lembaran tokoh, gambar benda, lalu lembaran yang sama dengan `clipPath` lingkaran di sekitar kepalan. Jari menutupi gagang, sedangkan benda menutupi badan.
+4. Periksa tiga frame berurutan saat benda diambil dan dilepas. Jika benda ikut berputar, hitung matriksnya dari titik gagang pada tiap pose.
 
 ### Bidik satu patokan
 
@@ -327,12 +382,14 @@ let biasa = Taruh::default();
 | `peralihan` | `geser`, `putar`, `asap` dan `tutup` di sekitar potongan, `kabur` satu layar, serta `nada` untuk kontras akhir |
 | `judul` | Judul 3D yang muncul huruf demi huruf |
 | `caption` | Caption satu atau dua kata |
+| `latar` | [Ruangan dan benda nyata](#latar-dan-benda-nyata) dengan cahaya yang dihitung sekali |
+| `efek` | Api, bara, asap, dan air nyata |
 | `tinta` | Gaya tinta untuk ruang 3D: tiga lapisan, garis, cahaya bertingkat, lensa dan warna |
 | `sambung` | Sambungan kamera antarbidikan di ruang 3D: maju, mundur, kibas, putar, dan gumpalan penutup lensa |
 | `jar` | Jaring pahatan Blender dari `film/<nama>.jar` dan mata goyang untuk ruang 3D |
 | `tokoh3d` | Tokoh 3D berbadan menyatu, pose, jari, wajah dan lengan sudut pandang orang pertama |
 
-`tinta`, `sambung`, `jar`, dan `tokoh3d` tersedia bersama fitur `judul`. Buat satu `tinta::Lukis` di konstruktor video, lalu panggil `gambar(frame, &scene, &kamera, &rupa)` untuk tiap bidikan. Pilih `Rupa::siang()`, `badai()`, `senja()`, `malam()`, `dalam()` atau `laut_dalam()` sebagai titik awal cahaya. Isi `gerak` untuk kabur gerak. Gunakan `fokus: Some((jarak_meter, radius_piksel_kanvas))` untuk kedalaman lensa. Pertahankan jarak fokus di bawah `jauh`. Gunakan `pijar: 0.0` saat sorotan menghilangkan tepi benda. Buat `tokoh3d::Tokoh` dari satu tekstur kuas, lalu atur `Pose` pada tiap frame.
+`latar` dan `efek` tersedia bersama fitur `latar`. `tinta`, `sambung`, `jar`, dan `tokoh3d` tersedia bersama fitur `judul`. Buat satu `tinta::Lukis` di konstruktor video, lalu panggil `gambar(frame, &scene, &kamera, &rupa)` untuk tiap bidikan. Pilih `Rupa::siang()`, `badai()`, `senja()`, `malam()`, `dalam()` atau `laut_dalam()` sebagai titik awal cahaya. Isi `gerak` untuk kabur gerak. Gunakan `fokus: Some((jarak_meter, radius_piksel_kanvas))` untuk kedalaman lensa. Pertahankan jarak fokus di bawah `jauh`. Gunakan `pijar: 0.0` saat sorotan menghilangkan tepi benda. Buat `tokoh3d::Tokoh` dari satu tekstur kuas, lalu atur `Pose` pada tiap frame.
 
 ## Sambungkan bidikan 3D
 

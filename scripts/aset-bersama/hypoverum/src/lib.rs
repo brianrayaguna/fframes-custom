@@ -2,11 +2,15 @@
 //! `README.md` menunjukkan cara memakainya di proyek.
 pub mod benda;
 pub mod caption;
+#[cfg(feature = "latar")]
+pub mod efek;
 pub mod gerak;
 #[cfg(feature = "judul")]
 pub mod jar;
 #[cfg(feature = "judul")]
 pub mod judul;
+#[cfg(feature = "latar")]
+pub mod latar;
 pub mod panggung;
 pub mod peralihan;
 #[cfg(feature = "judul")]

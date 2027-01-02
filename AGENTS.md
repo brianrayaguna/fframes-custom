@@ -24,7 +24,7 @@ Utamakan nama profil yang dipilih pengguna. Jika tidak ada nama, pilih menurut c
 
 Topik geografi saja tidak menentukan Geoverum. Topik sejarah saja tidak menentukan Inverium. Jika dua gaya masih masuk akal, gunakan rujukan visual dan maksud pengguna. Saat membuat episode, baca panduan profil terpilih saja.
 
-Flofarana meminjam [alat gambar Hypoverum](scripts/aset-bersama/hypoverum/README.md#tambah-gambar-untuk-episode) untuk tokoh, hewan, benda, dan latar baru. Buat model dan pose pemeran di Blender. Periksa [sendi dan genggaman](research/flofarana/sambungan.md) dari kamera adegan. Gunakan Skia untuk tinta dan fframes untuk komposisi, tatapan, serta waktu pose. Jangan merakit pemeran dari bentuk SVG atau mengambil pemeran koleksi Hypoverum. Jika narasi memerlukan foto asli, telusuri sumber dan izin pakainya. Pertahankan caption serta tempo Flofarana pada 30 fps.
+Flofarana meminjam [alat gambar Hypoverum](scripts/aset-bersama/hypoverum/README.md#tambah-gambar-untuk-episode) untuk pemeran baru. Buat model dan pose pemeran di Blender. Di Flofarana dan Hypoverum, hanya tokoh yang bertinta. Render latar, benda, hewan di lingkungan, dan efek secara nyata dengan [modul `latar`](scripts/aset-bersama/hypoverum/README.md#latar-dan-benda-nyata) di fframes. Periksa [sendi dan genggaman](research/flofarana/sambungan.md) dari kamera adegan. Gunakan Skia untuk tinta dan fframes untuk komposisi, tatapan, serta waktu pose. Jangan merakit pemeran dari bentuk SVG atau mengambil pemeran koleksi Hypoverum. Jika narasi memerlukan foto asli, telusuri sumber dan izin pakainya. Pertahankan caption serta tempo Flofarana pada 30 fps.
 
 ## Membuat dan merevisi episode
 

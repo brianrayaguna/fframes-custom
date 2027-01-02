@@ -8,7 +8,7 @@ description: >-
 
 # Hypoverum
 
-Gambar tokoh dengan kepala putih hampir bulat, pipi yang sedikit berbeda dan dagu pendek yang bergeser dari tengah. Pertahankan kontur gelap dan bayangan tegas pada tokoh. Bangun lingkungan dengan skala, bahan, arah cahaya dan kedalaman yang konsisten. Saat tokoh bereaksi, pilih bagian yang bergerak sesuai makna ucapan. Tatapan dapat berpindah lebih dahulu sementara tubuh tetap diam.
+Gambar tokoh dengan kepala putih hampir bulat, pipi yang sedikit berbeda dan dagu pendek yang bergeser dari tengah. Pertahankan kontur gelap dan bayangan tegas pada tokoh. Buat semua unsur selain tokoh tampak nyata, termasuk latar, perabot, benda yang dipegang, hewan di lingkungan, api, asap, dan air. Gunakan skala, bahan, arah cahaya dan kedalaman yang konsisten. Saat tokoh bereaksi, pilih bagian yang bergerak sesuai makna ucapan. Tatapan dapat berpindah lebih dahulu sementara tubuh tetap diam.
 
 Baca [aturan produksi bersama](../../bersama/produksi.md). Tentukan berkas yang perlu dikerjakan menurut [cakupan permintaan](../../bersama/produksi.md#cakupan-permintaan).
 
@@ -20,8 +20,9 @@ Tentukan dahulu perubahan yang membuktikan ucapan dalam [daftar adegan](referenc
 
 | Yang perlu terlihat | Jalur |
 |---|---|
-| Ekspresi, kostum atau genggaman dari satu sisi | Buat pose dengan Blender dan Skia melalui `gambar.sh`. Gunakan `panggung` untuk lantai dan lembaran. |
-| Tokoh bertinta di jalan, kabin atau ruangan dengan benda bertekstur | Padukan lembaran dengan [latar 3D dan satu kamera](../../../scripts/aset-bersama/hypoverum/README.md#padukan-lembaran-dan-latar-3d). Samakan cahaya, tumpuan dan bagian yang saling menutupi. |
+| Ruangan, jalan, alam, perabot, dan efek di semua bidikan | Render dengan [modul `latar`](../../../scripts/aset-bersama/hypoverum/README.md#latar-dan-benda-nyata) di fframes, tanpa Blender. |
+| Ekspresi, kostum atau genggaman dari satu sisi | Buat pose tokoh dengan Blender dan Skia melalui `gambar.sh`. Pasang lembarannya dengan [kamera yang sama](../../../scripts/aset-bersama/hypoverum/README.md#padukan-lembaran-dan-latar-3d). Samakan cahaya, tumpuan dan bagian yang saling menutupi. |
+| Tokoh memegang atau memakai benda | Gambar kepalan bertinta, lalu render [benda nyata di tangan](../../../scripts/aset-bersama/hypoverum/README.md#benda-di-tangan). |
 | Kamera mengitari tubuh, sudut pandang orang pertama atau kontak yang berubah sisi | Gunakan `tokoh3d` dan `tinta` dengan fitur `judul`. Untuk tangan di depan kamera, gunakan `lengan_pov`. |
 
 ## Video acuan

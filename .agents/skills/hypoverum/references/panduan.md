@@ -87,7 +87,7 @@ Jika penonton mengikuti tokoh, arahkan tatapannya sebelum memotong ke sasaran. J
 
 ## Pilih gaya gambar
 
-Pertahankan wajah putih bertinta dan bidang bayangan tegas pada tubuh. Gunakan detail bahan pada lingkungan dan benda yang menjelaskan tindakan. Pertahankan serat kain, pantulan logam atau tekstur batu pada skala yang sesuai. Hindari pori kulit dan kilap plastik pada wajah. Jika cerita memerlukan arsip, masukkan foto ke dalam koran atau bingkai.
+Pertahankan wajah putih bertinta dan bidang bayangan tegas pada tubuh serta pakaian tokoh. Render semua unsur lain dengan [bahan dan cahaya nyata](../../../../scripts/aset-bersama/hypoverum/README.md#latar-dan-benda-nyata), termasuk latar, perabot, benda di tangan, api, asap, dan air. Hewan di lingkungan tampak nyata. Hewan yang menjadi tokoh cerita digambar bertinta. Caption, judul, panah, dan label tetap mengikuti gaya profil. Hindari pori kulit dan kilap plastik pada wajah. Jika cerita memerlukan arsip, masukkan foto ke dalam koran atau bingkai.
 
 Ukur tebal garis terhadap lebar kepala yang terlihat. Gunakan angka berikut untuk memulai gambar. Sesuaikan dengan ukuran tokoh di layar.
 
@@ -100,7 +100,7 @@ Ukur tebal garis terhadap lebar kepala yang terlihat. Gunakan angka berikut untu
 | Bayangan | Pisahkan sisi terang dan gelap dengan satu tepi tegas. Tambahkan garis terang di sisi yang menghadap sumber cahaya. Untuk jendela sore, lampu sorot, atau api, pilih [`senja`, `sorot`, atau `api`](../../../../scripts/aset-bersama/hypoverum/README.md#daftar-gambar). |
 | Nada | Pada bidikan reaksi, pisahkan mata dari pipi dan rambut. Pada bidikan mekanisme, beri kontras tertinggi pada kontak. |
 | Warna | Pertahankan warna penanda benda atau tokoh saat sudut berubah. Kurangi kejenuhan benda yang bersaing dengannya. |
-| Jarak | Beri benda dekat garis gelap tebal. Tipiskan garis benda jauh. Turunkan kontras di belakang wajah. |
+| Jarak | Pisahkan benda dekat dan jauh dengan fokus lensa serta cahaya. Turunkan kontras di belakang wajah. |
 
 ### Arahkan cahaya dan warna
 
@@ -130,6 +130,7 @@ Turunkan bahu hingga leher tertutup. Pilih pakaian dan benda sesuai dengan peran
 | Tangan | 0,35 sampai 0,45 kali lebar kepala |
 
 - Pilih [kostum, pose, ekspresi dan latar](../../../../scripts/aset-bersama/hypoverum/README.md#isi-yang-tersedia) sesuai adegan. Daftarkan hanya yang dipakai di `gambar/daftar.py`.
+- Tentukan batas gambar tubuh per bidikan. Untuk bidikan dekat, atau jika meja tertutup menyembunyikan bagian bawah, setengah badan cukup. Gambar sampai sepatu jika kaki terlihat, misalnya di kolong meja yang terbuka.
 - Simpan tokoh, kostum dan properti khusus cerita di [folder episode](../../../../scripts/aset-bersama/hypoverum/README.md#tambah-gambar-untuk-episode).
 - Gunakan satu kostum utama sepanjang video. Ganti hanya jika tokoh berperan sebagai orang lain.
 - Bedakan warna atasan dari warna latar.
@@ -161,7 +162,7 @@ Turunkan bahu hingga leher tertutup. Pilih pakaian dan benda sesuai dengan peran
 2. Jika ruang menjelaskan sebab, buat jalur yang dapat diikuti mata. Gunakan marka jalan untuk menunjukkan jalur kendaraan, pipa untuk aliran, atau kabel untuk arah turun. Sisakan bagian yang sama saat berpindah ke detail.
 3. Bedakan bahan lewat respons terhadap cahaya. Gunakan serat dan sambungan searah papan, pantulan sempit pada logam, tepi ganda pada kaca dan bayangan rapat di celah batu. Batasi bekas pakai pada tempat yang terinjak, tergesek atau disentuh.
 4. Tempatkan benda depan sebagai pembatas pandangan. Pisahkan lapisan yang harus menutup tangan atau kaki. Lunakkan detail jauh dengan kabut berwarna lingkungan. Pertahankan ketajaman tepi bukti.
-5. Untuk gerak yang membuka sisi benda, gunakan [latar 3D dan satu kamera](../../../../scripts/aset-bersama/hypoverum/README.md#padukan-lembaran-dan-latar-3d). Untuk satu sisi tetap, gunakan [alat ruang](../../../../scripts/aset-bersama/hypoverum/README.md#susun-ruangan) dengan tekstur lantai dan dinding.
+5. Susun latar dengan [modul `latar`](../../../../scripts/aset-bersama/hypoverum/README.md#latar-dan-benda-nyata) dan pakai kamera yang sama untuk tokoh. Siapkan hanya [benda yang diperlukan narasi](../../../../scripts/aset-bersama/hypoverum/README.md#siapkan-benda-sesuai-narasi).
 6. Jika lokasi tidak berubah, pertahankan arah bayangan, keausan, tulisan dan keadaan benda setelah tindakan. Periksa ejaan papan. Hilangkan detail yang menyerupai petunjuk palsu.
 
 ## Gambar wajah
@@ -302,7 +303,7 @@ Gunakan panjang fokus `Kam.f` dalam piksel kanvas. Bandingkan dua jarak dengan t
 | Tangan dan reaksi dalam satu bidang | Mulai dengan f = 1920. Pertahankan hubungan telapak dan sasaran. |
 | Memisahkan ekspresi dari keramaian | Coba f = 2400 sambil mundur. Periksa apakah latar yang membesar justru menutup siluet. |
 
-Jika bukti ada pada pantulan, pertahankan bingkai kaca sebagai pembanding. Jika memakai `Lukis`, render pantulan terpisah di balik batas kaca. Jika latar memerlukan cahaya yang memantul antarbenda, uji [perender 3D](../../../../skills/fframes-video/references/3d.md#choose-a-renderer) pada latar. Pertahankan kontur dan bayangan bertingkat pada tokoh.
+Jika bukti ada pada pantulan, pertahankan bingkai kaca sebagai pembanding. Jika memakai `Lukis`, render pantulan terpisah di balik batas kaca. Pertahankan kontur dan bayangan bertingkat pada tokoh.
 
 Untuk mengubah hubungan benda dekat dan jauh, pindahkan kamera dengan f tetap. Untuk memperbesar seluruh bidang tanpa membuka sisi baru, ubah f dengan posisi tetap. Jika fokus berpindah, ukur jarak ke sasaran baru. Hindari kabur pada penunjuk skala. Lihat [perbedaan gerak kamera dan objek](../../../../research/hypoverum/ruang-suara.md#kamera-nilai-terang-dan-perhatian).
 
@@ -476,6 +477,7 @@ Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-ak
 - [ ] Periksa posisi dan ukuran patokan sepanjang gerak kamera, lalu bandingkan dengan kamera diam. Jika gerak tidak memperjelas lintasan, letak, atau perbandingan, gunakan bidikan diam.
 - [ ] Tanpa suara, penonton mengenali siapa yang melihat apa, kapan reaksinya berubah, dan ke mana tatapannya mengarah.
 - [ ] Gerak mulut sesuai ucapan dan berhenti saat jeda atau saat tokoh hanya bereaksi. Pada tokoh berkumis, mata dan mulut tetap terlihat.
+- [ ] Semua unsur selain tokoh tampak nyata. Arah dan warna cahaya pada tokoh sama dengan latarnya, dan tubuh tokoh utuh di setiap celah perabot.
 - [ ] Tangan, benda, dan pakaian tidak saling menembus; jari mengelilingi gagang dan tidak menutupi mata atau mulut.
 - [ ] Saat pose berganti, tumit dan ujung sepatu penopang tetap di atas bayangannya. Posisi tangan dan benda berlanjut saat sudut kamera berganti.
 - [ ] Siluet pipi, dagu di depan kerah, dan rambut tetap sesuai sudut kepala; mata dan kumis tidak meloncat saat raut berganti.

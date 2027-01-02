@@ -12,7 +12,7 @@ description: >-
 
 Flofarana memakai format tegak 9:16 pada 30 fps. Narator menjelaskan kejadian dari luar layar. Gerakkan tiap bagian gambar sesuai narasi. Saat tokoh bereaksi, tubuh dapat diam sementara mata melirik dan elemen pendukung tetap bergerak.
 
-Gunakan Flofarana sebagai pilihan awal untuk video edukasi pendek bernarasi dalam bahasa Indonesia jika pengguna tidak memilih gaya lain. Ikuti gaya gambar Hypoverum untuk tokoh, hewan, benda, dan latar. Pertahankan tempo dan caption khas Flofarana.
+Gunakan Flofarana sebagai pilihan awal untuk video edukasi pendek bernarasi dalam bahasa Indonesia jika pengguna tidak memilih gaya lain. Gambar tokoh bertinta dengan gaya Hypoverum. Buat semua unsur lain tampak nyata dengan [modul `latar`](../../../scripts/aset-bersama/hypoverum/README.md#latar-dan-benda-nyata), termasuk latar, benda, hewan di lingkungan, api, asap, dan air. Pertahankan tempo dan caption khas Flofarana.
 
 ## Produksi
 

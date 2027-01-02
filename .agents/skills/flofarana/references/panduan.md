@@ -25,22 +25,22 @@ Jika kalimat penutup sudah lengkap, tahan gambar sampai reaksi terakhir terlihat
 
 ## Ilustrasi bertinta
 
-Bentuk dan atur pose pemeran baru di Blender dengan alat Hypoverum. Modelkan juga benda yang ikut berputar atau berpindah dalam genggaman. Ikuti gaya bentuk, warna, garis, dan bayangan Hypoverum, tetapi jangan memakai tokoh siap pakai dari koleksi Hypoverum sebagai pemeran Flofarana.
+Bentuk dan atur pose pemeran baru di Blender dengan alat Hypoverum. Ikuti gaya bentuk, warna, garis, dan bayangan Hypoverum pada tokoh. Render latar dan benda dengan [bahan serta cahaya nyata](../../../../scripts/aset-bersama/hypoverum/README.md#latar-dan-benda-nyata) di fframes. Untuk pemeran, jangan memakai tokoh siap pakai dari koleksi Hypoverum sebagai pemeran Flofarana.
 
 | Aset | Ciri gambar | Saat bergerak |
 | --- | --- | --- |
 | Manusia | Kepala putih hampir bulat, pipi sedikit asimetris, dagu pendek agak ke samping. Rambut mengikuti dahi. | Siluet rambut dan pakaian tetap mudah dikenali saat tokoh berbalik. Mata, alis, dan mulut mengikuti kepala. |
-| Hewan | Letak sendi, jumlah kaki, dan pola tubuh mengikuti foto spesies yang sama dari beberapa sudut. | Sayap berputar di pangkal, capit membuka di sendi, dan ekor mengikuti tubuh. |
-| Benda | Bentuk luar dan bagian yang menjelaskan fungsinya terlihat jelas. | Tutup berputar pada engsel. Jarum berputar pada poros. Isi wadah dapat bergerak sendiri. |
-| Latar | Sapuan cat memberi tekstur pada tanah, dinding, dan tumbuhan. Garis menipis dan kontras berkurang di kejauhan. | Saat kamera bergeser ke samping, benda dekat bergeser lebih jauh di layar daripada latar. |
+| Hewan | Hewan di lingkungan tampak nyata. Hewan yang menjadi tokoh digambar bertinta. Letak sendi, jumlah kaki, dan pola tubuh mengikuti foto spesies yang sama dari beberapa sudut. | Sayap berputar di pangkal, capit membuka di sendi, dan ekor mengikuti tubuh. |
+| Benda | Bahan dan pantulannya nyata. Bentuk luar dan bagian yang menjelaskan fungsinya terlihat jelas. | Tutup berputar pada engsel. Jarum berputar pada poros. Isi wadah dapat bergerak sendiri. |
+| Latar | Tanah, dinding, dan tumbuhan memakai bahan serta cahaya nyata. Fokus lensa dan kontras melunak di kejauhan. | Saat kamera bergeser ke samping, benda dekat bergeser lebih jauh di layar daripada latar. |
 
-Kontur luar berwarna cokelat kehitaman. Tebal awalnya sekitar 3 sampai 4 persen dari lebar kepala manusia. Garis di dalam bentuk lebih tipis dan meruncing. Batas antara warna dasar, bagian terang, dan bayangan tampak tegas. Sisi yang menghadap jendela, lampu, atau api mendapat garis terang berwarna. Bayangan paling gelap berada di titik sentuh, misalnya di bawah telapak kaki.
+Kontur luar tokoh berwarna cokelat kehitaman. Tebal awalnya sekitar 3 sampai 4 persen dari lebar kepala manusia. Garis di dalam bentuk lebih tipis dan meruncing. Batas antara warna dasar, bagian terang, dan bayangan tampak tegas. Sisi yang menghadap jendela, lampu, atau api mendapat garis terang berwarna. Bayangan paling gelap berada di titik sentuh, misalnya di bawah telapak kaki.
 
 ### Ruang dan kedalaman
 
 Satu gambar biasanya memuat tiga sampai lima lapisan, misalnya surat yang terpotong tepi layar, tokoh, meja, rak, dan dinding. Garis lantai dan rak menuju titik hilang yang sama. Garis itu mengarahkan mata penonton ke tokoh atau benda yang sedang dibahas.
 
-[Alat ruang](../../../../scripts/aset-bersama/hypoverum/README.md#susun-ruangan) menyediakan lantai, dinding, langit-langit, fasad rumah, dan perabot. Ilustrator bisa memakai latar dan benda itu bersama pemeran baru Flofarana.
+[Modul `latar`](../../../../scripts/aset-bersama/hypoverum/README.md#latar-dan-benda-nyata) merender ruangan, alam, perabot, dan efek dengan kamera yang sama seperti pemeran. Siapkan hanya [benda yang diperlukan narasi](../../../../scripts/aset-bersama/hypoverum/README.md#siapkan-benda-sesuai-narasi). Kamera, api, air, dan asap tetap bergerak pada 30 fps saat pose tokoh ditahan. Tentukan batas gambar tubuh per bidikan. Setengah badan cukup jika potongannya di luar bingkai atau tertutup benda. Gambar sampai sepatu jika kaki terlihat, misalnya di kolong meja yang terbuka. Untuk benda yang dipegang, ikuti [cara memasang benda di tangan](../../../../scripts/aset-bersama/hypoverum/README.md#benda-di-tangan).
 
 ### Dari Blender ke fframes
 
@@ -53,17 +53,20 @@ just new video-saya --profil flofarana --backend skia-metal
 Tambahkan pustaka berikut ke bagian `[dependencies]` di `projects/video-saya/Cargo.toml`.
 
 ```toml
-hypoverum = { path = "../../scripts/aset-bersama/hypoverum" }
+hypoverum = { path = "../../scripts/aset-bersama/hypoverum", features = ["latar"] }
+pustaka_bersama = { path = "../../scripts/aset-bersama/pustaka" }
 ```
+
+Tambahkan juga `"3d"` dan `"wgpu"` pada `fframes`, serta `"metal-wgpu"` pada `fframes_skia_renderer`.
 
 Siapkan [aset episode](../../../../scripts/aset-bersama/hypoverum/README.md#tambah-gambar-untuk-episode) di dalam proyek.
 
 | Berkas | Isi |
 | --- | --- |
-| `gambar/tokoh_baru.py` | Kostum dan pose baru untuk Blender. Benda yang ikut berputar dalam genggaman memakai sumbu yang sama dengan tangan. |
+| `gambar/tokoh_baru.py` | Kostum dan pose baru untuk Blender, termasuk titik dan sumbu gagang pada tiap genggaman. |
 | `gambar/kain_baru.py` | Tekstur pakaian untuk badan, lengan, dan kaki. |
 | `gambar/wajah_baru.py` | Ekspresi bertinta. Untuk mata yang bergerak, akhiran `:tanpa_mata` pada nama ekspresi mengosongkan tempat mata. |
-| `gambar/benda_baru.py` | Gambar Skia untuk properti, latar, dan efek. |
+| `gambar/benda_baru.py` | Gambar Skia untuk mata goyang dan tanda grafis. |
 | `gambar/daftar.py` | [Daftar kain, kamera, pose, dan keluaran](../../../../scripts/aset-bersama/hypoverum/README.md#daftar-gambar). `AKTING` menghasilkan kepala polos untuk ekspresi bergerak. `WAJAH` menghasilkan ekspresi tetap. |
 
 Sebelum membuat semua pose, bandingkan gambar wajah dari dekat dan gambar seluruh tubuh dengan acuan gaya. Periksa bentuk pipi, letak mata, dagu, garis luar, lipatan pakaian, dan bayangan pada ukuran tayang.
@@ -100,7 +103,7 @@ Gunakan foto bila penonton perlu melihat ciri asli objek atau mengenali tempat d
 1. Tentukan ciri yang harus tampak. Untuk membahas pola di sisi atas sayap kupu-kupu, misalnya, cari foto dengan sayap terbuka.
 2. Periksa [koleksi bersama](../../../bersama/produksi.md#aset) lebih dahulu, lalu telusuri foto di internet dengan kata kunci nama ilmiah, lokasi, waktu, atau sudut pengambilan gambar.
 3. Cocokkan keterangan foto dengan narasi dan periksa izin pakainya di halaman sumber. Simpan berkas asli di proyek serta catat judul, pembuat, tautan sumber, lisensi, perubahan, dan kredit.
-4. Jika sumber atau izin pakai meragukan, cari foto lain. Jika tidak ada foto yang dapat diverifikasi, pakai ilustrasi sesuai [aturan label rekaan](../../../bersama/produksi.md#label-rekaan). Jangan memakai gambar sintetis sebagai bukti.
+4. Jika sumber atau izin pakai meragukan, cari foto lain. Jika tidak ada foto yang dapat diverifikasi, pakai model 3D atau ilustrasi sesuai [aturan label rekaan](../../../bersama/produksi.md#label-rekaan). Jangan memakai gambar sintetis sebagai bukti.
 
 ### Perpaduan foto dan ilustrasi
 
@@ -109,7 +112,7 @@ Gunakan foto bila penonton perlu melihat ciri asli objek atau mengenali tempat d
 | Latar | Arah cahaya, cakrawala, skala, dan bayangan tokoh mengikuti foto. Ilustrator memilih [cahaya tokoh](../../../../scripts/aset-bersama/hypoverum/README.md#daftar-gambar) yang paling dekat dengan foto, misalnya `senja` untuk sinar kuning dari samping. Jika tokoh lewat di belakang daun, daun menutupi bagian tubuh yang melintas. Detail di belakang tokoh bisa diredupkan. |
 | Bukti | Bentuk, warna, ukuran relatif, dan isi dokumen tetap terlihat. Mata kartun dan efek komedi tidak menutupi detail yang sedang dibahas. Jika foto hanya menunjukkan contoh sejenis, keterangannya menyebut batas itu. |
 | Peralihan | Satu patokan, misalnya bintik pada sayap, berada di posisi, arah, dan ukuran yang sama pada ilustrasi dan foto. Panah muncul setelah bintik terlihat. |
-| Penjelasan | Ujung panah berhenti di tepi detail. Untuk menjelaskan mekanisme kunci, foto lubang kunci bisa beralih ke penampang bertinta saat anak kunci berputar. |
+| Penjelasan | Ujung panah berhenti di tepi detail. Untuk menjelaskan mekanisme kunci, foto lubang kunci bisa beralih ke penampang 3D berbahan nyata saat anak kunci berputar. |
 | Perbandingan | Setiap foto dari peristiwa berbeda memiliki keterangan sendiri. Untuk membandingkan ukuran sebenarnya, penyunting menyertakan skala dan satuannya. |
 
 ## Gerak patah-patah
@@ -205,6 +208,7 @@ Terapkan [ukuran berkas dan setelan enkode](../../../bersama/produksi.md#ekspor)
 - [ ] Tumpuan, engsel, dan genggaman tidak bergeser saat pose berganti; pupil mengikuti kepala dan hilang saat kelopak tertutup.
 - [ ] Saat pose ditahan, kamera, tetesan, asap, dan rekaman asli tetap bergerak sesuai waktunya.
 - [ ] Ciri hewan dan benda sesuai sumber; saat beralih ke foto, patokan yang sama langsung terlihat.
+- [ ] Semua unsur selain tokoh tampak nyata, dan tubuh tokoh utuh di setiap celah perabot.
 - [ ] Sisi terang tokoh menghadap sumber cahaya di latar atau foto; garis lantai dan dinding bertemu di titik hilang yang sama.
 - [ ] Foto, ilustrasi, dan rekonstruksi mudah dibedakan; catatan proyek memuat sumber, lisensi, dan kredit foto.
 - [ ] Pergantian pose dalam satu ayunan tidak memicu bunyi sapuan tambahan.
