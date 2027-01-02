@@ -8,12 +8,14 @@ pub enum Profil {
     Geoverum,
     Flofarana,
     Hypoverum,
+    Inverium,
 }
 
 impl Profil {
     fn level(self) -> f32 {
         match self {
             Self::Flofarana => -14.8,
+            Self::Inverium => -16.5,
             Self::Geoverum | Self::Hypoverum => -15.5,
         }
     }
@@ -49,7 +51,7 @@ impl Profil {
         let (depth_db, release) = match self {
             Self::Geoverum => (-4., 0.55),
             Self::Flofarana => (-3., 0.4),
-            Self::Hypoverum => (-4., 0.65),
+            Self::Hypoverum | Self::Inverium => (-4., 0.65),
         };
         Ducking {
             depth_db,
@@ -69,7 +71,7 @@ impl Profil {
         let jarak = match self {
             Self::Geoverum => 18.,
             Self::Flofarana => 20.,
-            Self::Hypoverum => 19.,
+            Self::Hypoverum | Self::Inverium => 19.,
         };
         track.ambience().normalize_lufs(self.level() - jarak)
     }
@@ -86,6 +88,7 @@ impl Profil {
     ) -> AudioTrack<'_> {
         let fps = match self {
             Self::Hypoverum => 60.,
+            Self::Inverium => 24.,
             Self::Flofarana | Self::Geoverum => 30.,
         };
         AudioTrack::contact(file, frame as f32 / fps, aksen, laju, offset)

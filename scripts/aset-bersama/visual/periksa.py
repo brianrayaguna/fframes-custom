@@ -10,7 +10,7 @@ import sys
 import cv2
 import numpy as np
 
-PROFIL = ("flofarana", "geoverum", "hypoverum")
+PROFIL = {"flofarana": 30, "geoverum": 30, "hypoverum": 60, "inverium": 24}
 
 
 def probe_video(path: Path) -> dict:
@@ -151,7 +151,7 @@ def audit_video(video: Path, profil: str, banding: Path | None = None, out_dir: 
     meta = probe_video(video)
     tegak = meta["tinggi"] >= meta["lebar"]
     aw, ah = (540, 960) if tegak else (960, 540)
-    fps = meta["fps"] or (60.0 if profil == "hypoverum" else 30.0)
+    fps = meta["fps"] or PROFIL[profil]
 
     prev = None
     prev2 = None
@@ -267,7 +267,10 @@ def audit_project(
     film_dir = root / "film"
     if film_dir.is_dir():
         target_png = sorted(film_dir.glob("*.png"))
-        if info_tokoh and not semua_png:
+        # Peta, huruf dan sapuan cat boleh terdiri atas banyak komponen.
+        if profil == "inverium" and not semua_png:
+            target_png = [p for p in target_png if p.stem in info_tokoh or p.stem.startswith("tokoh_")]
+        elif info_tokoh and not semua_png:
             target_png = [p for p in target_png if p.stem in info_tokoh]
         for png in target_png:
             laporan["gambar"].append(audit_png(png, info_tokoh.get(png.stem)))
@@ -277,8 +280,15 @@ def audit_project(
         laporan["video"] = audit_video(vid.resolve(), profil, banding.resolve() if banding else None, out)
 
     ada_masalah = any(g["masalah"] for g in laporan["gambar"])
+    if profil == "inverium" and not laporan["gambar"] and not laporan["video"]:
+        laporan["peringatan"] = "Tidak ada tokoh atau video untuk diperiksa. Gunakan film/tokoh_*.png atau --video."
+        ada_masalah = True
     if laporan["video"]:
         v = laporan["video"]
+        if profil == "inverium":
+            meta = v["meta"]
+            v["format_sesuai"] = meta["fps"] == PROFIL[profil] and meta["lebar"] * 9 == meta["tinggi"] * 16
+            ada_masalah |= not v["format_sesuai"]
         if v["flicker"] or v["rentang_beku"] or v["peringatan_zona_aman"] or v["jumlah_frame_hitam"]:
             ada_masalah = True
     laporan["status"] = "periksa" if ada_masalah else "ok"
@@ -300,14 +310,20 @@ def main() -> int:
     if not args.proyek.is_dir():
         p.error("Direktori proyek tidak ditemukan")
     laporan = audit_project(args.proyek, args.profil, args.video, args.banding, args.semua_png, args.output)
-    print(json.dumps({
+    video = laporan["video"] or {}
+    ringkasan = {
         "status": laporan["status"],
         "gambar_diperiksa": len(laporan["gambar"]),
         "gambar_bermasalah": [g["berkas"] for g in laporan["gambar"] if g["masalah"]],
-        "flicker": laporan["video"]["flicker"] if laporan["video"] else [],
-        "beku": len(laporan["video"]["rentang_beku"]) if laporan["video"] else 0,
-        "zona_aman": len(laporan["video"]["peringatan_zona_aman"]) if laporan["video"] else 0,
-    }, ensure_ascii=False))
+        "flicker": video.get("flicker", []),
+        "beku": len(video.get("rentang_beku", [])),
+        "zona_aman": len(video.get("peringatan_zona_aman", [])),
+    }
+    if "peringatan" in laporan:
+        ringkasan["peringatan"] = laporan["peringatan"]
+    if "format_sesuai" in video:
+        ringkasan["format_sesuai"] = video["format_sesuai"]
+    print(json.dumps(ringkasan, ensure_ascii=False))
     return 1 if (args.ketat and laporan["status"] != "ok") else 0
 
 

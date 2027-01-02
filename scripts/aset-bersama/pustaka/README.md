@@ -63,7 +63,7 @@ Fungsi `suara::hit`, `suara::count` dan `suara::place` memakai 30 fps.
 
 ## Model dari berkas
 
-Folder `projects/aset-bersama/models/` berisi 59 model dan 60 klip gerak dalam format GLB:
+Folder `projects/aset-bersama/models/` berisi 99 model dan 60 klip gerak dalam format GLB:
 
 | Folder | Isi |
 |---|---|
@@ -72,8 +72,9 @@ Folder `projects/aset-bersama/models/` berisi 59 model dan 60 klip gerak dalam f
 | `alam` | Tebing, batu, batu pantai, pohon, batang kayu, tanaman tropis, pakis, semak, rumput, dan ikan |
 | `benda` | Kapal Belanda, dermaga, meriam, peti, tong, keranjang, ember, lentera, pelampung laut, tiang listrik, congklak, kamera, kompas, lampu minyak, pesawat amfibi 1930-an, dan jemuran kain |
 | `karang` | Tujuh pindaian karang |
+| `perabot` | 40 model furnitur, lampu dan peralatan |
 
-Ada 24 bahan di `textures/polyhaven/`: kayu, atap, tanah, pasir, rumput, batu, aspal, beton, logam, dan kain. Tiap bahan terdiri atas `-warna`, `-normal`, dan `-arm` (bayangan celah di merah, kekasaran di hijau). `muat::kulit` membaca ketiganya. Panorama langit ada di `langit/`, dan enam cahaya HDRI ada di `langit/hdri/`. Kredit dan lisensinya ada di `licenses/tambahan.md` dalam koleksi dan di [daftar sumber](../credits.md#model-tekstur-dan-suara-tambahan). Skrip pemulihan tidak mengunduh bahan ini.
+Ada 29 bahan di `textures/polyhaven/`: kayu, atap, tanah, pasir, rumput, batu, aspal, beton, logam, dan kain. Tiap bahan terdiri atas `-warna`, `-normal`, dan `-arm` (bayangan celah di merah, kekasaran di hijau). `muat::kulit` membaca ketiganya. Panorama langit ada di `langit/`, dan 11 cahaya HDRI ada di `langit/hdri/`. Kredit dan lisensinya ada di `licenses/tambahan.md` dalam koleksi dan di [daftar sumber](../credits.md#model-tekstur-dan-suara-tambahan). Skrip pemulihan tidak mengunduh bahan ini.
 
 ```rust
 use pustaka_bersama::{muat, tokoh};

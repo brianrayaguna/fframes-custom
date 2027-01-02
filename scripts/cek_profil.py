@@ -60,7 +60,7 @@ def check_metadata_and_fonts() -> list[str]:
     errors: list[str] = []
     for yaml in sorted(AGENTS.rglob("openai.yaml")):
         text = yaml.read_text(encoding="utf-8")
-        if re.search(r"\$(flofarana|geoverum|hypoverum)\b", text):
+        if re.search(r"\$(flofarana|geoverum|hypoverum|inverium)\b", text):
             errors.append(f"{yaml.relative_to(ROOT)}: sintaks $profil lama masih dipakai")
 
     produksi = (AGENTS / "bersama/produksi.md").read_text(encoding="utf-8")

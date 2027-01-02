@@ -493,7 +493,7 @@
     "usage": "Transportasi · Pesawat melintas di atas pendengar",
     "credit": "Plane flying overhead by h.prestwood"
   },
-  "audio/sfx/buka-peta.mp3": {
+  "licenses/sumber/buka-peta.mp3": {
     "url": "https://cdn.freesound.org/previews/447/447931_9159316-hq.mp3",
     "bytes": 36580,
     "sha256": "18c427aa9581e87a5e2579e1b7aeb8b5bc37cd56d83ce6acd252f578e328e848",
@@ -692,5 +692,25 @@
     ],
     "credit": "cicadas.wav oleh laughatlantic (Freesound, pratinjau HQ)",
     "license": "CC0 1.0"
+  },
+  "fonts/RockSalt-Regular.ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/apache/rocksalt/RockSalt-Regular.ttf",
+    "bytes": 124372,
+    "sha256": "c5421d1ced1949488f29d11b75b7ef967abe2d870f816246bf18fdc0f3e29c96"
+  },
+  "fonts/PermanentMarker-Regular.ttf": {
+    "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/apache/permanentmarker/PermanentMarker-Regular.ttf",
+    "bytes": 74632,
+    "sha256": "28f82c8a7943cb8e9d599f8554da1d4fc75dbcf69b9885ad6c0611d20c6946c5"
+  },
+  "licenses/RockSalt-Apache-2.0.txt": {
+    "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/apache/rocksalt/LICENSE.txt",
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "licenses/PermanentMarker-Apache-2.0.txt": {
+    "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/apache/permanentmarker/LICENSE.txt",
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
   }
 }

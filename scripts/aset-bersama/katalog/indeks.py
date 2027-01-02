@@ -139,6 +139,9 @@ def records(root):
         raise ValueError(f"Koleksi tidak ditemukan: {root}")
     legacy = read(TOOLS / "metadata/audio.json")
     base = read(TOOLS / "sources.json")
+    # Cadangan lama masih menyimpan rekaman mentah di folder efek.
+    if (root / "audio/sfx/buka-peta.mp3").is_file():
+        base["audio/sfx/buka-peta.mp3"] = base["licenses/sumber/buka-peta.mp3"]
     prior = read(child(root, "licenses/aset.json"))
     entries = {}
     # Sumber lama bersifat opsional di koleksi kecil. Setelah didaftarkan, kehilangan berkas adalah kesalahan.
@@ -237,6 +240,7 @@ def projects(root, assets):
     for project in sorted(root.parent.iterdir()):
         if (
             project == root
+            or project.name == "aset-profil"
             or project.is_symlink()
             or project.name.startswith((".", "_"))
         ):

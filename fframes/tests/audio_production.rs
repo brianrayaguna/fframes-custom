@@ -6,7 +6,7 @@ use produksi::Profil::*;
 
 #[test]
 fn studio_profiles_keep_music_audible_and_do_not_key_the_entire_take() {
-    for profile in [Geoverum, Flofarana, Hypoverum] {
+    for profile in [Geoverum, Flofarana, Hypoverum, Inverium] {
         let track = || AudioTrack::new("x", Second(0.)..Eof);
         let voice = profile.narasi(track(), None);
         assert!(matches!(voice.mix.activity, SpeechActivity::Detect(_)));
@@ -37,10 +37,10 @@ fn studio_profiles_keep_music_audible_and_do_not_key_the_entire_take() {
         let Second(start) = contact.range.start else {
             panic!("expected seconds")
         };
-        let expected = if matches!(profile, Hypoverum) {
-            0.8
-        } else {
-            1.8
+        let expected = match profile {
+            Hypoverum => 0.8,
+            Inverium => 2.3,
+            Geoverum | Flofarana => 1.8,
         };
         assert!((start - expected).abs() < 1e-5);
     }

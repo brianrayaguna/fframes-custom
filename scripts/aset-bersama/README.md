@@ -1,6 +1,14 @@
-# Aset produksi bersama
+# Aset bersama dan aset profil
 
-Buka `projects/aset-bersama/katalog.html` untuk melihat koleksi tanpa server. Gunakan satu koleksi untuk semua profil. Panduan [aset](../../.agents/bersama/aset.md) dan [suara](../../.agents/bersama/audio.md) menjelaskan cara memilih dan menempatkan bahan. Lihat [musik dan efek](audio/README.md) serta [properti CC0](visual/README.md) untuk membuat ulang paket masing-masing.
+Buka `projects/aset-bersama/katalog.html` untuk melihat koleksi tanpa server. Pilih **Bersama**, **Flofarana**, **Geoverum**, **Hypoverum** atau **Inverium** pada filter **Koleksi**. Panduan [aset](../../.agents/bersama/aset.md) dan [suara](../../.agents/bersama/audio.md) menjelaskan cara memilih dan menempatkan bahan. Lihat [musik dan efek](audio/README.md) serta [properti CC0](visual/README.md) untuk membuat ulang paket masing-masing.
+
+## Folder profil
+
+Simpan sumber di `projects/aset-bersama/`. Jalankan `just aset profil` untuk membuat atau memperbarui tautan relatif di `projects/aset-profil/<profil>/`. Folder ini berisi pilihan khusus. Peta dasar, ikon, tekstur dan bahan umum tersedia di koleksi bersama. Salin berkas ke episode sebelum menyuntingnya.
+
+Gunakan `just aset cari --profil geoverum` untuk melihat ID khusus Geoverum. Tambahkan kata pencarian jika perlu. Gunakan `--profil bersama` untuk mencari ID lintas profil. Katalog juga memuat bahan tanpa ID. Ikon yang identik tampil sekali. Cari dengan salah satu namanya.
+
+Untuk mengelompokkan audio saat impor, sertakan satu nama profil dalam huruf kecil, misalnya `--tag flofarana`. Beberapa tag profil menandai bahan bersama. [Aturan pilihan](katalog/profil.py) juga mengenali fon, gambar, dan efek khas. Lihat [isi masing-masing koleksi](../../.agents/bersama/aset.md#pilih-koleksi).
 
 ## Gunakan dalam episode
 
@@ -36,14 +44,20 @@ Pilih `music`, `sfx` atau `ambience`. Terima MP3 atau WAV PCM 16/24 bit 48 kHz m
 
 | Kebutuhan | Perintah atau lokasi |
 |---|---|
-| Cari dan pratinjau | `katalog.html` di dalam koleksi. Saring menurut kategori, izin, status, BPM, dan durasi. |
-| Bangun ulang katalog | `just aset katalog` |
+| Cari dan pratinjau | `katalog.html` di dalam koleksi. Saring menurut koleksi, mutu teknis, kategori, izin, status, BPM dan durasi. |
+| Bangun ulang katalog dan tautan profil setelah audit | `just aset katalog`, lalu `just aset profil` |
 | Periksa audio dan properti terdaftar | `just aset cek --ketat` |
 | Periksa format seluruh koleksi dan bangun inventaris | `(cd projects/aset-bersama && .venv/bin/python ../../scripts/aset-bersama/audit.py)` |
 | Uji alat dalam folder sementara | `projects/aset-bersama/.venv/bin/python -m unittest discover -s scripts/aset-bersama/tests` |
 | Bantuan | `just aset --help` atau `just aset tambah --help` |
 
 **Siap** berarti informasi sumber dan checksum tersedia dan cocok. **Tinjau** memerlukan pemeriksaan manual. Foto, video, model, peta, font, bendera, ikon dan visual lama di luar paket properti tetap mengikuti [daftar kredit](credits.md). Pemeriksaan ketat mencakup audio dan PNG dalam `ready/properti/`. Audit berkas yang lebih luas memeriksa integritas teknis.
+
+Lihat `licenses/inventory.csv` untuk ukuran, SHA-256, profil, sumber dan hasil uji. Setelah mengubah aset, jalankan audit sebelum membangun katalog. **Belum diuji** juga muncul bila ukuran atau waktu perubahan berbeda dari inventaris. Lakukan pemeriksaan visual dan dengarkan suara di dalam adegan.
+
+- Periksa ulang PNG kosong atau selebar kurang dari 1.024 piksel di `ready/`. Untuk properti Bioicons, periksa sisi terpanjang terhadap ukuran ekspor 1.536 piksel. Buat ulang gambar dari sumber vektor.
+- Periksa berkas audio yang hening seluruhnya atau memiliki puncak sampel mencapai 0 dBFS sesudah dekode. Ukur puncak sejati pada campuran episode.
+- Untuk GLB, periksa struktur, rentang buffer dan geometri. Klip di `models/gerak/` memerlukan saluran animasi. Periksa pose dan bahan dari kamera adegan.
 
 Simpan informasi per berkas di satu tempat sesuai asalnya.
 
@@ -65,7 +79,7 @@ just aset --root projects/_uji-pulih cek --ketat
 
 Cadangan berisi `isi/` dan `manifest.json`. SHA-256 diperiksa saat menyalin dan memulihkan. `periksa-cadangan` memeriksa keutuhan salinan. Tambahkan `--bandingkan` untuk mendeteksi berkas yang telah berubah, bertambah, atau hilang sejak pencadangan. Gunakan tujuan kosong di luar sumber. Perintah `scripts/aset-bersama/restore.sh --cadangan LOKASI TUJUAN` memakai mekanisme yang sama.
 
-Cadangan meliputi koleksi bersama, catatan lisensi, impor lokal, sumber Selat, dan arsip sumber pilihan. Lingkungan Python, cache lain, hasil kompilasi dan dependensi perlu dibuat ulang. Simpan kode repositori, proyek setiap episode dan `PROJECTS.md` secara terpisah. Untuk menyiapkan ulang lingkungan setelah pemulihan, jalankan dari akar repositori.
+Setelah memulihkan koleksi utama, jalankan `just aset profil` untuk membuat ulang tautan. Cadangan meliputi koleksi bersama, catatan lisensi, impor lokal, sumber Selat, dan arsip sumber pilihan. Lingkungan Python, cache lain, hasil kompilasi dan dependensi perlu dibuat ulang. Simpan kode repositori, proyek setiap episode dan `PROJECTS.md` secara terpisah. Untuk menyiapkan ulang lingkungan setelah pemulihan, jalankan dari akar repositori.
 
 ```sh
 uv venv --python 3.12 projects/aset-bersama/.venv
@@ -102,7 +116,7 @@ Instalasi dari sumber membuat paket orisinal dan mengambil properti CC0. Dengan 
 
 ### Masukkan gambar Hypoverum ke katalog
 
-Katalog Hypoverum menampilkan dua lembar ekspresi dan empat pose di bawah ini. Simpan gambar lain di proyek masing-masing.
+Katalog Hypoverum memuat PNG di folder `hypoverum/` dan `hypoverum/film/`, termasuk lembar kostum, ruang dan benda jika tersedia. Simpan gambar lain di proyek masing-masing.
 
 Jika koleksi belum memuat gambar Hypoverum, jalankan [contoh dua tokoh](hypoverum/README.md#coba-dua-tokoh) di proyek baru. Dari akar repositori, salin hasilnya bersama patokan yang sesuai. Bangun ulang katalog dari akar repositori.
 
@@ -114,12 +128,14 @@ cp "$proyek"/film/{kurir,atasan,teguran,gugup}.png "$koleksi/film/"
 cp "$proyek/src/daftar.rs" "$koleksi/"
 cp "$proyek/gambar/raut/45.png" "$koleksi/raut.png"
 cp "$proyek/gambar/ekspresi.png" "$koleksi/"
+(cd projects/aset-bersama && .venv/bin/python ../../scripts/aset-bersama/audit.py)
 just aset katalog
+just aset profil
 ```
 
 ## Pemeriksaan
 
-[Manifest](sources.json) mengunci alamat, ukuran dan SHA-256 untuk 90 unduhan termasuk teks lisensi. [Metadata regional](metadata/) mengidentifikasi citra dan batas yang dipilih. Untuk menguji sumber yang ada tanpa membangun ulang koleksi, jalankan dari akar repositori.
+[Manifest](sources.json) mengunci alamat, ukuran dan SHA-256 untuk 94 unduhan termasuk teks lisensi. [Metadata regional](metadata/) mengidentifikasi citra dan batas yang dipilih. Untuk menguji sumber yang ada tanpa membangun ulang koleksi, jalankan dari akar repositori.
 
 ```sh
 cd projects/aset-bersama

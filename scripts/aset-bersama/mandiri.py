@@ -57,7 +57,7 @@ def proyek_lain(folder: Path, proyek: Path) -> list[Path]:
     arsip = folder / "aset-bersama/dari-project"
     calon = [*folder.iterdir(), *(arsip.iterdir() if arsip.is_dir() else [])]
     return sorted(p for p in calon
-                  if p.is_dir() and p.name != "aset-bersama" and p.name[0] not in "._"
+                  if p.is_dir() and p.name not in {"aset-bersama", "aset-profil"} and p.name[0] not in "._"
                   and p.resolve() != proyek)
 
 

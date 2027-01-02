@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inverium"
+  short_description: "Sutradarai video sejarah panjang dengan gambar lukis."
+  default_prompt: "Gunakan profil inverium untuk menyusun video sejarah 16:9 berdasarkan rekaman narasi."

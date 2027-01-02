@@ -39,6 +39,11 @@ class Mandiri(unittest.TestCase):
         tulis(self.baru / "media/asli.wav", "bunyi baru")
         self.assertEqual(self.periksa()["salinan"], [{"berkas": "media/hantaman.wav", "proyek": ["lama"]}])
 
+    def test_tautan_profil_bukan_episode(self):
+        tulis(self.folder / "aset-profil/flofarana/audio/efek.wav", "suara")
+        tulis(self.baru / "media/efek.wav", "suara")
+        self.assertEqual(self.periksa()["salinan"], [])
+
     def test_arsip_dianggap_proyek_lama(self):
         tulis(self.folder / "aset-bersama/dari-project/arsip/media/panik.wav", "teriak")
         tulis(self.baru / "film/teriak.wav", "teriak")

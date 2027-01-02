@@ -163,6 +163,15 @@
       </div>
     </header>
     <div class="filters">
+      <label>Koleksi<select id="profile">
+        <option value="">Semua koleksi</option><option value="bersama">Bersama</option>
+        <option value="flofarana">Flofarana</option><option value="geoverum">Geoverum</option>
+        <option value="hypoverum">Hypoverum</option><option value="inverium">Inverium</option>
+      </select></label>
+      <label>Mutu teknis<select id="quality">
+        <option value="">Semua hasil</option><option value="lulus">Lulus</option>
+        <option value="perbaiki">Perlu perbaikan</option><option value="belum">Belum diuji</option>
+      </select></label>
       <label>Lisensi<select id="license"><option value="">Semua lisensi</option></select></label>
       <label>Status<select id="status">
         <option value="">Semua status</option><option value="siap">Siap</option><option value="tinjau">Tinjau</option>
@@ -192,7 +201,7 @@
   <script id="asset-data" type="application/json">ASSET_INDEX</script>
   <script>
     const $ = selector => document.querySelector(selector);
-    const { files, audio = {}, visual = {} } = JSON.parse($("#asset-data").textContent);
+    const { files, audio = {}, visual = {}, details = {} } = JSON.parse($("#asset-data").textContent);
     const count = n => n.toLocaleString("id-ID");
     const number = n => n.toLocaleString("id-ID", { maximumFractionDigits: 4 });
     const all = "Semua aset";
@@ -209,11 +218,11 @@
     const entries = new Map();
     const licenses = new Set();
     for (const path of groups[all]) {
-      const info = audio[path] || visual[path] || {};
+      const info = { profile: "bersama", quality: "belum", ...details[path], ...(audio[path] || visual[path]) };
       if (info.license) licenses.add(info.license);
       const status = info.status === "siap" && info.license ? "siap" : "tinjau";
-      const text = [path, info.usage, info.id, info.license, info.credit, info.source, info.group,
-        info.kind, info.tags, info.projects, info.note].flat().join(" ").toLowerCase();
+      const text = [path, info.usage, info.id, info.license, info.credit, info.group,
+        info.kind, info.tags, info.projects, info.note, info.aliases, info.source, info.profile].flat().join(" ").toLowerCase();
       entries.set(path, { path, info, status, text });
     }
     for (const name of [...licenses].sort()) $("#license").add(new Option(name, name));
@@ -325,6 +334,9 @@
       state.append(status === "siap" ? el("span", "Siap", "ready") : el("span", "Tinjau"), sourceLink(info));
       state.title = status === "siap" ? "Metadata tersedia. Periksa syarat sumber." : "Periksa sumber dan izin sebelum menggunakan aset.";
       body.append(title, state);
+      const quality = { lulus: "Lulus uji teknis", perbaiki: "Perlu perbaikan", belum: "Belum diuji" };
+      body.append(el("small", [info.profile[0].toUpperCase() + info.profile.slice(1),
+        quality[info.quality], info.detail].filter(Boolean).join(" · ")));
       if (info.usage) body.append(el("p", info.usage));
       if (info.note) body.append(el("p", info.note, "note"));
       if (info.group) body.append(el("small", "Grup · " + info.group));
@@ -335,6 +347,7 @@
       }
       const detail = el("details");
       detail.append(el("summary", "Rincian"), el("p", path));
+      if (info.aliases) detail.append(el("p", "Nama lain · " + info.aliases.join(", ")));
       const credit = status === "siap" && (info.credit_text || info.credit);
       const tags = Array.isArray(info.tags) ? info.tags.join(" · ") : info.tags;
       for (const value of [info.id, tags, info.source, credit]) {
@@ -354,11 +367,14 @@
       $("h1").textContent = category;
       const words = $("#query").value.trim().toLowerCase().split(/\s+/);
       const status = $("#status").value, license = $("#license").value;
+      const profile = $("#profile").value, quality = $("#quality").value;
       const limits = ["duration", "bpm"].map(field => [field, $("#" + field + "-min").valueAsNumber, $("#" + field + "-max").valueAsNumber]);
       const active = limits.filter(([,min,max]) => Number.isFinite(min) || Number.isFinite(max));
       $("#advanced").textContent = "Durasi & BPM" + (active.length ? " •" : "");
       const results = groups[category].filter(path => {
         const item = entries.get(path);
+        if (profile && profile !== item.info.profile) return false;
+        if (quality && quality !== item.info.quality) return false;
         if (status && status !== item.status) return false;
         if (license && license !== item.info.license) return false;
         for (const [key, min, max] of active) {

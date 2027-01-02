@@ -41,6 +41,7 @@ cp "$tools/metadata/IDN-ADM1.json" maps/boundaries/
 cp "$tools/metadata/nusa-penida.json" maps/open-aerial-map/
 cp "$tools/metadata"/S2A_*.json maps/sentinel-2/
 "$python" "$tools/prepare.py"
+"$python" "$tools/buka_peta.py"
 "$python" "$tools/maps.py"
 "$python" "$tools/maps.py" detail
 "$python" "$tools/art.py"
@@ -56,8 +57,8 @@ fi
 cp audio/music/Discovery.mp3 audio/sfx/{pop,flyby,chime,whoosh-long,tick}.wav media/
 "$python" "$tools/export.py" characters/flags/*.svg characters/presenter.svg characters/expressions/*.svg illustrations/*.svg
 "$python" "$tools/export.py" textures/*.svg --width 2160
-"$python" "$tools/export.py" flags/4x3/{id,gb,nr,ar,nl,us,ca,fr}.svg \
-    icons/outline/{e-passport,building-bank,crown,building-castle,sword,shield,ship,plane,coins,treasure-chest,cash,wallet,users,home,school,building-hospital,bolt,map-pin,compass,mountain,arrow-right,question-mark,check,x}.svg --width 1024
+"$python" "$tools/export.py" flags/4x3/{id,gb,nr,ar,nl,us,ca,fr,at,de}.svg \
+    icons/outline/{e-passport,building-bank,crown,building-castle,sword,shield,ship,plane,coins,treasure-chest,cash,wallet,users,home,school,building-hospital,bolt,map-pin,compass,mountain,arrow-right,question-mark,check,x,car,currency-euro-off,mail,mailbox,receipt-tax,road-off,shopping-bag,users-group}.svg --width 1024
 magick montage ready/flags-*.png ready/characters-presenter.png ready/illustrations-*.png \
     -tile 6x -geometry '176x176+6+6' -background '#bdd9e3' output/karakter.png
 "$python" "$tools/audit.py"

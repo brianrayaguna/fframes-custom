@@ -4,6 +4,8 @@ pub mod benda;
 pub mod caption;
 pub mod gerak;
 #[cfg(feature = "judul")]
+pub mod jar;
+#[cfg(feature = "judul")]
 pub mod judul;
 pub mod panggung;
 pub mod peralihan;

@@ -16,6 +16,8 @@ Gunakan Flofarana sebagai pilihan awal untuk video edukasi pendek bernarasi dala
 
 ## Produksi
 
+Pilih [koleksi Flofarana dan aset bersama](../../bersama/aset.md#pilih-koleksi). Untuk mencari ID khusus, jalankan `just aset cari --profil flofarana`.
+
 Baca [aturan bersama](../../bersama/produksi.md) untuk prioritas, [kontrak lintas profil](../../bersama/produksi.md#kontrak-lintas-profil), [cakupan revisi](../../bersama/produksi.md#cakupan-permintaan), dan setelan ekspor. Ikuti [panduan produksi Flofarana](references/panduan.md) untuk menyusun adegan.
 
 | Tahap | Pekerjaan |

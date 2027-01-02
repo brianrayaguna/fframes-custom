@@ -1,6 +1,21 @@
-# Aset lintas profil
+# Aset profil dan aset bersama
 
-Koleksi musik, bunyi, fon, dan peta berlaku untuk semua profil. Pilih model, gambar, dan tekstur yang cocok dengan gaya visual profil.
+## Pilih koleksi
+
+1. Buka `projects/aset-bersama/katalog.html`. Pilih nama profil pada filter **Koleksi**.
+2. Untuk bahan lintas profil, pilih **Bersama**. Gunakan peta dasar, ikon, model umum, tekstur dan bunyi sesuai cerita.
+3. Periksa **Mutu teknis** dan **Status** secara terpisah. Hasil uji teknis tidak menentukan izin penggunaan. Cocokkan gaya, skala dan ketajaman pada ukuran tayang.
+4. Untuk mencari ID, jalankan `just aset cari --profil flofarana`. Ganti nama profil atau gunakan `bersama`.
+5. Untuk membuka berkas khusus, gunakan tautan di `projects/aset-profil/<profil>/`. Salin berkas ke episode sebelum menyuntingnya. Perubahan langsung melalui tautan mengubah sumber.
+
+| Koleksi | Bahan khusus |
+|---|---|
+| Flofarana | Inter Bold dan ExtraBold, efek mata dan pantulan, musik ringan. Buat pemeran baru untuk setiap episode. |
+| Geoverum | Inter SemiBold, karakter bendera, efek kartografi dan musik ekspedisi. |
+| Hypoverum | Montserrat Black, lembar raut, kostum, latar, properti dan pose bertinta. |
+| Inverium | Rock Salt, Permanent Marker, model dasar MakeHuman, efek halaman dan musik reflektif. |
+
+## Lokasi sumber
 
 | Kebutuhan | Tempat |
 |---|---|
@@ -40,5 +55,5 @@ Pemeriksa membandingkan isi berkas yang sama persis dan baris kode yang sama. Ba
 ## Perawatan
 
 - Gunakan [alat koleksi](../../scripts/aset-bersama/README.md) untuk menambah aset. Periksa izin sebelum mengimpor. Keterangan lisensi yang diisi sendiri tetap perlu bukti.
-- Simpan catatan asal pada satu sumber per aset. Bangun ulang katalog dengan `just aset katalog` setelah mengubah metadata.
+- Simpan catatan asal pada satu sumber per aset. Setelah mengubah aset, jalankan [audit koleksi](../../scripts/aset-bersama/README.md#pemeliharaan). Bangun ulang katalog dengan `just aset katalog`. Perbarui tautan dengan `just aset profil`.
 - Jalankan `just aset cek --ketat`. Buat cadangan sesudah perubahan dan uji pemulihannya di folder kosong. Cadangkan episode dan `PROJECTS.md` secara terpisah.

@@ -113,6 +113,16 @@ visual project profile *ARGS:
 mandiri project *ARGS:
   @python3 scripts/aset-bersama/mandiri.py "$@"
 
+# Uji kuas, pengukuran, komposisi Skia, serta kontrak audio dan visual Inverium.
+test-inverium: test-visual test-audio
+  #!/usr/bin/env bash
+  set -eu
+  python=projects/aset-bersama/.venv/bin/python
+  if [[ ! -x "$python" ]]; then python=python3; fi
+  dir=scripts/aset-bersama/inverium
+  "$python" -m unittest discover -s "$dir/tests" -p test_alat.py
+  cargo test --manifest-path "$dir/Cargo.toml"
+
 test-visual:
   #!/usr/bin/env bash
   set -eu

@@ -1,0 +1,74 @@
+awal_detik,durasi,gaya,isi,fungsi,hubungan,motif,jumlah_kata,geser_x_px_s,geser_y_px_s,zum_persen_s,saturasi,kecerahan
+0,15,gouache,"Orang di pantai menunjuk kapal, pengungsi di ombak",kejadian,langsung,kapal,30,-72,-16,0.2,0.61,0.81
+15,13,gouache,"Pendatang dibantu turun, lalu barisan bersenjata",kejadian,langsung,,22,-49,13,0.9,0.63,0.59
+28,14,gouache,"Tahun dan korban di air gelap, darah meluas",taruhan,perasaan,,26,-1,-2,-2.0,0.63,0.3
+42,4,gouache,Tangan terulur di pasir,pertanyaan,perasaan,,9,-134,-165,-1.2,0.64,0.57
+46,6,gouache,"Judul bab di langit, kamera turun ke laut",judul,jeda,,6,0,-14,-1.6,0.33,0.95
+52,8,gouache,Perahu di antara pulau,asal-usul,langsung,kapal,17,-12,-115,0.9,0.56,0.81
+60,11,gouache,Peta Selandia Baru dengan pita nama,tempat,penjelasan,,24,-43,-8,-0.5,0.62,0.8
+71,13,gouache,Lingkaran pembesar pulau di peta,tempat,penjelasan,,29,-1,-1,-0.1,0.56,0.59
+84,17,gouache,"Pohon berukir, tebing, langit hujan",lingkungan,langsung,pohon,34,-137,-1,0.2,0.34,0.55
+101,8,gouache,"Tetua dan anak-anak di bukit, pelangi",tokoh,langsung,pelangi,19,-16,27,0.1,0.32,0.55
+109,7,tinta,Perahu layar sederhana di kertas kosong,cerita tetua,langsung,kapal,13,-34,56,-2.0,0.15,0.97
+116,13,tinta,"Keluarga di pulau, lalu siluet datang dari awan",cerita tetua,langsung,,23,-91,203,-7.2,0.24,0.81
+129,14,tinta,"Wajah pemimpin di kegelapan, senjata terbakar",janji,kiasan,mata,24,2,-117,1.0,0.41,0.45
+143,17,tinta,Siluet penyelam dan hewan laut berwarna,nilai hidup,kiasan,,31,-21,-42,-0.5,0.59,0.66
+160,13,gouache,Barisan manusia di bawah mata besar,janji,kiasan,mata,25,-4,-2,0.2,0.62,0.43
+173,5,gouache,Wajah anak dari dekat,reaksi,perasaan,,8,-43,45,-5.2,0.56,0.49
+178,11,gouache,Anak menunjuk kapal di teluk,perubahan nasib,langsung,kapal,24,3,46,1.0,0.33,0.67
+189,52,lain,Sponsor,sponsor,lain,,150,0,0,-0.0,0.39,0.62
+241,6,gouache,"Judul bab di langit, kapal",judul,jeda,kapal,5,3,20,0.3,0.33,0.68
+247,34,gouache,"Kapal, lalu perahu mendarat, kamera turun",kejadian,langsung,kapal,90,-20,-48,-1.9,0.7,0.65
+281,17,tinta,"Jala, senapan, orang lari",sumber berbeda,langsung,,47,-229,-1,-1.9,0.37,0.69
+298,12,tinta,"Api unggun, orang berduka",akibat,perasaan,,34,-224,59,0.6,0.48,0.55
+310,7,tinta,Tetua menatap laut di bawah mata besar,janji diuji,kiasan,mata,16,-125,-36,-0.1,0.55,0.51
+317,14,gouache,"Peta kertas di meja, garis perjalanan",sebab ekonomi,penjelasan,,36,-187,0,0.0,0.42,0.64
+331,16,gouache,"Peselancar, judul bab di langit",judul,jeda,,28,-151,11,-1.5,0.46,0.81
+347,6,gouache,Kapal dagang dibingkai siluet pohon,kejadian,langsung,kapal,12,-182,-1,1.1,0.54,0.45
+353,13,gouache,Barang tukar lalu rumah terbakar,sebab akibat,langsung,,27,-304,1,1.9,0.6,0.38
+366,9,gouache,Peta jalur pindah,tempat,penjelasan,,17,12,-8,2.2,0.79,0.73
+375,20,tinta,"Prajurit, senapan, pulau terbelah",ringkasan,langsung,,44,-120,-87,0.3,0.36,0.82
+395,6,tinta,"Papan kapal, uang, peta",ringkasan,benda,,14,-317,-267,0.3,0.38,0.92
+401,8,tinta,"Babi, anjing laut, tong",ringkasan,benda,,18,-53,-49,3.0,0.29,0.86
+409,6,tinta,Tikus dan telur pecah dalam gelap,kerusakan,kiasan,,10,-26,-152,1.4,0.3,0.59
+415,19,gouache,"Hidup sehari-hari, pohon berukir, tokoh dewasa",tokoh,langsung,pohon,42,-191,-2,-0.6,0.54,0.63
+434,10,gouache,"Awan gelap, layar di cakrawala",perubahan nasib,langsung,kapal,15,-15,8,1.6,0.46,0.76
+444,29,gouache,"Layar mendekat, wajah pemimpin baru",tokoh,langsung,kapal,70,0,5,0.8,0.71,0.84
+473,14,tinta,"Tarian perang, wajah besar",kejadian,langsung,,37,-67,-11,-1.5,0.3,0.78
+487,10,tinta,Tokoh muda memasang perangkap ikan,tokoh,langsung,,27,-182,0,0.1,0.36,0.74
+497,17,tinta,"Periuk dipecahkan, kerumunan",kejadian,langsung,,42,-173,0,0.2,0.37,0.8
+514,17,tinta,"Kapal pergi, lalu pidato di balairung",sumber berbeda,langsung,kapal,47,-430,-17,2.2,0.26,0.75
+531,29,gouache,"Kapal besar, perwira, rombongan naik",kejadian,langsung,kapal,76,-55,-15,0.3,0.46,0.66
+560,9,tinta,Pendatang dirawat,kejadian,langsung,,26,-19,-47,9.4,0.46,0.67
+569,8,tinta,Barisan bersenjata muncul dari bercak merah,ancaman,kiasan,,16,-210,-3,0.0,0.35,0.63
+577,8,tinta,Dua pemimpin berhadapan,ancaman,langsung,,22,-412,-9,0.0,0.32,0.79
+585,8,tinta,Kapak besar di kertas kosong,kekerasan,benda,,21,-314,7,-1.2,0.43,0.9
+593,11,tinta,"Kapal kembali, mata putih di langit ungu",ancaman,kiasan,mata,25,-362,9,-2.0,0.52,0.51
+604,6,gouache,Api unggun di teluk dari atas,perdebatan,langsung,,15,1,-72,-2.3,0.46,0.3
+610,23,gouache,"Dua tokoh bicara di depan api, mata besar",perdebatan,langsung,mata,53,-137,-3,0.2,0.61,0.41
+633,10,tinta,Tetua berjalan sendiri di kertas kosong,keputusan,perasaan,,25,-8,0,-1.2,0.36,0.89
+643,14,tinta,Penyerangan dalam siluet dan percikan,kekerasan,kiasan,,34,-192,-1,-0.6,0.48,0.84
+657,11,tinta,"Korban, pemenang berwarna merah",kekerasan,langsung,,31,-26,-1,-0.8,0.44,0.74
+668,8,gouache,"Kerja paksa, wajah penindas besar",akibat,langsung,,17,-48,2,0.1,0.47,0.52
+676,9,gouache,"Mangkuk beracun berbentuk tengkorak, kapal malam",pelarian,benda,kapal,22,-256,6,1.1,0.56,0.37
+685,14,gouache,"Wajah terluka, perempuan di sudut gelap",akibat,perasaan,,32,-1,-4,2.0,0.69,0.39
+699,10,tinta,"Peta, peti kentang, bendera",ringkasan,benda,,25,-23,-8,10.5,0.7,0.9
+709,17,tinta,"Petugas melihat ke arah lain, tangan terantai",ironi,kiasan,,46,-227,42,-0.3,0.58,0.73
+726,14,tinta,"Gereja, buku dan pena",ringkasan,benda,,32,-84,-71,0.0,0.18,0.86
+740,23,tinta,"Gedung pemerintah, surat, daftar nama",ringkasan,benda,,49,-5,-78,0.2,0.15,0.8
+763,10,gouache,Kapal datang saat senja,harapan,langsung,kapal,27,-86,-15,-4.6,0.58,0.82
+773,15,gouache,"Judul bab terukir di pohon, mata di langit",judul,jeda,mata,24,-127,0,0.6,0.54,0.5
+788,15,tinta,"Pulau kecil, timbangan, mahkota",hukum,kiasan,,39,-26,4,-0.6,0.18,0.93
+803,15,tinta,Dua orang dan bendera,hukum,langsung,,31,0,15,1.9,0.26,0.89
+818,12,tinta,"Hakim di menara tinggi, pemukim",hukum,kiasan,,26,0,2,0.9,0.29,0.86
+830,6,tinta,Peta berwarna merah dengan batang persen,angka,penjelasan,,13,-6,3,0.9,0.29,0.91
+836,12,gouache,"Tokoh tua di tebing, lalu menjadi debu",kematian,kiasan,mata,21,-22,0,-0.9,0.4,0.61
+848,10,gouache,"Pohon berukir, jabat tangan, potret",akibat,benda,pohon,23,-182,-2,-0.1,0.47,0.43
+858,5,gouache,Koran dengan berita keliru,ironi,benda,,10,-62,0,-0.5,0.47,0.62
+863,21,tinta,"Buku dan televisi, gambar yang retak",mitos,kiasan,,47,-187,-33,0.5,0.3,0.82
+884,12,tinta,"Pejabat di mikrofon, bayangan berjalan",akhir,langsung,,26,-60,0,-0.9,0.33,0.68
+896,9,tinta,Peta dengan bercak kecil,angka,penjelasan,,15,-2,-1,2.6,0.4,0.77
+905,24,gouache,"Kapal dagang, tokoh kecil dan kapal lama",makna,langsung,kapal,59,-69,0,-0.4,0.39,0.56
+929,5,gouache,Anak masa kini menggandeng tangan orang dewasa,makna,langsung,,10,-25,0,0.9,0.34,0.48
+934,15,gouache,"Keluarga, bayangan leluhur, pelangi, pohon berukir",penutup,kiasan,pohon pelangi mata,32,-108,0,4.2,0.34,0.57
+949,100,lain,Toko dan di balik layar,sponsor,lain,,95,0,0,0.0,0.27,0.4

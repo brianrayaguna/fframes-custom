@@ -57,7 +57,7 @@ just mandiri video-saya
 
 Untuk video bernarasi, gunakan [campuran sesuai profil](scripts/aset-bersama/audio/README.md#campuran-episode)
 di `Video::audio`. Periksa narasi, musik, suasana dan efek tanpa merender gambar.
-Untuk profil lain, ganti `flofarana` dengan `geoverum` atau `hypoverum`.
+Untuk profil lain, ganti `flofarana` dengan `geoverum`, `hypoverum`, atau `inverium`.
 
 ```sh
 just audio video-saya flofarana --dengar 0..4
@@ -98,6 +98,10 @@ Jika pengguna menyebut nama profil, ikuti pilihannya.
 | [Flofarana](.agents/skills/flofarana/SKILL.md) | Video edukasi pendek bernarasi dalam format 9:16 dengan pose patah-patah dan mata goyang. Ini pilihan awal jika pengguna tidak menentukan gaya lain. |
 | [Geoverum](.agents/skills/geoverum/SKILL.md) | Video dengan peta bergerak. |
 | [Hypoverum](.agents/skills/hypoverum/SKILL.md) | Video 9:16 atau 16:9 yang menonjolkan akting tokoh bertinta dengan kepala putih hampir bulat, pipi sedikit asimetris, dan dagu pendek. |
+| [Inverium](.agents/skills/inverium/SKILL.md) | Cerita panjang 16:9 dengan gouache, tinta dan cat air pada 24 fps. Pilih berdasarkan gaya lukisan atau nama profil. |
+
+Untuk Inverium, lihat [analisis tiga film](research/inverium/README.md). Jalankan
+`just test-inverium` untuk menguji alat lukis, pengukuran, Skia, audio dan visual.
 
 Untuk memakai Flofarana, sebut `$flofarana` bersama rekaman narasi.
 Ilustrator membuat [pemeran baru di Blender](.agents/skills/flofarana/references/panduan.md#dari-blender-ke-fframes)

@@ -302,9 +302,10 @@ let biasa = Taruh::default();
 | `caption` | Caption satu atau dua kata |
 | `tinta` | Gaya tinta untuk ruang 3D: tiga lapisan, garis, cahaya bertingkat, lensa dan warna |
 | `sambung` | Sambungan kamera antarbidikan di ruang 3D: maju, mundur, kibas, putar, dan gumpalan penutup lensa |
+| `jar` | Jaring pahatan Blender dari `film/<nama>.jar` dan mata goyang untuk ruang 3D |
 | `tokoh3d` | Tokoh 3D berbadan menyatu, pose, jari, wajah dan lengan sudut pandang orang pertama |
 
-`tinta`, `sambung`, dan `tokoh3d` tersedia bersama fitur `judul`. Buat satu `tinta::Lukis` di konstruktor video, lalu panggil `gambar(frame, &scene, &kamera, &rupa)` untuk tiap bidikan. Pilih `Rupa::siang()`, `badai()`, `senja()`, `dalam()` atau `laut_dalam()` sebagai titik awal cahaya. Isi `gerak` untuk kabur gerak dan `fokus` untuk kedalaman lensa. Buat `tokoh3d::Tokoh` dari satu tekstur kuas, lalu atur `Pose` pada tiap frame.
+`tinta`, `sambung`, `jar`, dan `tokoh3d` tersedia bersama fitur `judul`. Buat satu `tinta::Lukis` di konstruktor video, lalu panggil `gambar(frame, &scene, &kamera, &rupa)` untuk tiap bidikan. Pilih `Rupa::siang()`, `badai()`, `senja()`, `dalam()` atau `laut_dalam()` sebagai titik awal cahaya. Isi `gerak` untuk kabur gerak dan `fokus` untuk kedalaman lensa. Buat `tokoh3d::Tokoh` dari satu tekstur kuas, lalu atur `Pose` pada tiap frame.
 
 ## Sambungkan bidikan 3D
 
@@ -436,6 +437,12 @@ KERJA = {"badan_apoteker": (badan,), "kaki_apoteker": (kaki,),
 - Untuk papan nama dengan tulisan lain, daftarkan `"papan_manajer": (papan_nama, "papan_manajer", "MANAJER")` di `KERJA`. Fungsinya diimpor dari `benda`.
 - Latar tambahan bisa ditulis di `ruang_baru.py` dengan susunan `KERJA` yang sama.
 - Benda di `benda_baru.py` memerlukan `Lembar` di kode proyek, yang berisi ukuran gambar, titik pijak, dan piksel per T.
+
+### Pahat untuk ruang 3D
+
+`alat/pahat.sh <proyek> [nama ...]` menulis tokoh dan benda sebagai jaring yang dapat dilihat dari segala arah. Daftarkan pose di `PAHAT` pada `gambar/daftar.py`, dan bentuk buatan sendiri di `KERJA` pada `gambar/satwa_baru.py`. Susunannya ada di awal [`pahat.py`](alat/pahat.py).
+
+Di proyek, buat satu `jar::Gudang::new(akar)` di konstruktor video, lalu pasang hasil `jaring("nama")` ke `Scene`. Pakai `jar::Mata` untuk mata goyang, `goyang` untuk sisa getaran pupil, dan `kedip` untuk kelopak.
 
 ## Uji pustaka
 

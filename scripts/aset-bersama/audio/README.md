@@ -82,6 +82,7 @@ Setelan awal [produksi.rs](produksi.rs) berlaku di preview dan render. Mulai den
 | Geoverum | 30 | −15,5 | −4 dB | 550 ms | 18 LU | −14,5 |
 | Flofarana | 30 | −14,8 | −3 dB | 400 ms | 20 LU | −14 |
 | Hypoverum | 60 | −15,5 | −4 dB | 650 ms | 19 LU | −15 |
+| Inverium | 24 | −16,5 | −4 dB | 650 ms | 19 LU | −16 |
 
 ### Narasi dan jeda
 

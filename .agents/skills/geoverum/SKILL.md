@@ -14,6 +14,8 @@ Baca [aturan produksi bersama](../../bersama/produksi.md) terlebih dahulu. Ikuti
 
 ## Berkas yang dibaca
 
+Pilih [koleksi Geoverum dan aset bersama](../../bersama/aset.md#pilih-koleksi). Untuk mencari ID khusus, jalankan `just aset cari --profil geoverum`.
+
 | Kebutuhan | Berkas |
 |---|---|
 | Membuat atau merevisi video | [Panduan produksi](references/panduan.md) |

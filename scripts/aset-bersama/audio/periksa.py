@@ -12,7 +12,7 @@ import numpy as np
 from scipy import signal
 from scipy.io import wavfile
 
-TARGET = {"hypoverum": -15, "flofarana": -14, "geoverum": -14.5}
+TARGET = {"hypoverum": -15, "flofarana": -14, "geoverum": -14.5, "inverium": -16}
 RATE = 48000
 BLOCK = RATE // 10
 STEMS = ("voice", "music", "effects", "ambience", "master")

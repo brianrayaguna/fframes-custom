@@ -11,6 +11,7 @@ Choose one profile before planning scenes. An explicit profile name takes priori
 | Geoverum or its moving-map style | [geoverum](.agents/skills/geoverum/SKILL.md) |
 | Flofarana or a 9:16 explainer with stepped poses and googly eyes, including those with Hypoverum artwork and real photos | [flofarana](.agents/skills/flofarana/SKILL.md) |
 | Hypoverum or its inked 2D characters with nearly round white heads, slightly asymmetric cheeks and a short chin, in a 9:16 short or a long 16:9 video | [hypoverum](.agents/skills/hypoverum/SKILL.md) |
+| Inverium or a long 16:9 narrated story alternating painted gouache, ink and watercolor | [inverium](.agents/skills/inverium/SKILL.md) |
 | Other Indonesian educational shorts with narration | [flofarana](.agents/skills/flofarana/SKILL.md) |
 
 - A geography topic alone does not select Geoverum.

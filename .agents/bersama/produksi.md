@@ -1,6 +1,6 @@
 # Aturan produksi bersama
 
-Aturan ini berlaku untuk profil [Flofarana](../skills/flofarana/SKILL.md), [Geoverum](../skills/geoverum/SKILL.md), dan [Hypoverum](../skills/hypoverum/SKILL.md). Panduan tiap profil menambahkan aturan khasnya tanpa mengubah aturan di berkas ini.
+Aturan ini berlaku untuk [Flofarana](../skills/flofarana/SKILL.md), [Geoverum](../skills/geoverum/SKILL.md), [Hypoverum](../skills/hypoverum/SKILL.md), dan [Inverium](../skills/inverium/SKILL.md).
 
 ## Urutan prioritas
 
@@ -29,6 +29,7 @@ Jika dua arahan bertentangan, ikuti urutan ini:
 | Flofarana | 30 fps | 3 | `Inter-Bold.ttf` (700) atau `Inter-ExtraBold.ttf` (800) | −14,0 LUFS | `media/caption.json` |
 | Geoverum | 30 fps | 2 | `Inter-SemiBold.ttf` (600) | −14,5 LUFS | `media/caption.json` |
 | Hypoverum | 60 fps | 2 | `Montserrat-Black.ttf` (900) | −15,0 LUFS | `media/caption.json` |
+| Inverium | 24 fps | Ikuti frasa | SRT terpisah | −16,0 LUFS | `media/caption.json` untuk waktu kata |
 
 Semua berkas fon baku berasal dari `projects/aset-bersama/fonts/` dan disalin ke `media/` proyek agar hasil render selalu sama di semua mesin.
 
@@ -58,7 +59,7 @@ Rancang setiap episode sebagai [proyek mandiri](aset.md#proyek-mandiri).
 Buat contoh sebelum mengerjakan seluruh video.
 
 1. Pilih 5 sampai 8 detik yang memuat pembuka dan sedikitnya satu pergantian adegan.
-2. Lengkapi bagian itu dengan gambar, gerak kamera, peralihan, caption, musik, dan efek suara.
+2. Lengkapi bagian itu dengan gambar, gerak kamera, peralihan, teks sesuai profil, musik, dan efek suara.
 3. Render pada ukuran ekspor. Tunjukkan hasilnya kepada pengguna bersama suasana musik dan rencana peralihan.
 4. Lanjutkan setelah pengguna menyetujui arahnya. Jika pengguna meminta video langsung diselesaikan, periksa contoh itu sendiri lalu lanjutkan.
 
@@ -75,7 +76,7 @@ Jika gambar, label, atau angka mengungkap jawaban, tampilkan saat narator menyeb
 
 ## Caption
 
-- Ambil waktu kata dari rekaman narasi dengan `just transkrip <berkas> --lang id --pause-split 0.4 --hold-word -o <tujuan.json>`. Tambahkan `--max-words` sesuai batas kata profil, serta `--context` atau `--context-file` jika rekaman memuat nama atau istilah khusus. Periksa ulang angka, nama, dan singkatan sebelum render akhir.
+- Ambil waktu kata dari rekaman narasi dengan `just transkrip <berkas> --lang id --pause-split 0.4 --hold-word -o <tujuan.json>`. Jika profil membatasi jumlah kata, tambahkan `--max-words` sesuai tabel. Jika rekaman memuat nama atau istilah khusus, gunakan `--context` atau `--context-file`. Periksa ulang angka, nama, dan singkatan sebelum render akhir.
 - Satukan angka dengan satuannya dalam satu caption. Hitung keduanya sebagai satu kata saat menerapkan batas jumlah kata profil. Contoh: "15 juta kilometer" dihitung satu kata.
 - Pertahankan kata pembatas seperti "hampir", "hanya", dan "belum".
 - Jika teks lebih lebar dari 860 px pada video tegak atau 1200 px pada video mendatar, pecah menjadi beberapa caption pada batas makna. Jangan kecilkan hurufnya.
@@ -138,7 +139,7 @@ Dasar angka ini ada di [riset ekspor](../../research/ekspor/README.md).
 
 - Tulis aturan di panduan. Tulis angka referensi, metode ukur, dan asal aturan di `research/<profil>/`.
 - Simpan aturan untuk semua profil di `.agents/bersama/`. Tautkan panduan aset dan audio dari berkas ini. Hindari mengulang aturan di panduan profil.
-- Setiap kali aturan bersama atau panduan profil berubah, cocokkan aturan itu dengan ketiga profil. Selesaikan pertentangan sebelum pekerjaan dianggap selesai. Jika hanya sebagian profil memerlukan aturan itu, pindahkan ke panduan profil tersebut. Jangan menulis kalimat yang menyuruh pembaca memilih salah satu aturan.
+- Setiap kali aturan bersama atau panduan profil berubah, cocokkan aturan itu dengan semua profil. Selesaikan pertentangan sebelum pekerjaan dianggap selesai. Jika hanya sebagian profil memerlukan aturan itu, pindahkan ke panduan profil tersebut. Jangan menulis kalimat yang menyuruh pembaca memilih salah satu aturan.
 - Ubah berkas di tempat. Jangan membuat salinan bernomor atau arsip. Git menyimpan riwayatnya.
 - Uji perubahan profil di direktori sementara dengan bahan uji, bukan proyek produksi.
 - Simpan video sumber di luar Git.

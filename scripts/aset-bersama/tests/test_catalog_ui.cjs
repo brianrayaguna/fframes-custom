@@ -49,6 +49,10 @@ const index = {
       status: "siap",
     },
   },
+  details: {
+    "audio/tema.wav": { profile: "flofarana", quality: "lulus" },
+    "icons/k0.svg": { profile: "bersama", aliases: ["icons/nama-lain.svg"] },
+  },
   visual: {
     "ready/jam.png": {
       tags: ["dinding"],
@@ -113,6 +117,15 @@ test("katalog lokal menyaring aset bertag dan menjaga status yang belum diperiks
       },
       value
     );
+  await input("#profile", "flofarana");
+  assert.equal((await rows()).length, 1);
+  assert.match((await rows())[0], /Flofarana · Lulus uji teknis/);
+  await input("#quality", "belum");
+  assert.deepEqual(await rows(), []);
+  await page.click("#reset");
+  await input("#query", "nama-lain");
+  assert.equal((await rows()).length, 1);
+  assert.match((await rows())[0], /k0.svg/);
   await input("#query", "Gembira");
   assert.equal(
     (await rows()).length,

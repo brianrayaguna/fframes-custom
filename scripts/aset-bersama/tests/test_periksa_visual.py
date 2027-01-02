@@ -58,6 +58,28 @@ def encode_mp4(path: Path, frames: list[np.ndarray], fps: int = 30):
 
 
 class AuditVisualTest(unittest.TestCase):
+    def test_inverium_memisahkan_tokoh_dari_label_dan_memeriksa_format(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            film = root / "film"
+            film.mkdir()
+            lapisan = np.zeros((90, 160, 4), np.uint8)
+            lapisan[10:30, 10:30] = lapisan[10:30, 90:110] = 255
+            cv2.imwrite(str(film / "judul.png"), lapisan)
+            self.assertIn("peringatan", periksa.audit_project(root, "inverium"))
+            vid = root / "uji.mp4"
+            frames = [np.full((90, 160, 3), 120, np.uint8)] * 8
+            encode_mp4(vid, frames, fps=24)
+            self.assertEqual(periksa.audit_project(root, "inverium", video=vid)["status"], "ok")
+            encode_mp4(vid, frames, fps=30)
+            hasil = periksa.audit_project(root, "inverium", video=vid)
+            self.assertEqual(hasil["status"], "periksa")
+            self.assertFalse(hasil["video"]["format_sesuai"])
+            cv2.imwrite(str(film / "tokoh_satu.png"), lapisan)
+            hasil = periksa.audit_project(root, "inverium")
+            self.assertEqual(hasil["status"], "periksa")
+            self.assertEqual([g["berkas"] for g in hasil["gambar"]], ["tokoh_satu.png"])
+
     def test_png_mendeteksi_komponen_terpisah_dan_meloloskan_tokoh_utuh(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp)

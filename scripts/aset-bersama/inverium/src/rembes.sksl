@@ -1,0 +1,12 @@
+// Topeng cat air: bercak merembes dari satu titik dengan tepi tidak rata.
+uniform shader uDerau; uniform float uMaju; uniform float2 uPusat; uniform float uCincin; uniform float uSkala;
+half4 main(float2 p) {
+    half4 n = uDerau.eval(mod(p * .52, 1024.)); half4 h = uDerau.eval(mod(p * 1.1 + 311., 1024.));
+    float d = length((p - uPusat) * float2(1., 1.2)) / uSkala;
+    // Redam variasi di kedua ujung agar topeng tidak meloncat saat dipasang atau dilepas.
+    float ragam = 1.8 * uMaju * (1. - uMaju);
+    float v = uMaju * 1.12 - d - ragam * ((n.r - .5) * .85 + (n.g - .5) * .3);
+    float a = smoothstep(0., .075, v + ragam * (h.b - .5) * .06);
+    if (uCincin > .5) { float c = a * (1. - smoothstep(.03, .2, v)) * (1. - smoothstep(.90, 1., uMaju)) * (.55 + n.g * .6); return half4(c); }
+    return half4(a);
+}

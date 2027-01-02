@@ -73,14 +73,14 @@ class Mix(unittest.TestCase):
             np.column_stack([data, data]).astype("f"),
         )
 
-    def audit(self, *args, ok=True):
+    def audit(self, *args, ok=True, profil="geoverum"):
         (self.stems / "tracks.json").write_text(json.dumps(self.meta))
         run = subprocess.run(
             [
                 sys.executable,
                 str(TOOL),
                 str(self.root),
-                "geoverum",
+                profil,
                 "--stems",
                 str(self.stems),
                 "--caption",
@@ -94,6 +94,9 @@ class Mix(unittest.TestCase):
         self.assertEqual(run.returncode == 0, ok, run.stderr + run.stdout)
         if ok:
             return json.loads((self.root / "tinjauan/audio/laporan.json").read_text())
+
+    def test_inverium_target(self):
+        self.assertEqual(self.audit(profil="inverium")["target_lufs"], -16)
 
     def test_locates_masker_and_respects_only_declared_gaps(self):
         a = self.audit()

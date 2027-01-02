@@ -7,7 +7,7 @@ import sys
 import wave
 from pathlib import Path
 
-from catalog import build
+from catalog import build, groups_for
 from katalog import arsip
 from katalog.indeks import (
     FORMATS,
@@ -24,13 +24,19 @@ from katalog.indeks import (
     save,
     verified,
 )
+from katalog.profil import PROFILES, profile, publish
 
 
 def episode_folder(root, name):
     path = Path(name)
     if not path.is_absolute():
         path = root.parent / name
-    if not path.is_dir() or path.is_symlink() or path.resolve() == root:
+    if (
+        not path.is_dir()
+        or path.is_symlink()
+        or path.resolve().is_relative_to(root)
+        or path.resolve().is_relative_to(root.with_name("aset-profil"))
+    ):
         raise ValueError(f"Proyek tidak ditemukan atau tidak valid: {path}")
     return path.resolve()
 
@@ -185,6 +191,7 @@ def cli():
     parser.add_argument("--root", type=Path, default=ROOT, help="Lokasi koleksi")
     cmds = parser.add_subparsers(dest="cmd", required=True)
     cmds.add_parser("katalog", help="Perbarui HTML, JSON dan kredit")
+    cmds.add_parser("profil", help="Perbarui tautan khusus tiap profil")
     check = cmds.add_parser("cek", help="Periksa checksum, duplikasi dan sumber")
     check.add_argument(
         "--ketat",
@@ -192,7 +199,8 @@ def cli():
         help="Gagal juga bila ada sumber yang perlu ditinjau",
     )
     search = cmds.add_parser("cari", help="Cari ID siap pakai")
-    search.add_argument("teks")
+    search.add_argument("teks", nargs="?", default="")
+    search.add_argument("--profil", choices=(*PROFILES, "bersama"))
     for cmd in ("siapkan", "kredit", "pakai"):
         p = cmds.add_parser(cmd)
         p.add_argument("proyek")
@@ -231,6 +239,10 @@ def cli():
         errors = build(root)
         if errors:
             raise ValueError("\n".join(errors))
+    elif args.cmd == "profil":
+        assets = verified(root)
+        groups = groups_for(root, assets)
+        print(publish(root, (p for paths in groups.values() for p in paths), assets))
     elif args.cmd == "cek":
         assets, errors = inspect(root)
         review = [k for k, v in assets.items() if v["status"] != "siap"]
@@ -240,7 +252,9 @@ def cli():
         if errors or (args.ketat and review):
             raise ValueError("\n".join(errors) or "Ada sumber yang belum lengkap")
     elif args.cmd == "cari":
-        for item in verified(root).values():
+        for path, item in verified(root).items():
+            if args.profil and profile(path, item) != args.profil:
+                continue
             if (
                 item["status"] == "siap"
                 and args.teks.casefold()

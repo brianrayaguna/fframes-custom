@@ -154,6 +154,10 @@ for code, mood, pose in [
     ("ar", "sad", "idle"),
     ("fr", "calm", "wave"),
     ("us", "blink", "idle"),
+    ("at", "confused", "point"),
+    ("at", "happy", "wave"),
+    ("de", "calm", "idle"),
+    ("de", "surprised", "wave"),
 ]:
     flag(code, mood, pose, code == "gb")
 if len(sys.argv) > 1:

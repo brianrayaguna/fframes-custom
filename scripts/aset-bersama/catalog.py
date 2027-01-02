@@ -1,9 +1,11 @@
 """Bangun katalog luring dari folder koleksi. Jalur lama tetap didukung."""
 
+import csv
 import json
 from pathlib import Path
 
-from katalog.indeks import KINDS, TOOLS, credit, inspect, projects, save, write
+from katalog.indeks import KINDS, TOOLS, credit, digest, inspect, projects, save, write
+from katalog.profil import profile
 
 GROUPS = {
     "Pilihan": [
@@ -18,7 +20,7 @@ GROUPS = {
     "Ilustrasi": ["illustrations/*.svg"],
     "Tekstur": [
         "textures/*.svg",
-        "textures/paper/*Color.jpg",
+        "textures/paper/*.jpg",
         "textures/polyhaven/*.jpg",
         "langit/*.jpg",
         "langit/hdri/*.hdr",
@@ -28,25 +30,66 @@ GROUPS = {
     "Bendera": ["flags/**/*.svg"],
     "Ikon": ["icons/**/*.svg"],
     "PNG": ["ready/*.png"],
-    "Hypoverum": ["hypoverum/ekspresi.png", "hypoverum/raut.png"]
-    + [
-        f"hypoverum/film/{name}.png" for name in ("atasan", "gugup", "kurir", "teguran")
-    ],
-    "Model": ["models/**/*.glb"],
+    "Hypoverum": ["hypoverum/*.png", "hypoverum/film/*.png"],
+    "Model": ["models/**/*.glb", "manusia-cc0/3dobjs/base.obj"],
 }
 
 
-def build(root, assets=None):
-    assets, errors = inspect(root) if assets is None else (assets, [])
-    projects(root, assets)
+def groups_for(root, assets):
+    root = root.resolve()
     groups = {"Pilihan": [], **{group: [] for group in KINDS.values()}}
     for group, patterns in GROUPS.items():
         groups[group] = sorted(
             file.relative_to(root).as_posix()
             for pattern in patterns
             for file in root.glob(pattern)
-            if file.is_file() and not file.is_symlink()
+            if file.is_file() and file.resolve() == file
         )
+    for path, info in assets.items():
+        groups[KINDS[info["kind"]]].append(path)
+    return {name: files for name, files in groups.items() if files}
+
+
+def catalog_details(root, groups, assets):
+    inventory = root / "licenses/inventory.csv"
+    checked = {}
+    if inventory.is_file():
+        with inventory.open(encoding="utf-8") as stream:
+            checked = {row["path"]: row for row in csv.DictReader(stream)}
+    details = {}
+    icons = {}
+    for path in dict.fromkeys(p for files in groups.values() for p in files):
+        info = assets.get(path, {})
+        row = checked.get(path, {})
+        stat = (root / path).stat()
+        data = {"profile": profile(path, info)}
+        if (
+            row.get("mtime_ns") == str(stat.st_mtime_ns)
+            and row.get("bytes") == str(stat.st_size)
+            and (
+                not info
+                or (info["status"] == "siap" and row["sha256"] == info["sha256"])
+            )
+        ):
+            data.update(quality=row["quality"], detail=row["detail"])
+        if row.get("source") and not info:
+            data.update(source=row["source"], page="licenses/README.md")
+        if path.startswith("icons/"):
+            first = icons.setdefault(digest(root / path), path)
+            if first != path:
+                details[first].setdefault("aliases", []).append(path)
+                continue
+        details[path] = data
+    if icons:
+        groups["Ikon"] = list(icons.values())
+    return details
+
+
+def build(root, assets=None):
+    assets, errors = inspect(root) if assets is None else (assets, [])
+    projects(root, assets)
+    groups = groups_for(root, assets)
+    details = catalog_details(root, groups, assets)
     audio, visual = {}, {}
     credits = [
         "# Audio koleksi bersama",
@@ -54,7 +97,6 @@ def build(root, assets=None):
         "Salin kredit yang sesuai ke deskripsi video. Catat perubahan pada setiap lagu.",
     ]
     for path, info in assets.items():
-        groups[KINDS[info["kind"]]].append(path)
         card = (
             dict(info, credit_text=credit(info))
             if info.get("credit") and info["status"] == "siap"
@@ -65,10 +107,9 @@ def build(root, assets=None):
             credits.extend(
                 ["", f"## {Path(path).stem}", "", info["usage"], "", credit(info)]
             )
-    groups = {name: files for name, files in groups.items() if files}
     template = (TOOLS / "catalog.html").read_text()
     index = json.dumps(
-        {"files": groups, "audio": audio, "visual": visual},
+        {"files": groups, "audio": audio, "visual": visual, "details": details},
         ensure_ascii=False,
         allow_nan=False,
     ).replace("<", r"\u003c")

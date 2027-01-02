@@ -89,7 +89,10 @@ def fetch(path, source, cache=None, check=False):
     part = path.with_name(path.name + ".part")
     child(Path.cwd(), str(part))
     if cache:
-        copy_file(child(cache.resolve(), str(path)), part)
+        cached = child(cache.resolve(), str(path))
+        if str(path) == "licenses/sumber/buka-peta.mp3" and not cached.is_file():
+            cached = child(cache.resolve(), "audio/sfx/buka-peta.mp3")
+        copy_file(cached, part)
     else:
         download(part, source)
     try:

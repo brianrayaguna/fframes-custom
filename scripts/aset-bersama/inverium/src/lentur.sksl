@@ -1,0 +1,16 @@
+// Melengkungkan gambar utuh pada paling banyak tiga poros. Bagian sebelum poros diam, bagian sesudahnya berputar
+// berangsur, jadi tidak ada garis potong. Koordinat poros memakai piksel gambar.
+uniform shader uGambar; uniform float3 iResolution; uniform float2 uUkuran;
+uniform float4 uA; uniform float4 uB; uniform float4 uC; uniform float3 uSudut; uniform float3 uLebar;
+float2 tekuk(float2 q, float4 s, float a, float lebar) {
+    float2 v = s.zw - s.xy; float l = max(dot(v, v), 1.);
+    float t = smoothstep(0., 1., dot(q - s.xy, v) / l);
+    float sisi = abs((q.x - s.x) * v.y - (q.y - s.y) * v.x) / sqrt(l);
+    a *= -t * (1. - smoothstep(lebar * .7, lebar, sisi));
+    float2 d = q - s.xy; return s.xy + float2(d.x * cos(a) - d.y * sin(a), d.x * sin(a) + d.y * cos(a));
+}
+half4 main(float2 p) {
+    float2 q = p * uUkuran / iResolution.xy;
+    q = tekuk(q, uC, uSudut.z, uLebar.z); q = tekuk(q, uB, uSudut.y, uLebar.y); q = tekuk(q, uA, uSudut.x, uLebar.x);
+    return uGambar.eval(q);
+}

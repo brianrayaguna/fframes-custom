@@ -1,0 +1,20 @@
+[package]
+name = "inverium"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+fframes = { path = "../../../fframes", features = ["compile-time-svgtree"] }
+serde_json = "1"
+
+[dev-dependencies]
+fframes_skia_renderer = { path = "../../../fframes-skia-renderer", features = ["metal"] }
+
+[workspace]
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

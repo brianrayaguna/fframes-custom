@@ -27,6 +27,8 @@ Video disimpan secara lokal di luar Git. Jika berkas belum tersedia, gunakan tab
 
 ## Pilih pekerjaan
 
+Pilih [koleksi Hypoverum dan aset bersama](../../bersama/aset.md#pilih-koleksi). Untuk mencari ID khusus, jalankan `just aset cari --profil hypoverum`.
+
 | Pekerjaan | Mulai di sini |
 |---|---|
 | Menyusun video | [Format dan cerita](references/panduan.md#pilih-format). Untuk 16:9, lanjutkan ke [babak dan komposisi mendatar](references/panjang.md). |
