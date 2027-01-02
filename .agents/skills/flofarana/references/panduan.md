@@ -1,6 +1,6 @@
 # Panduan produksi Flofarana
 
-Atur gerak sesuai rekaman narasi. Baca [aturan bersama](../../../bersama/produksi.md) untuk prioritas, satuan kanvas, [topik sensitif](../../../bersama/produksi.md#topik-sensitif-dan-korban), dan [setelan ekspor](../../../bersama/produksi.md#ekspor). Semua contoh di sini memakai format tegak 9:16 pada 30 fps. Rentang frame mencakup kedua ujung. F10 sampai F13 berarti empat frame.
+Atur gerak sesuai rekaman narasi. Baca [aturan bersama](../../../bersama/produksi.md) untuk prioritas, satuan kanvas, [topik sensitif](../../../bersama/produksi.md#topik-sensitif-dan-korban), dan [setelan ekspor](../../../bersama/produksi.md#ekspor). Semua contoh di sini memakai format tegak 9:16 pada 30 fps. Rentang frame mencakup kedua ujung. F10 sampai F13 berarti empat frame. Saat merender lewat CLI, tulis rentang itu sebagai `10..14`.
 
 ## Daftar adegan
 
@@ -47,7 +47,7 @@ Satu gambar biasanya memuat tiga sampai lima lapisan, misalnya surat yang terpot
 Untuk proyek baru di Mac, [siapkan alat gambar](../../../../scripts/aset-bersama/hypoverum/README.md#siapkan-alat). Jalankan perintah berikut dari akar repositori.
 
 ```sh
-just new video-saya --format portrait --fps 30 --backend skia-metal
+just new video-saya --profil flofarana --backend skia-metal
 ```
 
 Tambahkan pustaka berikut ke bagian `[dependencies]` di `projects/video-saya/Cargo.toml`.
@@ -91,7 +91,7 @@ Jika jari perlu menutupi foto atau wajah, render tangan secara terpisah dengan k
 | Genggaman | Jika kedua tangan menggenggam satu gagang, hitung posisi pergelangan lewat fungsi `pegang` dari titik dan arah gagang. Proyeksikan pusat dan tepi benda serta letak telapak dengan kamera yang sama. Letakkan jari yang terdekat dengan kamera di depan benda. |
 | Tumpuan | Tahan kaki tetap menapak sampai tokoh mengangkatnya. Pastikan telapak tidak bergeser atau menembus lantai saat lutut menekuk. |
 
-Pada tekukan paling tajam, periksa model dari samping dan dari sudut kamera. Bandingkan frame sebelum, saat, dan sesudah kontak. Jalankan [uji sambungan di Blender](../../../../research/flofarana/sambungan.md) dan `just visual NAMA flofarana` untuk memverifikasi topologi 3D serta proyeksi 2D pada gambar akhir.
+Pada tekukan paling tajam, periksa model dari samping dan dari sudut kamera. Bandingkan frame sebelum, saat, dan sesudah kontak. Jalankan [uji sambungan di Blender](../../../../research/flofarana/sambungan.md) untuk memeriksa topologi 3D. Periksa siluet PNG dengan `just visual NAMA flofarana`. Pada gambar akhir, pastikan jari di depan gagang tetap menutupinya selama kontak.
 
 ## Foto asli
 
@@ -172,9 +172,9 @@ Samakan `font-family` dengan metadata berkas fon. Jika posisi teks bergeser, per
 
 ### Pergantian caption
 
-Isi satu baris dengan dua atau tiga kata. Gunakan huruf kecil kecuali awal kalimat, nama, dan singkatan. Jika ucapan melewati potongan gambar, pertahankan caption sampai frasa selesai. Hilangkan caption yang seluruh isinya sudah tampil pada label atau balon ucapan. Jangan memberi caption untuk tawa tanpa ucapan.
+Gunakan dua atau tiga kata per baris. Jika satu kata membawa penekanan, tampilkan sendiri. Gunakan huruf kecil kecuali awal kalimat, nama, dan singkatan. Jika ucapan melewati potongan gambar, pertahankan caption sampai frasa selesai. Hilangkan caption yang seluruh isinya sudah tampil pada label atau balon ucapan. Jangan memberi caption untuk tawa tanpa ucapan.
 
-Sebelum waktu kata tersedia, gunakan [perkiraan durasi](../../../../research/flofarana/pengukuran.md#narasi-dan-caption) 0,5, 0,8, 1,1, 1,4, dan 1,6 detik untuk satu sampai lima kata. Ikuti [rekaman dan batas lebar teks](../../../bersama/produksi.md#caption) untuk waktu akhir.
+Sebelum waktu kata tersedia, gunakan [perkiraan durasi](../../../../research/flofarana/pengukuran.md#narasi-dan-caption) 0,5 detik untuk satu kata, 0,8 detik untuk dua kata, atau 1,1 detik untuk tiga kata. Pecah frasa yang lebih panjang pada batas makna. Ikuti [rekaman dan batas lebar teks](../../../bersama/produksi.md#caption) untuk waktu akhir.
 
 ### Label, angka, dan penunjuk
 
@@ -198,7 +198,7 @@ Sesuaikan irama bunyi dengan pergantian pose dan reaksi tokoh. Kecilkan efek pen
 
 ## Pemeriksaan hasil
 
-Terapkan [ukuran berkas dan setelan enkode](../../../bersama/produksi.md#ekspor) sambil mempertahankan ukuran kanvas. Jalankan [pemeriksaan akhir](../../../bersama/produksi.md#pemeriksaan-akhir), `just audio NAMA flofarana`, dan `just visual NAMA flofarana`, lalu tinjau butir penilaian cerita berikut pada ukuran tayang.
+Terapkan [ukuran berkas dan setelan enkode](../../../bersama/produksi.md#ekspor) sambil mempertahankan ukuran kanvas. Jalankan [pemeriksaan akhir](../../../bersama/produksi.md#pemeriksaan-akhir) pada berkas ekspor. Tinjau butir berikut pada ukuran tayang.
 
 - [ ] Tanpa suara, penyebab kejadian, arah tatapan, dan reaksi tokoh terbaca jelas.
 - [ ] Tokoh tetap dikenali saat ukuran atau sudut gambar berganti.

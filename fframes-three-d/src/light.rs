@@ -29,8 +29,9 @@ pub enum Light {
     Spot(SpotLight),
 }
 
-/// Parallel rays as from the sun, three.js `DirectionalLight`. It is the only light that
-/// casts shadows.
+/// Parallel rays as from the sun, three.js `DirectionalLight`. Only directional lights
+/// use shadow maps in the rasterizer. The path tracer also tests visibility for
+/// point and spot lights.
 #[derive(Debug, Clone, PartialEq)]
 pub struct DirectionalLight {
     pub color: Rgb,

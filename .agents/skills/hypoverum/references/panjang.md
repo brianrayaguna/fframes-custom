@@ -126,7 +126,7 @@ Ambil batas wilayah dari `projects/aset-bersama/maps/`. Di proyek episode, gamba
 ## Siapkan akhir video dan berkas pendamping
 
 - Sisakan 8 sampai 12 detik setelah kalimat terakhir untuk elemen layar akhir YouTube. Lanjutkan adegan penutup dan sisakan ruang untuk dua video. Jangan menulis kredit di layar.
-- Tulis `output/<nama>.srt` dari waktu kata rekaman. Isi setiap subtitle dengan satu atau dua baris. Batasi setiap baris hingga 42 karakter dan pecah baris pada batas frasa.
+- Buat `output/<nama>.srt` mengikuti [waktu kata rekaman](../../../bersama/produksi.md#caption). Gunakan satu atau dua baris per takarir. Batasi setiap baris hingga 42 karakter dan pecah baris pada batas frasa.
 - Tulis daftar bab dalam dokumen deskripsi. Mulai dari 0:00, isi minimal tiga bab, dan beri setiap bab waktu paling sedikit 10 detik.
 
 ## Periksa video panjang

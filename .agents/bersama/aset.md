@@ -35,7 +35,7 @@
 
 Setiap episode memiliki adegan, tokoh, tekstur, musik, dan susunan bunyi yang dirancang dari narasinya sendiri.
 
-1. Mulai dengan `just new NAMA`. Jangan menggandakan folder episode lain.
+1. Untuk episode baru, jalankan `just new NAMA --profil PROFIL`. Jangan menggandakan folder episode lain.
 2. Ambil alat dari pustaka dan aset dari koleksi. Baca episode lain hanya untuk memahami cara kerjanya.
 3. Jika alat di episode lain dibutuhkan lagi, pindahkan dulu ke pustaka. Panggil modulnya dari episode baru.
 4. Pilih bunyi dan musik dari daftar adegan, bukan dari isi folder `media/` episode lain.

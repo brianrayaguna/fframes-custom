@@ -57,6 +57,21 @@ class Daftar(unittest.TestCase):
 
 
 class Tahap(unittest.TestCase):
+    def test_mulai_menjaga_suntingan_sebelum_inverium_dipasang(self):
+        for nama in ("src/lib.rs", "src/main.rs", "src/daftar.rs"):
+            with self.subTest(nama=nama), tempfile.TemporaryDirectory() as t:
+                p = Path(t)
+                (p / "src").mkdir()
+                cargo = p / "Cargo.toml"
+                awal = '[package]\nname = "uji"\n\n[dependencies]\n'
+                cargo.write_text(awal)
+                (p / nama).write_text("karya episode")
+                with self.assertRaises(SystemExit):
+                    gambar.mulai(p)
+                self.assertEqual((p / nama).read_text(), "karya episode")
+                self.assertEqual(cargo.read_text(), awal)
+                self.assertFalse((p / "gambar/daftar.py").exists())
+
     def test_blender_gagal_tidak_dicatat_selesai(self):
         d = contoh()
         with tempfile.TemporaryDirectory() as t, patch.dict(os.environ, BLENDER="/usr/bin/false"):
@@ -85,6 +100,22 @@ class Tahap(unittest.TestCase):
         self.assertIn("PENJAGA_DIAM_JARI: (f32, f32) = (10.0, 20.0)", isi)
         self.assertNotIn("PENJAGA_TUNJUK:", isi)
 
+    def test_daftar_rust_menjaga_kode_yang_disunting(self):
+        d = contoh()
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t)
+            (p / "src").mkdir()
+            tujuan = p / "src/daftar.rs"
+            gambar.rust(d, p)
+            del d.ADEGAN["halaman"].lapis["pagar"]
+            gambar.rust(d, p)
+            self.assertNotIn("HALAMAN_PAGAR", tujuan.read_text())
+            suntingan = tujuan.read_text() + "// perubahan manual\n"
+            tujuan.write_text(suntingan)
+            with self.assertRaises(SystemExit):
+                gambar.rust(d, p)
+            self.assertEqual(tujuan.read_text(), suntingan)
+
     def test_mulai_menolak_proyek_lama(self):
         with tempfile.TemporaryDirectory() as t:
             p = Path(t)
@@ -100,6 +131,32 @@ class Tahap(unittest.TestCase):
 
 
 class Rakit(unittest.TestCase):
+    def test_nomor_ekspor_melampaui_dua_digit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "cerita"
+            folder = root / "output"
+            self.assertEqual(rakit.ekspor_baru(root), folder / "cerita-v01.mp4")
+            folder.mkdir(parents=True)
+            for nama in ("film-v102.mp4", "cerita-v99.mp4", "cerita-v100.mp4", "cerita-versi.mp4"):
+                (folder / nama).touch()
+            self.assertEqual(rakit.ekspor_baru(root), folder / "cerita-v101.mp4")
+
+    def test_lanjut_mengenali_gambar_dan_kode_baru_meski_durasinya_sama(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for folder in ("src", "film", "media", "output"):
+                (root / folder).mkdir()
+            awal = rakit.sidik_masukan(root)
+            (root / "output/bab.mp4").write_bytes(b"potongan")
+            self.assertEqual(rakit.sidik_masukan(root), awal)
+            for nama in ("src/lib.rs", "film/tokoh.png", "media/derau.png", "Cargo.toml"):
+                with self.subTest(nama=nama):
+                    sumber = root / nama
+                    sumber.write_bytes(b"lama")
+                    sebelumnya = rakit.sidik_masukan(root)
+                    sumber.write_bytes(b"baru")
+                    self.assertNotEqual(rakit.sidik_masukan(root), sebelumnya)
+
     def test_potongan_menutup_film_di_batas_gop(self):
         for panjang, detik in ((72, 1), (1441, 60), (5, 60), (1000, .1)):
             r = rakit.potong(panjang, detik)

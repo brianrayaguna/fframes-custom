@@ -15,7 +15,7 @@ Untuk mengelompokkan audio saat impor, sertakan satu nama profil dalam huruf kec
 Jalankan dari akar repositori. Perintah berikut memerlukan Python 3.11 atau lebih baru serta FFmpeg dengan ffprobe. Pilih nama proyek yang belum ada.
 
 ```sh
-just new nama-video --format portrait --fps 30 --backend skia-metal
+just new nama-video --profil flofarana --backend skia-metal
 just aset cari petikan
 just aset pakai nama-video musik-jejak-utuh sfx-baru-cangkir properti-kaca-pembesar
 just aset kredit nama-video

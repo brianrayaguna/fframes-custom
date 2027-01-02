@@ -7,7 +7,7 @@ use fframes::{
 use crate::{Kamera, Kuas, Nada, Panggung, SKALA, gambar, halus};
 
 /// Laju produksi Inverium. Semua nomor frame dihitung dari awal film.
-pub const FPS: usize = 24;
+pub const FPS: usize = crate::profil::Profil::Inverium.fps();
 
 #[derive(Clone, Copy, Debug)]
 pub enum Saat<'a> {

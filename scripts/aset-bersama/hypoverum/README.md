@@ -12,10 +12,10 @@ Untuk memuat gambar dari koleksi, cukup gunakan fframes dengan Skia. Efek tanah,
 
 ## Pasang di proyek
 
-Dari akar repositori, buat proyek baru. Untuk video tegak, ganti `landscape` dengan `portrait`.
+Dari akar repositori, buat proyek baru. Untuk video tegak, hilangkan `--format landscape`.
 
 ```sh
-just new loket --format landscape --fps 60 --backend skia-metal
+just new loket --profil hypoverum --format landscape --backend skia-metal
 ```
 
 Di bagian `[dependencies]` pada `projects/loket/Cargo.toml`, tambahkan satu baris.
@@ -260,7 +260,8 @@ let pusat = titik_3d(titik, 1.7);
 ```
 
 - Gunakan `kamera` saat merender latar. Ubah setiap patokan dengan `titik_3d`. Pemetaan sumbu panggung ke ruang 3D adalah (x, z, −y). `kamera.project(pusat, 1080., 1920.)` dan `kam.layar(titik)` memberi posisi yang sama sebelum `bingkai`. Kedalaman `project` memakai meter.
-- Pilih `fframes::three_d::Renderer` untuk bahan dengan pantulan nyata. Untuk ruang dengan bayangan bertingkat dan kontur, gunakan `tinta::Lukis`. Lapisan warna `Lukis` memakai `Unlit`. Untuk spion, render pandangan pantul dengan kamera terpisah dan batasi dengan bentuk kaca. Periksa orientasi kiri dan kanan serta pantulan sebelum kata penentu. Siapkan renderer, tekstur dan model di konstruktor. Jika kamera dan cahaya diam, pakai kembali latar yang dirender sekali.
+- Gunakan `tinta::Lukis` untuk bayangan bertingkat dan kontur. Lapisan warna `Lukis` memakai `Unlit`. Untuk spion, render pandangan pantul dengan kamera terpisah dan batasi dengan bentuk kaca.
+- Untuk latar dengan material yang bereaksi terhadap cahaya, pilih [metode render](../../../skills/fframes-video/references/3d.md#choose-a-renderer) sesuai bidikan. Gunakan raster untuk bayangan cahaya terarah dan pantulan pada satu bidang. Uji `Renderer::ray_traced()` bila warna pantulan antarbenda atau bayangan lampu titik menjelaskan adegan. Periksa arah cahaya pada tubuh, bayangan kaki, dan lantai dari kamera yang sama. Periksa orientasi kiri dan kanan serta pantulan sebelum kata penentu. Siapkan renderer, tekstur dan model di konstruktor. Jika kamera dan cahaya diam, pakai kembali latar yang dirender sekali.
 - Gambar lembaran sesuai sudut bidikan. Untuk titik di kepala seperti contoh di atas, gunakan `tokoh.dari_kepala().taruh(...)`. Jika gambar tubuh hanya sampai dada, pastikan potongannya berada di luar bingkai atau di balik meja.
 - Pada pose netral, gunakan `rupa.cahaya_lembar(tubuh_dan_mimik, 1)` agar warna cahaya utama mengenai pakaian dan wajah bersama. Gunakan ID unik. Lewati langkah ini jika warna lampu sudah menyatu dengan pose. Warna ini tidak membuat bayangan jatuh. Gambar bayangan pada lantai sesuai arah lampu. Gunakan `bayangan` hanya untuk kontak di tanah.
 - Susun latar, bayangan, tokoh dan benda depan berurutan. Gabungkan dengan `bingkai` sekali. Lembaran tidak membaca kedalaman mesh. Jika tangan bertukar sisi dengan benda, pisahkan bagian depan dan belakang atau gunakan `tokoh3d`. Untuk kemiringan kamera, sediakan gambar berlebih di tepi latar. Periksa sudut kanvas setelah rotasi.

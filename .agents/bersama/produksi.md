@@ -4,9 +4,9 @@ Aturan ini berlaku untuk [Flofarana](../skills/flofarana/SKILL.md), [Geoverum](.
 
 ## Urutan prioritas
 
-Jika dua arahan bertentangan, ikuti urutan ini:
+Jika dua arahan bertentangan, gunakan urutan berikut.
 
-1. Arahan pengguna dan catatan proyek.
+1. Arahan terbaru pengguna, lalu catatan proyek yang masih berlaku.
 2. Isi rekaman narasi, termasuk urutan, durasi, jeda, napas, dan tawa.
 3. Kebenaran data, yaitu nama, angka, tahun, batas, dan status wilayah.
 4. Kejelasan bukti di layar.
@@ -19,19 +19,25 @@ Jika dua arahan bertentangan, ikuti urutan ini:
 - **Bukti** adalah gambar atau bunyi yang mendukung ucapan narator.
 - **Kontak** adalah frame saat dua benda bersentuhan.
 - **Caption** adalah teks ucapan narator. **Label** adalah nama atau angka pada objek atau peta.
-- Ukuran memakai kanvas 1080 × 1920 piksel untuk video tegak dan 1920 × 1080 piksel untuk video mendatar. Kedua kanvas memakai satuan yang sama, sehingga ukuran huruf tidak perlu dikalikan. Ukuran file mengikuti bagian [Ekspor](#ekspor).
-- Laju video mengikuti tabel kontrak lintas profil di bawah. Angka dalam frame memakai laju profilnya dan dimulai dari F0. Jika proyek memakai laju lain, ubah angka itu ke detik lebih dahulu. Angka dalam detik berlaku pada semua laju.
+- Rancang video tegak pada kanvas 1080 × 1920 dan video mendatar pada kanvas 1920 × 1080. Nyatakan posisi, ukuran huruf, dan batas teks dalam satuan kanvas. Ikuti [ukuran ekspor](#ekspor) saat membuat berkas video.
+- Hitung frame dari F0 pada laju profil. Untuk memindahkan waktu antarprofil, ubah nomor frame ke detik dahulu. Pada 30 fps, F15 terjadi pada 0,5 detik. Pada 60 fps, waktu yang sama jatuh pada F30.
+- Di CLI, tulis `10..14` untuk empat frame dari F10 sampai F13. Di dalam `Scene`, hitung frame dari awal adegan. Saat memasang bunyi pada film, tambahkan posisi awal adegan satu kali.
+- Untuk tiap bidikan, catat ucapan pemicu, bukti yang terlihat, waktu aksi, serta kapan hasilnya terbaca. Jika aksi harus terlihat utuh agar dapat dipercaya, pertahankan bidikan sampai akibatnya terlihat. Jika suara menjadi bukti, tenangkan gerak gambar selama bunyi itu terdengar.
 
 ## Kontrak lintas profil
 
-| Profil | Laju | Batas `--max-words` | Fon caption baku | Target LUFS | Berkas caption |
-|---|---|---|---|---|---|
-| Flofarana | 30 fps | 3 | `Inter-Bold.ttf` (700) atau `Inter-ExtraBold.ttf` (800) | −14,0 LUFS | `media/caption.json` |
-| Geoverum | 30 fps | 2 | `Inter-SemiBold.ttf` (600) | −14,5 LUFS | `media/caption.json` |
-| Hypoverum | 60 fps | 2 | `Montserrat-Black.ttf` (900) | −15,0 LUFS | `media/caption.json` |
-| Inverium | 24 fps | Ikuti frasa | SRT terpisah | −16,0 LUFS | `media/caption.json` untuk waktu kata |
+Buat proyek dari akar repositori dengan `just new NAMA --profil PROFIL`. Gunakan nama profil dalam huruf kecil. Untuk Hypoverum panjang, tambahkan `--format landscape`. Untuk revisi, gunakan proyek yang sudah ada. Jika pengguna menentukan format atau laju khusus di luar tabel, buat proyek dengan `--format` dan `--fps` secara langsung lalu catat penyimpangannya.
 
-Semua berkas fon baku berasal dari `projects/aset-bersama/fonts/` dan disalin ke `media/` proyek agar hasil render selalu sama di semua mesin.
+| Profil | Format | Laju | Kata per caption tegak | Fon caption tegak | Narasi (LUFS) | Ekspor (LUFS) |
+| --- | --- | --- | --- | --- | ---: | ---: |
+| Flofarana | 9:16 | 30 fps | 3 | `Inter-Bold.ttf` (700) atau `Inter-ExtraBold.ttf` (800) | −14,8 | −14,0 |
+| Geoverum | 9:16 | 30 fps | 2 | `Inter-SemiBold.ttf` (600) | −15,5 | −14,5 |
+| Hypoverum | 9:16 atau 16:9 | 60 fps | 2 | `Montserrat-Black.ttf` (900) | −15,5 | −15,0 |
+| Inverium | 16:9 | 24 fps | — | — | −16,5 | −16,0 |
+
+Gunakan kolom narasi untuk mengatur rekaman sebelum dicampur. Ukur kolom ekspor pada seluruh campuran setelah enkode AAC. Jika proyek memakai target lain, catat target itu saat memeriksa hasil. Salin fon yang digunakan dari `projects/aset-bersama/fonts/` ke `media/` proyek. Untuk video mendatar, ikuti [aturan SRT](#caption).
+
+Perintah `just new` membaca [setelan profil](../../scripts/aset-bersama/profil.json) dan membuat templat dengan ukuran kanvas, ukuran ekspor, laju, dan setelan enkode yang sesuai. Ganti teks, fon contoh, dan gambar templat dengan aset episode. Siapkan pustaka gambar dan campuran suara sesuai profil.
 
 ## Topik sensitif dan korban
 
@@ -76,11 +82,18 @@ Jika gambar, label, atau angka mengungkap jawaban, tampilkan saat narator menyeb
 
 ## Caption
 
-- Ambil waktu kata dari rekaman narasi dengan `just transkrip <berkas> --lang id --pause-split 0.4 --hold-word -o <tujuan.json>`. Jika profil membatasi jumlah kata, tambahkan `--max-words` sesuai tabel. Jika rekaman memuat nama atau istilah khusus, gunakan `--context` atau `--context-file`. Periksa ulang angka, nama, dan singkatan sebelum render akhir.
-- Satukan angka dengan satuannya dalam satu caption. Hitung keduanya sebagai satu kata saat menerapkan batas jumlah kata profil. Contoh: "15 juta kilometer" dihitung satu kata.
-- Pertahankan kata pembatas seperti "hampir", "hanya", dan "belum".
-- Jika teks lebih lebar dari 860 px pada video tegak atau 1200 px pada video mendatar, pecah menjadi beberapa caption pada batas makna. Jangan kecilkan hurufnya.
-- Jangan biarkan caption, label, dan judul bertumpuk.
+Setelah tempo narasi tetap, ambil waktu setiap kata dari rekaman sumber. Jalankan TinyASR lokal melalui `just transkrip` dari akar repositori. Sesuaikan lokasi rekaman dengan proyek.
+
+```sh
+just transkrip projects/NAMA/film/narasi.wav --lang id --pause-split 0.4 -o projects/NAMA/media/caption.json
+```
+
+- Untuk video tegak, tambahkan `--max-words 3` pada Flofarana atau `--max-words 2` pada Geoverum dan Hypoverum. Satukan angka dan satuannya saat menghitung kata, misalnya “15 juta kilometer”.
+- Pertahankan awal dan akhir kata dalam detik sumber di `media/caption.json`. Gunakan berkas ini untuk animasi, jeda, dan deteksi ucapan. Hindari `--hold-word` pada data sumber karena opsi itu memanjangkan kata sampai awal kata berikutnya dalam satu kelompok. Jika caption perlu bertahan, atur durasi tampil secara terpisah.
+- Untuk Hypoverum mendatar dan Inverium, buat SRT terpisah dengan perintah yang sama. Ganti tujuan menjadi `-o projects/NAMA/output/NAMA.srt` dan tambahkan `--max-chars 42`. Pecah baris pada batas frasa. Untuk Hypoverum mendatar, tampilkan ucapan di dalam gambar hanya jika diminta.
+- Jika narasi mulai setelah F0, geser SRT sekali sesuai posisi rekaman. Pertahankan waktu sumber di JSON. Jika tempo atau potongan narasi berubah, buat ulang waktu kata dan periksa kembali kontak, potongan, dan aksen suara.
+- Jika rekaman memuat istilah khusus, tambahkan `--context` atau `--context-file`. Cocokkan nama, angka, satuan, singkatan, dan kata pembatas seperti “hampir”, “hanya”, dan “belum” dengan rekaman.
+- Jika teks di dalam gambar melebihi 860 px pada kanvas tegak atau 1200 px pada kanvas mendatar, pecah frasa pada batas makna. Pertahankan ukuran huruf. Pisahkan caption dari label dan judul.
 
 ## Suara
 
@@ -94,17 +107,19 @@ Setelan ini berlaku untuk YouTube dan semua profil. Gunakan ukuran tegak untuk S
 |---|---|
 | Ukuran file tegak | 1440 × 2560 piksel |
 | Ukuran file mendatar | 2560 × 1440 piksel |
-| Laju | Sesuai dengan [profil](#istilah-dan-satuan) |
+| Laju | Ikuti [tabel profil](#kontrak-lintas-profil) |
 | Video | MP4, H.264 High, `yuv420p`, CRF 18, preset `medium` |
 | Warna | BT.709 |
 | Keyframe | Paling jauh 0,5 detik, dengan 2 B-frame |
 | Audio | AAC-LC stereo, 48 kHz, 384 kbps |
 
+Untuk proyek yang sudah ada, periksa bagian berikut pada `RenderOptions`. Gunakan laju video sebagai nilai `fps`.
+
 ```rust
 video_encoder_options: EncoderOptions {
     preferred_encoder: Some("libx264"),
     color_matrix: YuvMatrix::Bt709,
-    gop_size: 15, // setengah laju: 15 pada 30 fps, 30 pada 60 fps
+    gop_size: (fps / 2) as i32, // 12 pada 24 fps, 15 pada 30 fps, 30 pada 60 fps
     codec_params: Some(&[("crf", "18"), ("preset", "medium"), ("bf", "2")]),
     ..Default::default()
 },
@@ -126,13 +141,25 @@ Dasar angka ini ada di [riset ekspor](../../research/ekspor/README.md).
 
 ## Pemeriksaan akhir
 
+Sebelum merender seluruh film, jalankan `timeline`, `inspect`, dan `audio analyze` lewat CLI proyek. Dari akar repositori, jalankan `just audio NAMA PROFIL` dan `just mandiri NAMA`. Tuntaskan temuan sebelum ekspor. Untuk memeriksa draf, berikan berkas uji secara langsung, misalnya `just visual NAMA PROFIL --video projects/NAMA/uji.mp4`.
+
+Pilih nomor ekspor yang belum dipakai. Untuk film panjang Inverium, gunakan [alat perakitan](../../scripts/aset-bersama/inverium/README.md#rakit-film-panjang) sebagai pengganti baris render. Periksa MP4 yang sama dengan kedua alat berikut.
+
+```sh
+just render NAMA -o output/NAMA-v01.mp4
+just visual NAMA PROFIL --video projects/NAMA/output/NAMA-v01.mp4 --final --ketat
+just audio NAMA PROFIL --final projects/NAMA/output/NAMA-v01.mp4
+```
+
+Tanpa `--video`, pemeriksa draf memilih nomor ekspor terbesar milik proyek lalu mencoba `out.mp4`. Untuk pemeriksaan visual akhir, tentukan berkas dengan `--video`. Periksa `frame_dibaca`, `format_sesuai`, dan `masalah_ekspor`. Opsi `--ketat` mengembalikan kode 1 jika ada temuan. Tinjau waktu yang ditandai di `tinjauan/visual/laporan.json`. Bedakan jeda yang disengaja dari gambar yang gagal bergerak. Periksa juga peringatan di `tinjauan/audio/laporan.json` meskipun perintah selesai tanpa galat.
+
 1. Putar tanpa suara. Pastikan urutan aksi dapat dipahami.
 2. Periksa frame sebelum, saat, dan sesudah setiap potongan, kontak, dan gerak cepat. Cari adegan yang tercampur, lompatan posisi, teks bertumpuk, dan jawaban yang terlihat lebih awal.
 3. Dengarkan tanpa gambar pada volume rendah, lalu dalam mono. Periksa nama, angka, dan akhir kata.
 4. Putar hasil ekspor pada kecepatan normal di layar ponsel. Pastikan tombol aplikasi tidak menutupi caption dan label.
-5. Jalankan `inspect`, `audio analyze`, `just audio NAMA PROFIL`, `just visual NAMA PROFIL`, dan `just mandiri NAMA`. Periksa [campuran dan ekspor AAC](audio.md#periksa-campuran). Pakai `audio at` untuk memeriksa trek yang aktif pada satu waktu.
+5. Periksa [campuran dan ekspor AAC](audio.md#periksa-campuran). Gunakan `audio at` untuk mencari trek yang menutupi ucapan pada waktu tertentu.
 6. Cocokkan durasi gambar, durasi audio, dan jumlah frame. Periksa ukuran, warna, dan audio dengan `ffprobe`. Untuk skrip analisis video ber-B-frame, baca frame lewat pipa `ffmpeg` rawvideo, bukan `CAP_PROP_POS_FRAMES`.
-7. Untuk tokoh Blender dan Skia, pastikan sambungan lulus topologi 3D di Blender (`Euler = 2`, perpotongan manset dan genggaman) serta proyeksi 2D dari kamera adegan lewat `just visual` (komponen alpha utuh dan ketebalan tinta konsisten).
+7. Untuk tokoh Blender dan Skia, uji topologi, manset, dan genggaman di Blender. Gunakan syarat `Euler = 2` hanya pada bagian tertutup yang disyaratkan oleh uji model. Periksa komponen alfa dan tinta pada PNG tokoh dengan `just visual`. Periksa tumpuan dan urutan lapisan dari kamera adegan.
 8. Laporkan masalah beserta waktunya, perbaikannya, dan hal yang belum diperiksa.
 
 ## Pemeliharaan profil
@@ -146,4 +173,5 @@ Dasar angka ini ada di [riset ekspor](../../research/ekspor/README.md).
 - Tulis dengan bahasa Indonesia baku. Sebut kondisi sebelum tindakannya.
 - Pakai kalimat perintah dengan satu tindakan pada semua panduan profil dan aturan bersama.
 - Tulis panduan agar dapat dipahami tanpa mengetahui percakapan atau proyek asalnya. Jangan menyebut siapa yang meminta aturan, hasil uji lama, atau kesalahan video lain.
-- Jalankan `python3 scripts/cek_profil.py` setelah menyunting panduan atau aset profil.
+- Jika setelan profil berubah, perbarui [profil.json](../../scripts/aset-bersama/profil.json) dan tabel terkait. Jalankan `python3 scripts/aset-bersama/kontrak.py` untuk menghasilkan modul Rust.
+- Setelah menyunting panduan atau aset profil, jalankan `python3 scripts/cek_profil.py` dan `just test-produksi`.

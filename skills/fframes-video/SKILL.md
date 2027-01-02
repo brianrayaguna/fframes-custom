@@ -12,7 +12,10 @@ description: >-
 Implement `Video` and return an SVG tree from `render_frame`. Use `svgr!` for markup,
 `timeline!` for motion and `AudioMap` for sound. FFmpeg encodes the output.
 
-Read [design](references/design.md) before planning shots. Use the [API guide](references/api.md)
+For an Indonesian production in this checkout, use the [profile selector](../../AGENTS.md#memilih-profil)
+and [shared production rules](../../.agents/bersama/produksi.md). Read the selected profile
+only. Let it determine style, pilot review, timing, captions and delivery targets.
+Use this skill for the implementation. For other videos, start with [design](references/design.md). Use the [API guide](references/api.md)
 for implementation, [audio](references/audio.md) for the mix, [captions](references/captions.md)
 for timed text and [3D](references/3d.md) for camera projection and scene geometry.
 Follow the selected production profile and the supplied reference for pacing, typography
@@ -26,7 +29,10 @@ intentional pauses, fast cuts and black frames.
    asset rights and the intended playback size.
 2. Set the duration and place sound cues in `audio()`. Use `F audio render -o rough.wav`
    to check a voice-led opening. For a timed demonstration, place the source clip first.
-3. Use simple shapes or selected clips for the full sequence. Check scene boundaries with
+3. For a profile with a 5 to 8 second pilot, check that sample before expanding the cut.
+   When asked to finish directly, review it yourself and continue. Skip the pilot for
+   revisions in an approved style. Use placeholders that preserve the chosen art direction.
+   Check scene boundaries with
    `F timeline`. Run `F render --draft -o rough.mp4` and watch through the ending.
    Mark missing actions and redundant views before refining motion, lighting or the mix.
 4. Recheck [action timing](references/design.md#pacing) and [audio accents](references/audio.md#timing-an-accent)
@@ -40,15 +46,19 @@ specific action, location or consequence before adding decoration.
 ### Project files
 
 Keep clip ranges, playback rates, animation, grading and the mix in Rust.
-Store original assets in `media/`. Load timed captions and per-word metadata from VTT
-or JSON through the same media provider.
+Keep original recordings in the project source folder. Put embedded assets in `media/`.
+Use a runtime folder for large sources. Load timed captions and per-word metadata from
+VTT or JSON through the media provider.
 
 - Keep all creative edits in the fframes project so `F render` reproduces the video.
   Make changes to text, overlays, cuts, timing, grading and the audio mix in the project.
-  Do not use custom scripts or FFmpeg to compose the video or generate Rust code or data tables.
-- You can inspect files with `ffprobe` and measure sync offsets. For additional deliverables,
-  you may use FFmpeg to copy any selection of whole streams from the render into a new file
-  without filtering, retiming or re-encoding. Keep the original render intact.
+  Keep the editable timeline in Rust. Avoid a second cut or mix in a post-processing script.
+- Use project tools to prepare assets, transcribe speech and measure renders. For Inverium,
+  edit the source list and regenerate `src/daftar.rs` with `gambar.sh`. The
+  [assembly tool](../../scripts/aset-bersama/inverium/README.md) renders ranges through
+  fframes, copies the picture streams and encodes one continuous fframes mix as AAC.
+- Inspect streams with `ffprobe`. For additional deliverables, preserve the original render
+  and copy whole streams where possible.
 - Group footage by action. Keep a continuous take together across phrases. `Clip::new("IMG_0926.mov", 19.2..24.7)`
   plays seconds 19.2 to 24.7 of the file. The scene's `fn audio` places the voice recorded
   with it, so picture and voice move together when an earlier scene changes. Inserts and
@@ -80,7 +90,10 @@ is downloaded. For other codecs set `FFMPEG_DIR` to an FFmpeg 9 shared build and
 
 ## 2. Create a project
 
-In the fframes repository, run `just new my-video` at the root and work inside
+For a local production, run `just new my-video --profil flofarana` with the chosen
+profile. Hypoverum accepts `--format landscape` for long videos. The profile option
+belongs to the repository wrapper. For a generic project, use `just new my-video`.
+Work inside
 `projects/my-video/`. Run Cargo there. Save versioned exports in the project output folder
 and link them in the local project catalog. Skip setup for existing projects.
 
@@ -244,7 +257,8 @@ impl Video for MyVideo<'_> {
   `references/api.md`.
 - 3D shots (products, devices, logos in a material, camera moves through a set) come from
   `fframes::three_d` (feature `3d`), a three.js style scene graph that renders into an `<image>` with SVG below
-  and above it. Build the scene once, pose it per frame. For an orbit or a flyover, see
+  and above it. Build the scene once, pose it per frame. [Choose the renderer](references/3d.md#choose-a-renderer)
+  according to shadows, indirect light and shot cost. For an orbit or a flyover, see
   [camera paths and terrain](references/3d.md#camera-paths-and-terrain).
 
 ## 5. Mix the audio
@@ -266,7 +280,9 @@ Follow the [mix checks](references/audio.md#check-the-mix) before delivery.
 
 ## 6. Deliver
 
-For a final export, run `F render -o out.mp4` and verify the streams and duration with
+For a profile, follow the [final checks](../../.agents/bersama/produksi.md#pemeriksaan-akhir)
+and audit the exact numbered MP4. For a standalone video, run `F render -o out.mp4`.
+Check streams and duration with
 `ffprobe -v error -show_entries stream=codec_type,width,height,nb_frames,duration out.mp4`.
 Report the output path and duration.
 

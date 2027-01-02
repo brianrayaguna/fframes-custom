@@ -14,8 +14,10 @@ include_media_dir!(pub struct {{Struct}}Media, "{{media_path}}");
 
 pub const WIDTH: usize = {{width}};
 pub const HEIGHT: usize = {{height}};
+const CANVAS_WIDTH: usize = {{canvas_width}};
+const CANVAS_HEIGHT: usize = {{canvas_height}};
 /// 1.0 at 1080p, landscape or portrait: multiply sizes and distances by it.
-const UNIT: f32 = (if WIDTH < HEIGHT { WIDTH } else { HEIGHT }) as f32 / 1080.0;
+const UNIT: f32 = (if CANVAS_WIDTH < CANVAS_HEIGHT { CANVAS_WIDTH } else { CANVAS_HEIGHT }) as f32 / 1080.0;
 
 const FONT: &str = "DM Sans";
 /// The only weight in `media/`; add font files for more.
@@ -45,7 +47,7 @@ impl<'a> {{Struct}}Video<'a> {
         if let Some(size) = self.greeting_size.get() {
             return *size;
         }
-        let max_width = WIDTH as f32 * 0.8;
+        let max_width = CANVAS_WIDTH as f32 * 0.8;
         let mut size = (150. * UNIT) as usize;
         loop {
             let font = FontQuery { family: FONT, size, weight: WEIGHT, ..Default::default() };
@@ -97,18 +99,18 @@ impl Video for {{Struct}}Video<'_> {
         // A slow drift keeps the background alive while the text holds.
         let drift = frame.animate(&fframes::timeline!(at 0.0 => 6.0, animate 0.0_f32 => 160.0, Easing::EaseInOut)) * UNIT;
 
-        let (cx, cy) = (WIDTH as f32 / 2., HEIGHT as f32 / 2.);
+        let (cx, cy) = (CANVAS_WIDTH as f32 / 2., CANVAS_HEIGHT as f32 / 2.);
 
         fframes::svgr!(
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox={format!("0 0 {WIDTH} {HEIGHT}")} width={WIDTH} height={HEIGHT}>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{canvas_width}} {{canvas_height}}" width={WIDTH} height={HEIGHT}>
                 <defs>
                     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
                         <stop offset="0" stop-color="#c7d2fe" stop-opacity="0.9" />
                         <stop offset="1" stop-color="#c7d2fe" stop-opacity="0" />
                     </radialGradient>
                 </defs>
-                <rect width={WIDTH} height={HEIGHT} fill="#f8fafc" />
-                <circle cx={WIDTH as f32 * 0.78 - drift} cy={HEIGHT as f32 * 0.25 + drift * 0.5} r={620. * UNIT} fill="url(#glow)" />
+                <rect width={CANVAS_WIDTH} height={CANVAS_HEIGHT} fill="#f8fafc" />
+                <circle cx={CANVAS_WIDTH as f32 * 0.78 - drift} cy={CANVAS_HEIGHT as f32 * 0.25 + drift * 0.5} r={620. * UNIT} fill="url(#glow)" />
 
                 <g opacity={fade_in * fade_out} transform={Transform::translate(0, rise * UNIT)}>
                     <text x={cx} y={cy} font-family={FONT} font-size={size} font-weight={WEIGHT} fill={INK} text-anchor="middle">
@@ -120,7 +122,7 @@ impl Video for {{Struct}}Video<'_> {
                     </text>
                 </g>
 
-                <text x={48. * UNIT} y={HEIGHT as f32 - 48. * UNIT} font-family={FONT} font-size={26. * UNIT} font-weight={WEIGHT} fill={MUTED}>
+                <text x={48. * UNIT} y={CANVAS_HEIGHT as f32 - 48. * UNIT} font-family={FONT} font-size={26. * UNIT} font-weight={WEIGHT} fill={MUTED}>
                     {format!("frame {} / {:.2}s", frame.index, frame.seconds())}
                 </text>
             </svg>

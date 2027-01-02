@@ -9,7 +9,7 @@ just transkrip projects/NAMA/film/narasi.wav --lang id --pause-split 0.4 -o proj
 just transkrip projects/NAMA/film/narasi.wav --lang id --pause-split 0.4 --max-chars 42 -o projects/NAMA/output/NAMA.srt
 ```
 
-Periksa ucapan nama, angka, satuan, negasi dan jeda terhadap rekaman di kedua hasil. Simpan jeda asli di JSON untuk animasi dan `p.narasi`. Opsi `--hold-word` menyambungkan akhir kata ke kata berikutnya dan dapat menghilangkan jeda. Jika ucapan melintasi potongan, biarkan SRT mengikuti kalimat. Jika rekaman dipasang sesudah F0, masukkan frame awalnya ke `Rangkaian::susun` dan geser SRT sekali. Pertahankan waktu sumber di JSON.
+Periksa ucapan nama, angka, satuan, negasi dan jeda terhadap rekaman di kedua hasil. Simpan jeda asli di JSON untuk `Saat::Jeda` dan `p.narasi`. Opsi `--hold-word` menyambungkan akhir kata ke kata berikutnya dan dapat menghilangkan jeda. Jika ucapan melintasi potongan, biarkan SRT mengikuti kalimat. Jika rekaman dipasang sesudah F0, masukkan frame awalnya ke `Rangkaian::susun` dan geser SRT sekali. Pertahankan waktu sumber di JSON.
 
 ## Peta cerita
 

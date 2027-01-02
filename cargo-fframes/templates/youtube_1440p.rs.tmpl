@@ -1,0 +1,12 @@
+video_encoder_options: EncoderOptions {
+                preferred_encoder: Some("libx264"),
+                codec_params: Some(&[("crf", "18"), ("preset", "medium"), ("bf", "2")]),
+                color_matrix: fframes::pix_fmt::YuvMatrix::Bt709,
+                gop_size: {{gop}},
+                ..Default::default()
+            },
+            audio_encoder_options: EncoderOptions {
+                sample_rate: 48000,
+                bitrate: Some(384_000),
+                ..Default::default()
+            },

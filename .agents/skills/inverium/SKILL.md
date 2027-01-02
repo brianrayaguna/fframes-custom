@@ -28,9 +28,9 @@ Pilih [koleksi Inverium dan aset bersama](../../bersama/aset.md#pilih-koleksi). 
 ## Produksi episode
 
 1. Jika hanya ada naskah, susun [cerita](references/cerita.md) dengan waktu sementara. Sebelum mengunci waktu, dapatkan rekaman narasi. Pertahankan urutan dan jeda rekaman.
-2. Buat proyek mandiri dengan [tahap mulai](../../../scripts/aset-bersama/inverium/README.md#mulai-episode). Ikuti [fframes-video](../../../skills/fframes-video/SKILL.md) untuk API. Gunakan [ukuran ekspor mendatar](../../bersama/produksi.md#ekspor) dan `gop_size: 12`.
+2. Jalankan `just new NAMA --profil inverium --backend skia-metal` di Mac. Sebelum menyunting sumber, jalankan [tahap mulai](../../../scripts/aset-bersama/inverium/README.md#mulai-episode). Ikuti [fframes-video](../../../skills/fframes-video/SKILL.md) untuk API. Gunakan [ukuran ekspor mendatar](../../bersama/produksi.md#ekspor) pada 24 fps.
 3. Ambil waktu kata dan buat SRT dengan [perintah transkripsi](references/cerita.md#waktu-kata). Simpan teks ucapan di SRT. Gunakan tulisan di layar untuk informasi yang perlu dilihat.
 4. Tentukan apa yang berubah bagi penonton dan pilih [bukti visual](references/visual.md#pilih-bukti). Susun keputusan gambar, kamera dan suara dalam [satu rangkaian](references/visual.md#jalankan-daftar-adegan). Pakai rangkaian yang sama di `render_frame` dan `audio`. Susun ulang dari transkrip setiap kali rekaman berubah.
 5. Tulis pemeran, tempat dan pose bagian paling berisiko di [daftar.py](../../../scripts/aset-bersama/inverium/README.md#isi-daftarpy). Uji satu perubahan makna pada gambar dan suara sesuai [prosedur contoh awal](../../bersama/produksi.md#contoh-awal).
 6. Setelah arah visual ditetapkan, kerjakan satu bab sampai selesai sebelum bab berikutnya. Tambah pose dan latar bab itu ke daftar, render rentangnya, lalu uji batas antarbab dengan [pemeriksaan Inverium](references/periksa.md). Perbaiki penyebab setiap temuan sebelum merender ulang.
-7. [Rakit film](../../../scripts/aset-bersama/inverium/README.md#rakit-film-panjang) dan jalankan pemeriksaan akhir. Laporkan video, SRT, sumber dan bagian yang belum teruji.
+7. Jalankan `just mandiri NAMA`. [Rakit film](../../../scripts/aset-bersama/inverium/README.md#rakit-film-panjang). Periksa [MP4 akhir dan SRT](references/periksa.md). Laporkan video, SRT, sumber dan bagian yang belum teruji.

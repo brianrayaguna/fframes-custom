@@ -55,24 +55,14 @@ play project:
     exit 1
   fi
 
-# Create a local video crate in projects/ (flags: --format portrait --fps 60 --backend skia-metal ...)
+# Ukur raster dan penelusuran jalur cahaya dalam adegan yang sama. Lebar harus kelipatan 16.
+ukur-perender perangkat="cpu" lebar="640" jumlah="9":
+  @cargo run -q --release --manifest-path scripts/aset-bersama/pustaka/Cargo.toml --example ukur_perender -- {{quote(perangkat)}} {{quote(lebar)}} {{quote(jumlah)}}
+
+# Buat proyek lokal. Gunakan --profil flofarana|geoverum|hypoverum|inverium untuk produksi.
 [positional-arguments]
 new name *ARGS:
-  #!/usr/bin/env bash
-  set -eu
-  name=$1
-  shift
-  cargo run -q -p cargo-fframes -- fframes new "$name" --yes "$@"
-  dir="projects/$name"
-  while (( $# )); do
-    case "$1" in
-      --dir) shift; dir=$1 ;;
-      --dir=*) dir=${1#--dir=} ;;
-      -h|--help) exit 0 ;;
-    esac
-    shift
-  done
-  python3 scripts/aset-bersama/aset.py siapkan "$(cd "$dir" && pwd -P)"
+  @python3 scripts/aset-bersama/episode.py "$@"
 
 # Cari, periksa, salin dan cadangkan aset produksi.
 [positional-arguments]
@@ -139,6 +129,20 @@ test-audio:
   if [[ ! -x "$python" ]]; then python=python3; fi
   "$python" -m unittest discover -s scripts/aset-bersama/tests -p test_mix.py
 
+# Uji panduan dan alat produksi dengan proyek sementara, tanpa mengubah episode.
+test-produksi:
+  #!/usr/bin/env bash
+  set -eu
+  python=projects/aset-bersama/.venv/bin/python
+  if [[ ! -x "$python" ]]; then python=python3; fi
+  python3 scripts/cek_profil.py
+  for folder in tests hypoverum/tests inverium/tests; do
+    "$python" -m unittest discover -s "scripts/aset-bersama/$folder" -p 'test_*.py'
+  done
+  cargo test -p cargo-fframes
+  cargo test -p fframes --features cli studio_
+  cargo test -p fframes_three_d --test path_tracer
+
 test *ARGS:
   cargo test {{ARGS}}
   cargo test -p fframes_test_utils --no-default-features {{ARGS}}
@@ -161,8 +165,7 @@ upstream-sync:
 
 # Check the engine and the production sync workflow without pushing.
 verify:
-  python3 scripts/cek_profil.py
-  python3 scripts/aset-bersama/tests/test_mandiri.py
+  just test-produksi
   bash scripts/upstream-test.sh
   cargo fmt --all -- --check
   just clippy

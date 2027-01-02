@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -12,7 +13,10 @@ import numpy as np
 from scipy import signal
 from scipy.io import wavfile
 
-TARGET = {"hypoverum": -15, "flofarana": -14, "geoverum": -14.5, "inverium": -16}
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from kontrak import PROFIL
+
+TARGET = {nama: aturan["akhir_lufs"] for nama, aturan in PROFIL.items()}
 RATE = 48000
 BLOCK = RATE // 10
 STEMS = ("voice", "music", "effects", "ambience", "master")

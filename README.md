@@ -21,20 +21,26 @@ Node.js dan pnpm sesuai [package.json](package.json), jalankan
 
 ## Produksi video
 
-Pilih nama baru untuk proyek. Perintah berikut membuat proyek potret dengan
-preview native dan GPU Metal di Mac.
+Pilih [satu profil](#panduan-tim) dan nama proyek baru. Contoh berikut membuat
+video Flofarana tegak pada 30 fps dengan pratinjau Metal di Mac.
 
 ```sh
-just new video-saya --format portrait --fps 30 --backend skia-metal
+just new video-saya --profil flofarana --backend skia-metal
 just preview video-saya
 just render video-saya
 just render video-saya 2s..3s -o uji.mp4
 ```
 
-`just new` memakai [generator lokal](cargo-fframes/src/main.rs). Proyek di
+Opsi `--profil` menerima `flofarana`, `geoverum`, `hypoverum`, atau `inverium`.
+Untuk Hypoverum panjang, tambahkan `--format landscape`. Lihat [tabel format, laju,
+fon, dan kenyaringan](.agents/bersama/produksi.md#kontrak-lintas-profil).
+Templat profil mempertahankan kanvas 1080p dan merender pada 1440p.
+Untuk proyek dengan setelan khusus, gunakan `--format` dan `--fps` tanpa profil.
+
+`just new` menjalankan [generator lokal](cargo-fframes/src/main.rs). Proyek di
 `projects/video-saya/` memiliki workspace Cargo sendiri dan memakai mesin dari
 checkout ini. Edit adegan di `src/lib.rs`, titik masuk CLI di `src/main.rs`,
-dan simpan font serta media di `media/`. Proyek dengan `--backend cpu` bisa
+dan simpan fon serta media di `media/`. Proyek dengan `--backend cpu` bisa
 memeriksa frame lewat CLI tanpa jendela preview.
 
 Perintah `just new` juga menyiapkan folder sumber, gambar, suara, tinjauan,
@@ -61,11 +67,16 @@ Untuk profil lain, ganti `flofarana` dengan `geoverum`, `hypoverum`, atau `inver
 
 ```sh
 just audio video-saya flofarana --dengar 0..4
+just render video-saya -o output/video-saya-v01.mp4
+just visual video-saya flofarana --video projects/video-saya/output/video-saya-v01.mp4 --final --ketat
 just audio video-saya flofarana --final projects/video-saya/output/video-saya-v01.mp4
 ```
 
 Lihat laporan dan cuplikan mono di `projects/video-saya/tinjauan/audio/`.
-Jalankan perintah kedua sesudah ekspor. Gunakan `just test-audio` untuk menguji alat.
+Pilih nomor versi baru untuk tiap ekspor. Untuk [pemeriksaan akhir](.agents/bersama/produksi.md#pemeriksaan-akhir),
+gunakan MP4 yang sama pada kedua perintah terakhir. Periksa juga peringatan audio.
+Perintah render menjalankan Cargo di dalam folder proyek. Perintah pemeriksaan
+membaca jalur berkas dari akar repositori.
 
 Di preview, tekan spasi untuk menjeda dan gunakan koma atau titik untuk
 berpindah satu frame. Klik kanan untuk memberi catatan. Dengan
@@ -103,7 +114,7 @@ Jika pengguna menyebut nama profil, ikuti pilihannya.
 Untuk Inverium, lihat [pustaka dan alatnya](scripts/aset-bersama/inverium/README.md) serta [analisis tiga film](research/inverium/README.md). Jalankan
 `just test-inverium` untuk menguji alat lukis, pengukuran, Skia, audio dan visual.
 
-Untuk memakai Flofarana, sebut `$flofarana` bersama rekaman narasi.
+Untuk memakai Flofarana, sebut nama profil saat memberikan rekaman narasi.
 Ilustrator membuat [pemeran baru di Blender](.agents/skills/flofarana/references/panduan.md#dari-blender-ke-fframes)
 dengan gaya tinta Hypoverum. Penyunting menyusun ekspresi, pose, dan
 [foto asli](.agents/skills/flofarana/references/panduan.md#foto-asli) di fframes pada 30 fps.
@@ -111,8 +122,28 @@ Contoh [Durian di Hotel](.agents/skills/flofarana/references/contoh.md) memperli
 cara menempatkan jari di depan foto buah dan mengatur kedipan.
 
 [Pustaka 3D](scripts/aset-bersama/pustaka/README.md) memuat aset bersama.
-[Panduan teknis video](skills/fframes-video/SKILL.md) dan [referensi mesin](AGENTS.md)
-membahas animasi, audio, perender, dan perintah terminal.
+Lihat [arsitektur](AGENTS.md#arsitektur), [panduan teknis video](skills/fframes-video/SKILL.md),
+dan [pilihan perender 3D](skills/fframes-video/references/3d.md#choose-a-renderer).
+Untuk mengulang [uji CPU dan Metal](research/perender/README.md), jalankan
+`just ukur-perender cpu 640 9` atau `just ukur-perender gpu 640 9`.
+
+## Menguji sistem produksi
+
+Gunakan lingkungan Python 3.12 di `projects/aset-bersama/.venv/` atau Python
+dengan [dependensi produksi](scripts/aset-bersama/requirements.txt). Untuk menyiapkan
+lingkungan baru tanpa mengunduh koleksi media, jalankan perintah berikut.
+
+```sh
+uv venv --python 3.12 projects/aset-bersama/.venv
+uv pip install --python projects/aset-bersama/.venv/bin/python -r scripts/aset-bersama/requirements.txt
+just test-produksi
+```
+
+`just test-produksi` memeriksa panduan, proyek sementara, aset, suara, dan perender.
+`just verify` juga menjalankan uji sinkronisasi lokal, pemformatan, Clippy, dan tes workspace.
+Untuk mengubah angka baku, sunting [profil.json](scripts/aset-bersama/profil.json),
+jalankan `python3 scripts/aset-bersama/kontrak.py`, lalu cocokkan tabel panduan.
+Periksa [aturan pemeliharaan](.agents/bersama/produksi.md#pemeliharaan-profil).
 
 ## Memperbarui mesin
 
@@ -132,7 +163,11 @@ git remote set-url --push origin file:///dev/null
 git config remote.pushDefault custom
 ```
 
-Alur pembaruan rutin
+Cocokkan versi di [manifest mesin](fframes/Cargo.toml) dengan `git describe --tags --always`
+dan commit yang dipakai proyek. Sebelum mengubah panduan API, periksa fitur di kode
+lokal serta dependensi proyek. Nomor versi dapat tetap sama setelah penambahan fitur.
+
+Ikuti urutan berikut jika pengguna meminta sinkronisasi.
 
 1. Cek perubahan masuk dengan `just upstream-status` dan `just upstream-diff`.
 2. Simpan pekerjaan lokal dan pastikan `git status --short` bersih di `main`.

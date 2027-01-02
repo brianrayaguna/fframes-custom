@@ -16,6 +16,8 @@ Gunakan Flofarana sebagai pilihan awal untuk video edukasi pendek bernarasi dala
 
 ## Produksi
 
+Untuk episode baru, jalankan `just new NAMA --profil flofarana`. Pertahankan 30 fps saat memakai alat gambar Hypoverum. Untuk menahan pose, atur waktu pergantian gambar. Biarkan kamera, tatapan, dan caption mengikuti waktunya masing-masing.
+
 Pilih [koleksi Flofarana dan aset bersama](../../bersama/aset.md#pilih-koleksi). Untuk mencari ID khusus, jalankan `just aset cari --profil flofarana`.
 
 Baca [aturan bersama](../../bersama/produksi.md) untuk prioritas, [kontrak lintas profil](../../bersama/produksi.md#kontrak-lintas-profil), [cakupan revisi](../../bersama/produksi.md#cakupan-permintaan), dan setelan ekspor. Ikuti [panduan produksi Flofarana](references/panduan.md) untuk menyusun adegan.
@@ -26,7 +28,7 @@ Baca [aturan bersama](../../bersama/produksi.md) untuk prioritas, [kontrak linta
 | Gambar | Buat [pemeran baru di Blender](references/panduan.md#ilustrasi-bertinta) dengan alat Hypoverum. Periksa [sambungan tubuh](references/panduan.md#sambungan-tubuh) dan siapkan tinta wajah di Skia. Jika penonton perlu melihat detail asli, [telusuri sumber foto](references/panduan.md#foto-asli). |
 | Animasi | Atur [pergantian pose](references/panduan.md#gerak-patah-patah) dan [arah tatapan](references/panduan.md#mata-goyang) di fframes. Tentukan waktu [caption](references/panduan.md#caption-dan-label) dan [aksen suara](references/panduan.md#suara) secara terpisah. |
 | Suara | Gunakan [Profil::Flofarana](references/panduan.md#suara) dan jalankan `just audio NAMA flofarana`. |
-| Pemeriksaan | Putar video tanpa suara untuk menilai kejelasan aksi. Jalankan `just visual NAMA flofarana` dan periksa [hasil render](references/panduan.md#pemeriksaan-hasil), terutama saat tangan menyentuh benda, ekspresi berganti, atau ilustrasi beralih ke foto. |
+| Pemeriksaan | Putar video tanpa suara untuk menilai kejelasan aksi. Ikuti [pemeriksaan ekspor](../../bersama/produksi.md#pemeriksaan-akhir). Periksa [hasil render](references/panduan.md#pemeriksaan-hasil), terutama saat tangan menyentuh benda, ekspresi berganti, atau ilustrasi beralih ke foto. |
 
 Lihat [Durian di Hotel](references/contoh.md) untuk contoh susunan lapisan dan waktu gerak dalam 15 detik. Baca [editing-decisions](../../../skills/editing-decisions/SKILL.md) untuk potongan dan jeda, serta [fframes-video](../../../skills/fframes-video/SKILL.md) untuk petunjuk teknis render dan pemeriksaan.
 

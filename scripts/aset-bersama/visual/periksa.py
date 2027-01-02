@@ -10,7 +10,17 @@ import sys
 import cv2
 import numpy as np
 
-PROFIL = {"flofarana": 30, "geoverum": 30, "hypoverum": 60, "inverium": 24}
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from kontrak import EKSPOR, PROFIL, ekspor_terakhir
+
+
+def video_proyek(root: Path) -> Path | None:
+    """Pilih nomor ekspor terbesar untuk proyek ini. out.mp4 hanya untuk pratinjau."""
+    _, video = ekspor_terakhir(root)
+    if video:
+        return video
+    draf = root / "out.mp4"
+    return draf if draf.is_file() else None
 
 
 def probe_video(path: Path) -> dict:
@@ -22,7 +32,7 @@ def probe_video(path: Path) -> dict:
             "-select_streams",
             "v:0",
             "-show_entries",
-            "stream=width,height,avg_frame_rate,nb_frames,pix_fmt,color_space",
+            "stream=width,height,avg_frame_rate,nb_frames,pix_fmt,color_space,codec_name,profile",
             "-of",
             "json",
             str(path),
@@ -37,6 +47,8 @@ def probe_video(path: Path) -> dict:
         "nb_frames": int(stream["nb_frames"]) if str(stream.get("nb_frames", "")).isdigit() else None,
         "pix_fmt": stream.get("pix_fmt"),
         "color_space": stream.get("color_space"),
+        "codec": stream.get("codec_name"),
+        "profil_codec": stream.get("profile"),
     }
 
 
@@ -151,7 +163,7 @@ def audit_video(video: Path, profil: str, banding: Path | None = None, out_dir: 
     meta = probe_video(video)
     tegak = meta["tinggi"] >= meta["lebar"]
     aw, ah = (540, 960) if tegak else (960, 540)
-    fps = meta["fps"] or PROFIL[profil]
+    fps = meta["fps"] or PROFIL[profil]["fps"]
 
     prev = None
     prev2 = None
@@ -253,7 +265,7 @@ def caption_tegak_hypoverum(media: Path) -> list[dict]:
     from fontTools.ttLib import TTFont
 
     data = json.loads((media / "caption.json").read_text(encoding="utf-8"))
-    fon = media / "Montserrat-Black.ttf"
+    fon = media / PROFIL["hypoverum"]["fon"][0]
     if not fon.is_file():
         return [{"masalah": "fon_tidak_ada", "berkas": fon.name}]
     masalah = []
@@ -284,6 +296,7 @@ def audit_project(
     banding: Path | None = None,
     semua_png: bool = False,
     out_dir: Path | None = None,
+    final: bool = False,
 ) -> dict:
     root = proyek.resolve()
     out = (out_dir or (root / "tinjauan/visual")).resolve()
@@ -304,26 +317,37 @@ def audit_project(
         for png in target_png:
             laporan["gambar"].append(audit_png(png, info_tokoh.get(png.stem)))
 
-    vid = video or (root / "out.mp4" if (root / "out.mp4").is_file() else None)
+    vid = video or video_proyek(root)
     if vid is not None:
         laporan["video"] = audit_video(vid.resolve(), profil, banding.resolve() if banding else None, out)
 
     ada_masalah = any(g["masalah"] for g in laporan["gambar"])
-    if profil in ("hypoverum", "inverium") and not laporan["gambar"] and not laporan["video"]:
+    if not laporan["gambar"] and not laporan["video"]:
         pola = "film/tokoh_*.png" if profil == "inverium" else "film/*.png"
         laporan["peringatan"] = f"Tidak ada tokoh atau video untuk diperiksa. Gunakan {pola} atau --video."
         ada_masalah = True
     if laporan["video"]:
         v = laporan["video"]
-        if profil in ("hypoverum", "inverium"):
-            meta = v["meta"]
-            w, h = meta["lebar"], meta["tinggi"]
-            rasio = w * 9 == h * 16 or (profil == "hypoverum" and h * 9 == w * 16)
-            v["format_sesuai"] = meta["fps"] == PROFIL[profil] and rasio
-            ada_masalah |= not v["format_sesuai"]
-            if profil == "hypoverum" and h > w and (root / "media/caption.json").is_file():
-                laporan["masalah_caption"] = caption_tegak_hypoverum(root / "media")
-                ada_masalah |= bool(laporan["masalah_caption"])
+        meta = v["meta"]
+        w, h = meta["lebar"], meta["tinggi"]
+        aturan = PROFIL[profil]
+        ukuran = [EKSPOR[nama] for nama in aturan["format"]]
+        rasio = any(w * tinggi == h * lebar for lebar, tinggi in ukuran)
+        v["format_sesuai"] = meta["fps"] == aturan["fps"] and rasio
+        ada_masalah |= not v["format_sesuai"] or not v["frame_dibaca"]
+        if final:
+            syarat = {
+                "resolusi": (w, h) in ukuran,
+                "warna": meta["color_space"] == "bt709",
+                "piksel": meta["pix_fmt"] == "yuv420p",
+                "kodek": meta["codec"] == "h264" and meta["profil_codec"] == "High",
+                "jumlah_frame": meta["nb_frames"] is None or meta["nb_frames"] == v["frame_dibaca"],
+            }
+            v["masalah_ekspor"] = [k for k, sesuai in syarat.items() if not sesuai]
+            ada_masalah |= bool(v["masalah_ekspor"])
+        if profil == "hypoverum" and h > w and (root / "media/caption.json").is_file():
+            laporan["masalah_caption"] = caption_tegak_hypoverum(root / "media")
+            ada_masalah |= bool(laporan["masalah_caption"])
         if v["flicker"] or v["rentang_beku"] or v["peringatan_zona_aman"] or v["jumlah_frame_hitam"]:
             ada_masalah = True
     laporan["status"] = "periksa" if ada_masalah else "ok"
@@ -335,16 +359,21 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("proyek", type=Path)
     p.add_argument("profil", choices=PROFIL)
-    p.add_argument("--video", type=Path, help="Berkas MP4 untuk diaudit (bawaan: <proyek>/out.mp4 jika ada)")
+    p.add_argument("--video", type=Path, help="MP4 yang diperiksa. Tanpa opsi ini, pilih ekspor bernomor tertinggi, lalu out.mp4.")
     p.add_argument("--banding", type=Path, help="Berkas MP4 versi sebelumnya untuk peta selisih")
     p.add_argument("--semua-png", action="store_true", help="Periksa semua PNG di film/, bukan hanya tokoh di daftar.json")
     p.add_argument("--output", type=Path, help="Direktori keluaran laporan")
     p.add_argument("--ketat", action="store_true", help="Keluar dengan kode 1 jika ada temuan")
+    p.add_argument("--final", action="store_true", help="Periksa juga ukuran, warna, kodek dan jumlah frame pada --video")
     args = p.parse_args()
 
     if not args.proyek.is_dir():
         p.error("Direktori proyek tidak ditemukan")
-    laporan = audit_project(args.proyek, args.profil, args.video, args.banding, args.semua_png, args.output)
+    if args.final and args.video is None:
+        p.error("Gunakan --video untuk memilih berkas final")
+    if args.video is not None and not args.video.is_file():
+        p.error(f"Video tidak ditemukan: {args.video}")
+    laporan = audit_project(args.proyek, args.profil, args.video, args.banding, args.semua_png, args.output, args.final)
     video = laporan["video"] or {}
     ringkasan = {
         "status": laporan["status"],
@@ -357,7 +386,11 @@ def main() -> int:
     if "peringatan" in laporan:
         ringkasan["peringatan"] = laporan["peringatan"]
     if "format_sesuai" in video:
+        ringkasan["video"] = video["berkas"]
+        ringkasan["frame_dibaca"] = video["frame_dibaca"]
         ringkasan["format_sesuai"] = video["format_sesuai"]
+        if args.final:
+            ringkasan["masalah_ekspor"] = video["masalah_ekspor"]
     if "masalah_caption" in laporan:
         ringkasan["masalah_caption"] = len(laporan["masalah_caption"])
     print(json.dumps(ringkasan, ensure_ascii=False))

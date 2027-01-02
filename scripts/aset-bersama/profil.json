@@ -1,0 +1,22 @@
+{
+  "flofarana": {
+    "fps": 30, "format": ["portrait"], "kata": 3,
+    "fon": ["Inter-Bold.ttf", "Inter-ExtraBold.ttf"],
+    "narasi_lufs": -14.8, "akhir_lufs": -14
+  },
+  "geoverum": {
+    "fps": 30, "format": ["portrait"], "kata": 2,
+    "fon": ["Inter-SemiBold.ttf"],
+    "narasi_lufs": -15.5, "akhir_lufs": -14.5
+  },
+  "hypoverum": {
+    "fps": 60, "format": ["portrait", "landscape"], "kata": 2,
+    "fon": ["Montserrat-Black.ttf"],
+    "narasi_lufs": -15.5, "akhir_lufs": -15
+  },
+  "inverium": {
+    "fps": 24, "format": ["landscape"], "kata": null,
+    "fon": [],
+    "narasi_lufs": -16.5, "akhir_lufs": -16
+  }
+}

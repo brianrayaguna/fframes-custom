@@ -6,6 +6,8 @@ mod film;
 mod gerak;
 mod label;
 mod panggung;
+#[path = "../../profil.rs"]
+pub mod profil;
 mod tokoh;
 mod warna;
 

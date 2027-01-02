@@ -5,13 +5,44 @@ Suara dicampur sekali untuk seluruh film supaya sambungan tidak terdengar.
 
 python3 rakit.py <proyek> [-o output/nama.mp4] [--detik 60] [--lanjut]"""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import subprocess
 import sys
 
-FPS = 24
-GOP = 12
+BERSAMA = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(BERSAMA))
+from kontrak import PROFIL, ekspor_terakhir
+
+FPS = PROFIL["inverium"]["fps"]
+GOP = FPS // 2
+
+
+def sidik_masukan(akar):
+    """Gunakan isi berkas, termasuk dependensi lokal yang versinya bisa tetap sama."""
+    sidik = hashlib.sha256()
+    repo = BERSAMA.parents[1]
+    sumber = [akar, BERSAMA / "inverium", BERSAMA / "pustaka", *sorted(repo.glob("fframes*"))]
+    sumber.extend(repo / nama for nama in ("media-dir-macro", "svgr-macro", "webvtt-parser"))
+    for folder in sumber:
+        pola = ["Cargo.toml", "Cargo.lock", "build.rs", "src/**/*"]
+        if folder == akar:
+            pola.extend(["film/**/*", "media/**/*"])
+        for glob in pola:
+            for path in sorted(folder.glob(glob)):
+                if path.is_file():
+                    sidik.update(str(path).encode() + b"\0")
+                    with path.open("rb") as f:
+                        sidik.update(hashlib.file_digest(f, "sha256").digest())
+    for path in (Path(__file__), BERSAMA / "profil.rs", BERSAMA / "audio/produksi.rs", repo / "Cargo.toml"):
+        sidik.update(path.read_bytes())
+    return sidik.hexdigest()
+
+
+def ekspor_baru(akar):
+    nomor, _ = ekspor_terakhir(akar)
+    return akar / "output" / f"{akar.name}-v{nomor + 1:02}.mp4"
 
 
 def jalan(*a, cwd=None):
@@ -26,7 +57,8 @@ def hitung(p):
     """Jumlah paket gambar. Nol bila berkas rusak atau belum selesai."""
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets",
                         "-of", "csv=p=0", str(p)], capture_output=True, text=True)
-    return int(r.stdout.strip().strip(",") or 0) if r.returncode == 0 else 0
+    jumlah = r.stdout.strip().strip(",")
+    return int(jumlah) if r.returncode == 0 and jumlah.isdigit() else 0
 
 
 def potong(panjang, detik):
@@ -38,18 +70,18 @@ def potong(panjang, detik):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("proyek", type=Path)
-    p.add_argument("-o", "--output", type=Path, help="relatif terhadap proyek, baku output/<proyek>.mp4")
+    p.add_argument("-o", "--output", type=Path, help="relatif terhadap proyek, baku output/<proyek>-vNN.mp4")
     p.add_argument("--detik", type=float, default=60)
-    p.add_argument("--lanjut", action="store_true", help="pakai potongan yang sudah selesai; hanya bila gambar dan kode tidak berubah")
+    p.add_argument("--lanjut", action="store_true", help="pakai potongan lengkap dengan sumber yang sama")
     a = p.parse_args()
     akar = a.proyek.resolve()
-    film = akar / (a.output or f"output/{akar.name}.mp4")
-    kerja = film.parent / f".potongan-{film.stem}"
-    kerja.mkdir(parents=True, exist_ok=True)
+    film = akar / a.output if a.output else ekspor_baru(akar)
     alat = ["cargo", "run", "--release", "--quiet", "--"]
     info = json.loads(jalan(*alat, "timeline", "--json", cwd=akar))
     if info["fps"] != FPS:
         sys.exit(f"Laju {info['fps']} fps. Inverium memakai {FPS} fps.")
+    kerja = film.parent / ".potongan" / sidik_masukan(akar)
+    kerja.mkdir(parents=True, exist_ok=True)
     bagian = []
     for i, (x, y) in enumerate(potong(info["duration_frames"], a.detik)):
         b = kerja / f"{i:03d}_{x}_{y}.mp4"
@@ -70,12 +102,17 @@ def main():
         suara = ["-i", wav, "-map", "1:a", "-c:a", "aac", "-b:a", "384k", "-ar", "48000"]
         # Muxer ffmpeg memundurkan gambar sebesar 1024 sampel pembuka AAC. Majukan supaya keduanya mulai di nol.
         geser = ["-itsoffset", -1024 / 48000]
-    jalan("ffmpeg", "-v", "error", "-y", *geser, "-f", "concat", "-safe", "0", "-i", daftar, *suara, "-map", "0:v", "-c:v", "copy", "-movflags", "+faststart", film)
-    if hitung(film) != info["duration_frames"]:
-        sys.exit(f"{film}: {hitung(film)} frame, seharusnya {info['duration_frames']}")
-    mulai = jalan("ffprobe", "-v", "error", "-show_entries", "stream=start_time", "-of", "csv=p=0", film).split()
+    # Pindahkan hasil ke output hanya setelah pemeriksaan agar ekspor terputus tidak terpilih.
+    hasil = kerja / "hasil.mp4"
+    jalan("ffmpeg", "-v", "error", "-y", *geser, "-f", "concat", "-safe", "0", "-i", daftar, *suara,
+          "-map", "0:v", "-c:v", "copy", "-movflags", "+faststart", hasil)
+    jumlah = hitung(hasil)
+    if jumlah != info["duration_frames"]:
+        sys.exit(f"{film}: {jumlah} frame, seharusnya {info['duration_frames']}")
+    mulai = jalan("ffprobe", "-v", "error", "-show_entries", "stream=start_time", "-of", "csv=p=0", hasil).split()
     if any(abs(float(x.strip(","))) > .001 for x in mulai):
         sys.exit(f"{film}: gambar dan suara tidak mulai di nol ({', '.join(mulai)})")
+    hasil.replace(film)
     print(f"FILM {film}, {info['duration_frames']} frame, {len(bagian)} potongan")
 
 

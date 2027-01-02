@@ -35,7 +35,7 @@
 //! # Path tracing
 //!
 //! [`Renderer::ray_traced`] renders the same mesh scene with secondary rays for
-//! reflections, transmission, shadows and indirect light. It returns an image
+//! reflections, transmission, shadows from local lights and indirect light. It returns an image
 //! for the same SVG layer. See [`raytracing`] for backend selection, setup and
 //! a complete example of printing a linear frame.
 //!

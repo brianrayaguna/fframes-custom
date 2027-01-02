@@ -135,4 +135,4 @@ Ikuti [aturan pemeliharaan bersama](../../../bersama/produksi.md#pemeliharaan-pr
 3. Tidak ada nama, angka, atau tautan dari video yang sudah dikeluarkan.
 4. Semua tautan relatif membuka berkas yang ada.
 5. Aturan baru tidak bertentangan dengan aturan lama. Gabungkan aturan yang isinya sama.
-6. Batasi perubahan khusus Geoverum pada profil ini. Jika aturan bersama berubah, periksa dampaknya pada Geoverum, Flofarana, dan Hypoverum.
+6. Batasi perubahan khusus Geoverum pada profil ini. Jika aturan bersama berubah, periksa dampaknya pada [semua profil](../../../bersama/produksi.md#kontrak-lintas-profil).

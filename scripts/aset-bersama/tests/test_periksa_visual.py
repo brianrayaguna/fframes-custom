@@ -58,6 +58,56 @@ def encode_mp4(path: Path, frames: list[np.ndarray], fps: int = 30):
 
 
 class AuditVisualTest(unittest.TestCase):
+    def test_final_memeriksa_resolusi_dan_warna_tanpa_menolak_draf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            video = root / "uji.mp4"
+            encode_mp4(video, [np.full((160, 90, 3), 120, np.uint8)] * 8, 30)
+            self.assertEqual(periksa.audit_project(root, "geoverum", video)["status"], "ok")
+            p = subprocess.run([sys.executable, periksa.__file__, root, "geoverum", "--ketat",
+                                "--video", video, "--final"], capture_output=True, text=True)
+            self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+            hasil = json.loads(p.stdout)
+            self.assertIn("resolusi", hasil["masalah_ekspor"])
+            self.assertIn("warna", hasil["masalah_ekspor"])
+
+    def test_ketat_tidak_lulus_tanpa_bahan(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for profil in ("flofarana", "geoverum", "hypoverum", "inverium"):
+                with self.subTest(profil=profil):
+                    p = subprocess.run(
+                        [sys.executable, periksa.__file__, tmp, profil, "--ketat"],
+                        capture_output=True, text=True,
+                    )
+                    self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+                    self.assertEqual(json.loads(p.stdout)["status"], "periksa")
+
+    def test_video_pendek_harus_tegak_pada_30_fps(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            video = root / "uji.mp4"
+            for w, h, fps, sesuai in [(90, 160, 30, True), (160, 90, 30, False), (90, 160, 24, False)]:
+                encode_mp4(video, [np.full((h, w, 3), 120, np.uint8)] * 8, fps)
+                for profil in ("flofarana", "geoverum"):
+                    with self.subTest(profil=profil, w=w, fps=fps):
+                        hasil = periksa.audit_project(root, profil, video)
+                        self.assertEqual(hasil["status"], "ok" if sesuai else "periksa")
+                        self.assertEqual(hasil["video"].get("format_sesuai"), sesuai)
+
+    def test_ekspor_bernomor_mendahului_pratinjau_dan_bisa_dipilih(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / "output"
+            folder.mkdir()
+            lama = folder / f"{root.name}-v99.mp4"
+            akhir = folder / f"{root.name}-v100.mp4"
+            for berkas, fps in ((lama, 30), (akhir, 24), (root / "out.mp4", 30)):
+                encode_mp4(berkas, [np.full((160, 90, 3), 120, np.uint8)] * 8, fps)
+            hasil = periksa.audit_project(root, "flofarana")
+            self.assertEqual(Path(hasil["video"]["berkas"]), akhir.resolve())
+            self.assertEqual(hasil["status"], "periksa")
+            self.assertEqual(periksa.audit_project(root, "flofarana", lama)["status"], "ok")
+
     def test_caption_tegak_mengukur_fon_dan_seruan(self):
         import shutil
 

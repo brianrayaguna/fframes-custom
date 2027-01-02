@@ -53,6 +53,19 @@ mod tests {
     use fframes::SoundRole;
 
     #[test]
+    fn kontak_satu_detik_di_setiap_profil() {
+        for (profil, frame) in [
+            (Profil::Flofarana, 30),
+            (Profil::Geoverum, 30),
+            (Profil::Hypoverum, 60),
+            (Profil::Inverium, 24),
+        ] {
+            let trek = profil.kontak("tap", frame, 0., 1., 0.);
+            assert!(matches!(trek.range.start, Second(1.)));
+        }
+    }
+
+    #[test]
     fn peran_dan_waktu_bunyi() {
         let tap = hit("tap", 3., 0.2, -5.);
         assert_eq!(tap.mix.role, SoundRole::Action);

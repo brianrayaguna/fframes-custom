@@ -4,14 +4,13 @@ import os
 from collections import Counter
 from pathlib import Path
 
+from kontrak import PROFIL
 from .indeks import child, read, save
 
-PROFILES = ("flofarana", "geoverum", "hypoverum", "inverium")
+PROFILES = tuple(PROFIL)
 # Fon mengikuti kontrak produksi. Peta dasar dan bahan serbaguna tetap bersama.
 SPECIAL = {
     "flofarana": (
-        "fonts/Inter-Bold.ttf",
-        "fonts/Inter-ExtraBold.ttf",
         "audio/sfx/baru-goyang.wav",
         "audio/sfx/baru-kedip.wav",
         "audio/sfx/baru-ciut.wav",
@@ -19,7 +18,6 @@ SPECIAL = {
         "audio/sfx/baru-melorot.wav",
     ),
     "geoverum": (
-        "fonts/Inter-SemiBold.ttf",
         "characters/flags/",
         "ready/flags-",
         "ready/4x3-",
@@ -28,7 +26,7 @@ SPECIAL = {
         "audio/tambahan/bendera.wav",
         "media/java-bali.jpg",
     ),
-    "hypoverum": ("hypoverum/", "fonts/Montserrat-Black.ttf"),
+    "hypoverum": ("hypoverum/",),
     "inverium": (
         "manusia-cc0/",
         "fonts/PermanentMarker-Regular.ttf",
@@ -38,6 +36,8 @@ SPECIAL = {
         "audio/music/musik-senja-",
     ),
 }
+for nama, aturan in PROFIL.items():
+    SPECIAL[nama] += tuple(f"fonts/{fon}" for fon in aturan["fon"])
 
 
 def profile(path, info):

@@ -20,7 +20,7 @@ Pilih format sebelum menyusun adegan. Gunakan waktu di tabel sebagai nilai awal 
 | Peralihan | Potong langsung saat bukti berpindah. Sambung gerak jika lintasannya penting. | Potongan langsung untuk sebagian besar peralihan |
 | Batas `getar` dan `putar` | `getar` dua kali dan `putar` sekali per video | `getar` dua kali dan `putar` sekali per babak |
 | Area judul dan bukti | y = 120 sampai 1200 px | x = 96 sampai 1824 px, y = 60 sampai 900 px |
-| Ucapan sebagai teks | [Caption](#tulis-caption) di dalam gambar | Berkas `.srt`. Tambahkan caption di dalam gambar hanya jika diminta. |
+| Ucapan sebagai teks | [Caption](#tulis-caption) di dalam gambar | [SRT terpisah](panjang.md#siapkan-akhir-video-dan-berkas-pendamping). Tambahkan caption di dalam gambar hanya jika diminta. |
 
 ## Susun cerita
 
@@ -302,7 +302,7 @@ Gunakan panjang fokus `Kam.f` dalam piksel kanvas. Bandingkan dua jarak dengan t
 | Tangan dan reaksi dalam satu bidang | Mulai dengan f = 1920. Pertahankan hubungan telapak dan sasaran. |
 | Memisahkan ekspresi dari keramaian | Coba f = 2400 sambil mundur. Periksa apakah latar yang membesar justru menutup siluet. |
 
-Jika bukti ada pada pantulan, pertahankan bingkai kaca sebagai pembanding. Render pantulan terpisah di balik batas kaca saat memakai `Lukis`.
+Jika bukti ada pada pantulan, pertahankan bingkai kaca sebagai pembanding. Jika memakai `Lukis`, render pantulan terpisah di balik batas kaca. Jika latar memerlukan cahaya yang memantul antarbenda, uji [perender 3D](../../../../skills/fframes-video/references/3d.md#choose-a-renderer) pada latar. Pertahankan kontur dan bayangan bertingkat pada tokoh.
 
 Untuk mengubah hubungan benda dekat dan jauh, pindahkan kamera dengan f tetap. Untuk memperbesar seluruh bidang tanpa membuka sisi baru, ubah f dengan posisi tetap. Jika fokus berpindah, ukur jarak ke sasaran baru. Hindari kabur pada penunjuk skala. Lihat [perbedaan gerak kamera dan objek](../../../../research/hypoverum/ruang-suara.md#kamera-nilai-terang-dan-perhatian).
 

@@ -33,17 +33,17 @@ projects/aset-bersama/.venv/bin/python scripts/aset-bersama/inverium/kuas/ukur_g
 
 Adegan ramai boleh melewati batas bila pelaku tetap terbaca pada lebar 360 piksel.
 
-Dari akar repositori, jalankan audit sebelum ekspor. Ganti `NAMA` dengan nama proyek.
+Setelah merender satu bab ke `bab.mp4` di folder proyek, jalankan audit dari akar repositori. Ganti `NAMA` dengan nama proyek.
 
 ```sh
 just audio NAMA inverium
-just visual NAMA inverium --video projects/NAMA/output/NAMA-v01.mp4
+just visual NAMA inverium --video projects/NAMA/bab.mp4
 just mandiri NAMA
 ```
 
 Jika berkas uji ada di lokasi lain, sesuaikan `--video`. Periksa jumlah gambar yang diaudit. Secara baku, pemeriksa sambungan memilih `film/tokoh_*.png` dan tokoh di `gambar/polos/daftar.json`. Jika jumlahnya nol, periksa nama dan lokasi PNG. Periksa judul, pulau dan lapisan terpisah secara visual. Gunakan `--semua-png` untuk meninjau komponen semua PNG di `film/`.
 
-Setelah ekspor, ulangi `just visual` dengan MP4 akhir dan `just audio NAMA inverium --final BERKAS.mp4`. Cocokkan durasi, 24 fps, rasio 16:9, setelan ekspor, kenyaringan dan puncak AAC. Jika pemeriksa menandai gambar diam, bedakan jeda baca yang dirancang dari pose yang gagal berganti. Putar SRT bersama ekspor. Catat waktu masalah, tindakan dan hasil uji ulang.
+Setelah perakitan, ikuti [pemeriksaan ekspor](../../../bersama/produksi.md#pemeriksaan-akhir) pada MP4 akhir. Periksa frame dan suara di kedua sisi setiap sambungan potongan. Cocokkan durasi, 24 fps, rasio 16:9, setelan ekspor, kenyaringan dan puncak AAC. Jika pemeriksa menandai gambar diam, bedakan jeda baca yang dirancang dari pose yang gagal berganti. Putar SRT bersama ekspor. Catat waktu masalah, tindakan dan hasil uji ulang.
 
 ## Bandingkan dua wilayah
 

@@ -205,7 +205,7 @@ Jika bentuk wilayah penting, terangi hanya bagian dalam batas. Jika titik terlal
 | Label tegak | Proyeksikan pangkalnya dengan `camera.project`. Batasi ukurannya dengan `camera.pixel_size`. |
 | Caption dan legenda di layar | Gambar setelah adegan 3D dan efek kamera. |
 
-`camera.project` tidak mendeteksi benda yang tertutup medan. Jika bukit harus menutupi label, tempatkan label di dalam adegan 3D.
+`camera.project` tidak mendeteksi benda yang tertutup medan. Jika bukit harus menutupi label, tempatkan label di dalam adegan 3D. Periksa frame sebelum, saat, dan sesudah label melewati punggung bukit. Gunakan ukuran kanvas saat memproyeksikan penanda dan ukuran ekspor saat merender medan.
 
 ## Buat benda dan tokoh
 
@@ -249,7 +249,7 @@ Boleh memberi wajah pada wilayah atau memakai benda sebagai perumpamaan. Pertaha
 | Pengaturan | Nilai awal |
 |---|---|
 | Isi | Satu atau dua kata dalam satu baris |
-| Font | Inter SemiBold 53 px, putih, bayangan lembut, tanpa kotak |
+| Fon | Inter SemiBold 53 px, putih, bayangan lembut, tanpa kotak |
 | Hasil render | Tinggi huruf tegak sekitar 39 px |
 | Posisi | Pusat x = 540, garis dasar y = 1385 |
 | Masuk | Opasitas naik selama 4 frame |

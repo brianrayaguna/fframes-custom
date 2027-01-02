@@ -363,3 +363,66 @@ fframes::cli::new(&video, options)
 - Durations from audio (`Duration::FromAudio`, `Eof`) need the file in the media provider;
   a missing file fails early with `CanNotProcessAudioDuration` (`RequiredAudioNotFound` when
   `RenderOptions::media` is `None`).
+
+## Custom wgpu passes
+
+With `fframes = { features = ["wgpu"] }` and the Skia Vulkan backend's `wgpu` feature,
+anything rendered with wgpu goes into a frame the way fframes_three_d does:
+
+```rust
+use fframes::wgpu;
+
+let Some(gpu) = fframes::shared_gpu() else { return cpu_fallback() }; // CPU backend, editor
+let texture = gpu.device().create_texture(&wgpu::TextureDescriptor {
+    format: fframes::WGPU_LAYER_FORMAT, // Rgba8Unorm, premultiplied sRGB
+    usage: fframes::WGPU_LAYER_USAGE | wgpu::TextureUsages::RENDER_ATTACHMENT,
+    ..
+});
+let mut encoder = gpu.device().create_command_encoder(&Default::default());
+// passes rendering into `texture`
+fframes::finish_wgpu_layer(&mut encoder, &texture); // leaves it sampled, Skia adds no barrier
+gpu.submit([encoder.finish()]);                     // under the backend's queue lock
+let layer = fframes::wgpu_layer(&gpu, &texture);
+svgr!(<image href={layer.href()} x="0" y="0" width="1920" height="1080" />)
+```
+
+- Render into the texture again only after the returned image is dropped. The backend has
+  submitted the frame that samples it by then. Keep a pool (see `LayerTarget` in
+  `fframes-three-d/src/gpu/mod.rs`) and drop its textures with the device: the GPU can still
+  sample a texture after its image is dropped, and wgpu waits only for its own submissions.
+- The texture is 2D with one layer and one sample. Other textures draw nothing.
+- Keep per-device state in `gpu.state(|gpu| ..)`. It is dropped with the device. The
+  shared Vulkan device belongs to wgpu and goes with the last wgpu object, so wgpu objects
+  may outlive the backend context (`SkiaVulkanCtx`); they hold the GPU memory until then.
+- Every Skia context then submits to the wgpu queue. The queue orders a layer before the
+  frame that samples it. Submit only with `gpu.submit`, which holds the backend's queue lock.
+- The tiny-skia CPU backend draws no layers. Do not keep a shared `SkiaVulkanCtx` alive
+  while it renders.
+
+## Editor bridge
+
+`editor/editor-bridge/lib.rs` is the only glue the editor needs:
+
+```rust
+#![cfg(target_arch = "wasm32")]
+use fframes_editor_controller::prelude::*;
+use my_video::{MyVideo, MyVideoMedia};
+
+impl_wasm_bridge_for!(MyVideo<'static>, MyVideoMedia);
+
+lazy_static! {
+    static ref MEDIA: MyVideoMedia = MyVideoMedia::prepare().expect("static media");
+}
+
+#[wasm_bindgen]
+pub fn create_wasm_bridge() -> WasmBridge {
+    console_error_panic_hook::set_once();
+    WasmBridge::new(MyVideo { media: &MEDIA, title: "World" }, &MEDIA)
+}
+```
+
+- If the project includes a bridge, run `cargo check --lib --target wasm32-unknown-unknown` from the bridge crate.
+- Anything renderer-only (`MediaDirectory`, `RenderOptions`, the Skia backend) must be behind
+  `#[cfg(not(target_arch = "wasm32"))]`; the bridge builds the library with `default-features = false`.
+- The editor cannot measure system fonts and decodes video frames through WebCodecs, so text
+  helpers may return `None` and `get_synced_video_frame` falls back to `editor_fallback_image`.

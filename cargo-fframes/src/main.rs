@@ -125,6 +125,9 @@ struct NewArgs {
     format: Option<Format>,
     #[arg(long)]
     fps: Option<usize>,
+    /// Export 1440p H.264 BT.709 with a 1080p canvas and 48 kHz stereo AAC.
+    #[arg(long)]
+    youtube_1440p: bool,
     /// Where to create the project (default: projects/<name> at the fframes root, ./<name> elsewhere).
     #[arg(long)]
     dir: Option<PathBuf>,
@@ -148,6 +151,7 @@ struct Project {
     width: usize,
     height: usize,
     fps: usize,
+    youtube_1440p: bool,
     dir: PathBuf,
 }
 
@@ -320,7 +324,15 @@ fn ask(args: NewArgs) -> Result<Project, String> {
         None => 30,
     };
 
-    let (width, height) = format.size();
+    let (width, height) = if args.youtube_1440p {
+        match format {
+            Format::Landscape => (2560, 1440),
+            Format::Portrait => (1440, 2560),
+            _ => return Err("--youtube-1440p requires portrait or landscape".to_owned()),
+        }
+    } else {
+        format.size()
+    };
     if template == Template::MultiScene && width * 9 != height * 16 {
         return Err(format!(
             "the multi-scene template is laid out for 16:9 (landscape or uhd), not {width}x{height}; \
@@ -344,6 +356,7 @@ fn ask(args: NewArgs) -> Result<Project, String> {
         width,
         height,
         fps,
+        youtube_1440p: args.youtube_1440p,
         dir,
     })
 }
@@ -408,7 +421,11 @@ fn new(args: NewArgs) -> Result<(), String> {
         }
         workspace => (workspace, fframes_path),
     };
-    let fframes_features = r#"features = ["compile-time-svgtree", "cli"]"#;
+    let fframes_features = if project.youtube_1440p {
+        r#"features = ["compile-time-svgtree", "cli", "captions"]"#
+    } else {
+        r#"features = ["compile-time-svgtree", "cli"]"#
+    };
     let skia_feature = match project.backend {
         Backend::Cpu => None,
         Backend::SkiaMetal => Some("metal"),
@@ -488,6 +505,26 @@ fn new(args: NewArgs) -> Result<(), String> {
         Backend::SkiaVulkan => ("vulkan", "SkiaVulkanCtx", "new_vulkan", "", "Skia (Vulkan)"),
     };
 
+    let (canvas_width, canvas_height, encoder_options) = if project.youtube_1440p {
+        (
+            project.width * 3 / 4,
+            project.height * 3 / 4,
+            include_str!("../templates/youtube_1440p.rs.tmpl")
+                .trim_end()
+                .replace("{{gop}}", &(project.fps / 2).max(1).to_string()),
+        )
+    } else {
+        (
+            project.width,
+            project.height,
+            r#"video_encoder_options: EncoderOptions {
+                preferred_encoder: Some("libx264"),
+                codec_params: Some(&[("crf", "20"), ("preset", "medium"), ("tune", "animation")]),
+                ..Default::default()
+            },"#
+            .to_owned(),
+        )
+    };
     let lib_name = project.name.replace('-', "_");
     let vars: Vec<(&str, String)> = vec![
         ("crate_name", project.name.clone()),
@@ -496,6 +533,9 @@ fn new(args: NewArgs) -> Result<(), String> {
         ("title", project.title.replace('"', "\\\"")),
         ("width", project.width.to_string()),
         ("height", project.height.to_string()),
+        ("canvas_width", canvas_width.to_string()),
+        ("canvas_height", canvas_height.to_string()),
+        ("encoder_options", encoder_options),
         ("fps", project.fps.to_string()),
         ("media_path", media_path),
         // Codec features link a static ffmpeg (prebuilt or compiled). On Windows there are prebuilt
@@ -676,6 +716,9 @@ mod tests {
             "title",
             "width",
             "height",
+            "canvas_width",
+            "canvas_height",
+            "encoder_options",
             "fps",
             "media_path",
             "fframes_dep",

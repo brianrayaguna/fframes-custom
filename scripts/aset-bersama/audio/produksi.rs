@@ -2,24 +2,11 @@
 //! Semua waktu caption memakai detik sumber narasi setelah penyuntingan tempo.
 use fframes::{AudioTrack, Compressor, Ducking, media::CaptionTrack};
 
-/// Setelan awal per profil. Target master diperiksa terpisah sesudah enkode.
-#[derive(Clone, Copy)]
-pub enum Profil {
-    Geoverum,
-    Flofarana,
-    Hypoverum,
-    Inverium,
-}
+#[path = "../profil.rs"]
+mod profil;
+pub use profil::Profil;
 
 impl Profil {
-    fn level(self) -> f32 {
-        match self {
-            Self::Flofarana => -14.8,
-            Self::Inverium => -16.5,
-            Self::Geoverum | Self::Hypoverum => -15.5,
-        }
-    }
-
     /// Ratakan masukan sebelum kompresi agar ambang mengikuti kerasnya rekaman.
     /// Pasang ride, koreksi EQ dan de-esser yang diperlukan pada trek masukan.
     pub fn narasi<'a>(self, track: AudioTrack<'a>, kata: Option<&CaptionTrack>) -> AudioTrack<'a> {
@@ -32,14 +19,14 @@ impl Profil {
                 release: 0.120,
                 ..Default::default()
             })
-            .normalize_lufs(self.level())
+            .normalize_lufs(self.narasi_lufs())
             .speech(kata)
     }
 
     /// Musik utuh. Sesuaikan aransemen sebelum menambah pengurangan frekuensi.
     pub fn musik(self, track: AudioTrack<'_>) -> AudioTrack<'_> {
         let jarak = 13.;
-        self.bed(track.normalize_lufs(self.level() - jarak - self.duck().depth_db))
+        self.bed(track.normalize_lufs(self.narasi_lufs() - jarak - self.duck().depth_db))
     }
 
     /// Gunakan gain bersama dari pengukuran versi utuh untuk menjaga rasio instrumen.
@@ -73,7 +60,7 @@ impl Profil {
             Self::Flofarana => 20.,
             Self::Hypoverum | Self::Inverium => 19.,
         };
-        track.ambience().normalize_lufs(self.level() - jarak)
+        track.ambience().normalize_lufs(self.narasi_lufs() - jarak)
     }
 
     /// Aksen sumber dan bagian yang dilewati dalam detik. Untuk FPS khusus
@@ -86,11 +73,6 @@ impl Profil {
         laju: f32,
         offset: f32,
     ) -> AudioTrack<'_> {
-        let fps = match self {
-            Self::Hypoverum => 60.,
-            Self::Inverium => 24.,
-            Self::Flofarana | Self::Geoverum => 30.,
-        };
-        AudioTrack::contact(file, frame as f32 / fps, aksen, laju, offset)
+        AudioTrack::contact(file, frame as f32 / self.fps() as f32, aksen, laju, offset)
     }
 }

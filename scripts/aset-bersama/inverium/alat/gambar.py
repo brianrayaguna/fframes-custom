@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tomllib
 
 import cv2
 import numpy as np
@@ -44,16 +45,31 @@ def muat(proyek):
 def mulai(proyek):
     """Hubungkan proyek baru dari `just new` ke pustaka dan isi dengan satu adegan kecil yang sudah berjalan."""
     cargo = proyek / "Cargo.toml"
-    if not cargo.is_file():
+    if not cargo.is_file() or cargo.is_symlink():
         sys.exit(f"Tidak ada {cargo}. Jalankan just new lebih dahulu.")
     isi = cargo.read_text()
     if re.search(r"^inverium\s*=", isi, re.M) or (proyek / "gambar/daftar.py").exists():
         sys.exit("Proyek ini sudah berisi Inverium. Tahap mulai hanya untuk proyek baru.")
-    krat = re.search(r'^name = "([^"]+)"', isi, re.M)[1].replace("-", "_")
+    for nama in ("src", "gambar", "gambar/daftar.py", "src/daftar.rs", "src/lib.rs", "src/main.rs"):
+        if (proyek / nama).is_symlink():
+            sys.exit(f"Tahap mulai tidak boleh mengganti tautan {nama}.")
+    templat = baca(proyek / ".templat.json")
+    for nama in ("src/lib.rs", "src/main.rs", "src/daftar.rs"):
+        sumber = proyek / nama
+        if sumber.exists() and (nama == "src/daftar.rs" or sidik(sumber) != templat.get(nama)):
+            sys.exit(f"{nama} bukan templat awal. Pertahankan proyek ini dan gunakan just new untuk proyek baru.")
+    manifest = tomllib.loads(isi)
+    paket = manifest.get("package", {}).get("name")
+    if not paket or "[dependencies]\n" not in isi:
+        sys.exit("Periksa nama paket dan bagian [dependencies] di Cargo.toml.")
+    skia = manifest["dependencies"].get("fframes_skia_renderer")
+    if templat and (not isinstance(skia, dict) or "metal" not in skia.get("features", [])):
+        sys.exit("Templat Inverium memakai Skia Metal. Buat proyek dengan --backend skia-metal.")
+    krat = paket.replace("-", "_")
     pustaka = os.path.relpath(ALAT, proyek)
-    cargo.write_text(isi.replace("[dependencies]\n", f'[dependencies]\ninverium = {{ path = "{pustaka}" }}\n', 1))
-    for x in ("gambar", "film", "media", "output"):
+    for x in ("src", "gambar", "film", "media", "output"):
         (proyek / x).mkdir(exist_ok=True)
+    cargo.write_text(isi.replace("[dependencies]\n", f'[dependencies]\ninverium = {{ path = "{pustaka}" }}\n', 1))
     contoh = ALAT / "contoh/mulai"
     shutil.copy(contoh / "daftar.py", proyek / "gambar/daftar.py")
     shutil.copy(contoh / "lib.rs", proyek / "src/lib.rs")
@@ -194,6 +210,24 @@ def tahap_latar(d, proyek, nama):
         print("LATAR", f"{a}_{n}", flush=True)
 
 
+def tulis_daftar(tujuan, isi):
+    """Pertahankan sumber buatan tangan dan perubahan manual pada daftar otomatis."""
+    penanda = "// Sidik daftar: "
+    baru = isi + penanda + hashlib.sha256(isi.encode()).hexdigest() + "\n"
+    if tujuan.is_symlink() or tujuan.parent.is_symlink():
+        sys.exit(f"Tautan tidak boleh diganti: {tujuan}")
+    if tujuan.is_file():
+        lama = tujuan.read_text()
+        if lama == baru:
+            return
+        sumber, tanda, nilai = lama.rpartition(penanda)
+        # Daftar versi lama memiliki kepala yang sama tanpa sidik di akhir.
+        otomatis = lama.startswith(isi.partition("\n")[0] + "\n")
+        if not otomatis or (tanda and nilai.strip() != hashlib.sha256(sumber.encode()).hexdigest()):
+            sys.exit(f"Pertahankan suntingan di {tujuan}. Pindahkan kode manual sebelum membuat ulang daftar.")
+    tujuan.write_text(baru)
+
+
 def rust(d, proyek):
     """Tulis letak, kedalaman dan titik kontak ke src/daftar.rs, satu-satunya sumber angka untuk adegan."""
     lukisan = baca(proyek / "gambar/umpan/lukisan.json")
@@ -221,9 +255,7 @@ def rust(d, proyek):
             o.append(f"pub const {n.upper()}_{t.upper()}: (f32, f32) = ({tx:.1f}, {ty:.1f});")
     o.append(f"/// Untuk `Film::periksa`.\npub const SEMUA: &[Lukisan] = &[{', '.join(semua)}];")
     tujuan = proyek / "src/daftar.rs"
-    baru = "\n".join(o) + "\n"
-    if not tujuan.is_file() or tujuan.read_text() != baru:
-        tujuan.write_text(baru)
+    tulis_daftar(tujuan, "\n".join(o) + "\n")
     belum = [n for n in d.POSE if n not in lukisan]
     print(f"DAFTAR {len(semua)} gambar di {tujuan}" + (f", belum dilukis: {', '.join(belum)}" if belum else ""))
 

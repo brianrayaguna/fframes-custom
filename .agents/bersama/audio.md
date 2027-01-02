@@ -1,6 +1,6 @@
 # Audio lintas profil
 
-Pilih satu profil untuk seluruh episode di [modul produksi](../../scripts/aset-bersama/audio/README.md#campuran-episode). Simpan rekaman asli terpisah dari hasil suntingan.
+Pilih satu profil untuk seluruh episode di [modul produksi](../../scripts/aset-bersama/audio/README.md#campuran-episode). Simpan rekaman asli terpisah dari hasil suntingan. Gunakan [sasaran narasi dan ekspor](produksi.md#kontrak-lintas-profil) pada tahap yang sesuai. Ukur kenyaringan akhir pada MP4 yang akan diserahkan.
 
 ## Siapkan narasi
 

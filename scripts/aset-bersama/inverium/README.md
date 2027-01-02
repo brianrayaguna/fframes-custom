@@ -14,13 +14,15 @@ Alat Blender, lukis dan Rust untuk membuat satu episode Inverium. Keputusan gaya
 Jalankan dari akar repositori.
 
 ```sh
-just new NAMA --format landscape --fps 24 --backend skia-metal
+just new NAMA --profil inverium --backend skia-metal
 scripts/aset-bersama/inverium/alat/gambar.sh projects/NAMA mulai
 scripts/aset-bersama/inverium/alat/gambar.sh projects/NAMA semua
 just preview NAMA
 ```
 
-Tahap `mulai` menambahkan dependensi `inverium` dan menyalin [contoh awal](contoh/mulai/daftar.py): satu tempat, tiga pose dan satu gerak kamera selama tiga detik. Ganti tokoh, tempat, pose dan arahannya dengan rancangan dari narasi. Tahap ini menimpa `src/lib.rs` dan `src/main.rs`, jadi alat menolaknya bila proyek sudah memakai Inverium.
+Jalankan `mulai` sebelum menyunting kode. Templat ini memerlukan Skia Metal. Alat mencocokkan `src/main.rs` dan `src/lib.rs` dengan sidik berkas di `.templat.json` yang dibuat oleh `just new`. Jika keduanya masih utuh, alat menambahkan dependensi `inverium` dan memasang [contoh tiga detik](contoh/mulai/daftar.py) berisi satu tempat, tiga pose, dan satu gerak kamera.
+
+Untuk revisi, langsung sunting `gambar/daftar.py` dan kode episode. Biarkan alat menghasilkan `src/daftar.rs`. Jika alat mendeteksi perubahan manual pada daftar yang memiliki sidik, pindahkan perubahan itu ke sumbernya sebelum membuat ulang daftar.
 
 ## Tahap gambar
 
@@ -82,10 +84,13 @@ Simpan lukisan di `film/`. Simpan suara, fon, label dan `derau.png` di `media/`.
 ## Rakit film panjang
 
 ```sh
-python3 scripts/aset-bersama/inverium/alat/rakit.py projects/NAMA -o output/NAMA-v01.mp4
+just mandiri NAMA
+python3 scripts/aset-bersama/inverium/alat/rakit.py projects/NAMA
 ```
 
-[rakit.py](alat/rakit.py) merender potongan 60 detik di proses terpisah, menyambung gambarnya tanpa enkode ulang, lalu mencampur suara sekali untuk seluruh film. Tambahkan `--lanjut` sesudah render terputus. Pakai hanya bila gambar dan kode tidak berubah, karena potongan lama tidak diperiksa isinya.
+[Rakit](alat/rakit.py) merender potongan 60 detik dalam proses terpisah. Alat menyambung gambar tanpa enkode ulang lalu memasang satu campuran suara untuk seluruh film. Hasil masuk ke nomor berikutnya di `output/NAMA-vNN.mp4`. Jika memakai `-o`, tulis jalur relatif terhadap proyek dan pilih nama yang belum dipakai.
+
+Setelah render terputus, ulangi perintah dengan `--lanjut`. Alat memeriksa sidik sumber dan jumlah frame tiap potongan. Perubahan kode, gambar di `film/`, atau isi `media/` memicu render ulang. Jika berkas di luar folder yang diperiksa atau pengaturan lingkungan berubah, jalankan tanpa `--lanjut`. Periksa [MP4 akhir dan SRT](../../../.agents/skills/inverium/references/periksa.md).
 
 Untuk meninjau satu bab, `cargo run --release -- render 60s..90s -o bab.mp4` di folder proyek sudah cukup.
 

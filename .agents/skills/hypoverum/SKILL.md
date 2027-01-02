@@ -14,6 +14,8 @@ Baca [aturan produksi bersama](../../bersama/produksi.md). Tentukan berkas yang 
 
 ## Pilih jalur gambar
 
+Untuk video tegak, gunakan `just new NAMA --profil hypoverum`. Untuk [video panjang](references/panjang.md), tambahkan `--format landscape`. Pertahankan 60 fps pada kedua format. Gunakan caption di dalam gambar untuk video tegak dan SRT terpisah untuk video panjang.
+
 Tentukan dahulu perubahan yang membuktikan ucapan dalam [daftar adegan](references/panduan.md#buat-daftar-adegan). Pilih jalur per bidikan.
 
 | Yang perlu terlihat | Jalur |
@@ -52,5 +54,5 @@ Pilih [koleksi Hypoverum dan aset bersama](../../bersama/aset.md#pilih-koleksi).
 4. Buat [daftar adegan](references/panduan.md#buat-daftar-adegan). Bedakan saat penonton melihat penyebab, saat tokoh menyadarinya dan saat reaksinya terbaca. Catat gerak kamera, [cara masuk](references/panduan.md#peralihan), dan [suasana musik](../../bersama/audio.md#pilih-suasana-musik).
 5. [Siapkan proyek](../../../scripts/aset-bersama/hypoverum/README.md#pasang-di-proyek) sebagai [proyek mandiri](../../bersama/aset.md#proyek-mandiri). Jika perlu menggambar aset baru, tulis pilihannya di `gambar/daftar.py`.
 6. Buat [contoh awal](../../bersama/produksi.md#contoh-awal). Uji juga bidikan yang paling menentukan pemahaman penonton. Periksa siluet, tatapan, kontak tangan dan gerak kamera pada ukuran ekspor.
-7. Lengkapi adegan mengikuti rekaman. Atur [teks ucapan](references/panduan.md#tulis-caption) dan [suara](references/panduan.md#susun-suara) dengan Profil::Hypoverum. Jalankan `just audio NAMA hypoverum`.
-8. Tulis [deskripsi YouTube](references/panduan.md#buat-dokumen-deskripsi). Jalankan `just mandiri NAMA`. Render video. Jalankan `just visual NAMA hypoverum --video BERKAS.mp4` pada hasil ekspor dan [pemeriksaan akhir](references/panduan.md#periksa-hasil).
+7. Lengkapi adegan mengikuti rekaman. Atur [teks ucapan](references/panduan.md#tulis-caption) dan [suara](references/panduan.md#susun-suara) dengan `Profil::Hypoverum`. Jalankan `just audio NAMA hypoverum`.
+8. Tulis [deskripsi YouTube](references/panduan.md#buat-dokumen-deskripsi). Jalankan `just mandiri NAMA`. Render video. Periksa [berkas ekspor](../../bersama/produksi.md#pemeriksaan-akhir) dan [hasil adegan](references/panduan.md#periksa-hasil).

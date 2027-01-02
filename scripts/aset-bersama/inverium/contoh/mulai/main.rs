@@ -26,7 +26,7 @@ fn main() -> Result<ExitCode, Box<dyn std::error::Error>> {
             video_encoder_options: EncoderOptions {
                 preferred_encoder: Some("libx264"),
                 codec_params: Some(&[("crf", "18"), ("preset", "medium"), ("bf", "2")]),
-                gop_size: 12,
+                gop_size: (inverium::FPS / 2) as i32,
                 color_matrix: YuvMatrix::Bt709,
                 ..Default::default()
             },
