@@ -24,7 +24,7 @@ Di bagian `[dependencies]` pada `projects/loket/Cargo.toml`, tambahkan satu bari
 hypoverum = { path = "../../scripts/aset-bersama/hypoverum" }
 ```
 
-Untuk [judul 3D](#judul-dan-caption), tambahkan `features = ["judul"]` ke entri `hypoverum`. Tambahkan `"3d"` dan `"wgpu"` ke daftar fitur `fframes` yang sudah ada. Pakai [ukuran ekspor](../../../.agents/bersama/produksi.md#ekspor) saat menyiapkan video akhir.
+Untuk [judul 3D](#judul-dan-caption) atau [latar 3D](#padukan-lembaran-dan-latar-3d), tambahkan `features = ["judul"]` ke entri `hypoverum`. Tambahkan `"3d"` dan `"wgpu"` ke daftar fitur `fframes` yang sudah ada. Pakai [ukuran ekspor](../../../.agents/bersama/produksi.md#ekspor) saat menyiapkan video akhir.
 
 ## Pakai gambar dari koleksi
 
@@ -240,6 +240,32 @@ fn reaksi<'a>(ctx: &FFramesContext<'a, '_>, f: usize) -> Svgr<'a> {
 
 Lihat [modul panggung](src/panggung.rs) untuk `langit`, `bukit`, `lantai`, `bayangan` dan `taruh`. Untuk dua gambar tetap yang bergantian, gunakan `dua(t, gambar_a, gambar_b)`.
 
+### Padukan lembaran dan latar 3D
+
+Gunakan satu `Kam` untuk tokoh dan lingkungan. Tentukan berapa meter tinggi satu tokoh. Pada contoh ini, 1 T sama dengan 1,7 m. Gunakan satuan yang sama untuk jarak lampu, kabut dan fokus di ruang 3D.
+
+```rust
+use hypoverum::{Kam, Kanvas, panggung::titik_3d};
+
+let titik = [0.0, 1.0, 0.8];
+let kam = Kam {
+    kanvas: Kanvas::TEGAK, f: 1600.0,
+    x: 0.0, y: 0.0, z: 0.0, dongak: 0.0, toleh: 0.0, miring: 0.0,
+};
+let Some(kam) = kam.bidik(titik, (540.0, 740.0), 3400.0) else {
+    return fframes::Svgr::empty();
+};
+let kamera = kam.kamera_3d(1.7);
+let pusat = titik_3d(titik, 1.7);
+```
+
+- Gunakan `kamera` saat merender latar. Ubah setiap patokan dengan `titik_3d`. Pemetaan sumbu panggung ke ruang 3D adalah (x, z, −y). `kamera.project(pusat, 1080., 1920.)` dan `kam.layar(titik)` memberi posisi yang sama sebelum `bingkai`. Kedalaman `project` memakai meter.
+- Pilih `fframes::three_d::Renderer` untuk bahan dengan pantulan nyata. Untuk ruang dengan bayangan bertingkat dan kontur, gunakan `tinta::Lukis`. Lapisan warna `Lukis` memakai `Unlit`. Untuk spion, render pandangan pantul dengan kamera terpisah dan batasi dengan bentuk kaca. Periksa orientasi kiri dan kanan serta pantulan sebelum kata penentu. Siapkan renderer, tekstur dan model di konstruktor. Jika kamera dan cahaya diam, pakai kembali latar yang dirender sekali.
+- Gambar lembaran sesuai sudut bidikan. Untuk titik di kepala seperti contoh di atas, gunakan `tokoh.dari_kepala().taruh(...)`. Jika gambar tubuh hanya sampai dada, pastikan potongannya berada di luar bingkai atau di balik meja.
+- Pada pose netral, gunakan `rupa.cahaya_lembar(tubuh_dan_mimik, 1)` agar warna cahaya utama mengenai pakaian dan wajah bersama. Gunakan ID unik. Lewati langkah ini jika warna lampu sudah menyatu dengan pose. Warna ini tidak membuat bayangan jatuh. Gambar bayangan pada lantai sesuai arah lampu. Gunakan `bayangan` hanya untuk kontak di tanah.
+- Susun latar, bayangan, tokoh dan benda depan berurutan. Gabungkan dengan `bingkai` sekali. Lembaran tidak membaca kedalaman mesh. Jika tangan bertukar sisi dengan benda, pisahkan bagian depan dan belakang atau gunakan `tokoh3d`. Untuk kemiringan kamera, sediakan gambar berlebih di tepi latar. Periksa sudut kanvas setelah rotasi.
+- Periksa proyeksi patokan di awal dan akhir. Jika arah muka atau sisi benda berubah, ganti pose sesuai sudut. Jangan memutar lembaran datar untuk meniru perubahan perspektif.
+
 ### Bidik satu patokan
 
 Jika posisi kamera di ruang sudah diketahui, gunakan `Kam::campur`. Jika ukuran dan posisi sasaran di layar yang menentukan gerak, gunakan [`Kam::bidik`](src/panggung.rs). Tetapkan sudut dan panjang fokus pada kamera awal. Berikan titik ruang dalam T, posisi di kanvas dan jumlah piksel kanvas per T pada kedalaman titik itu. Metode ini menghitung ulang x, y dan z kamera.
@@ -305,7 +331,7 @@ let biasa = Taruh::default();
 | `jar` | Jaring pahatan Blender dari `film/<nama>.jar` dan mata goyang untuk ruang 3D |
 | `tokoh3d` | Tokoh 3D berbadan menyatu, pose, jari, wajah dan lengan sudut pandang orang pertama |
 
-`tinta`, `sambung`, `jar`, dan `tokoh3d` tersedia bersama fitur `judul`. Buat satu `tinta::Lukis` di konstruktor video, lalu panggil `gambar(frame, &scene, &kamera, &rupa)` untuk tiap bidikan. Pilih `Rupa::siang()`, `badai()`, `senja()`, `dalam()` atau `laut_dalam()` sebagai titik awal cahaya. Isi `gerak` untuk kabur gerak dan `fokus` untuk kedalaman lensa. Buat `tokoh3d::Tokoh` dari satu tekstur kuas, lalu atur `Pose` pada tiap frame.
+`tinta`, `sambung`, `jar`, dan `tokoh3d` tersedia bersama fitur `judul`. Buat satu `tinta::Lukis` di konstruktor video, lalu panggil `gambar(frame, &scene, &kamera, &rupa)` untuk tiap bidikan. Pilih `Rupa::siang()`, `badai()`, `senja()`, `malam()`, `dalam()` atau `laut_dalam()` sebagai titik awal cahaya. Isi `gerak` untuk kabur gerak. Gunakan `fokus: Some((jarak_meter, radius_piksel_kanvas))` untuk kedalaman lensa. Pertahankan jarak fokus di bawah `jauh`. Gunakan `pijar: 0.0` saat sorotan menghilangkan tepi benda. Buat `tokoh3d::Tokoh` dari satu tekstur kuas, lalu atur `Pose` pada tiap frame.
 
 ## Sambungkan bidikan 3D
 
@@ -350,7 +376,7 @@ let letak = Letak::di(540.0, 420.0, 170.0).miring(-12.0, 0.0, 4.0); // x, y, tin
 {self.kata.gambar(&mut frame, ctx)}
 ```
 
-Gambar `nada` di atas adegan dan peralihan, tetapi di bawah judul dan caption. Efek ini menggelapkan tinta dan bayangan serta mencerahkan bidang terang. Angka 1.0 adalah kekuatan penuh.
+Pada panggung lembaran, gambar `nada` di atas adegan dan peralihan, tetapi di bawah judul dan caption. Lewati `nada` jika `Lukis::gambar` sudah mengatur kontras. Efek ini menggelapkan tinta dan bayangan serta mencerahkan bidang terang. Angka 1.0 adalah kekuatan penuh.
 
 `Letak::di` memakai satuan kanvas. `miring` menerima `yaw`, `pitch`, dan `roll` dalam derajat. Warna siap pakai adalah `PUTIH`, `KUNING`, dan `MERAH`.
 
@@ -366,7 +392,7 @@ Waktu di `caption.json` memakai detik sejak awal video. Kolom `metadata` boleh d
 ]}
 ```
 
-Isi setiap cue dengan satu atau dua kata. Angka beserta satuannya [dihitung satu kata](../../../.agents/bersama/produksi.md#caption).
+Isi setiap cue dengan satu atau dua kata. Pisahkan kata penentu jika waktunya lebih lambat daripada awal cue. Ukur lebar pada 72 px untuk video tegak dan 54 px untuk video mendatar. Sisakan 12 px dari lebar bidang untuk garis tepi. Pada ekspor tegak, `just visual NAMA hypoverum --video BERKAS.mp4` memeriksa lebar `media/caption.json` dengan fon proyek. Lihat `masalah_caption` dalam laporan untuk waktu yang perlu diperiksa. Angka beserta satuannya [dihitung satu kata](../../../.agents/bersama/produksi.md#caption).
 
 ## Isi yang tersedia
 

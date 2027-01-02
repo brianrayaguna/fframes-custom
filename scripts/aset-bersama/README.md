@@ -22,7 +22,7 @@ just aset kredit nama-video
 ```
 
 - `just new` memanggil generator standar lalu menyiapkan `media/` untuk aset yang disematkan, `film/` untuk media yang dibaca saat dijalankan, `gambar/`, `suara/`, `sumber/`, `tinjauan/`, `output/` dan daftar `aset.json`. Gunakan `just aset siapkan nama-video` untuk menambah folder yang belum ada di proyek lama.
-- `pakai` menyalin berkas ke `media/` dan menyimpan ID, asal, izin, kredit dan SHA-256 dalam `aset.json` episode. Pilih `--folder film` jika proyek membaca folder ini. Tambahkan `--perubahan "Dipotong dan disesuaikan volumenya"` untuk menjelaskan perubahan yang dilakukan. Perintah ini memperbarui katalog. Atur pemakaian, waktu, dan volume di kode episode.
+- `pakai` menyalin berkas ke `media/` dan menyimpan ID, asal, izin, kredit dan SHA-256 dalam `aset.json` episode. Jika tersedia, kolom `accent` memuat waktu aksen dalam detik sejak awal berkas sumber. Pilih `--folder film` jika proyek membaca folder ini. Tambahkan `--perubahan "Dipotong dan disesuaikan volumenya"` untuk menjelaskan perubahan yang dilakukan. Perintah ini memperbarui katalog. Atur pemakaian, waktu, dan volume di kode episode.
 - `kredit` memeriksa salinan dan menulis draf ke terminal. Cocokkan dengan hasil akhir sebelum publikasi. Tambahkan sendiri kredit narasi, gambar dan bahan yang tidak masuk daftar. Teks kredit CC0 bersifat opsional. Lagu lama Scott Buckley memerlukan atribusi sesuai [ketentuan pencipta](https://www.scottbuckley.com.au/library/using-this-music/).
 - Katalog menandai proyek dengan salinan yang cocok tepat di `media/` atau `film/`, termasuk file yang berganti nama. Kecocokan ini tidak membuktikan pemakaian dalam ekspor akhir. Cuplikan yang ditranskode memiliki checksum berbeda.
 

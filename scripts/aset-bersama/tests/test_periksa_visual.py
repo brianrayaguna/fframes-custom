@@ -58,6 +58,43 @@ def encode_mp4(path: Path, frames: list[np.ndarray], fps: int = 30):
 
 
 class AuditVisualTest(unittest.TestCase):
+    def test_caption_tegak_mengukur_fon_dan_seruan(self):
+        import shutil
+
+        fon = ROOT / "projects/aset-bersama/fonts/Montserrat-Black.ttf"
+        with tempfile.TemporaryDirectory() as tmp:
+            media = Path(tmp)
+            cues = [
+                {"start": 0, "words": [{"text": "pintu"}, {"text": "terkunci"}]},
+                {"start": 1, "words": [{"text": "memperlihatkan"}, {"text": "perbandingan"}]},
+                {"start": 2, "words": [{"text": "memperlihatkan", "metadata": {"besar": True}}]},
+            ]
+            (media / "caption.json").write_text(json.dumps({"cues": cues}))
+            self.assertEqual(periksa.caption_tegak_hypoverum(media)[0]["masalah"], "fon_tidak_ada")
+            if not fon.is_file():
+                self.skipTest("Koleksi fon lokal belum dipasang")
+            shutil.copyfile(fon, media / fon.name)
+            hasil = periksa.caption_tegak_hypoverum(media)
+            self.assertEqual([item["awal"] for item in hasil], [1, 2])
+            self.assertTrue(all(item["px"] > 860 for item in hasil))
+
+    def test_hypoverum_memerlukan_bahan_dan_memeriksa_kedua_format(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(periksa.audit_project(root, "hypoverum")["status"], "periksa")
+            video = root / "uji.mp4"
+            for w, h, fps, sesuai in [
+                (90, 160, 60, True),
+                (160, 90, 60, True),
+                (90, 160, 30, False),
+                (90, 90, 60, False),
+            ]:
+                with self.subTest(w=w, h=h, fps=fps):
+                    encode_mp4(video, [np.full((h, w, 3), 120, np.uint8)] * 8, fps)
+                    laporan = periksa.audit_project(root, "hypoverum", video=video)
+                    self.assertEqual(laporan["video"]["format_sesuai"], sesuai)
+                    self.assertEqual(laporan["status"], "ok" if sesuai else "periksa")
+
     def test_inverium_memisahkan_tokoh_dari_label_dan_memeriksa_format(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

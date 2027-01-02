@@ -4,20 +4,20 @@ Baca [aturan produksi bersama](../../../bersama/produksi.md). Gunakan [pustaka H
 
 ## Pilih format
 
-Pilih format sebelum menyusun adegan. Jika pengguna tidak menyebut format, gunakan 9:16 untuk rekaman sampai 3 menit dan 16:9 untuk rekaman yang lebih panjang. Untuk 16:9, baca juga [panduan video panjang](panjang.md).
+Pilih format sebelum menyusun adegan. Gunakan waktu di tabel sebagai nilai awal untuk merancang gambar. Ikuti waktu rekaman jika berbeda. Jika pengguna tidak menyebut format, gunakan 9:16 untuk rekaman sampai 3 menit dan 16:9 untuk rekaman yang lebih panjang. Untuk 16:9, baca juga [panduan video panjang](panjang.md).
 
 | Unsur | Pendek 9:16 | Panjang 16:9 |
 |---|---|---|
 | Kanvas di pustaka | `Kanvas::TEGAK` | `Kanvas::DATAR` |
 | Lama adegan | 3 sampai 6 detik | 5 sampai 12 detik. Pembuka 3 sampai 5 detik, peta dan papan paling lama 30 detik. |
 | Perubahan di dalam adegan | Setiap 2 sampai 3 detik | Setiap 1 sampai 3 detik pada peta dan papan, 2 sampai 4 detik pada tokoh |
-| Sudut kedua | Paling lambat detik ke-2 | Paling lambat detik ke-4 |
+| Sudut kedua | Sekitar detik ke-2 jika sudut awal menyembunyikan tindakan | Paling lambat detik ke-4 |
 | Bantahan atas dugaan keliru | Paling lambat detik ke-5 | Paling lambat 10 detik setelah dugaan disebut |
 | Letak potongan | Awal kata pertama, geser paling banyak 0,1 detik | 0,1 sampai 0,4 detik sebelum kalimat |
 | Laju kamera maju | Tokoh membesar 6 sampai 10% per detik | Tokoh membesar 1 sampai 3% per detik |
 | Laju kamera mundur saat menjelaskan | Tokoh mengecil 4% per detik | Tokoh mengecil 2% per detik |
 | Laju kamera mundur saat mengungkap | Tokoh mengecil 18 sampai 30% per detik | Tokoh mengecil 10 sampai 20% per detik |
-| Peralihan | Sambungan yang bervariasi, diselingi potongan langsung | Potongan langsung untuk sebagian besar peralihan |
+| Peralihan | Potong langsung saat bukti berpindah. Sambung gerak jika lintasannya penting. | Potongan langsung untuk sebagian besar peralihan |
 | Batas `getar` dan `putar` | `getar` dua kali dan `putar` sekali per video | `getar` dua kali dan `putar` sekali per babak |
 | Area judul dan bukti | y = 120 sampai 1200 px | x = 96 sampai 1824 px, y = 60 sampai 900 px |
 | Ucapan sebagai teks | [Caption](#tulis-caption) di dalam gambar | Berkas `.srt`. Tambahkan caption di dalam gambar hanya jika diminta. |
@@ -39,7 +39,7 @@ Jika perbandingan dimulai dengan dugaan keliru, cari bagian berikut dalam rekama
 | Bagian | Narasi | Gambar |
 |---|---|---|
 | 1. Dugaan | Buka dengan dugaan yang umum di kalangan penonton. | Tampilkan objek yang dimaksud atau gambarkan dugaan tokoh dalam awan pikiran. |
-| 2. Bantahan | Munculkan bantahan sebelum batas waktu di [tabel format](#pilih-format). | Saat narator mengucapkan "Salah!" atau bantahan lain, ubah ekspresi tokoh dan munculkan judul 3D dengan efek hentakan. |
+| 2. Bantahan | Tandai saat narator membantah dugaan. | Pertahankan pembanding. Perlihatkan bagian yang bertentangan dengan dugaan. Tahan reaksi sampai perbedaannya terbaca. |
 | 3. Pembanding | Sebutkan satu angka yang mudah diingat. | Tunjukkan nilainya dengan grafik, penggaris, atau benda yang dikenal penonton. |
 | 4. Peningkatan | Perkenalkan contoh yang lebih besar. Jika narator mengucapkan "tapi", siapkan perubahan gambar pada jeda sesudahnya. | Letakkan pembanding yang sama di samping setiap contoh baru. |
 | 5. Jawaban | Ungkapkan jawaban utama. Untuk perbandingan ukuran, sebutkan nilai terbesar. | [Tarik kamera](#gerakkan-kamera) hingga seluruh objek terlihat. Tampilkan reaksi tokoh. |
@@ -50,7 +50,7 @@ Jika narasi membandingkan beberapa objek, pertahankan nilai dan satuan pembandin
 
 ### Buka dengan kejadian
 
-Jika rekaman langsung menyebut kejadian, tampilkan kejadian itu sejak frame pertama. Gunakan tokoh yang bergerak ke arah kamera atau objek yang sedang berubah. Potong ke sudut lain sebelum batas waktu di [tabel format](#pilih-format). Hindari pembuka berupa judul di atas latar diam.
+Jika rekaman langsung menyebut kejadian, tampilkan kejadian itu sejak frame pertama. Gunakan tokoh yang bergerak ke arah kamera atau objek yang sedang berubah. Jika gerakan dapat diikuti dari awal hingga akibatnya, pertahankan sudut itu. Jika tangan menutupi kontak, sisipkan sudut kedua saat tangan mulai bergerak. Hindari pembuka berupa judul di atas latar diam.
 
 ### Atur tempo dan humor
 
@@ -63,26 +63,31 @@ Jika rekaman langsung menyebut kejadian, tampilkan kejadian itu sejak frame pert
 
 ## Buat daftar adegan
 
-Catat waktu dari awal rekaman. Gunakan satu daftar waktu untuk gambar dan bunyi. Tentukan waktu potong menurut [tabel format](#pilih-format).
+Pecah kalimat saat pengetahuan penonton berubah. Tandai apa yang mereka duga, apa yang akan membuktikan atau membantahnya, dan siapa yang melihatnya lebih dulu. Gunakan waktu global untuk kata, gambar, caption dan bunyi. Catat frame pertama saat bukti dapat dikenali. Untuk 60 fps, bulatkan waktu kata dikali 60 ke atas jika jawaban harus menunggu ucapan.
 
-Contoh untuk kalimat "Tapi di dalamnya ada kupu-kupu."
+| Fungsi ucapan | Keputusan gambar | Yang dipertahankan |
+|---|---|---|
+| Pelaku melakukan sesuatu | Perlihatkan tangan dan sasaran. Sisipkan detail jika jari menutup kontak. | Arah gerak dan satu bunyi aksi yang berlanjut melewati potongan |
+| "Ternyata" atau "justru" | Tunjukkan hasil yang berbeda dari dugaan pada benda yang sama. | Letak benda sebelum dan sesudah perubahan |
+| "Makin" atau "semakin" | Ubah besaran yang disebut. Perlihatkan hasil pada sedikitnya dua keadaan yang bisa dibandingkan. | Patokan tetap seperti bingkai spion, tiang atau garis air |
+| Sebab berada di balik permukaan | Mulai dari bentuk luar. Buka penampang sambil mempertahankan tepi atau warna benda. Kembali ke luar saat akibatnya muncul. | Orientasi, skala dan arah aliran |
+| Niat berbeda dari perbuatan | Tahan pose yang tampak sopan. Ubah tatapan saat maksudnya terdengar. | Tangan dan lawan bicara sebagai pembanding |
+| Kata penghubung tanpa informasi baru | Lanjutkan gerak atau tahan reaksi. | Tempat dan suara sekitar |
 
-| Yang dicatat | Keputusan gambar |
-|---|---|
-| Awal dan akhir | Detik 9,50 sampai 14,50. Mulai pada kata "Tapi". |
-| Tempat dan sumbu | Kurir di kanan loket, kepala kantor di kiri. Pertahankan arah pandang mereka saat berpindah sudut. |
-| Persiapan | Tahan senyum kurir. Arahkan matanya ke amplop. Letakkan jari di depan kertas dan lengan di belakangnya. |
-| Kamera | Bidik lipatan amplop di x = 480 dan y = 780. Mulai maju pada detik 12,00. Perbesar lipatan dari 160 menjadi 240 px. Hentikan kamera pada detik 12,80. Tahan sampai ujung sayap terlihat utuh. |
-| Cara masuk | `Maju` dari halaman ke meja loket, karena kurir baru saja masuk. Sebelumnya `Kibas`. |
-| Kata penentu | Pada "kupu-kupu" di detik 12,80, perlihatkan ujung sayap di balik lipatan. |
-| Reaksi | Pindahkan fokus ke kepala kantor. Saat ia melihat sayap, ganti `Tegas` menjadi `Reda`. Tahan tubuhnya selama alis turun. |
-| Potongan | Setelah tangan mulai menunjuk, pindah ke bidikan yang memuat telunjuk dan sasaran. |
+Contoh pada kalimat "Tapi di dalamnya ada kupu-kupu." Gunakan satu baris per perubahan. Ganti waktu contoh dengan waktu rekaman.
 
-Jika penonton perlu tahu lebih dulu daripada tokoh, sisakan waktu antara bukti dan reaksi. Jika penonton mengikuti penemuan tokoh, arahkan tatapan lebih dulu. Potong ke sasarannya pada kata penentu.
+| Waktu dan ucapan | Bukti dan akting | Kamera, cahaya dan bunyi |
+|---|---|---|
+| 9,50 sampai 12,00, "Tapi di dalamnya" | Tahan kurir di kanan dan kepala kantor di kiri. Arahkan mata kurir ke amplop. Selipkan jari di depan kertas. | Potong saat tangan bergerak. Pertahankan bayangan jari ke kiri dan suara ruang loket. |
+| 12,00 sampai 12,80, "ada" | Buka lipatan tanpa memperlihatkan isinya. Pisahkan "ada" dari kelompok caption berikutnya. | [Perbesar lipatan](../../../../scripts/aset-bersama/hypoverum/README.md#bidik-satu-patokan) dari 160 menjadi 240 px di (480, 780). Kecilkan musik. Pasang gesek kertas pada gerak jari. |
+| 12,80, F768, "kupu-kupu" | Tampilkan sayap dan caption pada kata penentu. Pertahankan lipatan sebagai ukuran. | Hentikan kamera. Biarkan warna sayap menonjol terhadap kertas tanpa menambah judul. |
+| Setelah sayap terbaca | Alihkan pandangan ke kepala kantor. Ganti `Tegas` menjadi `Reda` saat ia melihat sayap. | Tahan badan ketika alis turun. Masukkan kembali petikan setelah reaksi, jika suasananya mendukung. |
+
+Jika penonton mengikuti tokoh, arahkan tatapannya sebelum memotong ke sasaran. Jika penonton sudah tahu lebih dulu, biarkan tokoh melanjutkan tindakan sampai ia menyadari akibatnya. Periksa pantulan, bayangan, tulisan dan bunyi yang dapat membocorkan jawaban.
 
 ## Pilih gaya gambar
 
-Gunakan ilustrasi 2D bertinta. Sisakan bidang putih bersih pada wajah. Letakkan tekstur cat pada langit, dinding, tanah dan tumbuhan. Hindari bahan mengilap, tekstur foto dan gradasi halus pada tubuh. Jika cerita memerlukan arsip, masukkan foto ke dalam koran atau bingkai.
+Pertahankan wajah putih bertinta dan bidang bayangan tegas pada tubuh. Gunakan detail bahan pada lingkungan dan benda yang menjelaskan tindakan. Pertahankan serat kain, pantulan logam atau tekstur batu pada skala yang sesuai. Hindari pori kulit dan kilap plastik pada wajah. Jika cerita memerlukan arsip, masukkan foto ke dalam koran atau bingkai.
 
 Ukur tebal garis terhadap lebar kepala yang terlihat. Gunakan angka berikut untuk memulai gambar. Sesuaikan dengan ukuran tokoh di layar.
 
@@ -93,11 +98,23 @@ Ukur tebal garis terhadap lebar kepala yang terlihat. Gunakan angka berikut untu
 | Kerut dahi | Tebal 0,62 sampai 0,82%. Jaga sela putih di antara dua kerut. |
 | Cahaya | Pilih sumber yang terlihat atau tersirat, misalnya jendela di kanan atas. Samakan arah bayangan pada tokoh, benda dan tanah. |
 | Bayangan | Pisahkan sisi terang dan gelap dengan satu tepi tegas. Tambahkan garis terang di sisi yang menghadap sumber cahaya. Untuk jendela sore, lampu sorot, atau api, pilih [`senja`, `sorot`, atau `api`](../../../../scripts/aset-bersama/hypoverum/README.md#daftar-gambar). |
-| Nada | Sisakan 10 sampai 25% bidang yang hampir hitam. Jadikan wajah bidang paling terang di sekitarnya. |
-| Warna | Pilih satu keluarga warna. Mulai dengan kejenuhan rata-rata 21 sampai 44%. |
+| Nada | Pada bidikan reaksi, pisahkan mata dari pipi dan rambut. Pada bidikan mekanisme, beri kontras tertinggi pada kontak. |
+| Warna | Pertahankan warna penanda benda atau tokoh saat sudut berubah. Kurangi kejenuhan benda yang bersaing dengannya. |
 | Jarak | Beri benda dekat garis gelap tebal. Tipiskan garis benda jauh. Turunkan kontras di belakang wajah. |
 
-Pasang [`nada`](../../../../scripts/aset-bersama/hypoverum/README.md#judul-dan-caption) sebelum judul dan caption. Periksa apakah sapuan alis masih terpisah dan lipatan baju masih terlihat di bagian gelap.
+### Arahkan cahaya dan warna
+
+Tentukan sumber cahaya utama, permukaan penerima dan benda yang menghalangi cahaya. Pertahankan sisi terang saat berpindah sudut menurut posisi sumber di dunia. Jika lengan melewati lampu, pindahkan bayangannya juga.
+
+| Perubahan cerita | Perlakuan cahaya dan warna | Uji pada gambar kecil |
+|---|---|---|
+| Menemukan petunjuk | Arahkan sorot sempit ke benda. Ulangi warnanya pada pantulan terdekat. | Setelah warna dihilangkan, petunjuk masih terpisah dari meja. |
+| Ancaman mendekat | Pertahankan latar dingin. Perbesar pantulan lampu hangat pada bidang yang dilalui. | Arah datang cahaya terbaca sebelum wajah bereaksi. |
+| Kehilangan pandangan | Kurangi kontras lapisan jauh lebih dahulu. Sisakan tepi bahu atau mata saat cahaya setempat padam. | Bandingkan titik paling gelap dengan keadaan awal memakai patokan yang sama. |
+| Niat berubah di tempat yang sama | Gunakan naungan dahi, kelopak atau sudut alis. Pertahankan warna ruangan. | Perubahan raut terbaca tanpa perubahan warna seluruh gambar. |
+| Ketegangan reda | Buka kembali bidang di sekitar tokoh. Pulihkan cahaya sekitar setelah akibatnya terbaca. | Benda yang berubah tetap dapat dikenali. |
+
+Pada lembaran murni, uji [`nada`](../../../../scripts/aset-bersama/hypoverum/README.md#judul-dan-caption) sebelum teks. Pada `Lukis::gambar`, atur `Rupa` langsung. Hindari kurva kontras kedua pada latar yang sudah diolah. Periksa bidang putih wajah, detail gelap pakaian dan titik paling terang sebelum menambah pijar.
 
 ## Siapkan tokoh dan latar
 
@@ -140,20 +157,12 @@ Turunkan bahu hingga leher tertutup. Pilih pakaian dan benda sesuai dengan peran
 
 ### Susun latar
 
-| Lapisan | Cara menggambar |
-|---|---|
-| Langit | Gelap di atas dan terang di cakrawala, dengan awan tanpa garis tinta |
-| Bukit dan pohon jauh | Pucat, dengan garis cokelat tipis atau tanpa garis |
-| Tanah | Sapuan mendatar panjang dengan warna yang berdekatan |
-| Lantai dan jalan | Papan, ubin, atau batu yang garisnya menuju titik hilang |
-| Pohon dan semak | Satu gumpalan bertepi gelombang, diisi sabit terang dan gelap |
-| Dinding | Setiap papan memiliki warna sendiri, celah gelap, dan satu tepi terang |
-| Benda terdekat | Gelap atau kabur di tepi gambar |
-
-- Pakai benda yang menjelaskan tempat, waktu, atau lelucon, misalnya papan nama, poster, kalender, dan termometer.
-- Untuk adegan di dalam ruangan, susun lantai, dinding samping, dinding belakang, dan langit-langit dari [alat ruang](../../../../scripts/aset-bersama/hypoverum/README.md#susun-ruangan). Pada 9:16, langit-langit dan lantai mengisi sebagian besar gambar.
-- Beri benda utama tiga tingkat warna, kontur tebal, dan bayangan jatuh.
-- Periksa ejaan setiap tulisan pada benda.
+1. Tentukan ukuran lokasi dari tinggi manusia, pintu atau benda yang dikenal. Tarik garis lantai, sisi meja dan plafon menuju titik hilang yang sesuai.
+2. Jika ruang menjelaskan sebab, buat jalur yang dapat diikuti mata. Gunakan marka jalan untuk menunjukkan jalur kendaraan, pipa untuk aliran, atau kabel untuk arah turun. Sisakan bagian yang sama saat berpindah ke detail.
+3. Bedakan bahan lewat respons terhadap cahaya. Gunakan serat dan sambungan searah papan, pantulan sempit pada logam, tepi ganda pada kaca dan bayangan rapat di celah batu. Batasi bekas pakai pada tempat yang terinjak, tergesek atau disentuh.
+4. Tempatkan benda depan sebagai pembatas pandangan. Pisahkan lapisan yang harus menutup tangan atau kaki. Lunakkan detail jauh dengan kabut berwarna lingkungan. Pertahankan ketajaman tepi bukti.
+5. Untuk gerak yang membuka sisi benda, gunakan [latar 3D dan satu kamera](../../../../scripts/aset-bersama/hypoverum/README.md#padukan-lembaran-dan-latar-3d). Untuk satu sisi tetap, gunakan [alat ruang](../../../../scripts/aset-bersama/hypoverum/README.md#susun-ruangan) dengan tekstur lantai dan dinding.
+6. Jika lokasi tidak berubah, pertahankan arah bayangan, keausan, tulisan dan keadaan benda setelah tindakan. Periksa ejaan papan. Hilangkan detail yang menyerupai petunjuk palsu.
 
 ## Gambar wajah
 
@@ -283,6 +292,20 @@ Tentukan dulu apa yang sudah dan belum diketahui penonton pada kalimat itu. Paka
 | Reaksi orang lain | Letakkan wajah besar di depan dan kejadiannya kecil di belakang. |
 | Daftar alasan | Tahan satu meja dari atas. Ganti bendanya pada setiap alasan. |
 
+### Pilih lensa
+
+Gunakan panjang fokus `Kam.f` dalam piksel kanvas. Bandingkan dua jarak dengan tinggi subjek yang sama melalui `Kam::bidik`. Pilih dari hubungan benda depan dengan latar.
+
+| Kebutuhan | Percobaan pada sisi panjang 1920 px |
+|---|---|
+| Kabin, celah, lintasan dekat atau sudut pandang tokoh | Mulai dengan f = 1152. Dekatkan kamera. Jauhkan wajah dari tepi jika proporsinya berubah berlebihan. |
+| Tangan dan reaksi dalam satu bidang | Mulai dengan f = 1920. Pertahankan hubungan telapak dan sasaran. |
+| Memisahkan ekspresi dari keramaian | Coba f = 2400 sambil mundur. Periksa apakah latar yang membesar justru menutup siluet. |
+
+Jika bukti ada pada pantulan, pertahankan bingkai kaca sebagai pembanding. Render pantulan terpisah di balik batas kaca saat memakai `Lukis`.
+
+Untuk mengubah hubungan benda dekat dan jauh, pindahkan kamera dengan f tetap. Untuk memperbesar seluruh bidang tanpa membuka sisi baru, ubah f dengan posisi tetap. Jika fokus berpindah, ukur jarak ke sasaran baru. Hindari kabur pada penunjuk skala. Lihat [perbedaan gerak kamera dan objek](../../../../research/hypoverum/ruang-suara.md#kamera-nilai-terang-dan-perhatian).
+
 ### Susun kedalaman
 
 - Pakai tiga sampai lima lapisan. Tentukan jarak benda depan, tokoh, dan latar dalam T. Biarkan benda terdepan terpotong tepi gambar.
@@ -291,7 +314,7 @@ Tentukan dulu apa yang sudah dan belum diketahui penonton pada kalimat itu. Paka
 - Saat kamera bergeser ke samping, periksa posisi ketiga lapisan di awal, tengah dan akhir. Benda dekat yang diam berpindah lebih jauh di layar daripada benda jauh yang diam.
 - Jika sisi baru wajah terlihat, gambar pose dari sudut itu di Blender. Pertahankan sumbu tatapan dan letak benda yang disentuh.
 - Pada bidikan balik bahu, kepala tokoh depan mengisi sekitar sepertiga lebar gambar dan tiga kali lebih besar daripada kepala tokoh tengah.
-- Ganti sudut atau jarak dengan jelas di setiap potongan. Hindari dua bidikan setinggi mata berturut-turut.
+- Jika dua bidikan setinggi mata memperlihatkan reaksi berbalasan, pertahankan garis pandang. Jika potongan terasa meloncat, ubah ukuran sasaran atau potong pada gerak.
 - Miringkan kamera paling banyak 5 derajat untuk keadaan yang tidak stabil. Kembalikan ke 0 saat menampilkan angka atau peta.
 
 ### Gerakkan kamera
@@ -337,7 +360,7 @@ Untuk gerak berikut, gunakan nilai sesuai format.
 
 ### Peralihan
 
-Baca [pengukuran gerak kamera](../../../../research/hypoverum/kamera.md) sebelum menyusun daftar adegan. Catat cara masuk setiap bidikan di daftar itu, termasuk alasannya. Ikuti perbandingan sambungan dan potongan langsung di [tabel format](#pilih-format).
+Gunakan potongan langsung untuk perubahan informasi yang sudah jelas. Jika penonton perlu mengikuti arah atau melewati penghalang, pilih sambungan menurut hubungan ruang berikut.
 
 Di ruang 3D, gunakan [`Sambungan`](../../../../scripts/aset-bersama/hypoverum/README.md#sambungkan-bidikan-3d).
 
@@ -350,20 +373,19 @@ Di ruang 3D, gunakan [`Sambungan`](../../../../scripts/aset-bersama/hypoverum/RE
 | Cerita berbalik arah | `Putar` |
 | Hantaman, kejutan, atau jawaban mendadak | Potongan langsung |
 
-- Jangan memakai cara masuk yang sama pada tiga peralihan berturut-turut, kecuali pada rangkaian potongan langsung yang mengikuti ketukan.
-- Arah gerak di akhir bidikan harus sama dengan arah di awal bidikan berikutnya.
+- Jika tindakan berlanjut, cocokkan arah gerak. Jika arah sengaja berbalik, perlihatkan titik baliknya.
 - Periksa sambungan dalam keadaan bergerak. Lihat sedikitnya enam frame di sekitar setiap potongan.
-- Mulai bunyi angin atau desing sedikit sebelum gambar berganti, lalu redakan saat kamera tiba.
+- Jika ada benda yang melintas dekat lensa, letakkan puncak desir saat tepinya melintas. Biarkan potongan biasa tanpa aksen tambahan.
 - Gunakan benda dalam adegan sebagai penutup lensa jika ceritanya memungkinkan, misalnya air, debu, atau kertas. Pakai `asap` jika adegan memuat api atau ledakan. Pakai `tutup` untuk benda besar yang melintas.
 - Pada lembaran 2D, gunakan `geser` hanya jika arah geraknya menghubungkan dua tempat atau topik.
-- Jika cerita memiliki titik balik, gunakan `putar` pada bagian itu. Ikuti batasnya di [tabel format](#pilih-format).
+- Gunakan `putar` hanya jika perubahan orientasi memperjelas titik balik. Ikuti batasnya di [tabel format](#pilih-format).
 - Jika tindakan berlanjut, cocokkan posisi tangan dan benda di kedua sisi potongan.
 - Jika bentuk yang sama muncul dalam dua adegan, sejajarkan pusat dan ukurannya saat memotong gambar.
 - Untuk `geser` dan `putar`, gunakan `u = waktu_video - waktu_potongan` dalam detik. Efeknya berjalan dari 0,18 detik sebelum potongan sampai 0,20 detik sesudahnya.
 
 ## Atur gambar
 
-- Beri bayangan lonjong pada setiap kaki dan benda yang menapak.
+- Tambahkan bayangan kontak di bawah tumpuan jika belum ada pada render. Arahkan bayangan jatuh menjauhi lampu. Jangan gandakan bayangan yang sudah dibuat mesin 3D.
 - Pada latar gelap, pisahkan siluet pakaian dari latar dengan cahaya tepi atau latar yang lebih pucat.
 - Batasi benda yang melintas di depan tokoh utama. Wajah tidak boleh tertutup saat narator membahas reaksinya.
 - Pada 9:16, letakkan telapak kaki di atas y = 1270 px atau potong tokoh di bawah area caption. Isi tanah di bagian bawah dengan benda depan yang gelap atau kabur.
@@ -374,7 +396,7 @@ Di ruang 3D, gunakan [`Sambungan`](../../../../scripts/aset-bersama/hypoverum/RE
 
 ## Tulis judul dan angka
 
-Tulis judul, nama tempat, dan angka sebagai huruf 3D di dalam adegan dengan [`Judul`](../../../../scripts/aset-bersama/hypoverum/README.md#judul-dan-caption). Jangan memakai kartu judul berlatar polos, garis hias, atau subjudul berhuruf renggang.
+Jika nama atau nilai perlu dibaca lebih lama daripada ucapan, tempatkan pada benda yang sesuai seperti papan, meteran atau peta. Jika tidak ada permukaan yang sesuai, gunakan [`Judul`](../../../../scripts/aset-bersama/hypoverum/README.md#judul-dan-caption). Jangan memakai kartu judul berlatar polos, garis hias, atau subjudul berhuruf renggang.
 
 | Unsur | Nilai awal |
 |---|---|
@@ -392,27 +414,39 @@ Tulis judul, nama tempat, dan angka sebagai huruf 3D di dalam adegan dengan [`Ju
 
 Ikuti [pilihan format](#pilih-format) dan [aturan caption bersama](../../../bersama/produksi.md#caption). Terapkan ukuran berikut untuk caption di dalam gambar.
 
-Pada kedua format, tulis judul, angka penentu, kata kunci, nama, dan tahun di dalam gambar. Tampilkan tulisan itu saat narator menyebutnya.
+Pisahkan teks ucapan dari tulisan yang melekat pada benda. Pertahankan caption pada koordinat layar saat kamera bergerak. Tempatkan label pada koordinat benda.
 
-- Tampilkan paling banyak dua kata sekaligus. Kedua kata muncul bersama saat kata pertama diucapkan dan membesar dalam 0,1 detik.
-- Gunakan Montserrat Black 54 px, putih dengan garis tepi hitam, tanpa kotak. Tulis dengan huruf besar dan kecil seperti kalimat biasa.
+- Tampilkan paling banyak dua kata sekaligus. Kedua kata muncul bersama saat kata pertama diucapkan dan membesar dalam 0,1 detik. Jika kata kedua membocorkan jawaban, mulai kelompok baru pada waktu kata kedua.
+- Gunakan Montserrat Black 900 pada 72 px untuk 9:16 atau 54 px untuk 16:9. Pakai isi putih dan sapuan hitam 12 px di belakang isi. Pertahankan spasi bawaan fon. Tulis dengan huruf besar dan kecil seperti kalimat biasa.
 - Tempatkan caption dalam satu baris. Pada 9:16, gunakan area x = 110 sampai 970 px dan y = 1290 sampai 1440 px. Pada 16:9, gunakan area x = 360 sampai 1560 px dan y = 920 sampai 1010 px.
-- Bagi kata menurut makna. Biarkan satu kata tampil sendiri jika pasangannya termasuk frasa berikutnya.
-- Untuk menonjolkan satu kata penentu, tambahkan `{"merah": true}` pada `metadata` kata itu. Untuk seruan yang berdiri sendiri, buat kelompok tersendiri dan gunakan `{"besar": true}`.
+- Ukur lebar dengan fon yang sama. Sisakan 6 px untuk tinta di setiap tepi. Jika baris terbungkus atau melewati bidang, bagi kata menurut makna. Biarkan satu kata tampil sendiri jika pasangannya termasuk frasa berikutnya. Periksa waktu dalam `masalah_caption` di laporan visual video tegak.
+- Untuk menonjolkan satu kata penentu, tambahkan `{"merah": true}` pada `metadata` kata itu. Untuk seruan tunggal, gunakan `{"besar": true}` hanya jika lebar pada skala 1,6 masih muat.
 - Jika judul sudah menampilkan kata yang sama saat diucapkan, hilangkan kata itu dari caption. Pertahankan waktu kata lainnya.
 
 ## Susun suara
 
-Ikuti juga [aturan suara bersama](../../../bersama/produksi.md#suara).
+Gunakan [Profil::Hypoverum](../../../../scripts/aset-bersama/audio/README.md#campuran-episode) pada 60 fps. Ikuti [susunan trek dan pengukuran bersama](../../../bersama/audio.md). Pertahankan sasaran −15 LUFS jika proyek atau platform tidak menentukan lain.
 
-1. Gunakan [Profil::Hypoverum](../../../../scripts/aset-bersama/audio/README.md#campuran-episode) pada 60 fps. Jika proyek atau platform tidak menetapkan target, gunakan −15 LUFS terintegrasi untuk campuran akhir.
-2. Pertahankan gaya Hypoverum yang ekspresif dan sinematik. Saat emosi tokoh berubah, sesuaikan irama musik, pilihan instrumen atau bunyi tindakannya. Biarkan narator tetap berbicara wajar.
-3. Pilih lagu menurut [suasana cerita](../../../bersama/audio.md#pilih-suasana-musik). Gunakan `offset` agar ketukan kuat jatuh tepat pada aksi pembuka. Jika lokasi tetap sama, coba ubah susunan instrumen sebelum mengganti lagu.
-4. Saat tokoh menyadari sesuatu, biarkan penonton melihat perubahan wajahnya sebelum musik masuk kembali. Untuk adegan lucu, bandingkan dua versi reaksi itu. Putar satu versi tanpa efek dan satu lagi dengan aksen pendek saat ekspresi berubah. Gunakan efek kartun hanya pada bagian lucu.
-5. Saat narator membahas korban, kecilkan musik sesuai [aturan topik sensitif](../../../bersama/produksi.md#topik-sensitif-dan-korban), lalu kembalikan musik sesuai suasana adegan berikutnya.
-6. Jika ada jeda sebelum jawaban utama, kecilkan atau hentikan musik. Jika lokasi tetap sama dan hanya musik yang berhenti, pertahankan suara lingkungan.
-7. Sesuaikan bunyi langkah dengan permukaan yang diinjak. Selaraskan bunyi dengan kontak, perubahan penting pada angka atau peralihan sudut pandang. Hindari efek pada setiap kata.
-8. Jalankan `just audio NAMA hypoverum`. Dengarkan bagian saat musik berganti sampai awal kalimat berikutnya. Periksa apakah musik masuk terlalu cepat saat tokoh bereaksi.
+1. Tandai bunyi yang menjelaskan sesuatu di luar gambar, misalnya mobil yang mendekat sebelum terlihat di spion. Jika pantulan membesar karena kaca bergerak, pertahankan jarak bunyi mobil dan gerakkan bunyi dudukan kaca. Jika identitas sumber merupakan jawaban, tahan ciri khas bunyinya sampai kata penentu.
+2. Saat lokasi tetap, pertahankan suasana pada perpindahan sudut. Saat pandangan masuk ke kabin, redam frekuensi tinggi dari luar. Pertahankan arah kendaraan. Saat benda berubah bahan, ubah tekstur bunyi mengikuti perubahan yang terlihat.
+3. Tandai gerak awal, kontak dan sisa getaran. Selaraskan aksen berkas dengan kontak melalui `p.kontak`. Jika ada rangkaian cepat, pakai satu bunyi berkelanjutan dan satu akibat yang jelas.
+4. Saat niat berubah, coba hilangkan ketukan sebelum mengubah melodi. Saat penonton menunggu jawaban, sisakan ruang dan suara napas. Kembalikan musik setelah raut terbaca. Ikuti [aturan korban](../../../bersama/produksi.md#topik-sensitif-dan-korban) saat membahas korban.
+5. Bandingkan cuplikan dengan dan tanpa aksen. Jika konsonan, jarak atau penyebab lebih jelas tanpa aksen, hapus aksen itu. Dengarkan dalam mono pada volume rendah.
+
+### Pilih bunyi
+
+Cari dengan `just aset cari --profil hypoverum`. Pilih berdasarkan fungsi dalam narasi. Jika paket lokal belum ada, pulihkan [cadangan koleksi](../../../../scripts/aset-bersama/README.md#cadangkan-dan-pulihkan) atau pilih bunyi berizin dari koleksi bersama. Gunakan satu versi utuh atau instrumen terpisah sesuai [panduan musik](../../../bersama/audio.md#atur-musik-di-sekitar-ucapan).
+
+| ID lokal | Cara memakai |
+|---|---|
+| `hyp-jejak` | Gunakan petikan untuk penyelidikan. Coba posisi sumber sekitar detik 5 jika bas perlu langsung masuk. |
+| `hyp-jarak` | Mulai dengan denyut rendah. Dekatkan nada tinggi sekitar detik 11 ke saat bahaya disadari. Sisakan peluruhan sesudah detik 25. |
+| `hyp-ruang`, `hyp-jalan` | Pilih ventilasi ruangan atau angin dan lalu lintas jauh. Hindari pengulangan ketuk ruangan sekitar detik 7. Sambung dengan pudar silang jika perlu. |
+| `hyp-kain`, `hyp-kait`, `hyp-papan`, `hyp-kerikil` | Gunakan akhir tarikan lengan, klik pengunci, pintu kayu atau butir pertama. Setelah `just aset pakai`, baca `accent` di `aset.json` episode. Nilai ini memakai detik sejak awal sumber. |
+| `hyp-lintas` | Pakai saat mobil mendekat. Potong ke suara dalam kabin sebelum akhir klip. |
+| `hyp-desir`, `hyp-turun` | Gunakan untuk lintasan dekat atau percepatan turun. Hindari menambah keduanya pada gerak yang sama. |
+
+Contoh untuk kait yang menutup pada F144. Dengan aksen 0,457 detik di dalam berkas, `p.kontak("hyp-kait.wav", 144, 0.457, 1.0, 0.)` memulai trek pada 1,943 detik. Periksa posisi sumber dengan `audio at 2.4s`. Dengarkan juga bagian sebelum klik. Jika gesekan membuka jawaban terlalu dini, potong bagian awal lewat argumen terakhir tanpa melewati aksen. Atur gain sambil mendengarkan kata yang bersamaan. Jika perlu mengubah instrumen sendiri, gunakan lapisan `musik-arus-*`, `musik-detak-*` atau `musik-prisma-*`.
 
 ## Buat sampul
 
@@ -434,8 +468,9 @@ Kredit berada di dokumen ini. Jangan menambahkan layar kredit di akhir video.
 
 ## Periksa hasil
 
-Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir), `just audio NAMA hypoverum`, dan `just visual NAMA hypoverum`. Periksa juga butir penilaian cerita dan akting berikut pada ukuran tayang. Untuk video 16:9, lanjutkan dengan [pemeriksaan video panjang](panjang.md#periksa-video-panjang).
+Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-akhir), `just audio NAMA hypoverum`, dan `just visual NAMA hypoverum --video BERKAS.mp4`. Periksa juga butir penilaian cerita dan akting berikut pada ukuran tayang. Untuk video 16:9, lanjutkan dengan [pemeriksaan video panjang](panjang.md#periksa-video-panjang).
 
+- [ ] Periksa tiga frame di sekitar kata penentu. Cari jawaban yang bocor melalui caption dua kata, pantulan, sisa peralihan atau bunyi.
 - [ ] Jika pembuka memuat bantahan, reaksi tokoh mengikuti waktu bantahan dalam rekaman.
 - [ ] Setiap cara masuk sesuai dengan daftar adegan, dan arah gerak berlanjut melewati potongan.
 - [ ] Periksa posisi dan ukuran patokan sepanjang gerak kamera, lalu bandingkan dengan kamera diam. Jika gerak tidak memperjelas lintasan, letak, atau perbandingan, gunakan bidikan diam.
@@ -444,6 +479,6 @@ Jalankan [pemeriksaan akhir bersama](../../../bersama/produksi.md#pemeriksaan-ak
 - [ ] Tangan, benda, dan pakaian tidak saling menembus; jari mengelilingi gagang dan tidak menutupi mata atau mulut.
 - [ ] Saat pose berganti, tumit dan ujung sepatu penopang tetap di atas bayangannya. Posisi tangan dan benda berlanjut saat sudut kamera berganti.
 - [ ] Siluet pipi, dagu di depan kerah, dan rambut tetap sesuai sudut kepala; mata dan kumis tidak meloncat saat raut berganti.
-- [ ] Arah cahaya sama pada tokoh, benda, dan tanah; objek yang dibandingkan memakai skala yang sama.
+- [ ] Pada awal, tengah dan akhir gerak, pastikan patokan 3D berimpit dengan pijakan. Periksa arah cahaya pada wajah, tangan dan tanah. Pastikan tepi bawah lembaran tidak terpotong di tengah gambar.
 - [ ] Pada bidikan yang mengungkap sebab, sebab tertutup sampai kata penentu.
 - [ ] Judul 3D terbaca pada adegan terang dan gelap serta tidak diulang oleh caption; dokumen deskripsi memuat sumber dan kredit wajib.

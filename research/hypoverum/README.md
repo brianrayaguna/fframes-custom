@@ -6,6 +6,7 @@ Untuk membuat video, ikuti [panduan produksi](../../.agents/skills/hypoverum/ref
 
 | Pertanyaan | Sumber |
 |---|---|
+| Bagaimana memadukan tokoh bertinta dengan ruang, cahaya, huruf dan suara? | [Empat belas video pendek](ruang-suara.md), [pengukuran setiap berkas](ruang-suara.csv) |
 | Mengapa paha tampak terpisah dari badan? Bagaimana menguji tumpuan, pakaian, poni dan ekspresi? | [Studi karakter dari panggul sampai wajah](karakter.md) |
 | Bagaimana menjaga reaksi tokoh dan kesinambungan suasana saat musik berhenti? | [Uji suara Kulkas Dua Pot](../audio/desain-suara.md#uji-sistem-produksi) |
 | Apa yang bergerak pada satu frame? | [Analisis akting, kamera dan narasi](bedah-akting.md), [tabel dan cara mengulang pengukuran](ukur-akting/README.md) |

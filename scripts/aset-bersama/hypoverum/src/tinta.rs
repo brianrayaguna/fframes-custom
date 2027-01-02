@@ -20,6 +20,7 @@ pub struct Rupa {
     /// Pusat dan setengah sisi kotak bayangan.
     pub bayang: (Vec3, f32),
     pub rim: [f32; 3],
+    /// Jarak fokus dalam meter dan radius kabur maksimum dalam piksel kanvas.
     pub fokus: Option<(f32, f32)>,
     pub pijar: f32,
     pub vinyet: f32,
@@ -56,6 +57,22 @@ impl Default for Rupa {
     }
 }
 impl Rupa {
+    /// Warnai satu kelompok lembaran netral dengan cahaya utama latar 3D.
+    /// Sertakan mimik dalam kelompok. Gunakan ID berbeda untuk tiap kelompok.
+    /// Gambar bayangan berarah pada pose sebelum menerapkan warna ini.
+    pub fn cahaya_lembar<'a>(&self, isi: Svgr<'a>, id: u32) -> Svgr<'a> {
+        let [r, g, b] = self.terang;
+        let matriks = format!("{r} 0 0 0 0 0 {g} 0 0 0 0 0 {b} 0 0 0 0 0 1 0");
+        svgr!(<g>
+            <defs>
+                <filter id={format!("cahaya-{id}")} color-interpolation-filters="sRGB">
+                    <feColorMatrix type="matrix" values={matriks} />
+                </filter>
+            </defs>
+            <g filter={format!("url(#cahaya-{id})")}>{isi}</g>
+        </g>)
+    }
+
     /// Langit badai kehijauan, laut menutup cahaya.
     pub fn badai() -> Self {
         Self {
@@ -63,6 +80,19 @@ impl Rupa {
             terang: [1.0, 0.95, 0.85],
             kabut: [0.60, 0.70, 0.71, 0.85],
             matahari: vec3(-5., 6., 4.),
+            ..Self::default()
+        }
+    }
+    /// Malam di luar ruang. Sisakan cahaya hangat untuk lampu setempat.
+    pub fn malam() -> Self {
+        Self {
+            gelap: [0.18, 0.24, 0.42],
+            terang: [0.70, 0.80, 1.0],
+            kabut: [0.11, 0.17, 0.30, 0.8],
+            lampu: [1.0, 0.67, 0.32],
+            nada_gelap: [0.27, 0.36, 0.57],
+            pijar: 0.22,
+            jenuh: 0.93,
             ..Self::default()
         }
     }
@@ -245,18 +275,6 @@ impl Lukis {
             self.data.render(&b, &cam),
             self.data.render(&n, &cam),
         );
-        // Cerah dan tajam: kabut dan kabur lensa ditahan, bayangan diangkat.
-        let r = &Rupa {
-            gelap: r.gelap.map(|v| (v * 1.16).min(0.9)),
-            kabut: [r.kabut[0], r.kabut[1], r.kabut[2], r.kabut[3] * 0.82],
-            fokus: r.fokus.map(|(a, b)| (a, b * 0.55)),
-            vinyet: r.vinyet * 0.45,
-            jenuh: r.jenuh + 0.12,
-            kontras: r.kontras * 0.72,
-            cerah: r.cerah * 1.07,
-            nada_gelap: r.nada_gelap.map(|v| v * 0.7 + 0.3 * 0.55),
-            ..r.clone()
-        };
         let k = &r.kabut;
         let satu = self.tinta.draw(
             frame,
@@ -475,6 +493,44 @@ pub const PUTAR: f32 = PI * 2.;
 #[cfg(test)]
 mod uji {
     use super::*;
+
+    #[test]
+    fn cahaya_malam_hanya_mengenai_lembaran() {
+        use fframes::{AudioMap, Color, Duration, FFramesContext, Previewer, RenderOptions, Video};
+        use fframes_skia_renderer::{SkiaCpuCtx, SkiaFrameRenderer};
+
+        #[derive(Debug)]
+        struct Sampel;
+        impl Video for Sampel {
+            const FPS: usize = 60;
+            const WIDTH: usize = 64;
+            const HEIGHT: usize = 32;
+            const BACKGROUND_COLOR: Color = Color::BLACK;
+            fn duration(&self) -> Duration<'_> {
+                Duration::Frames(1)
+            }
+            fn audio(&self) -> AudioMap<'_> {
+                AudioMap::none()
+            }
+            fn render_frame<'a>(&'a self, _: Frame, _: &FFramesContext<'a, '_>) -> Svgr<'a> {
+                let lembar = svgr!(<rect width="32" height="32" fill="#ffffff" />);
+                svgr!(<svg xmlns="http://www.w3.org/2000/svg" width="64" height="32">
+                    {Rupa::malam().cahaya_lembar(lembar, 1)}
+                    <rect x="32" width="32" height="32" fill="#ffffff" />
+                </svg>)
+            }
+        }
+
+        let mut video = Previewer::new(&Sampel, &RenderOptions::default()).unwrap();
+        let ctx = SkiaCpuCtx::new(64, 32);
+        let hasil = video.render(0, &mut SkiaFrameRenderer::new(&ctx)).unwrap();
+        let kiri = (16 * 64 + 16) * 4;
+        let kanan = kiri + 32 * 4;
+        let warna = &hasil.pixels[kiri..kiri + 4];
+        assert!(warna[0] < warna[1] && warna[1] < warna[2]);
+        assert_eq!(warna[3], 255);
+        assert_eq!(hasil.pixels[kanan..kanan + 4], [255; 4]);
+    }
 
     #[test]
     fn shader_tinta_dan_akhir_bisa_dikompilasi() {

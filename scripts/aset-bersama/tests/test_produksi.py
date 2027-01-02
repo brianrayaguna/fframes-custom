@@ -181,6 +181,12 @@ class Produksi(unittest.TestCase):
         )
         self.cli("cek")
         self.assertIn("ketuk-uji", self.cli("cari", "Pintu"))
+        episode = self.home / "episode"
+        episode.mkdir()
+        self.cli("siapkan", episode)
+        self.cli("pakai", episode, "ketuk-uji")
+        hasil = json.loads((episode / "aset.json").read_text())
+        self.assertEqual(hasil["ketuk-uji"]["accent"], 0.01)
 
     def test_unsafe_id_and_packs_are_rejected(self):
         self.info["id"] = "../luar"

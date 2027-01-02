@@ -248,6 +248,35 @@ def compare_videos(lama: Path, baru: Path, aw: int, ah: int, out_dir: Path | Non
     return {"lama": str(lama), "jumlah_frame_berubah": len(berubah), "contoh_frame": berubah[:30], "peta_beda": peta}
 
 
+def caption_tegak_hypoverum(media: Path) -> list[dict]:
+    """Ukur satu baris seperti RendererFont, dengan pembulatan per karakter."""
+    from fontTools.ttLib import TTFont
+
+    data = json.loads((media / "caption.json").read_text(encoding="utf-8"))
+    fon = media / "Montserrat-Black.ttf"
+    if not fon.is_file():
+        return [{"masalah": "fon_tidak_ada", "berkas": fon.name}]
+    masalah = []
+    with TTFont(fon) as font:
+        em = font["head"].unitsPerEm
+        metrik = font["hmtx"]
+        lebar = {chr(k): 72 * metrik[g][0] // em for k, g in font.getBestCmap().items()}
+        for cue in data["cues"]:
+            kata = cue.get("words") or [{"text": cue.get("text", "")}]
+            teks = "".join(
+                (" " if i and w.get("space_before", True) else "") + w["text"]
+                for i, w in enumerate(kata)
+            )
+            besar = any((w.get("metadata") or {}).get("besar") for w in kata)
+            if besar and len(kata) > 1:
+                masalah.append({"awal": cue["start"], "masalah": "pisahkan_seruan"})
+            # Sapuan 12 px digambar sebelum isi putih. Skala seruan berlaku pada keduanya.
+            px = (sum(lebar.get(c, 0) for c in teks) + 12) * (1.6 if besar else 1)
+            if px > 860 or "\n" in teks:
+                masalah.append({"awal": cue["start"], "masalah": "pecah_baris", "px": round(px, 1)})
+    return masalah
+
+
 def audit_project(
     proyek: Path,
     profil: str,
@@ -280,15 +309,21 @@ def audit_project(
         laporan["video"] = audit_video(vid.resolve(), profil, banding.resolve() if banding else None, out)
 
     ada_masalah = any(g["masalah"] for g in laporan["gambar"])
-    if profil == "inverium" and not laporan["gambar"] and not laporan["video"]:
-        laporan["peringatan"] = "Tidak ada tokoh atau video untuk diperiksa. Gunakan film/tokoh_*.png atau --video."
+    if profil in ("hypoverum", "inverium") and not laporan["gambar"] and not laporan["video"]:
+        pola = "film/tokoh_*.png" if profil == "inverium" else "film/*.png"
+        laporan["peringatan"] = f"Tidak ada tokoh atau video untuk diperiksa. Gunakan {pola} atau --video."
         ada_masalah = True
     if laporan["video"]:
         v = laporan["video"]
-        if profil == "inverium":
+        if profil in ("hypoverum", "inverium"):
             meta = v["meta"]
-            v["format_sesuai"] = meta["fps"] == PROFIL[profil] and meta["lebar"] * 9 == meta["tinggi"] * 16
+            w, h = meta["lebar"], meta["tinggi"]
+            rasio = w * 9 == h * 16 or (profil == "hypoverum" and h * 9 == w * 16)
+            v["format_sesuai"] = meta["fps"] == PROFIL[profil] and rasio
             ada_masalah |= not v["format_sesuai"]
+            if profil == "hypoverum" and h > w and (root / "media/caption.json").is_file():
+                laporan["masalah_caption"] = caption_tegak_hypoverum(root / "media")
+                ada_masalah |= bool(laporan["masalah_caption"])
         if v["flicker"] or v["rentang_beku"] or v["peringatan_zona_aman"] or v["jumlah_frame_hitam"]:
             ada_masalah = True
     laporan["status"] = "periksa" if ada_masalah else "ok"
@@ -323,6 +358,8 @@ def main() -> int:
         ringkasan["peringatan"] = laporan["peringatan"]
     if "format_sesuai" in video:
         ringkasan["format_sesuai"] = video["format_sesuai"]
+    if "masalah_caption" in laporan:
+        ringkasan["masalah_caption"] = len(laporan["masalah_caption"])
     print(json.dumps(ringkasan, ensure_ascii=False))
     return 1 if (args.ketat and laporan["status"] != "ok") else 0
 

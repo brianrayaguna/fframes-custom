@@ -75,7 +75,7 @@ def use(root, project, ids, changes, folder):
         pending[name] = key
         entries[id_] = {
             k: info[k]
-            for k in ("id", "credit", "page", "license", "source", "status", "sha256")
+            for k in ("id", "credit", "page", "license", "source", "status", "sha256", "accent")
             if k in info
         }
         entries[id_].update(

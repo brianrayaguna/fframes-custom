@@ -30,7 +30,7 @@ half4 main(float2 c) {
       if (R < 0.4) { w = 1.0; }
       s += float3(uBackdrop.eval(q).rgb) * w; ws += w;
     }
-    if (i < 20) {
+    if (i < 20 && uFokus.z > 0.0) {
       float3 b = float3(uBackdrop.eval(clamp(c + arah * sqrt(k * 2.0) * 34.0, float2(1.0), batas)).rgb);
       pijar += max(b - 0.80, 0.0);
     }

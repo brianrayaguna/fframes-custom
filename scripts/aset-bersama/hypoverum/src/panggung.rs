@@ -73,6 +73,25 @@ pub struct Kam {
 }
 
 impl Kam {
+    /// Kamera latar 3D dengan proyeksi yang sama seperti [`Self::layar`].
+    /// Gunakan [`titik_3d`] untuk semua patokan. Terapkan [`bingkai`] sekali pada
+    /// gabungan latar dan lembaran, termasuk saat kamera miring.
+    #[cfg(feature = "judul")]
+    pub fn kamera_3d(&self, meter_per_t: f32) -> fframes::three_d::Camera {
+        use fframes::three_d::{Camera, vec3};
+
+        let mata = titik_3d([self.x, self.y, self.z], meter_per_t);
+        let (sp, cp) = self.dongak.to_radians().sin_cos();
+        let (st, ct) = self.toleh.to_radians().sin_cos();
+        let fov = 2.0 * (self.kanvas.tinggi * 0.5 / self.f).atan().to_degrees();
+        let mut kamera = Camera::perspective(fov)
+            .position(mata)
+            .look_at(mata + vec3(st * cp, sp, -ct * cp));
+        // Pertahankan arah kanan juga pada bidikan tegak lurus ke bawah.
+        kamera.up = vec3(-st * sp, cp, ct * sp);
+        kamera
+    }
+
     pub fn campur(self, b: Self, u: f32) -> Self {
         let m = |a: f32, b: f32| a + (b - a) * u;
         Self {
@@ -131,6 +150,12 @@ impl Kam {
     pub fn cakrawala(&self) -> f32 {
         self.kanvas.tengah().1 + self.f * self.dongak.to_radians().tan()
     }
+}
+
+/// Ubah satuan tinggi tokoh di panggung menjadi meter di ruang 3D dengan Y ke atas.
+#[cfg(feature = "judul")]
+pub fn titik_3d([x, y, z]: [f32; 3], meter_per_t: f32) -> fframes::three_d::Vec3 {
+    fframes::three_d::vec3(x, z, -y) * meter_per_t
 }
 
 /// Cara menaruh lembaran.
@@ -232,16 +257,16 @@ pub(crate) fn taruh_dengan<'a>(
     kabur(isi, o.kabur)
 }
 
-/// Bayangan lonjong di tanah, jatuh ke kiri karena cahaya datang dari kanan.
+/// Bayangan kontak pada tanah tepat di bawah titik pijak. Buat bayangan jatuh
+/// yang mengikuti arah lampu secara terpisah pada permukaan penerima.
 pub fn bayangan<'a>(kam: &Kam, p: [f32; 3], r: f32, pekat: f32) -> Svgr<'a> {
-    let (x, y, d) = kam.layar([p[0] - r * 0.25, p[1], 0.0]);
-    let (_, depan, _) = kam.layar([p[0], p[1] - r * 0.5, 0.0]);
-    let (_, belakang, _) = kam.layar([p[0], p[1] + r * 0.5, 0.0]);
+    let (x, y, d) = kam.layar([p[0], p[1], 0.0]);
     if d < 0.1 || r <= 0.0 {
         return Svgr::empty();
     }
-    let ry = ((depan - belakang) * 0.5).clamp(1.0, 400.0);
-    svgr!(<ellipse cx={x} cy={y} rx={r * kam.f / d} ry={ry} fill="#0c0a24" opacity={pekat} />)
+    let rx = r * kam.f / d;
+    let ry = (0.5 * rx * (kam.z / d).abs()).clamp(1.0, 400.0);
+    svgr!(<ellipse cx={x} cy={y} rx={rx} ry={ry} fill="#0c0a24" opacity={pekat} />)
 }
 
 /// Langit di jarak tak hingga: hanya berubah oleh arah pandang dan lensa.
@@ -540,6 +565,33 @@ mod uji {
         f: 1500.0,
         kanvas: Kanvas::DATAR,
     };
+
+    #[cfg(feature = "judul")]
+    #[test]
+    fn patokan_latar_dan_lembaran_berimpit() {
+        for kanvas in [Kanvas::TEGAK, Kanvas::DATAR] {
+            for (f, dongak, toleh) in [(1152., 8., -23.), (1920., -20., 30.), (2400., -90., 42.)] {
+                let kam = Kam {
+                    kanvas,
+                    f,
+                    dongak,
+                    toleh,
+                    ..K
+                }
+                .bidik([0., 1., 0.], (410., 720.), 830.)
+                .unwrap();
+                let kamera = kam.kamera_3d(1.7);
+                for p in [[0., 1., 0.], [-0.2, 0.7, 0.3], [0.5, 1.2, 0.6]] {
+                    let (x, y, d) = kam.layar(p);
+                    let q = kamera
+                        .project(titik_3d(p, 1.7), kanvas.lebar, kanvas.tinggi)
+                        .unwrap();
+                    assert!((q.x - x).abs() < 0.002 && (q.y - y).abs() < 0.002);
+                    assert!((q.z - d * 1.7).abs() < 0.00001);
+                }
+            }
+        }
+    }
 
     #[test]
     fn bidik_menjaga_posisi_dan_skala_saat_sasaran_bergerak() {

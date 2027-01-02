@@ -1,4 +1,4 @@
 interface:
   display_name: "Hypoverum"
-  short_description: "Ilustrasi 2D bertinta dengan pipi asimetris dan dagu pendek."
-  default_prompt: "Gunakan profil hypoverum untuk menyusun video edukasi berbahasa Indonesia dari rekaman narasi. Tentukan sudut kamera, pose dan perubahan raut untuk tiap adegan."
+  short_description: "Tokoh bertinta dalam ruang berperspektif dan bercahaya."
+  default_prompt: "Gunakan profil hypoverum untuk menyusun video edukasi berbahasa Indonesia dari rekaman narasi. Tentukan bukti untuk tiap ucapan. Selaraskan kamera, akting, lingkungan dan suara dengan waktu bukti itu terlihat."
